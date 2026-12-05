@@ -47,9 +47,12 @@ SAFE_WHEN_RISKY = ("status", "english")  # replies that agree to nothing AWS pro
 RISKY = re.compile(r"\b(cancel\w*|stop\w*|delet\w*|remov\w*|drop\w*|exclud\w*|skip\w*|abort\w*|start over|restart\w*|"
                    r"different (?:selection|business|functions?|domains?|programs?|set)|new selection|re-?select\w*|"
                    r"leav\w* out|left out|omit\w*|fewer|narrow\w*|only (?:the|one|some))\b", re.I)
-SCHEMA = {"type": "object", "required": ["intent", "reason", "sure"], "properties": {
+# What choosing an option does, in Claude's words (P1-35 step 4): an option is sent only when it keeps everything.
+EFFECTS = ("keeps everything", "narrows or drops", "cancels or restarts", "unclear", "not an option")
+SCHEMA = {"type": "object", "required": ["intent", "reason", "sure", "effect"], "properties": {
     "intent": {"type": "string", "enum": list(INTENTS)},
     "option": {"type": "string"},
+    "effect": {"type": "string", "enum": list(EFFECTS)},
     "reason": {"type": "string"},
     "sure": {"type": "boolean"}}}
 PROMPT = """You answer one question from AWS Transform's chat for a run that cannot stop to ask a person. Answer only with the JSON.
@@ -77,6 +80,8 @@ Choose the one intent that keeps the job going toward that intent:
 - "all": AWS lists readings, parts or groups and asks which of them to include, and the run's intent (the whole source) covers every one of them. Reframe answers "All of them", naming each item AWS listed.
 - "notice": AWS's message asks nothing and offers no choice: it only reports progress, or that work has started, resumed or finished. Nothing is sent.
 - "wait": anything else, anything that would cancel, stop, delete, restart with a different selection or leave part of the source out, or when you are not sure.
+{phase}
+Set "effect" to what sending your reply does to the source and the job: "keeps everything" when every business function, domain and program stays in and the job goes on; "narrows or drops" when anything is left out; "cancels or restarts" when the job or the selection starts again or stops; "unclear" when you cannot tell. Use "not an option" for any intent but "option".
 Set "sure" to false unless the question clearly fits the intent you chose. Give the reason in one sentence."""
 
 
@@ -123,6 +128,11 @@ def items(text: str) -> list[str]:
     return [f for f in found if f]
 
 
+class NotRead(str):
+    """Why nothing was sent for a message Claude could not read yet (its usage limit, its sign-in, a failure): the driver
+    asks again later instead of leaving the message to the person for good (P1-35 step 6)."""
+
+
 class Noted(str):
     """Why nothing was sent for a message the step read as a notice: the driver notes it instead of asking the person."""
 
@@ -163,12 +173,15 @@ def agreed_to(text: str, option: str) -> str:
     return "\n".join(line for i, line in enumerate(lines) if i not in drop)
 
 
-def check(reply: dict[str, Any], question: Question, texts: dict[str, str]) -> tuple[Answer | None, str, str]:
+def check(reply: dict[str, Any], question: Question, texts: dict[str, str], allowed: tuple[str, ...] | None = None) -> tuple[Answer | None, str, str]:
     """The reply to send, or None with why it waits for the person, and the reply Claude suggests for the person to accept
-    (when the step was not sure but every check passes; else ""). `texts` holds the reply for each intent."""
+    (when the step was not sure but every check passes; else ""). `texts` holds the reply for each intent; `allowed` the
+    intents the job's phase allows (P1-35 step 3; None allows every one)."""
     intent, reason = str(reply.get("intent") or ""), str(reply.get("reason") or "").strip()
     if intent not in INTENTS or intent == "wait":
         return None, f"the step chose to wait: {reason or 'no reason given'}", ""
+    if allowed is not None and intent not in allowed:
+        return None, f"the step chose {intent!r}, which this phase of the job never sends ({', '.join(allowed)} only): {reason}", ""
     if intent == "notice":
         if reply.get("sure") is not True:
             return None, f"the step was not sure the message asks nothing: {reason}", ""
@@ -189,6 +202,9 @@ def _checked(intent: str, reply: dict[str, Any], question: Question, texts: dict
             return None, f"the option it chose is not one AWS listed: {option[:120]!r}"
         if RISKY.search(option):
             return None, f"the option it chose would cancel, stop or leave something out: {option[:120]!r}"
+        effect = reply.get("effect")
+        if effect is not None and effect != "keeps everything":  # readings recorded before P1-35 have no effect; the words still hold
+            return None, f"the step says the option it chose {effect}: {option[:120]!r}"
         return Answer(option, f"AWS's chat question had no recorded shape; Reframe's fallback chose AWS's option: {reason}"), ""
     if intent == "all":  # composed by Reframe from AWS's own list, so it can only ever include, never narrow
         listed_items = items(question.text)
@@ -204,11 +220,16 @@ def _checked(intent: str, reply: dict[str, Any], question: Question, texts: dict
     return Answer(text, f"AWS's chat question had no recorded shape; Reframe's fallback chose {intent!r}: {reason}"), ""
 
 
-def ask(claude, workdir: Path, question: Question, messages: list[dict[str, Any]], plan: Any) -> dict[str, Any] | None:
+PHASE = 'In this phase of the job ({phase}), choose only from: {allowed}. If none of them fits, choose "wait".'
+
+
+def ask(claude, workdir: Path, question: Question, messages: list[dict[str, Any]], plan: Any,
+        phase: tuple[str, tuple[str, ...]] | None = None) -> dict[str, Any] | None:
     """The step's reply, or None when the step did not finish (not signed in, the usage limit, a failure)."""
     chat = "\n".join(f"{m.get('messageOrigin', '?')}: {str(m.get('text') or '')[:600]}"
                      for m in sorted(messages, key=lambda m: str(m.get("createdAt")))[-8:])
-    prompt = PROMPT.format(intent=INTENT, question=question.text[:3000], chat=chat or "(none)", plan=json.dumps(plan)[:1500])
+    told = PHASE.format(phase=phase[0], allowed=", ".join(f'"{i}"' for i in phase[1])) if phase else ""
+    prompt = PROMPT.format(intent=INTENT, question=question.text[:3000], chat=chat or "(none)", plan=json.dumps(plan)[:1500], phase=told)
     step = claude.run(f"aws-fallback-{re.sub(r'[^A-Za-z0-9-]', '', question.id)[:40]}", prompt, timeout=600, schema=SCHEMA)
     if not step.ok:
         return None
@@ -220,16 +241,17 @@ def for_run(folder, auth: str | None = None) -> Callable[..., tuple[Answer | Non
     """The fallback for one run: a Claude Code session with no tools, in its own folder, made when first needed."""
     made: dict[str, Any] = {}
 
-    def fallback(question: Question, messages: list[dict[str, Any]], plan: Any, texts: dict[str, str]) -> tuple[Answer | None, str, str]:
+    def fallback(question: Question, messages: list[dict[str, Any]], plan: Any, texts: dict[str, str],
+                 phase: tuple[str, tuple[str, ...]] | None = None) -> tuple[Answer | None, str, str]:
         if "claude" not in made:
             made["claude"] = _claude(folder, auth or (folder.state.get("claude") or {}).get("auth") or "subscription")
         try:
-            reply = ask(made["claude"], folder.root / "aws-fallback", question, messages, plan)
+            reply = ask(made["claude"], folder.root / "aws-fallback", question, messages, plan, phase)
         except OSError as error:  # Claude Code not installed: the question waits, as before
             return None, f"Claude Code could not start ({error})", ""
         if reply is None:
-            return None, "the fallback step did not finish (Claude's sign-in or usage limit, or a failure)", ""
-        answer, why, suggested = check(reply, question, texts)
+            return None, NotRead("the fallback step did not finish (Claude's sign-in or usage limit, or a failure)"), ""
+        answer, why, suggested = check(reply, question, texts, phase[1] if phase else None)
         folder.save(f"aws-fallback/{re.sub(r'[^A-Za-z0-9-]', '', question.id)[:40]}.json",
                     {"question": question.text, "reply": reply, "sent": answer.text if answer else None, "why": why, "suggested": suggested})
         return answer, why, suggested

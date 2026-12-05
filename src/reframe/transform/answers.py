@@ -196,8 +196,12 @@ def everything_reply(text: str) -> str | None:
     if not domains:
         return None
     reply = "Reimagine " + ", ".join(f'business domain "{name}"' for name in domains)
+    # P1-35 step 2: "unassigned programs" alone drew "which do you mean?" on every run of 5 December 2026; naming what it
+    # means here leaves AWS nothing to ask. The "No domain" group is named only when the catalog has one.
+    if re.search(r'"?\b(no domain|unclassified)\b"?\s+group', normalize(text)):
+        reply += ', the business functions in the "No domain" group'
     if "unassigned programs" in normalize(text):
-        reply += ", and unassigned programs"
+        reply += ", and the unassigned programs (the programs not in any business function)"
     return reply
 
 

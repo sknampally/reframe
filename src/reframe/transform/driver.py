@@ -30,8 +30,7 @@ from reframe.transform.answers import Answer, Question
 ORCHESTRATOR_AGENT = "mainframe-modernization-agent-v2"
 """The orchestratorAgent AWS accepted for an Assess and reimagine job (every create_job receipt so far)."""
 POLL_SECONDS = 60
-# A message the fallback read as a notice goes to the person if AWS still waits on it this long after, with nothing new said.
-NOTICE_GRACE_SECONDS = 30 * 60
+FALLBACK_RETRY_SECONDS = 5 * 60  # a message Claude could not read yet (its usage limit) is asked about again this often
 JOB_LIMIT_SECONDS = 10 * 3600
 # The limit counts AWS's working time only (3 December 2026: a CardDemo run stopped after 10 hours of which most were spent
 # waiting overnight for the person's answer and sign-in). Time while a question waits for the person does not count, and
@@ -41,7 +40,19 @@ FAILED_JOB = frozenset({"FAILED", "STOPPED"})
 OPEN_TASK = frozenset({"AWAITING_HUMAN_INPUT", "AWAITING_APPROVAL"})
 FINAL_STEP = "Generate requirements"
 SNAPSHOT_EVERY = 10
-STALL_POLLS = 5  # quiet polls (about 5 minutes) before the catalog's review form is submitted
+FORM_POLLS = 2  # quiet polls after the selection is confirmed before the catalog's review form is submitted
+STALL_POLLS = 5  # quiet polls (about 5 minutes) before AWS is asked for its status, and as long again before the person is
+
+# P1-35 step 3: the job's phase, read from its plan, and the replies each phase allows. Before the catalog nothing is
+# selected; while the selection is made, it is sent, confirmed or completed; once AWS's reimagine steps are in the plan,
+# the run only notes what AWS says or asks its status, so a "continue to Build?" is never answered yes by the run itself.
+REIMAGINE_STEPS = {"Reimagine", "Extract business logic", "Generate requirements"}
+ALLOWED = {"setup": ("proceed", "english", "option", "status", "notice"),
+           "selection": ("selection", "all", "proceed", "option", "status", "notice"),
+           "requirements": ("status", "notice")}
+# what a recorded shape's answer amounts to, in the same terms
+SHAPE_INTENT = {"plan": "proceed", "confirm": "proceed", "choice": "option", "catalog": "selection", "select": "selection",
+                "reselect": "selection", "unassigned": "all", "clash": "selection"}
 
 
 def job_status(snapshot: dict[str, Any]) -> str:
@@ -55,6 +66,14 @@ def job_status(snapshot: dict[str, Any]) -> str:
 def plan_steps(snapshot: dict[str, Any]) -> list[dict[str, str]]:
     return [{"name": str(s.get("stepName")), "status": str(s.get("status"))}
             for s in ((snapshot.get("plan") or {}).get("steps") or []) if isinstance(s, dict)]
+
+
+def job_phase(steps: list[dict[str, str]], catalog_seen: bool) -> str:
+    if any(s["name"] in REIMAGINE_STEPS for s in steps):
+        return "requirements"
+    if catalog_seen or any(s["name"] == "Discover business functions" and s["status"] == "PENDING_HUMAN_INPUT" for s in steps):
+        return "selection"
+    return "setup"
 
 
 def is_done(steps: list[dict[str, str]]) -> bool:
@@ -196,12 +215,13 @@ class Driver:
         if summary["done"]:
             self._finish_poll(summary)
             return summary
+        self.steps = steps
         for task in open_tasks(snapshot):
             self._task(task, summary)
         running = any(s["status"] == "IN_PROGRESS" for s in steps)
         if status == "AWAITING_HUMAN_INPUT" or not running or self.folder.exists("question.json"):
             self._chat(summary, awaiting=status == "AWAITING_HUMAN_INPUT")
-        self._catalog_stall(snapshot, status, summary)
+        self._stall(snapshot, status, summary)
         self._finish_poll(summary)
         return summary
 
@@ -234,10 +254,46 @@ class Driver:
         return bool(self.state.get("catalog_answered")) or any(
             str(d.get("reason", "")).startswith("the business function catalog") for d in self.folder.load("decisions.json", []))
 
-    def _catalog_stall(self, snapshot: dict[str, Any], status: str, summary: dict[str, Any]) -> None:
-        """The selection is sent in chat and AWS usually closes the review form itself once its confirmations are
-        answered. In live round 2 AWS took the confirmation as a new request ("already processed") and left the BLOCKING
-        form open, so the job waited for ever. After STALL_POLLS quiet polls the form gets AWS's own response template."""
+    def _stall(self, snapshot: dict[str, Any], status: str, summary: dict[str, Any]) -> None:
+        """P1-35 step 5: one rule for a job that waits while nothing moves. While AWS says it awaits input, nothing was
+        answered and nothing waits for the person, each poll is quiet; then, in order:
+        - the selection is confirmed and the catalog's review form is still open: after FORM_POLLS the form gets AWS's own
+          response template (in every run of 5 December 2026 AWS left it open and asked for the selection again once it
+          was submitted, so waiting longer only cost minutes);
+        - otherwise, after STALL_POLLS, AWS is asked once for its status in reply to its latest message, which has drawn
+          an answerable question each time (5 December 2026: "Check what input is needed, or Resume the next phase?");
+        - quiet as long again after that, the latest message goes to the person, saying so.
+        A new message from AWS, an answer or a submitted form starts the count again."""
+        if self._catalog_form(snapshot, status, summary):
+            return
+        if self.state.get("quiet_polls", 0) < STALL_POLLS or summary["waiting"] is not None or self.mode != "autonomous":
+            return
+        latest = latest_unanswered(getattr(self, "messages", []))
+        if latest is None:
+            return
+        message_id = str(latest["messageId"])
+        nudged = self.state.setdefault("nudged", [])
+        if message_id not in nudged:
+            identity = self._identity()
+            text = fallback_texts()["status"]
+            token = str(uuid.uuid5(uuid.NAMESPACE_URL, f"reframe/{self.folder.root.name}/nudge/{message_id}"))
+            self.changes.apply(f"nudge-{message_id}", "send message", {"in_reply_to": message_id, "text": text, "structured": False},
+                               lambda: self.api.send(identity["workspaceId"], identity["jobId"], text, None, token))
+            nudged.append(message_id)
+            reason = f"AWS waited for input {STALL_POLLS} polls with nothing new said; Reframe asked it for its status, once"
+            self.folder.decide("a job that waits while nothing moves", text, reason, message=message_id)
+            self.folder.event("stall_nudge", message=message_id)
+            summary["answered"].append({"message": message_id, "kind": "nudge", "how": reason})
+            self.state["quiet_polls"] = 0
+            return
+        question = Question(message_id, "chat", f"{latest.get('text') or ''}\n\n(Reframe sent nothing more: AWS still says it waits for "
+                            f"input although Reframe asked for its status and nothing has moved since)")
+        self._waiting(question, summary)
+
+    def _catalog_form(self, snapshot: dict[str, Any], status: str, summary: dict[str, Any]) -> bool:
+        """The selection is sent in chat; AWS's review form for it stays open (live round 2, and every run of 5 December
+        2026), so the job would wait for ever. Once quiet for FORM_POLLS after the selection, the form gets AWS's own
+        response template. True when it was submitted (or waits for the person to submit it)."""
         pending = summary["waiting"]
         # A waiting chat message counts as quiet only when it is a notice no rule recognised. One that offers choices or
         # asks for a reply is a question: submitting the form over it makes AWS ask for the selection again (23 November 2026).
@@ -246,8 +302,8 @@ class Driver:
         quiet = status == "AWAITING_HUMAN_INPUT" and not summary["answered"] and (pending is None or pending.get("kind") == "chat") \
             and not question_waits
         self.state["quiet_polls"] = self.state.get("quiet_polls", 0) + 1 if quiet else 0
-        if self.state["quiet_polls"] < STALL_POLLS or not self._catalog_answered() or self.state.get("reimagine_refused"):
-            return  # once AWS has refused the selection as already running, submitting the form again only restarts the loop
+        if self.state["quiet_polls"] < FORM_POLLS or not self._catalog_answered() or self.state.get("reimagine_refused"):
+            return False  # once AWS has refused the selection as already running, submitting the form again only restarts the loop
         for task in open_tasks(snapshot):
             task_id, step = str(task["taskId"]), f"task-{task['taskId']}"
             body = self._task_detail(task_id)
@@ -261,12 +317,12 @@ class Driver:
                 options = (("Submit AWS's template",), (json.dumps(content),)) if content is not None else ((), ())
                 answer = self._waiting(Question(step, "form", text, *options), summary)
                 if answer is None:
-                    return
+                    return True
                 try:
                     content = json.loads(answer.text)
                 except ValueError:
                     self.folder.remove("answer.json")
-                    return
+                    return True
                 reason = answer.reason
             else:
                 self.folder.decide(body.get("title") or "catalog review form", content, reason, task=task_id)
@@ -282,7 +338,8 @@ class Driver:
             summary["answered"].append({"task": task_id, "kind": "form", "how": reason})
             summary["waiting"] = None
             self.state["quiet_polls"] = 0
-            return
+            return True
+        return False
 
     def _finish_poll(self, summary: dict[str, Any]) -> None:
         self.state["status"] = summary["status"]
@@ -339,6 +396,7 @@ class Driver:
     def _chat(self, summary: dict[str, Any], awaiting: bool) -> None:
         identity = self._identity()
         messages = self._read(lambda: self.api.messages(identity["workspaceId"], identity["jobId"]), "list messages")
+        self.messages = messages
         if refused_as_running(messages):
             self.state["reimagine_refused"] = True
         message = latest_unanswered(messages)
@@ -381,13 +439,20 @@ class Driver:
                                     (same.text,), same.interaction_origin_id)
         else:
             answer = answers.autonomous(question) if self.mode == "autonomous" else None
-        if answer is None and self.mode == "autonomous" and question.kind == "chat" and self.fallback is not None:
-            answer, why, suggested = self._fall_back(question, messages)
-            if isinstance(why, fallback_module.Noted):
-                if not self._notice_overdue(question.id):
-                    self._answered(question.id)
-                    return
-                why = f"{why}; but AWS still says it waits for input {NOTICE_GRACE_SECONDS // 60} minutes later, with nothing new said"
+        phase = self._phase(messages)
+        shape = SHAPE_INTENT.get(question.kind)
+        if answer is not None and shape is not None and shape not in ALLOWED[phase]:
+            # a recorded shape that this phase never answers by itself, such as "continue to Build?" once requirements run
+            question = Question(question.id, question.kind, f"{question.text}\n\n(Reframe sent nothing: AWS asked this while the job is in "
+                                f"its {phase} phase, where the run never answers {shape!r} by itself)", question.options, question.replies,
+                                question.interaction_origin_id)
+            answer = None
+            self.folder.event("phase_held", message=message_id, phase=phase, kind=question.kind)
+        elif answer is None and self.mode == "autonomous" and question.kind == "chat" and self.fallback is not None:
+            answer, why, suggested = self._fall_back(question, messages, phase)
+            if isinstance(why, fallback_module.Noted):  # nothing sent, no one asked; the stall rule acts if AWS then waits on
+                self._answered(question.id)
+                return
             if answer is None and why:  # the person sees why the fallback sent nothing, and accepts its suggestion with one step
                 question = Question(question.id, question.kind, f"{question.text}\n\n(Reframe's fallback sent nothing: {why})",
                                     (f"Send Claude's suggestion: {suggested}",) + tuple(question.options) if suggested else question.options,
@@ -414,30 +479,34 @@ class Driver:
             self.state["catalog_answered"] = True
         summary["answered"].append({"message": message_id, "kind": question.kind, "how": answer.reason})
 
-    def _notice_overdue(self, message_id: str) -> bool:
-        """A message the fallback read as a notice is noted; once AWS still waits on it after the grace time, it goes to the person."""
-        noticed = self.state.setdefault("noticed", {})
-        if message_id not in noticed:
-            noticed[message_id] = self.clock()
-            self._save()
-        return self.clock() - noticed[message_id] >= NOTICE_GRACE_SECONDS
+    def _phase(self, messages: list[dict[str, Any]]) -> str:
+        catalog_seen = self._catalog_answered() or any(answers.select_interaction(m) is not None for m in messages
+                                                        if m.get("messageOrigin") == "SYSTEM")
+        return job_phase(getattr(self, "steps", []), catalog_seen)
 
-    def _fall_back(self, question: Question, messages: list[dict[str, Any]]) -> tuple[Answer | None, str, str]:
+    def _fall_back(self, question: Question, messages: list[dict[str, Any]], phase: str = "selection") -> tuple[Answer | None, str, str]:
         """P1-29: the checked Claude step's reply, or None and why (the question then waits for the person)."""
-        if question.id in self.state.setdefault("fallback_tried", []):
+        retry_at = (self.state.get("fallback_retry") or {}).get(question.id)
+        if question.id in self.state.setdefault("fallback_tried", []) or (retry_at is not None and self.clock() < retry_at):
             # asked once per message; a later poll shows the same reading, so its suggestion stays on offer (3 December 2026:
             # the option was written on the first poll and dropped on the next)
             seen = (self.state.get("fallback_seen") or {}).get(question.id) or {}
             why = fallback_module.Noted(seen.get("why", "")) if seen.get("notice") else seen.get("why", "")
             return None, why, seen.get("suggested", "")
-        self.state["fallback_tried"].append(question.id)
         same = self._same_selection()
         texts = {**fallback_texts(), "selection": same.text if same is not None else ""}
         plan = (self.folder.load("snapshots/latest.json") or {}).get("plan")
         if self.fallback is None:
             return None, "", ""
-        found = self.fallback(question, messages, plan, texts)
+        found = self.fallback(question, messages, plan, texts, (phase, ALLOWED[phase]))
         answer, why, suggested = found[0], found[1], (found[2] if len(found) > 2 else "")
+        if isinstance(why, fallback_module.NotRead):  # P1-35 step 6: Claude's usage limit, not a reading; asked again later
+            retry = self.clock() + FALLBACK_RETRY_SECONDS
+            self.state.setdefault("fallback_retry", {})[question.id] = retry
+            why = f"{why}; Reframe asks Claude again at {iso(retry)[11:16]} UTC, or answer it yourself"
+        else:
+            self.state["fallback_tried"].append(question.id)
+            (self.state.get("fallback_retry") or {}).pop(question.id, None)
         reason = answer.reason if answer else why
         noted = isinstance(why, fallback_module.Noted)
         record = {"at": iso(self.clock()), "asked": answers.closing_line(question.text) or question.text[:200], "message": question.id,
