@@ -14,6 +14,12 @@ checks the answer before anything is sent:
   (continue what is running) or "english" is sent; a yes, a selection or an option waits for the person;
 - an option must be one AWS listed: a whole item of its list (or the item's bold label, or its words before a dash), and
   must not cancel, restart with a different selection or drop part of the source;
+- an option is judged by what sending it agrees to: the item chosen and the message around AWS's list, not the other items
+  of the list it was chosen from, so "Proceed" is sent although a sibling item offers to "Exclude unassigned programs"
+  (run 57260d, 5 December 2026), while "Proceed" after "I will leave out 14 programs" still waits;
+- "notice": the message asks nothing and offers no choice, so nothing is sent and the person is not asked. It is safe
+  because nothing is sent; if AWS still says it waits for input 30 minutes later with nothing new said, the message goes to
+  the person after all (the driver), so a misread question never sits unseen;
 - "wait", an answer the step is not sure of, or one that fails a check, goes to the person, with the step's suggestion.
 Asking AWS to cancel and start the reimagine again is not the step's to choose: the driver's own recovery sends it once,
 on the shape it recognises, and a second time waits for the person (release review, 3 December 2026).
@@ -36,10 +42,11 @@ INTENT = ("This run assesses a legacy codebase with AWS Transform's plan \"Asses
 FIXED = {"proceed": "Yes, proceed.",
          "status": "Please continue the workflow that is already in progress; this is not a new request. What is its status?",
          "english": "English only, no translations."}
-INTENTS = ("proceed", "status", "english", "selection", "option", "all", "wait")
+INTENTS = ("proceed", "status", "english", "selection", "option", "all", "notice", "wait")
 SAFE_WHEN_RISKY = ("status", "english")  # replies that agree to nothing AWS proposes
-RISKY = re.compile(r"\b(cancel\w*|stop\w*|delet\w*|remov\w*|drop\w*|exclud\w*|skip\w*|abort\w*|start over|different selection|"
-                   r"fewer|narrow\w*|only (?:the|one|some))\b", re.I)
+RISKY = re.compile(r"\b(cancel\w*|stop\w*|delet\w*|remov\w*|drop\w*|exclud\w*|skip\w*|abort\w*|start over|restart\w*|"
+                   r"different (?:selection|business|functions?|domains?|programs?|set)|new selection|re-?select\w*|"
+                   r"leav\w* out|left out|omit\w*|fewer|narrow\w*|only (?:the|one|some))\b", re.I)
 SCHEMA = {"type": "object", "required": ["intent", "reason", "sure"], "properties": {
     "intent": {"type": "string", "enum": list(INTENTS)},
     "option": {"type": "string"},
@@ -68,6 +75,7 @@ Choose the one intent that keeps the job going toward that intent:
 - "selection": AWS asks again which business functions to reimagine. Reframe resends the run's own selection.
 - "option": AWS lists options, and one of them keeps the whole source and the job going. Put that option in "option", copied word for word from AWS's message.
 - "all": AWS lists readings, parts or groups and asks which of them to include, and the run's intent (the whole source) covers every one of them. Reframe answers "All of them", naming each item AWS listed.
+- "notice": AWS's message asks nothing and offers no choice: it only reports progress, or that work has started, resumed or finished. Nothing is sent.
 - "wait": anything else, anything that would cancel, stop, delete, restart with a different selection or leave part of the source out, or when you are not sure.
 Set "sure" to false unless the question clearly fits the intent you chose. Give the reason in one sentence."""
 
@@ -115,12 +123,56 @@ def items(text: str) -> list[str]:
     return [f for f in found if f]
 
 
+class Noted(str):
+    """Why nothing was sent for a message the step read as a notice: the driver notes it instead of asking the person."""
+
+
+LIST_ITEM = re.compile(r"\s*(?:[-*\u2022]|\d+[.)])\s+(.+)")
+
+
+def _item_text(line: str) -> str:
+    m = LIST_ITEM.match(line)
+    return m[1] if m else ""
+
+
+def _item_options(item: str) -> set[str]:
+    """The ways an item of a list can be chosen: the item whole, its bold label, and its words before a dash or colon."""
+    found = {_option(item)} | {_option(b) for b in re.findall(r"\*\*(.+?)\*\*", item)}
+    found.add(_option(re.split(r"\s+[\u2013\u2014-]\s+|:\s", plain(item), maxsplit=1)[0]))
+    return {f for f in found if f}
+
+
+def agreed_to(text: str, option: str) -> str:
+    """What sending `option` agrees to: the message without the other items of the list the option was chosen from. Those
+    are alternatives not taken; every other line, other lists included, is kept."""
+    lines = text.splitlines()
+    blocks: list[list[int]] = []
+    for i, line in enumerate(lines):
+        if LIST_ITEM.match(line):
+            if blocks and blocks[-1][-1] == i - 1:
+                blocks[-1].append(i)
+            else:
+                blocks.append([i])
+    chosen = _option(option)
+    drop: set[int] = set()
+    for block in blocks:
+        hits = [i for i in block if chosen in _item_options(_item_text(lines[i]))]
+        if hits:
+            drop |= set(block) - {hits[0]}
+            break
+    return "\n".join(line for i, line in enumerate(lines) if i not in drop)
+
+
 def check(reply: dict[str, Any], question: Question, texts: dict[str, str]) -> tuple[Answer | None, str, str]:
     """The reply to send, or None with why it waits for the person, and the reply Claude suggests for the person to accept
     (when the step was not sure but every check passes; else ""). `texts` holds the reply for each intent."""
     intent, reason = str(reply.get("intent") or ""), str(reply.get("reason") or "").strip()
     if intent not in INTENTS or intent == "wait":
         return None, f"the step chose to wait: {reason or 'no reason given'}", ""
+    if intent == "notice":
+        if reply.get("sure") is not True:
+            return None, f"the step was not sure the message asks nothing: {reason}", ""
+        return None, Noted(f"AWS's message asks nothing: {reason or 'no reason given'}"), ""
     answer, why = _checked(intent, reply, question, texts, reason)
     if reply.get("sure") is not True:  # every check ran: a safe reply is offered to the person, never sent
         return None, f"the step was not sure ({intent}): {reason}", answer.text if answer else ""
@@ -128,10 +180,11 @@ def check(reply: dict[str, Any], question: Question, texts: dict[str, str]) -> t
 
 
 def _checked(intent: str, reply: dict[str, Any], question: Question, texts: dict[str, str], reason: str) -> tuple[Answer | None, str]:
-    if intent not in SAFE_WHEN_RISKY and RISKY.search(plain(question.text)):
+    option = str(reply.get("option") or "").strip().strip("*").strip()
+    scope = agreed_to(question.text, option) if intent == "option" else question.text
+    if intent not in SAFE_WHEN_RISKY and RISKY.search(plain(scope)):
         return None, f"the question speaks of cancelling, stopping or leaving something out, so {intent!r} is not sent"
     if intent == "option":
-        option = str(reply.get("option") or "").strip().strip("*").strip()
         if not option or _option(option) not in listed(question.text):
             return None, f"the option it chose is not one AWS listed: {option[:120]!r}"
         if RISKY.search(option):
