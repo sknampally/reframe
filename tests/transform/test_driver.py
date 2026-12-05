@@ -125,7 +125,8 @@ class DriverTest(unittest.TestCase):
                   system("m2", CATALOG, "2026-11-21T18:20:41", SELECT))
         selection = self.api.sent[1]
         self.assertEqual(selection["origin"], "m2")
-        self.assertEqual(selection["text"], 'Reimagine business domain "Payments", business domain "Accounts", and unassigned programs')
+        self.assertEqual(selection["text"], 'Reimagine business domain "Payments", business domain "Accounts", and the unassigned programs '
+                                            '(the programs not in any business function)')  # P1-35 step 2: nothing left to clarify
         self.assertEqual(len(self.client.changed("complete_task")), 1)  # neither the catalog form nor the collaborators form
         self.step(d, snapshot("AWAITING_HUMAN_INPUT", [("Discover business functions", "PENDING_HUMAN_INPUT")], tasks),
                   system("m3", "This will finalize discovery.\n\n**Do you want to proceed?**", "2026-11-21T18:22:31"))
@@ -161,10 +162,8 @@ class DriverTest(unittest.TestCase):
     def test_stalled_catalog_form_gets_aws_template(self):
         d, waiting, template = self.stalled_after_catalog()
         self.assertFalse(self.folder.exists("question.json"))  # the open offer is not a question
-        for _ in range(3):  # the open-offer poll was the first quiet one
-            self.step(d, waiting)
-        self.assertEqual(self.client.changed("complete_task"), [])
-        self.step(d, waiting)
+        self.assertEqual(self.client.changed("complete_task"), [])  # the open-offer poll was the first quiet one
+        self.step(d, waiting)  # P1-35 step 5: the second quiet poll submits it (FORM_POLLS)
         completed = self.client.changed("complete_task")
         self.assertEqual(len(completed), 1)
         self.assertEqual(json.loads(completed[0]["content"]), template)

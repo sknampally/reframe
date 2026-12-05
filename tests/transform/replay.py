@@ -129,12 +129,12 @@ def replay(name: str, live: bool | None = None) -> Replay:
 
 
 def _recorded(fixture: dict[str, Any], result: Replay):
-    def reading(question: Question, messages: list[dict[str, Any]], plan: Any, texts: dict[str, str]):
+    def reading(question: Question, messages: list[dict[str, Any]], plan: Any, texts: dict[str, str], phase=None):
         reply = fixture["readings"].get(question.id)
         if reply is None:
             result.unread.append(question.id)
             return None, "no reading of this message was recorded (replay with --live to ask Claude)", ""
-        return fallback.check(reply, question, texts)
+        return fallback.check(reply, question, texts, phase[1] if phase else None)
     return reading
 
 

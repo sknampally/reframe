@@ -166,7 +166,7 @@ class StepTest(unittest.TestCase):
         self.assertIn("--plugin-dir", ClaudeCode(Path("/w"), Path("/p"), Path("/plugin"), Path("/l"), {}).argv("x"))
         self.assertEqual(set(fallback.SCHEMA["properties"]["intent"]["enum"]), set(fallback.INTENTS))
         for words in ("never cancels", "word for word", "\"wait\""):
-            self.assertIn(words, fallback.PROMPT.format(intent=fallback.INTENT, question="q", chat="c", plan="p") + fallback.INTENT)
+            self.assertIn(words, fallback.PROMPT.format(intent=fallback.INTENT, question="q", chat="c", plan="p", phase="") + fallback.INTENT)
 
     def test_a_step_that_did_not_finish_sends_nothing(self):
         failed = SimpleNamespace(run=lambda *a, **k: SimpleNamespace(ok=False), structured=lambda step: None)
@@ -179,9 +179,9 @@ class DriverFallbackTest(DriverTest):
     def waiting_with(self, reply, mode="autonomous"):
         calls = []
 
-        def chosen(q, messages, plan, texts):
+        def chosen(q, messages, plan, texts, phase=None):
             calls.append((q.id, sorted(texts)))
-            return fallback.check(reply, q, texts)
+            return fallback.check(reply, q, texts, phase[1] if phase else None)
         d = self.driver(mode)
         d.fallback = chosen
         d._ensure_job()
@@ -219,25 +219,27 @@ class DriverFallbackTest(DriverTest):
         self.assertEqual(self.folder.load("question.json")["options"][0], "Send Claude's suggestion: " + fallback.FIXED["status"])
         self.assertIn("not sure", self.folder.load("question.json")["text"])
 
-    def test_a_notice_is_noted_and_goes_to_the_person_only_if_aws_still_waits_after_the_grace_time(self):
+    def test_a_notice_is_noted_then_the_stall_rule_asks_aws_then_the_person(self):
         from reframe.transform import driver as module
         d, waiting, calls = self.waiting_with({"intent": "notice", "reason": "it reports that the plan started", "sure": True})
         self.assertEqual(self.api.sent, [])
         self.assertIsNone(self.folder.load("question.json"))  # not shown as waiting
         self.assertTrue(self.folder.state["aws_fallback"]["noted"])
         self.assertIn("fallback_noted", self.folder.path("events.jsonl").read_text())
-        self.step(d, waiting)
+        for _ in range(module.STALL_POLLS):  # AWS still waits, with nothing new said: P1-35 step 5 asks it for its status, once
+            self.step(d, waiting)
+        self.assertEqual([m["text"] for m in self.api.sent], [fallback.FIXED["status"]])
         self.assertIsNone(self.folder.load("question.json"))
-        self.clock[0] += module.NOTICE_GRACE_SECONDS
-        self.step(d, waiting)  # AWS still waits, with nothing new said: the person sees it after all
-        pending = self.folder.load("question.json")
-        self.assertIn("still says it waits for input", pending["text"])
+        self.api._messages = [m for m in self.api._messages if m["messageOrigin"] == "SYSTEM"]  # AWS says nothing back
+        for _ in range(module.STALL_POLLS + 1):
+            self.step(d, waiting)
+        self.assertEqual(len(self.api.sent), 1)  # asked once
+        self.assertIn("asked for its status and nothing has moved", self.folder.load("question.json")["text"])
         self.assertEqual(len(calls), 1)  # the step is asked once per message
-        self.assertEqual(self.api.sent, [])
 
     def test_a_new_message_after_a_notice_is_read_as_usual(self):
         d, waiting, calls = self.waiting_with({"intent": "notice", "reason": "progress only", "sure": True})
-        d.fallback = lambda q, messages, plan, texts: fallback.check({"intent": "status", "reason": "r", "sure": True}, q, texts)
+        d.fallback = lambda q, messages, plan, texts, phase=None: fallback.check({"intent": "status", "reason": "r", "sure": True}, q, texts)
         self.step(d, waiting, system("m10", STATUS_ASKED, "2026-12-01T13:50:00"))
         self.assertEqual(self.api.sent[-1]["text"], fallback.FIXED["status"])
 
