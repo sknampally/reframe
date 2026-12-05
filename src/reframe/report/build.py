@@ -317,6 +317,8 @@ def brief_section(folder: RunFolder, brief: str) -> dict[str, Any]:
 def collect_claude(folder: RunFolder) -> dict[str, Any]:
     model = folder.load("outputs/claude/model.json") or {}
     generated = folder.load("outputs/claude/requirements.json") or {}
+    if generated.get("complete") is False:  # half a result, as earlier versions kept it while the step ran: not a result yet
+        generated = {}
     project = folder.state.get("project")
     cards = {c["id"]: c for c in model.get("rules") or []}
     rule_key = lambda rid: f"claude/{rid}"  # noqa: E731
