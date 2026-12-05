@@ -30,6 +30,16 @@ uv run python -m unittest discover -s tests -t .
 
 Every change comes with tests. Anything that calls AWS, Claude Code, `git` or `gh` is tested against a fake that records the calls. The existing `tests/` folders show how.
 
+AWS Transform's chat is tested against real conversations too. `tests/transform/conversations/` holds recorded runs' chats, with the account, resources, machine and time zone replaced, and the replay drives today's code through each one, message by message, beside what the run did then:
+
+```bash
+uv run python -m tests.transform.replay            # every recorded conversation, offline, with Claude's recorded readings
+uv run python -m tests.transform.replay --live     # also asks Claude about messages no reading was recorded for
+uv run python -m tests.transform.conversations.extract .reframe/<project>/<run> <name> "<what the run shows>"
+```
+
+After a live run, add its conversation with the last command, and check the file before committing it. `tests/transform/test_replay.py` fails if any recorded message would stop for a person where a reading exists.
+
 ## Run the checks
 
 CI also lints, type-checks and holds a coverage floor. The checkers are pinned in the `dev` extra:
