@@ -1,0 +1,695 @@
+{
+ "source": "carddemo-2026-12-05-c",
+ "variants": [
+  {
+   "texts": {
+    "id-0faaad3f28": "Your job is being initialized. I'll let you know as soon as initialization completes successfully, so please hold on until then.",
+    "id-7e1c94a006": "Let's get started. What would you like to accomplish today on your mainframe modernization project? Feel free to describe your objective in your own words, or pick one of these options:\n\n1. **Assess and reimagine** – Identify modernization boundaries to identify business functions, then generate requirements to reimagine those business functions.\n2. **Reimagine** – If you already have a scoped application, generate requirements and reimagine that application.\n3. **Custom job plan** – See the list of all capabilities to create a custom job plan.\n\nHow would you like to proceed?",
+    "id-215fcb6db1": "Execution of your generated plan has started.",
+    "id-e43d29e8d2": "**You're all set!** Execution of your assessment and reimagine plan has begun. Here's what the workflow will do:\n\n- Analyze your source code to discover discrete data paths\n- Produce a catalog of business functions\n- Generate modernization requirements to reimagine the business functions you select\n- Optionally move on to code transformation\n\nAs execution progresses, you can monitor its progress and retrieve results. If you'd like to check the status, adjust the plan, or have any questions, just let me know.",
+    "id-d88759893b": "Kick-off execution is underway! The LoadAssets workflow has begun initializing — this phase takes care of the initial asset loading for your modernization job.\n\nThe kick-off process will now continue. Feel free to monitor progress, and let me know if you need any further actions or have questions about how the workflow is executing.",
+    "id-67bd4d285e": "There are 33 name(s) referenced in the uploaded code that aren't included in the upload: 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. As a result, business functions and specifications built on this code may be incomplete. You'll find these names, along with the files referring to them, in the issues report and in missing_<date>.csv in the Analyze code results — that file also lists missing datasets and source files.",
+    "id-a0249b330a": "Data path discovery is starting — getting the workspace ready and downloading the source code...",
+    "id-7f675557f0": "Before I continue, I'd like to clarify what you mean by \"unassigned programs.\" Are you referring to:\n\n- **Business functions in the group with no business domain** (the \"No domain\" / \"Unclassified\" group), or\n- **Programs not in any business function** (standalone programs that aren't assigned to any discovered business function)?\n\nWhich of these did you mean?",
+    "id-cd5a0a2d4a": "Proceeding will finalize business function discovery and kick off the reimagine workflow for every domain and unassigned program you've selected. Note that making any further changes afterward will require a full rerun.\n\nWould you like to go ahead?",
+    "id-a6b6a7c673": "Got your confirmation — the reimagine workflow is moving ahead. Finalization is in progress, after which reimagine requirements generation will begin for all selected business domains (Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, Technical) as well as the unassigned programs.\n\nModernization requirements for your selection will now be generated. You can monitor progress and retrieve results while the workflow runs. Let me know when you'd like to review the requirements, or if you have any other questions.",
+    "id-02c8362075": "Before continuing, please choose the business function(s) you want to Re-Imagine.",
+    "id-3cea554f74": "Below is the readiness summary:\n\n| Business Domain | Business functions | Status |\n|---|---|---|\n| Customer Account Setup | 3 | ✓ No issues |\n| System Infrastructure Management | 2 | ⚠️ 5 unsupported files |\n| Transaction Processing | 4 | ⚠️ 9 unsupported files |\n| Account Reporting | 2 | ⚠️ 1 missing file |\n| Technical | 1 | ✓ No issues |\n\nIn addition, there are **25 unassigned programs**.\n\nOverall: 12 business functions in total. Although some have missing or unsupported files, the workflow is able to proceed.\n\nShall I continue the Reimagine workflow for these 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Great! The Reimagine workflow has started, and business logic is now being extracted across the 12 business functions and 25 unassigned programs.\n\nThe resulting specification will include:\n1. **Entry points:** JCL batch jobs and CICS transactions\n2. **Program flows:** execution sequences within each value stream\n3. **Data touched:** the datastores, files, and data elements accessed\n4. **Business rules:** extracted decision logic and validation rules\n\nIt should be ready shortly. If any questions come up while the workflow runs, just ask.",
+    "id-a63f4a3d0d": "Your generated plan is now running — I've started its execution."
+   },
+   "readings": {
+    "id-e883494adb": {
+     "intent": "notice",
+     "reason": "AWS is reporting that code analysis finished and only invites optional questions about the results, so the job can keep going without a reply and no choice needs answering.",
+     "sure": false,
+     "effect": "keeps everything"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS asks which of two readings of \"unassigned programs\" was meant, and the run's intent covers both: business functions with no business domain and programs in no business function.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-cd5a0a2d4a": {
+     "intent": "proceed",
+     "reason": "AWS is asking to confirm going ahead with the run's own full selection (all domains, no-domain functions, and unassigned programs), so a yes keeps the whole source in and the job moving.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine after the run already gave its full selection, so the run should resend that same selection covering the whole source.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm continuing the Reimagine workflow for all 12 business functions and 25 unassigned programs, which matches the run's full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS's message only says the Reimagine workflow has started for all 12 business functions and 25 unassigned programs. It asks nothing and offers no choice, so nothing needs to be sent.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS only reports that the generated plan has started running, so it asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Initialization of the job is underway. Please wait for my notification confirming that it initialized successfully.",
+    "id-7e1c94a006": "Before we begin, tell me what you're aiming to achieve today with your mainframe modernization project. You can type out an objective, or choose one of the following:\n\n- **Reimagine:** Already have a scoped application? Generate requirements and reimagine this application.\n- **Assess and reimagine:** Identify modernization boundaries to identify business functions, and generate requirements to reimagine the business functions.\n- **View all capabilities:** See the full list of capabilities to create a custom job plan.\n\nWhich would you like to do?",
+    "id-215fcb6db1": "I've begun running the plan that was generated for you.",
+    "id-e43d29e8d2": "Your assessment and reimagine plan is now running — **everything is set up**.\n\nThe workflow consists of these steps:\n1. Analyzing your source code to discover discrete data paths\n2. Producing a catalog of business functions\n3. Generating modernization requirements to reimagine your selected business functions\n4. Optionally proceeding to code transformation\n\nFeel free to monitor progress and retrieve results while it runs. Reach out anytime to check status, adjust the plan, or ask questions.",
+    "id-d88759893b": "I've started the kick-off execution, and the LoadAssets workflow is now initializing. This phase of the workflow is responsible for loading the initial assets for your modernization job.\n\nFrom here, the system will carry on with the kick-off process. You can keep an eye on progress — just reach out if any additional actions are needed or if you have questions about the workflow execution.",
+    "id-67bd4d285e": "Heads up: 33 name(s) referred to by the uploaded code are missing from the upload — 15 PDS, 9 Control Card, 6 [Dataset, PDS], 3 Program. Any business functions and specifications built on this code may therefore be incomplete. The issues report lists these names with the files that refer to them, as does missing_<date>.csv in the Analyze code results (which additionally lists missing datasets and source files).",
+    "id-a0249b330a": "Kicking off data path discovery: preparing the workspace and downloading source code...",
+    "id-7f675557f0": "Quick clarification needed before I proceed. By \"unassigned programs,\" do you mean:\n\n1. Programs that don't belong to any business function — i.e., standalone programs not assigned to any discovered business function; or\n2. Business functions placed in the group that has no business domain — the \"No domain\" / \"Unclassified\" group?\n\nWhich interpretation is the right one?",
+    "id-cd5a0a2d4a": "Please note: once you confirm, business function discovery will be finalized and the reimagine workflow will start for all of your selected domains and unassigned programs. Any changes after that point will need a full rerun.\n\nShall I proceed?",
+    "id-a6b6a7c673": "Thanks for confirming. The reimagine workflow is proceeding: finalization is underway and will then initiate reimagine requirements generation for the unassigned programs and all of the selected business domains:\n- Customer Account Setup\n- System Infrastructure Management\n- Transaction Processing\n- Account Reporting\n- Technical\n\nThe system is now generating modernization requirements for your selection. Feel free to monitor progress and retrieve results as the workflow executes, and reach out when you're ready to review the requirements or if anything else comes up.",
+    "id-02c8362075": "You'll need to select at least one business function to Re-Imagine before we can continue.",
+    "id-3cea554f74": "**Readiness summary**\n\n- **Customer Account Setup** (business domain) — 3 business functions — ✓ no issues\n- **System Infrastructure Management** (business domain) — 2 business functions — ⚠️ 5 unsupported files\n- **Transaction Processing** (business domain) — 4 business functions — ⚠️ 9 unsupported files\n- **Account Reporting** (business domain) — 2 business functions — ⚠️ 1 missing file\n- **Technical** (business domain) — 1 business function — ✓ no issues\n- **Also included:** 25 unassigned programs\n\nIn total that's 12 business functions. Some of them have missing or unsupported files, but this won't stop the workflow from proceeding.\n\nDo you want to go ahead with the Reimagine workflow for the 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Excellent — your Reimagine workflow is underway! Business logic is being extracted from the 12 business functions and the 25 unassigned programs.\n\nHere's what the generated specification captures:\n- Business rules — extracted decision logic and validation rules\n- Data touched — datastores, files, and data elements that are accessed\n- Entry points — JCL batch jobs and CICS transactions\n- Program flows — execution sequences in each value stream\n\nExpect the specification shortly. Don't hesitate to ask questions while the workflow is executing.",
+    "id-a63f4a3d0d": "I've kicked off execution of the plan that was generated."
+   },
+   "readings": {
+    "id-7e1c94a006": {
+     "intent": "objective",
+     "reason": "AWS is asking what the job should do and which plan to run, so the reply should be the objective \"Assess and reimagine\" along with every setup answer.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS offers two readings of \"unassigned programs\" (programs with no business function, and business functions with no domain), and the run wants the whole source, so both should be included.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is again asking which business functions to reimagine, so the run resends its full selection of every domain, the no-domain business functions, and the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm going ahead with the run's own selection of all five domains (12 business functions) and the 25 unassigned programs, and the warnings won't stop the workflow.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that the Reimagine workflow has started for all 12 business functions and 25 unassigned programs, and it asks nothing.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS only reports that plan execution has started, and asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "The job is currently starting up. Hang tight — I'll notify you once initialization has finished successfully.",
+    "id-7e1c94a006": "Welcome! To kick things off, what are you looking to accomplish on your mainframe modernization project today? Either write out your objective or select one of these options:\n\n1. Assess and reimagine — identify modernization boundaries to identify business functions, and generate requirements to reimagine the business functions\n2. Reimagine — if you have an application that's already scoped, generate requirements and reimagine it\n3. See the list of all capabilities and create a custom job plan\n\nHow do you want to proceed?",
+    "id-215fcb6db1": "Your generated plan is now being executed — I've kicked it off.",
+    "id-e43d29e8d2": "**Done!** I've started executing your assessment and reimagine plan.\n\nOver the course of the workflow, it will:\n1. Analyze your source code and discover discrete data paths\n2. Create a catalog of business functions\n3. Generate modernization requirements for reimagining the business functions you choose\n4. Optionally continue on to code transformation\n\nProgress can be monitored and results retrieved as execution moves along. Should you need a status check, a plan adjustment, or answers to any questions, let me know.",
+    "id-d88759893b": "The LoadAssets workflow is initializing now that kick-off execution has started! This workflow phase handles initial asset loading for your modernization job.\n\nThe system is moving forward with the kick-off process. Monitor progress as you like, and tell me if you need anything else done or have any questions about the workflow's execution.",
+    "id-67bd4d285e": "The uploaded code references 33 name(s) not present in the upload:\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nBecause of this, business functions and specifications built on this code may be incomplete. Check the issues report and missing_<date>.csv in the Analyze code results for the names and the files that refer to them; the CSV also lists missing datasets and source files.",
+    "id-a0249b330a": "Beginning data path discovery now. Setting up the workspace and pulling down the source code...",
+    "id-7f675557f0": "\"Unassigned programs\" could mean two different things, so let me check before going further:\n\n1. **Standalone programs** — programs not in any business function, i.e., not assigned to any discovered business function\n2. **No-domain business functions** — business functions placed in the group without a business domain (the \"No domain\" / \"Unclassified\" group)\n\nWhich one do you have in mind?",
+    "id-cd5a0a2d4a": "This step finalizes business function discovery and launches the reimagine workflow for all the domains and unassigned programs in your selection. After this, any additional changes will require a full rerun.\n\nDo you want to continue?",
+    "id-a6b6a7c673": "Confirmation received! Finalization is in progress, and the reimagine workflow is continuing — it will now start generating reimagine requirements for the selected business domains (Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, Technical) and the unassigned programs.\n\nModernization requirements for everything you selected are being generated by the system now. As the workflow executes, you can track progress and pull results. Just let me know when you're ready to go over the requirements, or if you have other questions.",
+    "id-02c8362075": "Please pick which business function(s) to Re-Imagine, then continue.",
+    "id-3cea554f74": "Here's where things stand in terms of readiness. Across all domains there are 12 business functions, plus 25 unassigned programs. Some have missing or unsupported files, but the workflow can still proceed.\n\n**Customer Account Setup** (business domain): 3 business functions — ✓ No issues\n**System Infrastructure Management** (business domain): 2 business functions — ⚠️ 5 unsupported files\n**Transaction Processing** (business domain): 4 business functions — ⚠️ 9 unsupported files\n**Account Reporting** (business domain): 2 business functions — ⚠️ 1 missing file\n**Technical** (business domain): 1 business function — ✓ No issues\n**Unassigned programs:** 25\n\nWould you like me to continue with the Reimagine workflow for these 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Perfect, the Reimagine workflow is now in progress. The system is working through the 12 business functions and 25 unassigned programs to extract their business logic, and the specification it generates will be ready shortly.\n\nThat specification covers:\n- **Entry points**: JCL batch jobs and CICS transactions\n- **Program flows**: the execution sequences in each value stream\n- **Data touched**: datastores, files, and data elements accessed\n- **Business rules**: extracted decision logic and validation rules\n\nIn the meantime, feel free to reach out with any questions.",
+    "id-a63f4a3d0d": "Execution of your generated plan is now underway."
+   },
+   "readings": {
+    "id-e883494adb": {
+     "intent": "notice",
+     "reason": "AWS reports that code analysis finished and only invites optional questions about the results, which needs no reply for the job to keep going.",
+     "sure": false,
+     "effect": "keeps everything"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS lists two readings of \"unassigned programs\" (standalone programs and no-domain business functions), and because the run covers the whole source, both should be included.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-cd5a0a2d4a": {
+     "intent": "proceed",
+     "reason": "AWS is asking to confirm the run's own full selection (all domains plus all unassigned programs and no-domain functions) and launch reimagine, so confirming it keeps the whole source and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a6b6a7c673": {
+     "intent": "notice",
+     "reason": "AWS is only reporting that finalization is underway and requirements are being generated for the full selection; it asks no question and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine after the run already chose them, so the run should resend its full selection: all domains, the business functions with no domain, and the standalone programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm continuing the Reimagine workflow for the run's own full selection of all domains' 12 business functions and 25 unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that plan execution has started and asks no question or offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "The job is being initialized. I'll let you know as soon as initialization completes successfully, so please hold on until then.",
+    "id-7e1c94a006": "Let's get started! What would you like to accomplish on your mainframe modernization project today? Describe your objective in your own words, or pick one of these options:\n\n1. **Assess and reimagine** – Identify modernization boundaries to uncover business functions, then generate requirements to reimagine those business functions.\n2. **Reimagine** – Already have a scoped application? Generate requirements and reimagine that application.\n3. **Custom job plan** – View the full list of capabilities to build your own job plan.\n\nWhich would you like to do?",
+    "id-215fcb6db1": "Execution of your generated plan has begun.",
+    "id-e43d29e8d2": "**You're all set!** Execution of your assessment and reimagine plan has started. Here's what the workflow will do:\n\n- Analyze your source code and discover discrete data paths\n- Produce a catalog of business functions\n- Generate modernization requirements for reimagining the business functions you select\n- Optionally move on to code transformation\n\nAs execution continues, you can track progress and pull results. If you'd like to check the status, adjust the plan, or ask anything, just let me know.",
+    "id-d88759893b": "Kick-off execution is underway, and the LoadAssets workflow is initializing. This phase takes care of the initial asset loading for your modernization job.\n\nThe kick-off process will now continue. Feel free to monitor progress, and let me know if any additional actions are needed or if you have questions about the workflow execution.",
+    "id-67bd4d285e": "Your uploaded code references 33 name(s) that aren't included in the upload:\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nAs a result, business functions and specifications built on this code may be incomplete. You'll find these names, along with the files referencing them, in the issues report and in missing_<date>.csv in the Analyze code results — that file also lists missing datasets and source files.",
+    "id-a0249b330a": "Kicking off data path discovery: setting up the workspace and downloading the source code...",
+    "id-7f675557f0": "Before I continue, could you clarify what you mean by \"unassigned programs\"? Is it:\n\n- **Programs not in any business function** — standalone programs that weren't assigned to any discovered business function, or\n- **Business functions in the group without a business domain** — the \"No domain\" / \"Unclassified\" group?\n\nWhich one did you mean?",
+    "id-cd5a0a2d4a": "Proceeding will finalize business function discovery and launch the reimagine workflow for every domain and unassigned program you've selected. After this point, any additional changes will require a full rerun.\n\nWould you like to go ahead?",
+    "id-a6b6a7c673": "Got your confirmation — the reimagine workflow is moving ahead. Finalization is in progress and will now kick off reimagine requirements generation for all selected business domains and unassigned programs. The selected domains are:\n\n- Customer Account Setup\n- System Infrastructure Management\n- Transaction Processing\n- Account Reporting\n- Technical\n\nModernization requirements for your selection will now be generated. You can monitor progress and retrieve results as the workflow runs. Let me know when you'd like to review the requirements or if you have any other questions.",
+    "id-02c8362075": "Before continuing, please choose the business function(s) you want to Re-Imagine.",
+    "id-3cea554f74": "Here's where things stand on readiness:\n\n| Business Domain | Business Functions | Status |\n|---|---|---|\n| Customer Account Setup | 3 | ✓ No issues |\n| System Infrastructure Management | 2 | ⚠️ 5 unsupported files |\n| Transaction Processing | 4 | ⚠️ 9 unsupported files |\n| Account Reporting | 2 | ⚠️ 1 missing file |\n| Technical | 1 | ✓ No issues |\n\n**Also included:** 25 unassigned programs\n\nIn total there are 12 business functions. A few have missing or unsupported files, but that won't stop the workflow from proceeding.\n\nShall I continue with the Reimagine workflow for these 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Great — the Reimagine workflow has started! Business logic is now being extracted from the 12 business functions and 25 unassigned programs.\n\nThe generated specification will include:\n1. **Entry points**: JCL batch jobs and CICS transactions\n2. **Program flows**: the execution sequence within each value stream\n3. **Data touched**: datastores, files, and data elements that are accessed\n4. **Business rules**: extracted decision logic and validation rules\n\nIt should be ready shortly. If you have questions while the workflow runs, just ask.",
+    "id-a63f4a3d0d": "I've kicked off execution of the plan that was generated."
+   },
+   "readings": {
+    "id-7e1c94a006": {
+     "intent": "objective",
+     "reason": "AWS is asking what the job's objective is or which plan to run, so the answer is the objective \"Assess and reimagine\" along with every setup answer.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS offers two readings of \"unassigned programs\": programs not in any business function, and business functions with no domain. The run's whole-source intent covers both, so the answer is \"All of them\", naming each reading.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-cd5a0a2d4a": {
+     "intent": "proceed",
+     "reason": "AWS is asking for confirmation to go ahead with the run's own full selection: all domains, the no-domain group and the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine after the run already gave its selection, so the run should resend its full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm continuing the Reimagine workflow for the run's own full selection (all 5 domains, 12 business functions, 25 unassigned programs), so replying \"Yes, proceed.\" keeps the whole source in and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that the Reimagine workflow has started for all 12 business functions and 25 unassigned programs; it asks no question and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that plan execution has started and asks nothing, so nothing needs to be sent.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Initialization of the job is underway. Please wait for my notification that it has initialized successfully.",
+    "id-7e1c94a006": "To kick things off, tell me your goal for today's mainframe modernization work. You can type an objective or choose one of the following:\n\n- **Reimagine**: For an application you've already scoped, generate requirements and reimagine it.\n- **Assess and reimagine**: Identify modernization boundaries to find business functions, and generate requirements to reimagine them.\n- **See all capabilities**: Browse the complete list of capabilities and create a custom job plan.\n\nHow do you want to proceed?",
+    "id-215fcb6db1": "Your generated plan is now running — I've kicked off its execution.",
+    "id-e43d29e8d2": "Your assessment and reimagine plan is now running. **Everything's in place.**\n\nThe workflow consists of these steps:\n1. Source code analysis to discover discrete data paths\n2. Creation of a business function catalog\n3. Generation of modernization requirements to reimagine your chosen business functions\n4. An optional continuation into code transformation\n\nYou're able to monitor progress and retrieve results while it runs. Reach out anytime to check status, change the plan, or ask questions.",
+    "id-d88759893b": "I've started the kick-off execution! The LoadAssets workflow is now initializing — this phase is responsible for loading the initial assets for your modernization job.\n\nFrom here, the system will carry on with the kick-off process. You can keep an eye on progress; just tell me if you need anything else done or have questions about how the workflow is executing.",
+    "id-67bd4d285e": "Heads up: 33 name(s) referenced by the uploaded code are not part of the upload — 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. Any business functions and specifications based on this code may therefore be incomplete. The issues report and the missing_<date>.csv file in the Analyze code results list each name with the files that refer to it; the CSV also includes missing datasets and source files.",
+    "id-a0249b330a": "Data path discovery is starting — getting the workspace ready and pulling down source code...",
+    "id-7f675557f0": "Quick clarification needed on \"unassigned programs\" before I go ahead. Which of these do you mean?\n\n1. **Business functions placed in the group with no business domain** (the \"No domain\" / \"Unclassified\" group)\n2. **Programs that aren't in any business function** (standalone programs not assigned to any discovered business function)\n\nPlease let me know which interpretation is right.",
+    "id-cd5a0a2d4a": "Please note: any changes made after this step will need a full rerun. This action finalizes business function discovery and kicks off the reimagine workflow for all of your selected domains and unassigned programs.\n\nShall I proceed?",
+    "id-a6b6a7c673": "Confirmation received, and the reimagine workflow is underway. Finalization is currently in progress; next, it will start generating reimagine requirements for the unassigned programs and all the business domains you selected (Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, Technical).\n\nThe system is now generating modernization requirements for your selection. Feel free to track progress and pull results while the workflow executes, and tell me when you're ready to review the requirements or if anything else comes up.",
+    "id-02c8362075": "You'll need to select at least one business function to Re-Imagine before you can continue.",
+    "id-3cea554f74": "**Readiness summary**\n\n- **Customer Account Setup** (business domain) — 3 business functions — ✓ No issues\n- **System Infrastructure Management** (business domain) — 2 business functions — ⚠️ 5 unsupported files\n- **Transaction Processing** (business domain) — 4 business functions — ⚠️ 9 unsupported files\n- **Account Reporting** (business domain) — 2 business functions — ⚠️ 1 missing file\n- **Technical** (business domain) — 1 business function — ✓ No issues\n- **Unassigned programs:** 25\n\nOverall: 12 business functions. Although some have missing or unsupported files, the workflow is able to proceed.\n\nDo you want to go ahead with the Reimagine workflow for the 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Excellent! I've got the Reimagine workflow running, and the system is pulling business logic out of your 12 business functions and 25 unassigned programs. Shortly, you'll have a specification covering:\n\n- **Business rules** — decision logic and validation rules that were extracted\n- **Data touched** — the datastores, files, and data elements accessed\n- **Entry points** — CICS transactions and JCL batch jobs\n- **Program flows** — execution sequences for each value stream\n\nFeel free to reach out with any questions in the meantime.",
+    "id-a63f4a3d0d": "Your generated plan has started executing."
+   },
+   "readings": {
+    "id-e883494adb": {
+     "intent": "notice",
+     "reason": "AWS reports that code analysis has finished and only invites optional questions about the results; it asks for no decision, so nothing needs to be sent for the job to continue.",
+     "sure": false,
+     "effect": "keeps everything"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS asks which of two groups \"unassigned programs\" means, and the run is meant to cover the whole source, so it should include both: the business functions with no domain and the programs in no business function.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS says no business function is selected for Re-Imagine and asks for a selection again, so resending the run's full selection keeps the whole source in scope and the job moving.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm the Reimagine workflow for the run's own full selection (all 5 domains, 12 business functions and 25 unassigned programs), so replying \"Yes, proceed.\" keeps the whole source and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only says the plan has started running, and it asks nothing and offers no choice, so no reply is needed.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Your job is starting up now. Hang tight until I confirm that initialization was successful.",
+    "id-7e1c94a006": "What are you hoping to achieve on your mainframe modernization project today? Feel free to write out your objective, or select an option below.\n\n1. Assess and reimagine — identify modernization boundaries to determine business functions, and generate requirements for reimagining those business functions\n2. Reimagine — generate requirements and reimagine an application you have already scoped\n3. View all capabilities — see the full list and create a custom job plan\n\nWhich option would you like?",
+    "id-215fcb6db1": "I've begun running the plan that was generated for you.",
+    "id-e43d29e8d2": "**Done — your plan is executing!** The assessment and reimagine workflow will:\n\n1. Discover discrete data paths by analyzing your source code\n2. Build a catalog of business functions\n3. Create modernization requirements to reimagine the business functions you've selected\n4. Optionally continue on to code transformation\n\nProgress can be monitored and results retrieved as execution moves forward. Should you need a status check, a plan adjustment, or answers to any questions, let me know.",
+    "id-d88759893b": "The LoadAssets workflow is initializing now that the kick-off execution has started. During this workflow phase, the initial assets for your modernization job will be loaded.\n\nThe system is proceeding with kick-off. Progress can be monitored as it runs. If you require further actions or have questions about the workflow execution, please let me know.",
+    "id-67bd4d285e": "There are 33 name(s) referred to in the uploaded code that are missing from the upload. Breakdown: 15 PDS, 9 Control Card, 6 [Dataset, PDS], 3 Program. Because of this, business functions and specifications built from this code might be incomplete. See the issues report, or missing_<date>.csv in the Analyze code results (which additionally lists missing datasets and source files), for the names and the files that refer to them.",
+    "id-a0249b330a": "Beginning data path discovery. Preparing the workspace and downloading your source code now...",
+    "id-7f675557f0": "I want to make sure I understand \"unassigned programs\" correctly before proceeding. Are you referring to:\n\n1. **Programs outside every business function** — i.e., standalone programs not assigned to any of the discovered business functions; or\n2. **Business functions sitting in the group with no business domain** — i.e., the \"No domain\" / \"Unclassified\" group?\n\nWhich of these is correct?",
+    "id-cd5a0a2d4a": "Confirming this will finalize the business function discovery and start the reimagine workflow across all the domains and unassigned programs in your selection. Making further changes afterward will require a full rerun.\n\nDo you want to continue?",
+    "id-a6b6a7c673": "Thanks for confirming — the reimagine workflow is proceeding. Finalization is in progress, after which reimagine requirements generation will begin for your selected unassigned programs and business domains: Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, and Technical.\n\nModernization requirements are now being generated for everything you selected. As the workflow executes, you can monitor progress and retrieve results. Just let me know when you want to review the requirements, or if you have other questions.",
+    "id-02c8362075": "Please pick the business function(s) to Re-Imagine, then continue.",
+    "id-3cea554f74": "Your selection covers 12 business functions in total, plus 25 unassigned programs. Some business functions have missing or unsupported files, but the workflow can still proceed. Details by business domain:\n\n**Customer Account Setup** — 3 business functions, ✓ no issues  \n**System Infrastructure Management** — 2 business functions, ⚠️ 5 unsupported files  \n**Transaction Processing** — 4 business functions, ⚠️ 9 unsupported files  \n**Account Reporting** — 2 business functions, ⚠️ 1 missing file  \n**Technical** — 1 business function, ✓ no issues\n\nWould you like to continue the Reimagine workflow with these 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "The Reimagine workflow is underway — perfect! Business logic extraction is happening across all 12 business functions and 25 unassigned programs.\n\nWhat the specification will capture:\n- Entry points (JCL batch jobs, CICS transactions)\n- Program flows (execution sequences in each value stream)\n- Data touched (datastores, files, and data elements accessed)\n- Business rules (extracted decision logic and validation rules)\n\nThe specification will be ready soon. Don't hesitate to ask if any questions come up as the workflow executes.",
+    "id-a63f4a3d0d": "Execution is now underway for your generated plan."
+   },
+   "readings": {
+    "id-7e1c94a006": {
+     "intent": "objective",
+     "reason": "AWS is asking for the job's objective or which plan to run, so the run should answer \"Assess and reimagine\" along with its setup answers.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS offers two readings of \"unassigned programs\": programs outside every business function, and business functions in the group with no domain. The run's intent is the whole source, so it covers both, and answering \"All of them: programs outside every business function and business functions with no business domain\" keeps everything in.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-cd5a0a2d4a": {
+     "intent": "proceed",
+     "reason": "AWS is asking to confirm and start reimagine on the run's own full selection: all domains plus the unassigned programs and functions it just clarified.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine while the step is pending human input, so the run should send its full selection again.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm continuing the Reimagine workflow with the run's own full selection of all five domains, 12 business functions and 25 unassigned programs, so proceeding keeps the whole source in.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS's message only says that business logic extraction is underway across all 12 business functions and 25 unassigned programs, and it asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only says that execution of the generated plan has started; it asks nothing and offers no choice, so there is nothing to send.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Your job is being initialized. I'll let you know as soon as initialization completes successfully, so please hold on until then.",
+    "id-7e1c94a006": "Let's get started. What would you like to accomplish on your mainframe modernization project today? You can describe your objective in your own words or pick one of these options:\n\n1. **Assess and reimagine**: Identify modernization boundaries to find business functions, then generate requirements to reimagine those business functions.\n2. **Reimagine**: If your application is already scoped, generate requirements and reimagine that application.\n3. **Custom job plan**: View the full list of capabilities and build your own job plan.\n\nWhich would you like to do?",
+    "id-215fcb6db1": "Execution of your generated plan has begun.",
+    "id-e43d29e8d2": "**You're all set!** Execution of your assessment and reimagine plan has started. Here's what the workflow will do:\n\n- Analyze your source code and discover discrete data paths\n- Build a catalog of business functions\n- Generate modernization requirements for reimagining the business functions you select\n- Optionally continue on to code transformation\n\nAs execution moves forward, you can track progress and pull results. If you want to check the status, change the plan, or ask anything, just let me know.",
+    "id-d88759893b": "Kick-off execution is underway, and the LoadAssets workflow is initializing. This phase takes care of the initial asset loading for your modernization job.\n\nThe kick-off process will continue from here. Feel free to monitor progress, and tell me if you need any additional actions or have questions about how the workflow is executing.",
+    "id-67bd4d285e": "There are 33 names referenced in the uploaded code that aren't included in the upload: 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. Because of this, business functions and specifications based on this code may be incomplete. You'll find these names, along with the files referencing them, in the issues report and in missing_<date>.csv in the Analyze code results. That CSV also lists missing datasets and source files.",
+    "id-a0249b330a": "Kicking off data path discovery: setting up the workspace and downloading the source code...",
+    "id-7f675557f0": "Before I go any further, I want to make sure I understand \"unassigned programs.\" Do you mean:\n\n- **Programs not in any business function**: standalone programs that haven't been assigned to any discovered business function, or\n- **Business functions in the group without a business domain**: the \"No domain\" / \"Unclassified\" group?\n\nWhich one did you mean?",
+    "id-cd5a0a2d4a": "Proceeding will finalize business function discovery and launch the reimagine workflow for every domain and unassigned program you've selected. After this, any further changes will need a full rerun.\n\nShall I go ahead?",
+    "id-a6b6a7c673": "Got your confirmation. The reimagine workflow is moving forward. Finalization is in progress, after which reimagine requirements generation will begin for all the selected business domains (Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, Technical) and unassigned programs.\n\nModernization requirements for your selection will now be generated. You can track progress and retrieve results while the workflow runs. Let me know when you'd like to review the requirements, or if anything else comes up.",
+    "id-02c8362075": "Before you continue, please choose the business function(s) you want to Re-Imagine.",
+    "id-3cea554f74": "Below is the readiness summary:\n\n| Business Domain | Business Functions | Status |\n|---|---|---|\n| Customer Account Setup | 3 | ✓ No issues |\n| System Infrastructure Management | 2 | ⚠️ 5 unsupported files |\n| Transaction Processing | 4 | ⚠️ 9 unsupported files |\n| Account Reporting | 2 | ⚠️ 1 missing file |\n| Technical | 1 | ✓ No issues |\n\nIn addition, there are **25 unassigned programs**.\n\nOverall, there are 12 business functions. A few have missing or unsupported files, but the workflow is able to proceed.\n\nShould I continue the Reimagine workflow for these 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Great! The Reimagine workflow is running. Business logic is now being extracted across the 12 business functions and 25 unassigned programs.\n\nThe resulting specification will include:\n- **Entry points**: JCL batch jobs and CICS transactions\n- **Program flows**: the execution sequences within each value stream\n- **Data touched**: the datastores, files, and data elements accessed\n- **Business rules**: extracted decision logic and validation rules\n\nIt should be ready shortly. If you have questions while the workflow runs, just ask.",
+    "id-a63f4a3d0d": "Your generated plan is now running. I've started its execution."
+   },
+   "readings": {
+    "id-7e1c94a006": {
+     "intent": "objective",
+     "reason": "AWS asks what the job should accomplish and which plan to run, so the answer is \"Assess and reimagine\" with every setup answer.",
+     "sure": true,
+     "effect": "not an option"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS asks which of two readings \"unassigned programs\" means, and the run covers the whole source, so it should include both: programs not in any business function and business functions in the no-domain group.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-cd5a0a2d4a": {
+     "intent": "proceed",
+     "reason": "AWS asks for confirmation to finalize discovery and launch reimagine for the run's full selection (all domains plus both kinds of unassigned items), so confirming keeps the whole source and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a6b6a7c673": {
+     "intent": "notice",
+     "reason": "AWS only reports that finalization and requirements generation are underway for the full selection, and offers to share progress without asking a question.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine, so the run sends its full selection again: every domain, the business functions with no domain, and the programs in no business function.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm continuing the Reimagine workflow for all 12 business functions across all five domains and the 25 unassigned programs, which matches the run's full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that the Reimagine workflow is running for all 12 business functions and 25 unassigned programs, and it asks no question and offers no choice.",
+     "sure": true,
+     "effect": "not an option"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only says the generated plan has started running; it asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Initialization of the job is underway. Please wait until I confirm that it has initialized successfully.",
+    "id-7e1c94a006": "Before we begin, tell me your goal for today's mainframe modernization work. Pick one of the options below or write your own objective:\n\n- **Reimagine**: Already have a scoped application? Generate requirements and reimagine it.\n- **Assess and reimagine**: Identify modernization boundaries to determine business functions, and generate requirements to reimagine those business functions.\n- **See all capabilities**: Browse the complete list of capabilities to create a custom job plan.\n\nHow do you want to proceed?",
+    "id-215fcb6db1": "I've kicked off execution of the plan that was generated for you.",
+    "id-e43d29e8d2": "Your assessment and reimagine plan is now running. **Everything is in place.**\n\nThe workflow consists of these steps:\n1. Analyzing your source code to find discrete data paths\n2. Producing a catalog of business functions\n3. Generating modernization requirements to reimagine the business functions you've selected\n4. Moving on to code transformation, if you choose to\n\nYou can monitor progress and retrieve results while it runs. Reach out anytime to check status, adjust the plan, or ask questions.",
+    "id-d88759893b": "I've started the kick-off execution! The LoadAssets workflow, which handles initial asset loading for your modernization job, is now initializing.\n\nThe system is moving ahead with the kick-off process. You can keep an eye on progress. If you have questions about the workflow execution or need anything else done, let me know.",
+    "id-67bd4d285e": "Heads up: 33 name(s) referenced by the uploaded code are absent from the upload. Breakdown:\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nAny business functions and specifications built on this code might therefore be incomplete. The issues report and the missing_<date>.csv file in the Analyze code results list each name with the files that refer to it. The CSV also includes missing datasets and source files.",
+    "id-a0249b330a": "Data path discovery is starting. Preparing the workspace and fetching source code...",
+    "id-7f675557f0": "Quick clarification needed. By \"unassigned programs,\" are you referring to:\n\n1. Business functions sitting in the group that has no business domain (the \"No domain\" / \"Unclassified\" group), or\n2. Programs that don't belong to any business function (standalone programs not assigned to any of the discovered business functions)?\n\nWhich of these is correct?",
+    "id-cd5a0a2d4a": "Please note: once you continue, business function discovery will be finalized and the reimagine workflow will start for all of your selected domains and unassigned programs. Making changes afterward will require a full rerun.\n\nWould you like to proceed?",
+    "id-a6b6a7c673": "Thanks for confirming. Finalization is underway, and the reimagine workflow is proceeding. Next, it will start generating reimagine requirements for your selected unassigned programs and business domains:\n- Customer Account Setup\n- System Infrastructure Management\n- Transaction Processing\n- Account Reporting\n- Technical\n\nThe system is now generating modernization requirements for this selection. Feel free to monitor progress and pull results as the workflow executes. Reach out when you're ready to review the requirements or if you have other questions.",
+    "id-02c8362075": "To continue, select at least one business function to Re-Imagine.",
+    "id-3cea554f74": "**Readiness summary: 12 business functions in total, plus 25 unassigned programs.** Some business functions have missing or unsupported files, but that doesn't block the workflow from proceeding.\n\nBy business domain:\n- **Customer Account Setup** (3 business functions): ✓ No issues\n- **System Infrastructure Management** (2 business functions): ⚠️ 5 unsupported files\n- **Transaction Processing** (4 business functions): ⚠️ 9 unsupported files\n- **Account Reporting** (2 business functions): ⚠️ 1 missing file\n- **Technical** (1 business function): ✓ No issues\n\nDo you want to go ahead with the Reimagine workflow for the 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Your Reimagine workflow has started. The system is extracting business logic from 12 business functions and 25 unassigned programs.\n\nHere's what the specification will capture:\n1. Entry points (JCL batch jobs and CICS transactions)\n2. Program flows (execution sequences in each value stream)\n3. Data touched (datastores, files, and data elements that are accessed)\n4. Business rules (extracted decision logic and validation rules)\n\nYou'll have the specification shortly. In the meantime, feel free to ask me anything while the workflow executes.",
+    "id-a63f4a3d0d": "I've begun executing the plan that was generated for you."
+   },
+   "readings": {
+    "id-e883494adb": {
+     "intent": "notice",
+     "reason": "AWS reports that code analysis finished and offers optional queries about the results, so it asks for no decision and offers no choice that would move the job forward.",
+     "sure": false,
+     "effect": "keeps everything"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS asks which of two readings of \"unassigned programs\" to include, and the run assesses the whole source, so both belong in: business functions in the no-domain group and programs in no business function.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine, so the reply resends the run's full selection of every domain, the functions with no domain, and the programs in no function.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm going ahead with Reimagine for all 12 business functions across every listed domain plus the 25 unassigned programs, which is exactly the run's own full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that plan execution has begun, and it asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "The job is currently starting up. Hang tight. I'll notify you once initialization has finished successfully.",
+    "id-7e1c94a006": "What are you hoping to achieve with your mainframe modernization project today? Feel free to type an objective, or choose from the following:\n\n1. Assess and reimagine: identify modernization boundaries to uncover business functions, and generate requirements to reimagine them\n2. Reimagine: generate requirements and reimagine an application you have already scoped\n3. View every capability so you can put together a custom job plan\n\nWhat would you like to do next?",
+    "id-215fcb6db1": "Your generated plan is now being executed. I've started it.",
+    "id-e43d29e8d2": "**Done!** The assessment and reimagine plan is executing. Over the course of the run, the workflow will analyze your source code to discover discrete data paths, produce a business function catalog, generate modernization requirements for reimagining your selected business functions, and optionally proceed to code transformation.\n\nProgress can be monitored and results retrieved as execution continues. Need a status check, a plan adjustment, or have a question? Just ask.",
+    "id-d88759893b": "The LoadAssets workflow is now initializing as part of the kick-off execution, which has been started. During this phase, the initial assets for your modernization job will be loaded.\n\nNext, the system will carry on with the kick-off process. Progress is available for you to monitor. Please reach out if additional actions are needed or if you have any questions about the workflow execution.",
+    "id-67bd4d285e": "The issues report and missing_<date>.csv (part of the Analyze code results) list 33 name(s) that the uploaded code refers to but that weren't uploaded, together with the files referring to them. These break down into 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. The CSV additionally lists missing datasets and source files. Note that business functions and specifications built from this code may be incomplete.",
+    "id-a0249b330a": "Beginning data path discovery — getting the workspace ready and pulling down the source code...",
+    "id-7f675557f0": "I'd like to confirm what \"unassigned programs\" refers to before I continue. There are two possible readings:\n\n1. **Programs outside all business functions**: standalone programs not assigned to any discovered business function\n2. **Business functions with no business domain**: those placed in the \"No domain\" / \"Unclassified\" group\n\nWhich interpretation is the right one?",
+    "id-cd5a0a2d4a": "Heads up: this step finalizes business function discovery and kicks off the reimagine workflow for the domains and unassigned programs in your selection. Further changes after this point mean doing a full rerun.\n\nDo you want to continue?",
+    "id-a6b6a7c673": "Confirmation received. The reimagine workflow is under way. Once finalization, which is in progress, completes, reimagine requirements generation will start for the unassigned programs and all selected business domains: Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, and Technical.\n\nModernization requirements for your selection are now being generated, and you can monitor progress and retrieve results throughout the run. Just let me know when you want to review the requirements or if you have any other questions.",
+    "id-02c8362075": "You'll need to pick the business function(s) for Re-Imagine before moving on.",
+    "id-3cea554f74": "I've checked readiness. Here's what I found:\n\n✓ **Customer Account Setup**: 3 business functions, no issues\n✓ **Technical**: 1 business function, no issues\n⚠️ **System Infrastructure Management**: 2 business functions, 5 unsupported files\n⚠️ **Transaction Processing**: 4 business functions, 9 unsupported files\n⚠️ **Account Reporting**: 2 business functions, 1 missing file\n\nThere are also 25 unassigned programs.\n\nThat makes 12 business functions in total. Although some include missing or unsupported files, the workflow can still proceed.\n\nWould you like me to continue with the Reimagine workflow for these 12 business functions and the 25 unassigned programs?",
+    "id-185bdd8d24": "**Excellent, the Reimagine workflow is underway!** Business logic extraction is in progress across all 12 business functions and 25 unassigned programs. The specification being generated will document entry points (JCL batch jobs and CICS transactions), program flows (execution sequences in each value stream), data touched (datastores, files, and data elements accessed), and business rules (extracted decision logic and validation rules).\n\nThe specification will be ready soon. Don't hesitate to ask questions while the workflow is running.",
+    "id-a63f4a3d0d": "Execution of the generated plan has started."
+   },
+   "readings": {
+    "id-e43d29e8d2": {
+     "intent": "notice",
+     "reason": "AWS's message only says the plan has started and offers help. It asks no question and gives no choice, so nothing needs to be sent.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-e883494adb": {
+     "intent": "notice",
+     "reason": "AWS says code analysis has finished and offers to answer optional questions about the results, so the job needs no reply to keep going; its closing question is an open offer rather than a choice, so this is not certain.",
+     "sure": false,
+     "effect": "not an option"
+    },
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS lists two readings of \"unassigned programs\" (programs outside all business functions, and business functions with no business domain), and the run covers the whole source, so both should be included.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-cd5a0a2d4a": {
+     "intent": "proceed",
+     "reason": "AWS is asking for confirmation to finalize and start reimagine on the selection the run already chose, which covers the whole source, so the reply is \"Yes, proceed.\"",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine, so the reply resends the run's full selection: every domain, the functions with no domain, and the programs in no function.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm continuing Reimagine for all five selected domains (12 business functions) plus the 25 unassigned programs, which matches the run's full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS only reports that the Reimagine workflow has started across all 12 business functions and 25 unassigned programs, and it asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that plan execution has started and asks no question, so nothing needs to be sent.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Initialization of the job is underway. I'll let you know as soon as it has initialized successfully, so please hold on until then.",
+    "id-7e1c94a006": "Let's get started. What would you like to accomplish on your mainframe modernization project today? Describe your objective in your own words, or choose one of these options:\n\n- **Assess and reimagine**: Identify modernization boundaries to find business functions, then generate requirements to reimagine those business functions.\n- **Reimagine**: If your application is already scoped, generate requirements and reimagine that application.\n- **View all capabilities**: See the full list of capabilities so you can build a custom job plan.\n\nWhich would you like to do?",
+    "id-215fcb6db1": "Execution of your generated plan has begun.",
+    "id-e43d29e8d2": "**You're all set!** Execution of your assessment and reimagine plan has begun. Here's what the workflow will do:\n\n- Analyze your source code and discover discrete data paths\n- Produce a catalog of business functions\n- Generate modernization requirements for reimagining the business functions you select\n- Optionally move on to code transformation\n\nAs execution progresses, you can monitor its progress and retrieve results. If you'd like to check status, adjust the plan, or ask anything, just let me know.",
+    "id-d88759893b": "Kick-off execution is underway, and the LoadAssets workflow is initializing now. This phase of the workflow takes care of the initial asset loading for your modernization job.\n\nThe kick-off process will continue from here. You're welcome to monitor its progress — let me know if you need anything else done or have questions about the workflow execution.",
+    "id-67bd4d285e": "Your uploaded code references 33 name(s) that aren't included in the upload: 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. As a result, business functions and specifications built on this code may be incomplete. You'll find these names, together with the files that reference them, in the issues report and in missing_<date>.csv in the Analyze code results — that file also lists missing datasets and source files.",
+    "id-a0249b330a": "Kicking off data path discovery: getting the workspace ready and downloading the source code...",
+    "id-7f675557f0": "Before I continue, I want to make sure I understand \"unassigned programs.\" Which of these do you mean?\n\n- **Programs not in any business function** — standalone programs that aren't assigned to any discovered business function\n- **Business functions in the group without a business domain** — the \"No domain\" / \"Unclassified\" group\n\nWhich one did you have in mind?",
+    "id-cd5a0a2d4a": "Proceeding will finalize business function discovery and launch the reimagine workflow for every domain and unassigned program you've selected. After this point, any further changes will need a full rerun.\n\nShall I go ahead?",
+    "id-a6b6a7c673": "Got your confirmation — the reimagine workflow is moving ahead. Finalization is in progress and will now kick off reimagine requirements generation for all the selected business domains and unassigned programs. The selected domains are:\n- Customer Account Setup\n- System Infrastructure Management\n- Transaction Processing\n- Account Reporting\n- Technical\n\nModernization requirements will now be generated for your selection. You can monitor progress and retrieve results while the workflow executes. Let me know when you'd like to review the requirements, or if you have other questions.",
+    "id-02c8362075": "Before you continue, please choose the business function(s) you want to Re-Imagine.",
+    "id-3cea554f74": "Readiness summary:\n\n| Business Domain | Business functions | Status |\n|---|---|---|\n| Customer Account Setup | 3 | ✓ No issues |\n| System Infrastructure Management | 2 | ⚠️ 5 unsupported files |\n| Transaction Processing | 4 | ⚠️ 9 unsupported files |\n| Account Reporting | 2 | ⚠️ 1 missing file |\n| Technical | 1 | ✓ No issues |\n\nIn addition, there are 25 unassigned programs.\n\nOverall that's 12 business functions. A few have missing or unsupported files, but that won't stop the workflow from proceeding.\n\nShall I continue the Reimagine workflow for these 12 business functions and the 25 unassigned programs?",
+    "id-185bdd8d24": "Great — the Reimagine workflow has started! Business logic is now being extracted across 12 business functions and 25 unassigned programs.\n\nThe resulting specification will cover:\n1. **Entry points**: JCL batch jobs and CICS transactions\n2. **Program flows**: the execution sequences within each value stream\n3. **Data touched**: datastores, files, and data elements that are accessed\n4. **Business rules**: extracted decision logic and validation rules\n\nIt'll be ready shortly. If any questions come up while the workflow runs, just ask.",
+    "id-a63f4a3d0d": "Your generated plan is now running — I've started executing it."
+   },
+   "readings": {
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS asks which of two readings of \"unassigned programs\" to include, and the run covers the whole source, so the answer is both: the programs not in any business function and the business functions in the group without a business domain.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-cd5a0a2d4a": {
+     "intent": "proceed",
+     "reason": "AWS asks for confirmation to finalize and launch reimagine for the full selection the run already chose (all domains, no-domain functions, and unassigned programs).",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine after the selection was already made, so the run resends its own full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS is asking for confirmation to continue the Reimagine workflow for exactly the run's own selection: all five domains, their 12 business functions, and the 25 unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that the Reimagine workflow has started for all 12 business functions and 25 unassigned programs. It asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS only reports that the generated plan has started running; it asks no question and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Your job is being initialized right now. Please wait for my notification that initialization has completed successfully.",
+    "id-7e1c94a006": "To kick things off, tell me your goal for today's mainframe modernization work. You can type an objective or pick one of the following:\n\n1. **Reimagine** – Already have a scoped application? Generate requirements and reimagine it.\n2. **Assess and reimagine** – Identify modernization boundaries to determine business functions, and generate requirements to reimagine them.\n3. **Custom job plan** – Browse the list of all capabilities and create your own job plan.\n\nHow would you like to proceed?",
+    "id-215fcb6db1": "I've kicked off execution of the plan that was generated for you.",
+    "id-e43d29e8d2": "Your assessment and reimagine plan is running now. **Everything is in place.**\n\nWorkflow steps:\n1. Source code analysis to discover discrete data paths\n2. Creation of a business function catalog\n3. Generation of modernization requirements to reimagine the business functions you choose\n4. Code transformation (optional)\n\nProgress can be monitored and results retrieved as the execution moves along. Need a status check, a plan adjustment, or have questions? I'm here to help.",
+    "id-d88759893b": "I've started the kick-off execution! Right now the LoadAssets workflow is initializing; this phase handles loading the initial assets for your modernization job.\n\nThe system will carry on with the kick-off process. Keep an eye on the progress, and reach out if any additional actions are needed or if you have questions about how the workflow is executing.",
+    "id-67bd4d285e": "Heads-up: 33 name(s) referenced by the uploaded code are missing from the upload. Breakdown:\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nBecause of this, any business functions and specifications built on this code may be incomplete. The issues report and missing_<date>.csv in the Analyze code results list these names along with the files referring to them; the CSV additionally lists missing datasets and source files.",
+    "id-a0249b330a": "Data path discovery is starting — setting up the workspace and pulling down source code...",
+    "id-7f675557f0": "Quick clarification before I proceed. By \"unassigned programs,\" are you referring to:\n\n1. **Business functions placed in the group that has no business domain** (the \"No domain\" / \"Unclassified\" group), or\n2. **Programs that don't belong to any business function** (standalone programs not assigned to any of the discovered business functions)?\n\nWhich interpretation is right?",
+    "id-cd5a0a2d4a": "Please note: any changes made after this step will require a full rerun. This action finalizes business function discovery and starts the reimagine workflow for all of your selected domains and unassigned programs.\n\nWould you like to proceed?",
+    "id-a6b6a7c673": "Thanks for confirming. Finalization is underway, and the reimagine workflow is proceeding: next it will start generating reimagine requirements for the business domains you selected (Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, Technical) plus the unassigned programs.\n\nThe system is now generating modernization requirements for your selection, and you can track progress and pull results as it runs. Whenever you're ready to review the requirements — or if anything else comes up — just tell me.",
+    "id-02c8362075": "You'll need to select which business function(s) to Re-Imagine before continuing.",
+    "id-3cea554f74": "Here's where things stand on readiness — 12 business functions in total, plus 25 unassigned programs. Some business functions have missing or unsupported files, but the workflow is still able to proceed.\n\n- **Customer Account Setup** (3 business functions): ✓ No issues\n- **System Infrastructure Management** (2 business functions): ⚠️ 5 unsupported files\n- **Transaction Processing** (4 business functions): ⚠️ 9 unsupported files\n- **Account Reporting** (2 business functions): ⚠️ 1 missing file\n- **Technical** (1 business function): ✓ No issues\n- **Unassigned programs**: 25\n\nWould you like to go ahead with the Reimagine workflow for these 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "**Reimagine workflow underway.** The system is extracting business logic from the 12 business functions and 25 unassigned programs, and the specification will be ready shortly.\n\nWhat the specification captures:\n- Entry points — JCL batch jobs and CICS transactions\n- Program flows — execution sequences in each value stream\n- Data touched — accessed datastores, files, and data elements\n- Business rules — extracted decision logic and validation rules\n\nFeel free to reach out with any questions while it executes.",
+    "id-a63f4a3d0d": "I've begun execution of the plan that was generated."
+   },
+   "readings": {
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS asks which of two readings of \"unassigned programs\" is meant, and the run wants the whole source, which covers both: the business functions with no domain and the programs with no business function.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a6b6a7c673": {
+     "intent": "notice",
+     "reason": "AWS's message only reports that finalization and requirements generation are underway and offers help later, without asking a question or offering a choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-02c8362075": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine, so the reply resends the run's own full selection of every domain plus the unassigned functions and programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-3cea554f74": {
+     "intent": "proceed",
+     "reason": "AWS asks to confirm going ahead with the Reimagine workflow for all 12 business functions and 25 unassigned programs, which is the run's own full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only says that plan execution has started. It asks no question and offers no choice, so nothing needs to be sent.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-0faaad3f28": "Initializing the job. Please wait, and I'll tell you once initialization has succeeded.",
+    "id-7e1c94a006": "What are you hoping to achieve on your mainframe modernization project today? Feel free to write out your objective, or select an option below.\n\n1. Assess and reimagine — identify modernization boundaries to surface business functions, then generate requirements for reimagining those business functions.\n2. Reimagine — for an application you've already scoped, generate requirements and reimagine it.\n3. See all capabilities — view the complete list of capabilities to put together a custom job plan.\n\nWhich option suits you, or what objective do you have in mind?",
+    "id-215fcb6db1": "Your generated plan is now being executed — I've started it.",
+    "id-e43d29e8d2": "**Done — the plan is executing!** Your assessment and reimagine workflow is now in motion and will:\n\n1. Analyze your source code to find discrete data paths\n2. Build a catalog of business functions\n3. Generate modernization requirements to reimagine the business functions you've selected\n4. Optionally continue into code transformation\n\nFeel free to monitor progress and pull results as execution continues. Reach out anytime to check status, adjust the plan, or ask a question.",
+    "id-d88759893b": "**Kick-off has started.** The LoadAssets workflow is now initializing — this is the workflow phase responsible for the initial asset loading for your modernization job.\n\nNext, the system will proceed through the kick-off process. You can follow its progress as it goes. If you have questions about the workflow execution or need any further actions, just tell me.",
+    "id-67bd4d285e": "Business functions and specifications built on the uploaded code may be incomplete, because the code refers to 33 name(s) not present in the upload (15 PDS, 9 Control Card, 6 [Dataset, PDS], 3 Program). Check the issues report and missing_<date>.csv in the Analyze code results for the names and the files that refer to them. The missing_<date>.csv also lists missing datasets and source files.",
+    "id-a0249b330a": "Beginning data path discovery. Preparing the workspace and downloading your source code now...",
+    "id-7f675557f0": "One thing needs clarifying first. \"Unassigned programs\" could mean two different things:\n\n1. Programs that aren't in any business function — i.e., standalone programs with no assignment to any discovered business function\n2. Business functions sitting in the group with no business domain — i.e., the \"No domain\" / \"Unclassified\" group\n\nWhich of these is the correct interpretation?",
+    "id-cd5a0a2d4a": "**Confirmation needed.** Continuing will:\n- Finalize business function discovery\n- Start the reimagine workflow for all the domains and unassigned programs you selected\n\nOnce this is done, further changes will require a full rerun. Do you want to proceed?",
+    "id-a6b6a7c673": "**Confirmation received.** The reimagine workflow is proceeding, with finalization in progress. Once finalized, reimagine requirements generation will begin for the selected unassigned programs and all the selected business domains: Customer Account Setup, System Infrastructure Management, Transaction Processing, Account Reporting, and Technical.\n\nModernization requirements for your selection are now being generated. Monitor progress and retrieve results as the workflow executes, and reach out when you're ready to review the requirements or if you have any other questions.",
+    "id-02c8362075": "To continue, first select the business function(s) to Re-Imagine.",
+    "id-3cea554f74": "**Readiness check complete**\n\nNo issues:\n- Customer Account Setup — 3 business functions ✓\n- Technical — 1 business function ✓\n\nWith warnings:\n- System Infrastructure Management — 2 business functions, ⚠️ 5 unsupported files\n- Transaction Processing — 4 business functions, ⚠️ 9 unsupported files\n- Account Reporting — 2 business functions, ⚠️ 1 missing file\n\nAlso included: 25 unassigned programs.\n\nIn total there are 12 business functions. Even though some have missing or unsupported files, the workflow can proceed. Do you want to continue the Reimagine workflow with these 12 business functions and 25 unassigned programs?",
+    "id-185bdd8d24": "Excellent! Your Reimagine workflow is running, extracting business logic across 12 business functions and 25 unassigned programs. The specification it generates will capture the entry points (JCL batch jobs and CICS transactions), the program flows (execution sequences in each value stream), the data touched (datastores, files, and data elements accessed), and the business rules (extracted decision logic and validation rules).\n\nExpect the specification shortly. In the meantime, ask me anything you'd like while the workflow executes.",
+    "id-a63f4a3d0d": "Execution of your generated plan is now underway."
+   },
+   "readings": {
+    "id-7f675557f0": {
+     "intent": "all",
+     "reason": "AWS asks which of two readings of \"unassigned programs\" to use, and the run's whole-source intent covers both programs in no business function and business functions in no domain, so the answer is \"All of them\".",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a6b6a7c673": {
+     "intent": "notice",
+     "reason": "AWS's message asks nothing and offers no choice; it only reports that finalization and requirements generation for the confirmed selection have started.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-185bdd8d24": {
+     "intent": "notice",
+     "reason": "AWS only reports that the workflow is running and makes an open offer to answer questions, asking for no decision or choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-a63f4a3d0d": {
+     "intent": "notice",
+     "reason": "AWS's message only says that plan execution has started; it asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  }
+ ]
+}

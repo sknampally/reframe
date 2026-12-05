@@ -143,14 +143,15 @@ class JudgeTheReplyTest(unittest.TestCase):  # run 57260d, 5 December 2026
             self.assertIsNone(answer, name)
             self.assertIn("leaving something out", why, name)
 
-    def test_a_notice_sends_nothing_and_is_noted_only_when_sure(self):
+    def test_a_notice_sends_nothing_and_is_noted_sure_or_not(self):
         answer, why, suggested = fallback.check({"intent": "notice", "reason": "it reports that the plan started", "sure": True},
                                                 question(self.EXECUTING), TEXTS)
         self.assertIsNone(answer)
         self.assertIsInstance(why, fallback.Noted)
+        # nothing is sent either way, and the driver's stall rule acts if AWS then waits (reworded check, 5 December 2026)
         answer, why, _ = fallback.check({"intent": "notice", "reason": "maybe", "sure": False}, question(self.EXECUTING), TEXTS)
-        self.assertNotIsInstance(why, fallback.Noted)  # unsure: the person sees it
-        self.assertIn("not sure", why)
+        self.assertIsInstance(why, fallback.Noted)
+        self.assertIn("Claude was not sure", why)
 
 
 class StepTest(unittest.TestCase):

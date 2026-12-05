@@ -107,7 +107,9 @@ def needs_answer(text: str) -> bool:
 
 
 def menu_options(text: str) -> tuple[tuple[str, str], ...]:
-    options = tuple((number, label.strip()) for number, label in MENU_OPTION.findall(text))
+    # a label ends at a colon or at a dash before its description: "1. **Assess and reimagine** — Identify ..." (P1-35)
+    options = tuple((number, re.split(r"\s+[\u2013\u2014-]\s+", plain(label), maxsplit=1)[0].strip())
+                    for number, label in MENU_OPTION.findall(text))
     return options if len(options) >= 2 else ()
 
 
@@ -131,6 +133,18 @@ def name_clashes(text: str) -> list[str]:
     return [names[key] for key, seen in readings.items() if seen == {"domain", "function"}]
 
 
+SETUP_END = "These are all my choices: please generate the job plan now and proceed with it."
+
+
+def objective_reply(text: str) -> str | None:
+    """P1-35: the run's one objective, "Assess and reimagine", with every setup answer, however AWS words its question about
+    what the job should do: the numbered option that names the plan when AWS numbers its options, else the plan by name."""
+    for number, label in menu_options(plain(text)):
+        if label.lower().startswith(PLAN.lower()):
+            return setup_message(f"{number}. {label}")
+    return setup_message(PLAN) if PLAN.lower() in normalize(text) else None
+
+
 def setup_message(choice: str) -> str:
     """One reply with every setup answer, so AWS has nothing left to ask before it builds the plan. It names no
     workspace, job, connector or archive: AWS refuses identifiers in its chat."""
@@ -138,7 +152,7 @@ def setup_message(choice: str) -> str:
                      "The Amazon Neptune cluster is already configured in this account, and this workspace already has an active "
                      "reimagine connector to it.",
                      "The source code archive is already uploaded; its location is given in the resource-location task.",
-                     "These are all my choices: please generate the job plan now and proceed with it."])
+                     SETUP_END])
 
 
 @dataclass(frozen=True)

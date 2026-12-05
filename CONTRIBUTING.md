@@ -40,6 +40,8 @@ uv run python -m tests.transform.conversations.extract .reframe/<project>/<run> 
 
 After a live run, add its conversation with the last command, and check the file before committing it. `tests/transform/test_replay.py` fails if any recorded message would stop for a person where a reading exists.
 
+AWS words its chat differently on every run, so the recorded words are not enough. `python -m tests.transform.reword` has Claude reword every message Reframe acts on, three ways, the way AWS's assistant might on another run, replays each reworded conversation with Claude's fallback reading the new words for real, and lists every decision that changed. The rewordings and readings are added to `tests/transform/conversations/reworded/`, so each round becomes an offline test: `test_replay.py` fails if a reworded conversation gets a different decision. Run it after a change to how Reframe reads AWS's chat; it costs a little of the Claude subscription's usage.
+
 ## Run the checks
 
 CI also lints, type-checks and holds a coverage floor. The checkers are pinned in the `dev` extra:
