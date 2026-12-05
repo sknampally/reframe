@@ -107,6 +107,52 @@ class AllAndSuggestTest(unittest.TestCase):  # 3 December 2026: AWS asked which 
         self.assertTrue(all(r.search(answers.plain(self.ASKED)) for r in answers.UNASSIGNED_READINGS))
 
 
+class JudgeTheReplyTest(unittest.TestCase):  # run 57260d, 5 December 2026
+    READY = ("Your selection has been confirmed and the readiness summary is ready. You are set to reimagine:\n\n"
+             "- **11 business functions** across 5 business domains (Technical, Account Financial Management, Data Migration Setup, "
+             "User Access Control, Card Authorization Control)\n- **25 unassigned programs**\n\n**Note:** The analysis detected 1 missing "
+             "file and 15 unsupported file types, but these will not block the reimagine workflow.\n\nWhat would you like to do?\n\n"
+             "- **Proceed** \u2014 Generate specifications for all 11 business functions and the 25 unassigned programs\n"
+             "- **Exclude unassigned programs** \u2014 Generate specifications for the 11 business functions only\n"
+             "- **Choose different business functions or domains** \u2014 Send a new selection")
+    EXECUTING = ("**\u2713 Your job plan is now executing.**\n\nYour modernization workflow has been started with the following setup:\n"
+                 "- **Objective:** Re-imagine business function discovery\n- **Output:** English only\n\nThe system is now analyzing your "
+                 "COBOL code to discover business functions and prepare for modernization requirements generation. You can check progress "
+                 "and retrieve results as the workflow proceeds.")
+
+    def option(self, text, chosen):
+        return fallback.check({"intent": "option", "option": chosen, "reason": "keeps everything", "sure": True}, question(text), TEXTS)
+
+    def test_an_option_is_judged_by_what_it_agrees_to_not_by_the_items_beside_it(self):
+        answer, why, _ = self.option(self.READY, "Proceed")
+        self.assertEqual(answer.text, "Proceed", why)
+        self.assertNotIn("Exclude", fallback.agreed_to(self.READY, "Proceed"))
+        self.assertIn("25 unassigned programs", fallback.agreed_to(self.READY, "Proceed"))  # the other list is kept
+
+    def test_an_option_that_narrows_or_follows_a_drop_still_waits(self):
+        for chosen in ("Exclude unassigned programs", "Choose different business functions or domains"):
+            answer, why = self.option(self.READY, chosen)[:2]
+            self.assertIsNone(answer, chosen)
+        cases = {
+            "a drop in the prose": "I will leave out the 14 programs that failed to parse.\n\n- **Proceed**\n- **Check status**",
+            "a drop in another list": "Plan:\n- 14 programs will be excluded\n\nWhat next?\n\n- **Proceed**\n- **Check status**",
+            "a drop in the chosen item": "What next?\n- **Proceed** \u2014 skipping the 14 programs that failed\n- **Check status**",
+        }
+        for name, text in cases.items():
+            answer, why = self.option(text, "Proceed")[:2]
+            self.assertIsNone(answer, name)
+            self.assertIn("leaving something out", why, name)
+
+    def test_a_notice_sends_nothing_and_is_noted_only_when_sure(self):
+        answer, why, suggested = fallback.check({"intent": "notice", "reason": "it reports that the plan started", "sure": True},
+                                                question(self.EXECUTING), TEXTS)
+        self.assertIsNone(answer)
+        self.assertIsInstance(why, fallback.Noted)
+        answer, why, _ = fallback.check({"intent": "notice", "reason": "maybe", "sure": False}, question(self.EXECUTING), TEXTS)
+        self.assertNotIsInstance(why, fallback.Noted)  # unsure: the person sees it
+        self.assertIn("not sure", why)
+
+
 class StepTest(unittest.TestCase):
     def test_the_step_has_no_tools_no_plugin_and_a_fixed_form(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -173,6 +219,28 @@ class DriverFallbackTest(DriverTest):
         self.assertEqual(self.folder.load("question.json")["options"][0], "Send Claude's suggestion: " + fallback.FIXED["status"])
         self.assertIn("not sure", self.folder.load("question.json")["text"])
 
+    def test_a_notice_is_noted_and_goes_to_the_person_only_if_aws_still_waits_after_the_grace_time(self):
+        from reframe.transform import driver as module
+        d, waiting, calls = self.waiting_with({"intent": "notice", "reason": "it reports that the plan started", "sure": True})
+        self.assertEqual(self.api.sent, [])
+        self.assertIsNone(self.folder.load("question.json"))  # not shown as waiting
+        self.assertTrue(self.folder.state["aws_fallback"]["noted"])
+        self.assertIn("fallback_noted", self.folder.path("events.jsonl").read_text())
+        self.step(d, waiting)
+        self.assertIsNone(self.folder.load("question.json"))
+        self.clock[0] += module.NOTICE_GRACE_SECONDS
+        self.step(d, waiting)  # AWS still waits, with nothing new said: the person sees it after all
+        pending = self.folder.load("question.json")
+        self.assertIn("still says it waits for input", pending["text"])
+        self.assertEqual(len(calls), 1)  # the step is asked once per message
+        self.assertEqual(self.api.sent, [])
+
+    def test_a_new_message_after_a_notice_is_read_as_usual(self):
+        d, waiting, calls = self.waiting_with({"intent": "notice", "reason": "progress only", "sure": True})
+        d.fallback = lambda q, messages, plan, texts: fallback.check({"intent": "status", "reason": "r", "sure": True}, q, texts)
+        self.step(d, waiting, system("m10", STATUS_ASKED, "2026-12-01T13:50:00"))
+        self.assertEqual(self.api.sent[-1]["text"], fallback.FIXED["status"])
+
     def test_interactive_mode_never_uses_it(self):
         d, waiting, calls = self.waiting_with({"intent": "status", "reason": "r", "sure": True}, mode="interactive")
         self.assertEqual(calls, [])
@@ -181,7 +249,7 @@ class DriverFallbackTest(DriverTest):
 
 def load_tests(loader, tests, pattern):  # only this file's own tests, not DriverTest's again
     suite = unittest.TestSuite()
-    for case in (CheckTest, AllAndSuggestTest, StepTest, DriverFallbackTest):
+    for case in (CheckTest, AllAndSuggestTest, JudgeTheReplyTest, StepTest, DriverFallbackTest):
         suite.addTests(case(name) for name in vars(case) if name.startswith("test_"))
     return suite
 

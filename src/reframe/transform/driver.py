@@ -24,11 +24,14 @@ from typing import Any, Callable
 from reframe.core.errors import NotSent, Outcome, Rejected, Stop
 from reframe.core.runfolder import Changes, RunFolder, iso
 from reframe.transform import answers
+from reframe.transform import fallback as fallback_module
 from reframe.transform.answers import Answer, Question
 
 ORCHESTRATOR_AGENT = "mainframe-modernization-agent-v2"
 """The orchestratorAgent AWS accepted for an Assess and reimagine job (every create_job receipt so far)."""
 POLL_SECONDS = 60
+# A message the fallback read as a notice goes to the person if AWS still waits on it this long after, with nothing new said.
+NOTICE_GRACE_SECONDS = 30 * 60
 JOB_LIMIT_SECONDS = 10 * 3600
 # The limit counts AWS's working time only (3 December 2026: a CardDemo run stopped after 10 hours of which most were spent
 # waiting overnight for the person's answer and sign-in). Time while a question waits for the person does not count, and
@@ -380,6 +383,11 @@ class Driver:
             answer = answers.autonomous(question) if self.mode == "autonomous" else None
         if answer is None and self.mode == "autonomous" and question.kind == "chat" and self.fallback is not None:
             answer, why, suggested = self._fall_back(question, messages)
+            if isinstance(why, fallback_module.Noted):
+                if not self._notice_overdue(question.id):
+                    self._answered(question.id)
+                    return
+                why = f"{why}; but AWS still says it waits for input {NOTICE_GRACE_SECONDS // 60} minutes later, with nothing new said"
             if answer is None and why:  # the person sees why the fallback sent nothing, and accepts its suggestion with one step
                 question = Question(question.id, question.kind, f"{question.text}\n\n(Reframe's fallback sent nothing: {why})",
                                     (f"Send Claude's suggestion: {suggested}",) + tuple(question.options) if suggested else question.options,
@@ -406,13 +414,22 @@ class Driver:
             self.state["catalog_answered"] = True
         summary["answered"].append({"message": message_id, "kind": question.kind, "how": answer.reason})
 
+    def _notice_overdue(self, message_id: str) -> bool:
+        """A message the fallback read as a notice is noted; once AWS still waits on it after the grace time, it goes to the person."""
+        noticed = self.state.setdefault("noticed", {})
+        if message_id not in noticed:
+            noticed[message_id] = self.clock()
+            self._save()
+        return self.clock() - noticed[message_id] >= NOTICE_GRACE_SECONDS
+
     def _fall_back(self, question: Question, messages: list[dict[str, Any]]) -> tuple[Answer | None, str, str]:
         """P1-29: the checked Claude step's reply, or None and why (the question then waits for the person)."""
         if question.id in self.state.setdefault("fallback_tried", []):
             # asked once per message; a later poll shows the same reading, so its suggestion stays on offer (3 December 2026:
             # the option was written on the first poll and dropped on the next)
             seen = (self.state.get("fallback_seen") or {}).get(question.id) or {}
-            return None, seen.get("why", ""), seen.get("suggested", "")
+            why = fallback_module.Noted(seen.get("why", "")) if seen.get("notice") else seen.get("why", "")
+            return None, why, seen.get("suggested", "")
         self.state["fallback_tried"].append(question.id)
         same = self._same_selection()
         texts = {**fallback_texts(), "selection": same.text if same is not None else ""}
@@ -422,12 +439,14 @@ class Driver:
         found = self.fallback(question, messages, plan, texts)
         answer, why, suggested = found[0], found[1], (found[2] if len(found) > 2 else "")
         reason = answer.reason if answer else why
+        noted = isinstance(why, fallback_module.Noted)
         record = {"at": iso(self.clock()), "asked": answers.closing_line(question.text) or question.text[:200], "message": question.id,
-                  "replied": answer.text if answer else None, "why": reason, **({"suggested": suggested} if suggested else {})}
+                  "replied": answer.text if answer else None, "why": reason, **({"suggested": suggested} if suggested else {}),
+                  **({"noted": True} if noted else {})}
         if not answer:
-            self.state.setdefault("fallback_seen", {})[question.id] = {"why": why, "suggested": suggested}
+            self.state.setdefault("fallback_seen", {})[question.id] = {"why": str(why), "suggested": suggested, **({"notice": True} if noted else {})}
         self.folder.update(aws_fallback=record)
-        self.folder.event("fallback_answered" if answer else "fallback_waited", message=question.id, why=reason[:300])
+        self.folder.event("fallback_answered" if answer else "fallback_noted" if noted else "fallback_waited", message=question.id, why=reason[:300])
         self._save()
         return answer, "" if answer else why, suggested
 
