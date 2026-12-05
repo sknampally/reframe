@@ -32,7 +32,7 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
-from reframe.transform.answers import Answer, Question, plain
+from reframe.transform.answers import Answer, Question, offers_choices, plain
 
 INTENT = ("This run assesses a legacy codebase with AWS Transform's plan \"Assess and reimagine\" in autonomous mode. Its intent is "
           "fixed: assess the whole source (every business domain, the business functions in no domain, and the programs in no "
@@ -42,8 +42,17 @@ INTENT = ("This run assesses a legacy codebase with AWS Transform's plan \"Asses
 FIXED = {"proceed": "Yes, proceed.",
          "status": "Please continue the workflow that is already in progress; this is not a new request. What is its status?",
          "english": "English only, no translations."}
-INTENTS = ("proceed", "status", "english", "selection", "option", "all", "notice", "wait")
+INTENTS = ("objective", "proceed", "status", "english", "selection", "option", "all", "notice", "wait")
 SAFE_WHEN_RISKY = ("status", "english")  # replies that agree to nothing AWS proposes
+NEGATED = re.compile(r"\b(?:won'?t|will not|wouldn'?t|doesn'?t|does not|don'?t|do not|cannot|can'?t|never|not)\s+(?:\w+\s+)?$", re.I)
+
+
+def risky(text: str) -> bool:
+    """Words of cancelling, stopping or leaving out, except right after a negation: "this won't stop the workflow" is no
+    risk (reworded check, 5 December 2026), while "Not all programs: 14 will be skipped" still is."""
+    return any(not NEGATED.search(text[max(0, m.start() - 40):m.start()]) for m in RISKY.finditer(text))
+
+
 RISKY = re.compile(r"\b(cancel\w*|stop\w*|delet\w*|remov\w*|drop\w*|exclud\w*|skip\w*|abort\w*|start over|restart\w*|"
                    r"different (?:selection|business|functions?|domains?|programs?|set)|new selection|re-?select\w*|"
                    r"leav\w* out|left out|omit\w*|fewer|narrow\w*|only (?:the|one|some))\b", re.I)
@@ -72,8 +81,9 @@ The recent chat, oldest first (AWS is SYSTEM, the run is USER):
 The job's plan: {plan}
 
 Choose the one intent that keeps the job going toward that intent:
+- "objective": AWS asks what the job should do, its objective or which plan to run. Reframe answers "Assess and reimagine", with every setup answer.
 - "proceed": AWS asks to confirm or proceed with what the run already chose. Reply "Yes, proceed."
-- "status": AWS asks what to do about a workflow it says is already running. Reply that it should continue, and ask its status.
+- "status": AWS asks a question about what to do with a workflow it says is already running. Reply that it should continue, and ask its status. A message that only offers to give a status, and asks nothing, is a "notice".
 - "english": AWS asks about output languages. Reply "English only."
 - "selection": AWS asks again which business functions to reimagine. Reframe resends the run's own selection.
 - "option": AWS lists options, and one of them keeps the whole source and the job going. Put that option in "option", copied word for word from AWS's message.
@@ -113,7 +123,25 @@ def listed(text: str) -> set[str]:
         found |= {_option(b) for b in re.findall(r"\*\*(.+?)\*\*", item)}
         head = re.split(r"\s+[\u2013\u2014-]\s+|:\s", plain(item), maxsplit=1)[0]
         found.add(_option(head))
+    found |= {_option(choice) for choice in prose_choices(text)}
+    # and the bold labels of such a question: "Should I **resume execution** of the next phase, or **check ...**?"
+    found |= {_option(b) for q in re.findall(r"[^.?!\n]*\?", text) if " or " in q for b in re.findall(r"\*\*(.+?)\*\*", q)}
     return {f for f in found if f}
+
+
+# A choice offered in a sentence rather than a list (reworded check, 5 December 2026): "Should I check which input is
+# needed, or resume execution of the next phase?" offers "check which input is needed" and "resume execution of the next phase".
+ASKING = re.compile(r"^(?:should i|shall i|would you like (?:me )?to|do you want (?:me )?to|can i|may i|want me to)\s+", re.I)
+
+
+def prose_choices(text: str) -> list[str]:
+    """The alternatives of the message's closing question when it offers them as "A, or B?" (two or three, no list)."""
+    questions = [q.strip() for q in re.findall(r"[^.?!\n]*\?", plain(text)) if " or " in q]
+    if not questions:
+        return []
+    asked = ASKING.sub("", questions[-1].strip().rstrip("?"))
+    parts = [p.strip(" ,;") for p in re.split(r",?\s+or\s+|,\s+", asked) if p.strip(" ,;")]
+    return parts if 2 <= len(parts) <= 3 else []
 
 
 def items(text: str) -> list[str]:
@@ -152,6 +180,15 @@ def _item_options(item: str) -> set[str]:
     return {f for f in found if f}
 
 
+# The alternative to a yes, which a yes does not agree to: "or **no** to cancel", "Reply no to stop" (reworded check, 5 December 2026)
+THE_NO = re.compile(r"(?:,?\s*\bor\b)?\s*(?:\b(?:reply|answer|say|type|respond)(?:\s+with)?\s+)?[*_\"']*\bno\b[*_\"']*\s+(?:to|if you want to|if you'd like to)\s+[^.?!\n]*", re.I)
+
+
+def without_the_no(text: str) -> str:
+    """What a yes agrees to: the message without the alternative it offers for a no."""
+    return THE_NO.sub("", text)
+
+
 def agreed_to(text: str, option: str) -> str:
     """What sending `option` agrees to: the message without the other items of the list the option was chosen from. Those
     are alternatives not taken; every other line, other lists included, is kept."""
@@ -182,10 +219,14 @@ def check(reply: dict[str, Any], question: Question, texts: dict[str, str], allo
         return None, f"the step chose to wait: {reason or 'no reason given'}", ""
     if allowed is not None and intent not in allowed:
         return None, f"the step chose {intent!r}, which this phase of the job never sends ({', '.join(allowed)} only): {reason}", ""
-    if intent == "notice":
-        if reply.get("sure") is not True:
-            return None, f"the step was not sure the message asks nothing: {reason}", ""
-        return None, Noted(f"AWS's message asks nothing: {reason or 'no reason given'}"), ""
+    if intent == "notice":  # nothing is sent, so even an unsure reading is noted: the driver's stall rule acts if AWS then waits
+        return None, Noted(f"AWS's message asks nothing{'' if reply.get('sure') is True else ' (Claude was not sure)'}: "
+                           f"{reason or 'no reason given'}"), ""
+    if intent == "status" and "?" not in question.text and not offers_choices(question.text):
+        # a status question is a reply to a question; a message that asks nothing, even one that offers a status check, is a
+        # notice (reworded check, 5 December 2026: "Tell me if you need a status check" drew one, as "Reimagine workflow
+        # initiated" did on run d97e64 and started a chat round of its own)
+        return None, Noted(f"AWS's message asks nothing, so no status question is sent: {reason or 'no reason given'}"), ""
     answer, why = _checked(intent, reply, question, texts, reason)
     if reply.get("sure") is not True:  # every check ran: a safe reply is offered to the person, never sent
         return None, f"the step was not sure ({intent}): {reason}", answer.text if answer else ""
@@ -194,15 +235,17 @@ def check(reply: dict[str, Any], question: Question, texts: dict[str, str], allo
 
 def _checked(intent: str, reply: dict[str, Any], question: Question, texts: dict[str, str], reason: str) -> tuple[Answer | None, str]:
     option = str(reply.get("option") or "").strip().strip("*").strip()
-    scope = agreed_to(question.text, option) if intent == "option" else question.text
-    if intent not in SAFE_WHEN_RISKY and RISKY.search(plain(scope)):
+    scope = agreed_to(question.text, option) if intent == "option" else without_the_no(question.text) if intent == "proceed" else question.text
+    if intent not in SAFE_WHEN_RISKY and risky(plain(scope)):
         return None, f"the question speaks of cancelling, stopping or leaving something out, so {intent!r} is not sent"
+    effect = reply.get("effect")
+    if intent not in SAFE_WHEN_RISKY and effect not in (None, "keeps everything", "not an option"):
+        return None, f"the step says its reply {effect}"
     if intent == "option":
         if not option or _option(option) not in listed(question.text):
             return None, f"the option it chose is not one AWS listed: {option[:120]!r}"
         if RISKY.search(option):
             return None, f"the option it chose would cancel, stop or leave something out: {option[:120]!r}"
-        effect = reply.get("effect")
         if effect is not None and effect != "keeps everything":  # readings recorded before P1-35 have no effect; the words still hold
             return None, f"the step says the option it chose {effect}: {option[:120]!r}"
         return Answer(option, f"AWS's chat question had no recorded shape; Reframe's fallback chose AWS's option: {reason}"), ""

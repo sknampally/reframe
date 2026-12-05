@@ -47,11 +47,11 @@ STALL_POLLS = 5  # quiet polls (about 5 minutes) before AWS is asked for its sta
 # selected; while the selection is made, it is sent, confirmed or completed; once AWS's reimagine steps are in the plan,
 # the run only notes what AWS says or asks its status, so a "continue to Build?" is never answered yes by the run itself.
 REIMAGINE_STEPS = {"Reimagine", "Extract business logic", "Generate requirements"}
-ALLOWED = {"setup": ("proceed", "english", "option", "status", "notice"),
+ALLOWED = {"setup": ("objective", "proceed", "english", "option", "status", "notice"),
            "selection": ("selection", "all", "proceed", "option", "status", "notice"),
            "requirements": ("status", "notice")}
 # what a recorded shape's answer amounts to, in the same terms
-SHAPE_INTENT = {"plan": "proceed", "confirm": "proceed", "choice": "option", "catalog": "selection", "select": "selection",
+SHAPE_INTENT = {"plan": "objective", "confirm": "proceed", "choice": "option", "catalog": "selection", "select": "selection",
                 "reselect": "selection", "unassigned": "all", "clash": "selection"}
 
 
@@ -219,7 +219,7 @@ class Driver:
         for task in open_tasks(snapshot):
             self._task(task, summary)
         running = any(s["status"] == "IN_PROGRESS" for s in steps)
-        if status == "AWAITING_HUMAN_INPUT" or not running or self.folder.exists("question.json"):
+        if status == "AWAITING_HUMAN_INPUT" or not running or self.folder.exists("question.json") or not self._setup_sent():
             self._chat(summary, awaiting=status == "AWAITING_HUMAN_INPUT")
         self._stall(snapshot, status, summary)
         self._finish_poll(summary)
@@ -416,7 +416,14 @@ class Driver:
         if refused_as_running([message]):
             self._recover(message, step, summary)
             return
-        question = answers.chat_question(message, awaiting=awaiting)
+        objective = answers.objective_reply(str(message.get("text") or "")) if self.mode == "autonomous" else None
+        question: Question | None
+        if objective is not None and self._phase(messages) == "setup" and not self._setup_sent():
+            # P1-35: the first message that names the plan gets the run's objective and setup answers, whatever its closing
+            # (reworded check, 5 December 2026: a menu closing "What would you like to do next?" read as a notice)
+            question = Question(message_id, "plan", str(message.get("text") or ""), (answers.PLAN,), (objective,))
+        else:
+            question = answers.chat_question(message, awaiting=awaiting)
         if question is None:
             self._answered(message_id)  # a question saved for it by an earlier version is no longer pending
             # Looked at again on every poll, so a message read as a notice is answered once AWS says it waits.
@@ -424,7 +431,9 @@ class Driver:
                 self.state["noted"].append(message_id)
                 self.folder.event("chat_noted", message=message_id, reason="a notice, not a question")
             return
-        if question.kind == "chat" and not awaiting:
+        phase = self._phase(messages)
+        first_setup = phase == "setup" and not self._setup_sent()
+        if question.kind == "chat" and not awaiting and not first_setup:
             # AWS also posts open offers ("Is there anything you'd like to know while the plan executes?"); the job
             # does not wait on them, so they are left unanswered unless AWS says the job awaits input (spike 1).
             self._answered(question.id)
@@ -439,7 +448,6 @@ class Driver:
                                     (same.text,), same.interaction_origin_id)
         else:
             answer = answers.autonomous(question) if self.mode == "autonomous" else None
-        phase = self._phase(messages)
         shape = SHAPE_INTENT.get(question.kind)
         if answer is not None and shape is not None and shape not in ALLOWED[phase]:
             # a recorded shape that this phase never answers by itself, such as "continue to Build?" once requirements run
@@ -448,7 +456,8 @@ class Driver:
                                 question.interaction_origin_id)
             answer = None
             self.folder.event("phase_held", message=message_id, phase=phase, kind=question.kind)
-        elif answer is None and self.mode == "autonomous" and question.kind == "chat" and self.fallback is not None:
+        elif answer is None and self.mode == "autonomous" and self.fallback is not None and question.kind not in ("form",):
+            # P1-35: a recorded shape is a fast path, not the gate; when it cannot answer, Claude reads the message
             answer, why, suggested = self._fall_back(question, messages, phase)
             if isinstance(why, fallback_module.Noted):  # nothing sent, no one asked; the stall rule acts if AWS then waits on
                 self._answered(question.id)
@@ -475,9 +484,21 @@ class Driver:
                            lambda: self.api.send(identity["workspaceId"], identity["jobId"], answer.text, answer.interaction_origin_id, token),
                            settle)
         self._answered(question.id)
+        if answer.text.endswith(answers.SETUP_END):
+            self.state["setup_sent"] = True  # the run's objective and setup answers are given once
         if question.kind == "catalog":
             self.state["catalog_answered"] = True
         summary["answered"].append({"message": message_id, "kind": question.kind, "how": answer.reason})
+
+    def _setup_sent(self) -> bool:
+        """The run's objective and setup answers went out (P1-35); a run made before the flag shows it in its own changes."""
+        if self.state.get("setup_sent"):
+            return True
+        for intent in self.folder.path("changes").glob("reply-*.intent.json"):
+            if str(((self.folder.load(f"changes/{intent.name}") or {}).get("arguments") or {}).get("text", "")).endswith(answers.SETUP_END):
+                self.state["setup_sent"] = True
+                return True
+        return False
 
     def _phase(self, messages: list[dict[str, Any]]) -> str:
         catalog_seen = self._catalog_answered() or any(answers.select_interaction(m) is not None for m in messages
@@ -494,7 +515,7 @@ class Driver:
             why = fallback_module.Noted(seen.get("why", "")) if seen.get("notice") else seen.get("why", "")
             return None, why, seen.get("suggested", "")
         same = self._same_selection()
-        texts = {**fallback_texts(), "selection": same.text if same is not None else ""}
+        texts = {**fallback_texts(), "selection": same.text if same is not None else "", "objective": answers.objective_reply(question.text) or ""}
         plan = (self.folder.load("snapshots/latest.json") or {}).get("plan")
         if self.fallback is None:
             return None, "", ""

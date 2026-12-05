@@ -64,6 +64,38 @@ class SelectionWordingTest(unittest.TestCase):
         self.assertIn('the business functions in the "No domain" group, and the unassigned programs', answers.everything_reply(grouped))
 
 
+    def test_a_choice_offered_in_a_sentence_is_a_listed_option(self):
+        text = "The workflow is ready. Should I check which specific input is needed, or resume execution of the next phase?"
+        self.assertEqual(fallback.prose_choices(text), ["check which specific input is needed", "resume execution of the next phase"])
+        answer = fallback.check(reply("option", option="resume execution of the next phase", effect="keeps everything"),
+                                Question("m", "chat", text), fallback.FIXED)[0]
+        self.assertEqual(answer.text, "resume execution of the next phase")
+        self.assertEqual(fallback.prose_choices("Do you want to proceed?"), [])
+
+    def test_a_risk_word_right_after_a_negation_is_no_risk(self):
+        self.assertFalse(fallback.risky("Some files are unsupported, but this won't stop the workflow from proceeding."))
+        self.assertFalse(fallback.risky("Nothing will not be excluded."[8:]))  # "will not be excluded"
+        self.assertTrue(fallback.risky("Not all programs: 14 will be skipped."))
+        self.assertTrue(fallback.risky("I will stop the job."))
+
+    def test_a_menu_label_ends_at_its_dash(self):
+        menu = "Pick one:\n\n1. **Assess and reimagine** \u2014 Identify boundaries\n\n2. **Reimagine** \u2014 Scoped application\n\nHow would you like to proceed?"
+        self.assertEqual(answers.menu_options(menu), (("1", "Assess and reimagine"), ("2", "Reimagine")))
+        self.assertEqual(answers.autonomous(answers.chat_question({"messageId": "m", "text": menu})).text[:24], "1. Assess and reimagine.")
+
+    def test_a_status_question_answers_only_a_question(self):
+        offer = Question("m", "chat", "While it proceeds you can track progress. Tell me if you need a status check.")
+        answer, why, _ = fallback.check(reply("status"), offer, fallback.FIXED)
+        self.assertIsNone(answer)
+        self.assertIsInstance(why, fallback.Noted)
+        asked = Question("m", "chat", "You've submitted this same request again. What would you like to do?")
+        self.assertEqual(fallback.check(reply("status"), asked, fallback.FIXED)[0].text, fallback.FIXED["status"])
+
+    def test_bold_labels_in_a_choice_sentence_are_options(self):
+        text = "Should I **resume execution** of the next phase, or **check what specific input** is needed first?"
+        answer = fallback.check(reply("option", option="resume execution", effect="keeps everything"), Question("m", "chat", text), fallback.FIXED)[0]
+        self.assertEqual(answer.text, "resume execution")
+
 class DriverStructureTest(DriverTest):
     def awaiting(self, steps=(("Discover business functions", "PENDING_HUMAN_INPUT"),)):
         d = self.driver()
@@ -90,7 +122,7 @@ class DriverStructureTest(DriverTest):
                 return None, fallback.NotRead("the fallback step did not finish (Claude's sign-in or usage limit, or a failure)"), ""
             return fallback.check(reply("status"), q, texts, phase[1] if phase else None)
         d.fallback = limited
-        self.step(d, waiting, system("m1", "The results will be ready when the extraction completes.", "2026-12-05T04:11:13"))
+        self.step(d, waiting, system("m1", "The extraction is running. Shall I keep it running while it finishes?", "2026-12-05T04:11:13"))
         self.assertIn("Reframe asks Claude again at", self.folder.load("question.json")["text"])  # the person may answer meanwhile
         self.step(d, waiting)
         self.assertEqual(calls, ["m1"])  # not before the retry time
@@ -120,8 +152,55 @@ class DriverStructureTest(DriverTest):
         self.assertEqual(self.api.sent, [])
 
 
+class RewordedTest(unittest.TestCase):
+    """Gaps the reworded check of 5 December 2026 found (tests/transform/reword.py)."""
+
+    def test_the_objective_is_answered_however_aws_asks_it(self):
+        numbered = "What would you like to do?\n\n1. Assess only\n2. Assess and reimagine: generate requirements\n3. Custom plan"
+        self.assertTrue(answers.objective_reply(numbered).startswith("2. Assess and reimagine."))
+        self.assertTrue(answers.objective_reply("Pick a goal: assess and reimagine, or a custom plan.").startswith("Assess and reimagine."))
+        self.assertIsNone(answers.objective_reply("What would you like to do?"))
+        q = Question("m", "chat", numbered)
+        answer = fallback.check(reply("objective"), q, {**fallback.FIXED, "objective": answers.objective_reply(numbered)}, module.ALLOWED["setup"])[0]
+        self.assertTrue(answer.text.endswith(answers.SETUP_END))
+        self.assertIsNone(fallback.check(reply("objective"), q, {"objective": "x"}, module.ALLOWED["selection"])[0])
+
+    def test_a_yes_is_judged_without_the_no_it_is_offered_beside(self):
+        for text in ("Answer **yes** to continue or **no** to cancel.", 'Reply "yes" to proceed, or "no" to stop the workflow.',
+                     "Shall I go on? Reply yes to continue; reply no if you want to cancel."):
+            self.assertIsNotNone(fallback.check(reply("proceed"), Question("m", "chat", text), fallback.FIXED)[0], text)
+        dropped = "I will leave out the 14 programs that failed. Answer yes to continue or no to cancel."
+        self.assertIsNone(fallback.check(reply("proceed"), Question("m", "chat", dropped), fallback.FIXED)[0])
+
+    def test_a_reply_claude_says_narrows_is_not_sent_whatever_the_words(self):
+        q = Question("m", "chat", "Do you want to proceed?")
+        self.assertIsNone(fallback.check(reply("proceed", effect="narrows or drops"), q, fallback.FIXED)[0])
+
+
+class RewordedDriverTest(DriverStructureTest):
+    def test_a_recorded_shape_that_cannot_answer_goes_to_claude(self):
+        d, waiting = self.awaiting()
+        seen = []
+        d.fallback = lambda q, messages, plan, texts, phase=None: seen.append(q.kind) or fallback.check(reply("status"), q, texts)
+        readiness = "Ready.\n\n1. Switch selection\n2. Keep waiting\n\nPlease reply with your choice."  # no choice that proceeds
+        self.step(d, waiting, system("m1", readiness, "2026-12-05T16:02:42"))
+        self.assertEqual(seen, ["choice"])
+        self.assertEqual(self.api.sent[-1]["text"], fallback.FIXED["status"])
+
+    def test_the_first_message_naming_the_plan_gets_the_setup_whatever_its_closing(self):
+        d = self.driver()
+        d._ensure_job()
+        menu = ("Let's begin. Pick a goal:\n\n1. **Assess and reimagine** \u2014 find business functions, generate requirements\n"
+                "2. **Custom job plan** \u2014 build your own\n\nWhat would you like to do next?")
+        self.step(d, snapshot("EXECUTING", [("Kickoff", "IN_PROGRESS")]), system("m1", menu, "2026-12-05T15:33:45"))
+        self.assertTrue(self.api.sent[-1]["text"].startswith("1. Assess and reimagine."))
+        self.assertTrue(self.api.sent[-1]["text"].endswith(answers.SETUP_END))
+        self.step(d, snapshot("EXECUTING", [("Kickoff", "IN_PROGRESS")]), system("m2", "Your assess and reimagine plan is executing.", "2026-12-05T15:35:01"))
+        self.assertEqual(len(self.api.sent), 1)  # given once
+
+
 def load_tests(loader, tests, pattern):
     suite = unittest.TestSuite()
-    for case in (PhaseTest, EffectTest, SelectionWordingTest, DriverStructureTest):
+    for case in (PhaseTest, EffectTest, SelectionWordingTest, RewordedTest, DriverStructureTest, RewordedDriverTest):
         suite.addTests(case(name) for name in vars(case) if name.startswith("test_"))
     return suite

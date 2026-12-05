@@ -25,9 +25,23 @@ class ReplayTest(unittest.TestCase):
         proceed = next(t for t in second.turns if "Choose different business functions" in t.asked)
         self.assertEqual((proceed.then, proceed.now, proceed.detail), ("person", "sent", "Proceed"))  # #587
 
+    def test_reworded_messages_get_the_same_decisions(self):
+        """AWS words its chat differently on every run; tests/transform/reword.py rewords the recorded messages and records
+        Claude's readings of the new words. Each reworded conversation must get the decisions the recorded one gets."""
+        from tests.transform import reword
+        files = sorted(reword.REWORDED.glob("*.json"))
+        for path in files:
+            record = json.loads(path.read_text())
+            for k, variant in enumerate(record["variants"], 1):
+                result = replay.replay(record["source"], fixture=reword.variant_fixture(record["source"], variant["texts"]),
+                                       reader=reword.recorded_reader(variant["readings"]))
+                self.assertEqual(reword.differences(record["source"], result), [], f"{path.name}, version {k}")
+
     def test_the_fixtures_name_no_account_resource_machine_or_time_zone(self):
-        for name in replay.names():
-            text = json.dumps(replay.load(name))
+        from tests.transform import reword
+        texts = {name: json.dumps(replay.load(name)) for name in replay.names()}
+        texts.update({path.name: path.read_text() for path in sorted(reword.REWORDED.glob("*.json"))})
+        for name, text in texts.items():
             for pattern in (r"(?<!\d)\d{12}(?!\d)", r"s3://(?!<bucket>)", r"/Users/", r"arn:aws", r"[+-]\d\d:\d\d\"", r"@[a-z0-9-]+\.[a-z]{2,}"):
                 self.assertIsNone(re.search(pattern, text), f"{name}: {pattern}")
             self.assertIsNone(OTHER_RUNS.search(text), name)

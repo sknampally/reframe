@@ -35,6 +35,7 @@ CONVERSATIONS = Path(__file__).parent / "conversations"
 
 @dataclass
 class Turn:
+    message: str
     at: str
     asked: str
     then: str
@@ -87,8 +88,9 @@ def _then(fixture: dict[str, Any], index: int) -> tuple[str, str]:
     return "nothing", ""
 
 
-def replay(name: str, live: bool | None = None) -> Replay:
-    fixture = load(name)
+def replay(name: str, live: bool | None = None, fixture: dict[str, Any] | None = None, reader=None) -> Replay:
+    """`fixture` replaces the recorded one (a reworded copy); `reader(folder, result)` makes the fallback's reader."""
+    fixture = fixture if fixture is not None else load(name)
     live = bool(os.environ.get("REFRAME_REPLAY_LIVE")) if live is None else live
     result = Replay(name)
     with tempfile.TemporaryDirectory() as tmp:
@@ -99,7 +101,7 @@ def replay(name: str, live: bool | None = None) -> Replay:
         driver = Driver(client, api, folder, Changes(folder, "replay"), workspace_id="ws-1", job_name="reframe-replay",
                         source_uri="s3://<bucket>/source/x.zip", mode="autonomous", clock=lambda: clock[0],
                         sleep=lambda s: clock.__setitem__(0, clock[0] + s))
-        driver.fallback = fallback.for_run(folder) if live else _recorded(fixture, result)
+        driver.fallback = reader(folder, result) if reader else fallback.for_run(folder) if live else _recorded(fixture, result)
         client.snapshots = [_snapshot("CREATED", [])]
         driver._ensure_job()
         for index, message in enumerate(fixture["messages"]):
@@ -124,7 +126,7 @@ def replay(name: str, live: bool | None = None) -> Replay:
                 now, detail = "noted", ""
             else:
                 now, detail = "nothing", ""
-            result.turns.append(Turn(at, _headline(message), then, now, detail if now != "sent" or detail != then_text else "same as then"))
+            result.turns.append(Turn(message["messageId"], at, _headline(message), then, now, detail if now != "sent" or detail != then_text else "same as then"))
     return result
 
 
