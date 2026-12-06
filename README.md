@@ -1,11 +1,11 @@
-<p align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/logo-dark.svg" />
     <img src="docs/images/readme/logo-light.svg" alt="Reframe logo" width="88" height="88" />
   </picture>
-</p>
-
-<h1 align="center">Reframe</h1>
+  <br />
+  Reframe
+</h1>
 
 <p align="center">
   <b>From legacy source to reviewed requirements, business rules and a design to build from.</b>
