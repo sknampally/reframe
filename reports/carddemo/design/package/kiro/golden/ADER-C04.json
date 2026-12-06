@@ -1,0 +1,75 @@
+{
+ "dataset": "ADER-C04-GD",
+ "capability": "ADER-C04",
+ "title": "Print sorted transaction category balance report",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "ADER-C04-GD-01",
+   "capability": "ADER-C04",
+   "rule": "ADER-BR-017",
+   "rule_class": "formatting",
+   "from": "worked example 1 of ADER-BR-017",
+   "program": "PRTCATBL",
+   "source": [
+    "app/jcl/PRTCATBL.jcl:21-39",
+    "app/jcl/PRTCATBL.jcl:43-63",
+    "app/proc/REPROC.prc:21-28",
+    "app/ctl/REPROCT.ctl:15",
+    "app/cpy/CVTRA01Y.cpy:4-9"
+   ],
+   "input": [
+    {
+     "field": "record 1",
+     "value": "account 00000000002, type '01', category 0001",
+     "kind": "text"
+    },
+    {
+     "field": "record 2",
+     "value": "account 00000000001, type '02', category 0001",
+     "kind": "text"
+    },
+    {
+     "field": "record 3",
+     "value": "account 00000000001, type '01', category 0005",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The report lists account 1 type '01' cat 0005, then account 1 type '02' cat 0001, then account 2 type '01' cat 0001.",
+    "literals": [
+     "01",
+     "02"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "PRTCATBL"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ADER-C04-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 1,
+  "edge": 0,
+  "from_examples": 1,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

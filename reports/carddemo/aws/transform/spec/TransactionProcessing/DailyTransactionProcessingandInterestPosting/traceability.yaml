@@ -1,0 +1,1720 @@
+function: DailyTransactionProcessingandInterestPosting
+generated_at: '2026-12-05T22:06:21Z'
+summary:
+  total_rules: 70
+  captured: 42
+  not_applicable: 28
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 70
+    written: 70
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 70
+      staged: 70
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 69
+    backed: 69
+    ungrounded: 0
+rules:
+- rule_id: id-6f7995a448
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open category balance input
+  rule_text: IF the transaction category balance store cannot be opened for reading,
+    THEN THE Interest Posting Batch Setup SHALL open the transaction category balance
+    store (`TCATBAL-FILE`) for input, continuing when successful and abending the
+    run when the open fails
+  traceability_lines:
+  - 234
+  - 236
+  - 242
+  - 243
+  - 244
+  - 248
+  - 249
+- rule_id: id-503b9754aa
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open card cross-reference input
+  rule_text: IF the card cross-reference store cannot be opened for reading, THEN
+    THE Interest Posting Batch Setup SHALL open the card cross-reference store (`XREF-FILE`)
+    for input, continuing when successful and abending the run when the open fails
+  traceability_lines:
+  - 252
+  - 254
+  - 260
+  - 261
+  - 262
+  - 266
+  - 267
+- rule_id: id-f09291d8a5
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open discount group rate input
+  rule_text: IF the discount group store cannot be opened for reading, THEN THE Interest
+    Posting Batch Setup SHALL open the discount group store (`DISCGRP-FILE`) for input,
+    continuing when successful and abending the run when the open fails
+  traceability_lines:
+  - 270
+  - 272
+  - 278
+  - 279
+  - 280
+  - 284
+  - 285
+- rule_id: id-d35938d993
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open account store for update
+  rule_text: IF the account store cannot be opened for read and update, THEN THE Interest
+    Posting Batch Setup SHALL open the account store (`ACCOUNT-FILE`) for input-output,
+    continuing when successful and abending the run when the open fails
+  traceability_lines:
+  - 289
+  - 291
+  - 297
+  - 298
+  - 299
+  - 303
+  - 304
+- rule_id: id-83dd76d7ea
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open interest transaction output
+  rule_text: IF the transaction store cannot be opened for output, THEN THE Interest
+    Posting Batch Setup SHALL open the transaction store (`TRANSACT-FILE`) for output,
+    continuing when successful and abending the run when the open fails
+  traceability_lines:
+  - 307
+  - 309
+  - 315
+  - 316
+  - 317
+  - 321
+  - 322
+- rule_id: id-7af46e0a39
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next category balance
+  rule_text: 'IF the category balance read reaches end of data or fails, THEN THE
+    Category Balance Reader SHALL set the end-of-input indicator to ''Y'' at end of
+    data, or abend on any other failure (physical store: `TCATBAL-FILE`)'
+  traceability_lines:
+  - 325
+  - 326
+  - 327
+  - 328
+  - 329
+  - 330
+  - 331
+  - 332
+  - 333
+  - 334
+  - 335
+  - 336
+  - 337
+  - 338
+  - 339
+  - 340
+  - 341
+  - 345
+  - 346
+  - 347
+- rule_id: id-9a776a980a
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Retrieve account record
+  rule_text: 'IF the account record cannot be read, THEN THE Account Retrieval SHALL
+    abend the run; otherwise make the account data available (physical store: `ACCOUNT-FILE`)'
+  traceability_lines:
+  - 372
+  - 373
+  - 383
+  - 384
+  - 385
+  - 389
+  - 390
+- rule_id: id-e1a8d32574
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Retrieve card cross-reference by account
+  rule_text: 'IF the card cross-reference for the account cannot be read, THEN THE
+    Card Cross-Reference Retrieval SHALL abend the run; otherwise make the card number
+    available (physical store: `XREF-FILE`)'
+  traceability_lines:
+  - 393
+  - 394
+  - 395
+  - 405
+  - 406
+  - 407
+  - 411
+  - 412
+- rule_id: id-8f5335c420
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read account group interest rate
+  rule_text: 'IF the interest rate read fails for a reason other than not found, THEN
+    THE Interest Rate Lookup SHALL abend the run; accept found and not-found results
+    (physical store: `DISCGRP-FILE`)'
+  traceability_lines:
+  - 415
+  - 416
+  - 422
+  - 423
+  - 424
+  - 425
+  - 426
+  - 428
+  - 429
+  - 430
+  - 434
+  - 435
+- rule_id: id-df2d88f349
+  program: CBACT04C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Format current timestamp
+  rule_text: THE Timestamp Formatting SHALL produce the current timestamp as year-month-day-hour.minute.second.millisecond
+    followed by '0000'
+  traceability_lines:
+  - 613
+  - 614
+  - 615
+  - 616
+  - 617
+  - 618
+  - 619
+  - 620
+  - 621
+  - 622
+  - 623
+  - 624
+- rule_id: id-c77390ba0c
+  program: INTCALC
+  disposition: captured
+  rule_name: Generate system transactions for processing date
+  rule_text: 'THE System Transaction Generation SHALL run program `CBACT04C` with
+    processing date `''2022071800''`. It reads, with shared access, the transaction
+    category balances (`TCATBALF`), the card cross-reference (`XREFFILE`) and its
+    alternate path (`XREFFIL1`), the account master (`ACCTFILE`) and the disclosure
+    groups (`DISCGRP`). It writes a new generation of the system transaction file
+    (`AWS.M2.CARDDEMO.SYSTRAN`) as fixed-length 350-byte records. The generation is
+    kept and cataloged on normal completion and deleted if the step fails. (physical
+    stores: `TRANSACT`)'
+  traceability_lines:
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  req_ids:
+  - REQ-F-001
+  - REQ-F-002
+  - REQ-F-013
+  - REQ-N-001
+- rule_id: id-9060ef4444
+  program: CBACT04C
+  disposition: captured
+  rule_name: Drive interest posting over category balances
+  rule_text: WHILE transaction category balances remain to be processed (end-of-input
+    indicator `END-OF-FILE` is not `'Y'`), THE Interest Posting Batch SHALL read the
+    next category balance and process it while the indicator is `'N'`, and once end
+    of input is reached, update the last processed account with its accumulated interest
+  traceability_lines:
+  - 180
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 188
+  - 189
+  - 190
+  - 191
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  req_ids:
+  - REQ-F-003
+  - REQ-F-004
+- rule_id: id-5c02f1dd2d
+  program: CBACT04C
+  disposition: captured
+  rule_name: Handle account change between balances
+  rule_text: WHEN a category balance belongs to a different account than the last
+    one processed, THE Interest Posting Batch SHALL post the previous account's interest
+    unless this is the first account (first-time indicator `'Y'`, which is then set
+    to `'N'`), reset the total interest to 0, and load the new account and its card
+    cross-reference
+  traceability_lines:
+  - 194
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  req_ids:
+  - REQ-F-005
+  - REQ-F-006
+  - REQ-F-007
+- rule_id: id-106a472824
+  program: CBACT04C
+  disposition: captured
+  rule_name: Look up rate and gate interest
+  rule_text: WHEN a category balance is processed and its interest rate (`DIS-INT-RATE`)
+    is retrieved, THE Interest Posting Batch SHALL retrieve the rate by account group,
+    transaction type and category, and compute interest only when the rate is not
+    0
+  traceability_lines:
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 217
+  req_ids:
+  - REQ-F-008
+  - REQ-F-011
+- rule_id: id-a2df08a99b
+  program: CBACT04C
+  disposition: captured
+  rule_name: Post accumulated interest to account
+  rule_text: 'WHEN an account''s category balances have all been processed, THE Account
+    Interest Posting SHALL add the total interest to the current balance, reset cycle
+    credit and debit to 0, and rewrite the account, abending if the rewrite fails
+    (physical store: `ACCOUNT-FILE`)'
+  traceability_lines:
+  - 350
+  - 352
+  - 353
+  - 354
+  - 356
+  - 362
+  - 363
+  - 364
+  - 368
+  - 369
+  req_ids:
+  - REQ-F-017
+  - REQ-F-018
+- rule_id: id-4469c280d4
+  program: CBACT04C
+  disposition: captured
+  rule_name: Fall back to default group rate
+  rule_text: 'WHEN no specific interest rate exists for the account group, type and
+    category, THE Interest Rate Lookup SHALL retrieve the rate for the ''DEFAULT''
+    group with the same type and category, abending if that read fails (physical store:
+    `DISCGRP-FILE`)'
+  traceability_lines:
+  - 436
+  - 437
+  - 438
+  - 439
+  - 443
+  - 444
+  - 452
+  - 453
+  - 454
+  - 458
+  - 459
+  req_ids:
+  - REQ-F-009
+  - REQ-F-010
+- rule_id: id-19f118ac98
+  program: CBACT04C
+  disposition: captured
+  rule_name: Compute monthly interest for category
+  rule_text: WHEN a category balance has a non-zero interest rate, THE Interest Calculation
+    SHALL compute monthly interest as balance times rate divided by 1200, add it to
+    the account's total interest, and write the interest transaction
+  traceability_lines:
+  - 462
+  - 464
+  - 465
+  - 467
+  - 468
+  req_ids:
+  - REQ-F-012
+  - REQ-F-013
+- rule_id: id-7f75a236c9
+  program: CBACT04C
+  disposition: captured
+  rule_name: Write system interest transaction
+  rule_text: 'WHEN monthly interest is computed for a category balance, THE Interest
+    Transaction Generation SHALL create and write a transaction with type ''01'',
+    category ''05'', source ''System'', description ''Int. for a/c '' plus the account
+    id, amount equal to the monthly interest, and the cross-referenced card number,
+    abending if the write fails (physical store: `TRANSACT-FILE`)'
+  traceability_lines:
+  - 473
+  - 474
+  - 476
+  - 477
+  - 478
+  - 479
+  - 480
+  - 482
+  - 483
+  - 484
+  - 485
+  - 486
+  - 487
+  - 488
+  - 489
+  - 490
+  - 491
+  - 492
+  - 493
+  - 494
+  - 495
+  - 496
+  - 497
+  - 498
+  - 500
+  - 507
+  - 508
+  - 509
+  - 513
+  - 514
+  req_ids:
+  - REQ-F-013
+  - REQ-F-014
+  - REQ-F-015
+  - REQ-F-016
+- rule_id: id-7580703263
+  program: COMBTRAN
+  disposition: captured
+  rule_name: Combine and order transactions by ID
+  rule_text: 'THE Transaction Consolidation SHALL combine the current transaction
+    backup (`AWS.M2.CARDDEMO.TRANSACT.BKUP`) and the current system-generated transactions
+    (`AWS.M2.CARDDEMO.SYSTRAN`) in ascending transaction ID (`TRAN-ID`) order into
+    a new generation of the combined transaction file (`AWS.M2.CARDDEMO.TRANSACT.COMBINED`),
+    cataloging it on success and discarding it on failure (physical stores: `SORTIN`,
+    `SORTOUT`)'
+  traceability_lines:
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  req_ids:
+  - REQ-F-047
+  - REQ-F-048
+  - REQ-N-004
+  - REQ-N-005
+- rule_id: id-e6ca4446da
+  program: COMBTRAN
+  disposition: captured
+  rule_name: Load combined transactions into master
+  rule_text: 'WHEN the combined, ID-ordered transaction file has been produced, THE
+    Transaction Master Load SHALL copy all records of the combined transaction file
+    (`AWS.M2.CARDDEMO.TRANSACT.COMBINED`) into the keyed transaction master (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`)
+    (physical stores: `TRANVSAM`)'
+  traceability_lines:
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  req_id: REQ-F-049
+- rule_id: id-bc4ff37ff6
+  program: TRANFILE
+  disposition: captured
+  rule_name: Load transaction master from daily file
+  rule_text: 'THE Transaction Master Load SHALL copy every record of the daily transaction
+    initial file (`AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`) into the keyed transaction master
+    file (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`), accessing both in shared mode (physical
+    stores: `TRANVSAM`)'
+  traceability_lines:
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  req_ids:
+  - REQ-F-056
+  - REQ-F-057
+  - REQ-N-010
+- rule_id: id-173b2bf1b9
+  program: TRANFILE
+  disposition: captured
+  rule_name: Build transaction alternate key index
+  rule_text: WHEN the transaction master has been loaded from the daily transaction
+    file, THE Transaction Alternate Index Build SHALL build the alternate index (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX`)
+    from the records of the keyed transaction master file (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`),
+    making transactions accessible by their alternate key
+  traceability_lines:
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  req_ids:
+  - REQ-F-058
+  - REQ-F-059
+- rule_id: id-bc20f444d2
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Close daily transactions or abend
+  rule_text: IF shutting down the daily transaction input does not end with a successful
+    application result (`APPL-AOK`, value `0`), THEN THE Daily Posting Run Shutdown
+    SHALL abend the posting run immediately; on success, continue to the next file
+    shutdown
+  traceability_lines:
+  - 221
+  - 582
+  - 590
+  - 591
+  - 592
+  - 596
+  - 597
+- rule_id: id-75ebbf1335
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Close posted transactions or abend
+  rule_text: IF shutting down the posted-transaction output does not end with a successful
+    application result (`APPL-AOK`, value `0`), THEN THE Daily Posting Run Shutdown
+    SHALL abend the posting run immediately; on success, continue to the next file
+    shutdown
+  traceability_lines:
+  - 222
+  - 600
+  - 608
+  - 609
+  - 610
+  - 614
+  - 615
+- rule_id: id-5a5e3dbd05
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Close card cross-reference or abend
+  rule_text: IF shutting down the card cross-reference does not end with a successful
+    application result (`APPL-AOK`, value `0`), THEN THE Daily Posting Run Shutdown
+    SHALL abend the posting run immediately; on success, continue to the next file
+    shutdown
+  traceability_lines:
+  - 223
+  - 619
+  - 627
+  - 628
+  - 629
+  - 633
+  - 634
+- rule_id: id-480ba2f230
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Close daily rejects or abend
+  rule_text: IF shutting down the daily rejects output does not end with a successful
+    application result (`APPL-AOK`, value `0`), THEN THE Daily Posting Run Shutdown
+    SHALL abend the posting run immediately; on success, continue to the next file
+    shutdown
+  traceability_lines:
+  - 224
+  - 637
+  - 645
+  - 646
+  - 647
+  - 651
+  - 652
+- rule_id: id-8411952d74
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Close account master or abend
+  rule_text: IF shutting down the account master does not end with a successful application
+    result (`APPL-AOK`, value `0`), THEN THE Daily Posting Run Shutdown SHALL abend
+    the posting run immediately; on success, continue to the next file shutdown
+  traceability_lines:
+  - 225
+  - 655
+  - 663
+  - 664
+  - 665
+  - 669
+  - 670
+- rule_id: id-339843d99b
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Close category balances or abend
+  rule_text: IF shutting down the transaction category balance store does not end
+    with a successful application result (`APPL-AOK`, value `0`), THEN THE Daily Posting
+    Run Shutdown SHALL abend the posting run immediately; on success, continue to
+    the rejected-transaction return-code evaluation
+  traceability_lines:
+  - 226
+  - 674
+  - 682
+  - 683
+  - 684
+  - 688
+  - 689
+- rule_id: id-620c71553e
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Verify posted transaction store opening
+  rule_text: IF the posted-transaction store opening result is not processing-OK (`APPL-AOK`
+    = 0), THEN THE Daily Transaction Posting Run SHALL continue when the posted-transaction
+    store opening succeeded and abend the run otherwise
+  traceability_lines:
+  - 254
+  - 262
+  - 263
+  - 264
+  - 268
+  - 269
+- rule_id: id-2f1ef49872
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on posted transaction write failure
+  rule_text: IF writing the posted transaction is unsuccessful, THEN THE Transaction
+    Posting SHALL abend the program
+  traceability_lines:
+  - 562
+  - 571
+  - 572
+  - 573
+  - 577
+  - 578
+- rule_id: id-d19c43abc2
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open category balance store for update
+  rule_text: 'IF the transaction category balance store cannot be opened for reading
+    and updating, THEN THE Daily Posting File Preparation SHALL abend the run; when
+    the open succeeds (application result 0), continue processing (physical store:
+    `TCATBAL-FILE`)'
+  traceability_lines:
+  - 327
+  - 329
+  - 335
+  - 336
+  - 337
+  - 341
+  - 342
+- rule_id: id-d1ec6915d1
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open daily reject output or abend
+  rule_text: IF the daily reject store cannot be opened successfully, THEN THE Daily
+    Transaction Posting Run SHALL open the daily reject store (`DALYREJS-FILE`) for
+    output, continue when the application result (`APPL-RESULT`) indicates success
+    (`0`), and otherwise abend the run
+  traceability_lines:
+  - 291
+  - 293
+  - 299
+  - 300
+  - 301
+  - 305
+  - 306
+- rule_id: id-8e1f601a30
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open daily transaction feed
+  rule_text: IF the daily transaction feed cannot be opened successfully (result not
+    `APPL-AOK` = 0), THEN THE Daily Transaction Posting Run SHALL open the daily transaction
+    feed (`DALYTRAN-FILE`) for reading, continue when the opening succeeds, and abend
+    the run when it fails
+  traceability_lines:
+  - 236
+  - 238
+  - 244
+  - 245
+  - 246
+  - 250
+  - 251
+- rule_id: id-e48acf75c8
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open card cross-reference store
+  rule_text: IF the card cross-reference store cannot be opened successfully (result
+    not `APPL-AOK` = 0), THEN THE Daily Transaction Posting Run SHALL open the card
+    cross-reference store (`XREF-FILE`) for reading, continue on success, and abend
+    the run on failure
+  traceability_lines:
+  - 273
+  - 275
+  - 281
+  - 282
+  - 283
+  - 287
+  - 288
+- rule_id: id-19d5104638
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Verify rejected transaction store opening
+  rule_text: IF the rejected-transaction store opening result is not processing-OK
+    (`APPL-AOK` = 0), THEN THE Daily Transaction Posting Run SHALL continue when the
+    rejected-transaction store opening succeeded and abend the run otherwise
+  traceability_lines:
+  - 291
+  - 299
+  - 300
+  - 301
+  - 305
+  - 306
+- rule_id: id-74d4034152
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open account store for update
+  rule_text: IF the account store cannot be opened for update successfully (result
+    not `APPL-AOK` = 0), THEN THE Daily Transaction Posting Run SHALL open the account
+    store (`ACCOUNT-FILE`) for reading and updating, continue on success, and abend
+    the run on failure
+  traceability_lines:
+  - 309
+  - 311
+  - 317
+  - 318
+  - 319
+  - 323
+  - 324
+- rule_id: id-6f2edbb3f1
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Verify category balance store opening
+  rule_text: IF the category balance store opening result is not processing-OK (`APPL-AOK`
+    = 0), THEN THE Daily Transaction Posting Run SHALL continue when the category
+    balance store opening succeeded and abend the run otherwise
+  traceability_lines:
+  - 327
+  - 335
+  - 336
+  - 337
+  - 341
+  - 342
+- rule_id: id-e228e7368d
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next daily transaction
+  rule_text: WHEN the next daily transaction is requested, THE Daily Transaction Reader
+    SHALL read the next transaction; on success continue, at end of data set the end-of-file
+    (`DALYTRAN-FILE`) indicator to 'Y', and on any other read error abend
+  traceability_lines:
+  - 345
+  - 346
+  - 347
+  - 348
+  - 350
+  - 351
+  - 352
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  - 358
+  - 359
+  - 360
+  - 361
+  - 362
+  - 366
+  - 367
+  - 368
+- rule_id: id-db5a86906e
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on reject output failure
+  rule_text: IF recording a rejected transaction does not succeed, THEN THE Transaction
+    Rejection SHALL abend the run.
+  traceability_lines:
+  - 446
+  - 457
+  - 458
+  - 459
+  - 463
+  - 464
+- rule_id: id-4dc7b1e01a
+  program: CBTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open posted transaction output or abend
+  rule_text: IF the posted transaction output cannot be opened successfully (application
+    result not `APPL-AOK` = 0), THEN THE Daily Transaction Posting Run SHALL open
+    the posted transaction store (`TRANSACT-FILE`) for output, continue when it is
+    ready, and otherwise abend the run
+  traceability_lines:
+  - 254
+  - 256
+  - 262
+  - 263
+  - 264
+  - 268
+  - 269
+- rule_id: id-ef1d1ca760
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Drive daily transaction posting loop
+  rule_text: WHILE daily transactions remain to be processed (end-of-file indicator
+    `END-OF-FILE` is `'N'`), THE Daily Transaction Posting SHALL read each daily transaction,
+    reset its validation failure reason to 0, validate it, and post it when the failure
+    reason remains 0
+  traceability_lines:
+  - 193
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 202
+  - 203
+  - 204
+  - 205
+  - 208
+  - 210
+  - 211
+  - 212
+  req_ids:
+  - REQ-F-020
+  - REQ-F-021
+- rule_id: id-299d519341
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Count and record rejected transactions
+  rule_text: WHEN a daily transaction fails validation (failure reason `WS-VALIDATION-FAIL-REASON`
+    is not 0), THE Transaction Rejection SHALL increment the reject count by one and
+    write the transaction to the reject output, abending if the reject write fails
+  traceability_lines:
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 446
+  - 457
+  - 458
+  - 459
+  - 463
+  - 464
+  req_ids:
+  - REQ-F-029
+  - REQ-F-030
+  - REQ-F-031
+- rule_id: id-60206d25bc
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Signal warning when rejects occurred
+  rule_text: WHEN the run ends with a reject count (`WS-REJECT-COUNT`) greater than
+    0, THE Posting Run Outcome Signalling SHALL set the job return code to 4 to signal
+    that some transactions were rejected
+  traceability_lines:
+  - 229
+  - 230
+  - 231
+  req_id: REQ-F-032
+- rule_id: id-2bc883b349
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Sequence posting of valid transaction
+  rule_text: WHEN a transaction passes validation, THE Transaction Posting SHALL update
+    the category balance, then the account record, then write the posted transaction
+  traceability_lines:
+  - 424
+  - 440
+  - 441
+  - 442
+  req_id: REQ-F-033
+- rule_id: id-33dcc140ab
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject unknown card number
+  rule_text: 'IF the transaction card number is not found in the card cross-reference,
+    THEN THE Transaction Validation SHALL set the failure reason to 100 and skip the
+    account lookup; when the card is found, continue to the account lookup (physical
+    store: `XREF-FILE`)'
+  traceability_lines:
+  - 370
+  - 371
+  - 372
+  - 373
+  - 374
+  - 375
+  - 376
+  - 380
+  - 382
+  - 383
+  - 384
+  - 385
+  - 391
+  req_ids:
+  - REQ-F-023
+  - REQ-F-024
+- rule_id: id-eca47ad557
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject when linked account missing
+  rule_text: 'IF the account linked to the card is not found in the account file,
+    THEN THE Transaction Validation SHALL set the failure reason to 101 (physical
+    store: `ACCOUNT-FILE`)'
+  traceability_lines:
+  - 393
+  - 394
+  - 395
+  - 396
+  - 397
+  req_id: REQ-F-025
+- rule_id: id-4404bb99ec
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject transaction exceeding credit limit
+  rule_text: WHILE the linked account was found, WHEN the credit limit is less than
+    cycle credit minus cycle debit plus the transaction amount, THE Transaction Validation
+    SHALL set the failure reason to 102
+  traceability_lines:
+  - 400
+  - 403
+  - 404
+  - 405
+  - 407
+  - 408
+  - 409
+  - 410
+  - 413
+  req_id: REQ-F-026
+- rule_id: id-7f552dc6de
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject transaction after account expiration
+  rule_text: WHILE the linked account was found, WHEN the account expiration date
+    is earlier than the transaction's original date, THE Transaction Validation SHALL
+    set the failure reason to 103, overriding any earlier credit-limit failure reason
+  traceability_lines:
+  - 414
+  - 415
+  - 416
+  - 417
+  - 420
+  - 421
+  req_ids:
+  - REQ-F-027
+  - REQ-F-028
+- rule_id: id-d3bd49272e
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Create or update category balance
+  rule_text: WHEN a valid transaction is posted and the create flag (`WS-CREATE-TRANCAT-REC`)
+    is 'Y' or is not 'Y', THE Transaction Category Balance Maintenance SHALL create
+    a new category balance record when the flag is 'Y', otherwise update the existing
+    one, abending on any unsuccessful step
+  traceability_lines:
+  - 467
+  - 486
+  - 487
+  - 488
+  - 492
+  - 493
+  - 495
+  - 496
+  - 497
+  - 498
+  - 499
+  - 503
+  - 517
+  - 518
+  - 519
+  - 523
+  - 524
+  - 526
+  - 535
+  - 536
+  - 537
+  - 541
+  - 542
+  req_ids:
+  - REQ-F-037
+  - REQ-F-038
+  - REQ-F-039
+  - REQ-F-041
+- rule_id: id-9da52d32b8
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Update account balances for posted transaction
+  rule_text: WHEN a valid transaction is posted, THE Account Balance Posting SHALL
+    add the amount to the current balance, add it to cycle credit when the amount
+    is >= 0 or to cycle debit when it is negative, and rewrite the account record
+    (`ACCOUNT-FILE`)
+  traceability_lines:
+  - 545
+  - 547
+  - 548
+  - 549
+  - 550
+  - 551
+  - 552
+  - 554
+  req_id: REQ-F-043
+- rule_id: id-1378a9901d
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Validate account only after card is known
+  rule_text: WHEN the failure reason (`WS-VALIDATION-FAIL-REASON`) is still 0 after
+    the card cross-reference lookup, THE Transaction Validation SHALL perform the
+    account lookup and checks, and skip them otherwise
+  traceability_lines:
+  - 370
+  - 371
+  - 372
+  - 373
+  - 374
+  - 375
+  - 376
+  req_id: REQ-F-024
+- rule_id: id-1f099f6b1e
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Process daily transactions until exhausted
+  rule_text: WHILE daily transactions remain to be processed (end-of-file indicator
+    `END-OF-FILE` is `'N'`), THE Daily Transaction Posting SHALL retrieve the next
+    transaction and reset its validation failure reason (`WS-VALIDATION-FAIL-REASON`)
+    to 0. Then validate it, post it when the reason remains 0, and send it to rejection
+    when the reason is any other value.
+  traceability_lines:
+  - 193
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 202
+  - 203
+  - 204
+  - 205
+  - 208
+  - 210
+  - 211
+  - 212
+  - 213
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  req_ids:
+  - REQ-F-020
+  - REQ-F-021
+  - REQ-F-022
+- rule_id: id-e6d82fe2e8
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject unknown card number
+  rule_text: 'IF the transaction''s card number is not found in the card cross-reference,
+    THEN THE Transaction Validation SHALL set the validation failure reason (`WS-VALIDATION-FAIL-REASON`)
+    to 100 (physical store: `XREF-FILE`)'
+  traceability_lines:
+  - 380
+  - 382
+  - 383
+  - 384
+  - 385
+  - 391
+  req_id: REQ-F-023
+- rule_id: id-a6ad69d612
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Build posted transaction record
+  rule_text: WHEN a daily transaction passes validation, THE Transaction Posting SHALL
+    build the posted transaction from the daily transaction with the current processed
+    timestamp, update the category balances and the account, and write the posted
+    transaction
+  traceability_lines:
+  - 424
+  - 425
+  - 426
+  - 427
+  - 428
+  - 429
+  - 430
+  - 431
+  - 432
+  - 433
+  - 434
+  - 435
+  - 436
+  - 437
+  - 438
+  - 440
+  - 441
+  - 442
+  req_id: REQ-F-034
+- rule_id: id-0c165ecd4e
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Write posted transaction record
+  rule_text: WHEN a valid transaction has been applied to its account, THE Transaction
+    Posting SHALL write the posted transaction to the posted transaction store (`TRANSACT-FILE`)
+    and abend if the write fails
+  traceability_lines:
+  - 562
+  - 564
+  - 571
+  - 572
+  - 573
+  - 577
+  - 578
+  req_ids:
+  - REQ-F-045
+  - REQ-F-046
+- rule_id: id-53a38acbdf
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Format current processing timestamp
+  rule_text: WHEN a processing timestamp is needed for a posted transaction, THE Timestamp
+    Formatting SHALL produce a timestamp of year-month-day-hour.minute.second.millisecond
+    followed by '0000' from the current date and time
+  traceability_lines:
+  - 692
+  - 693
+  - 694
+  - 695
+  - 696
+  - 697
+  - 698
+  - 699
+  - 700
+  - 701
+  - 702
+  - 703
+  req_ids:
+  - REQ-F-035
+  - REQ-F-036
+- rule_id: id-50fdd72c10
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Locate category balance for posting
+  rule_text: WHEN a validated transaction is posted, THE Category Balance Posting
+    SHALL look up the category balance for the account, type and category. Create
+    a new balance record (`TCATBAL-FILE`) when none exists ('Y'), update the existing
+    one otherwise ('N'), and abend when the lookup fails unexpectedly.
+  traceability_lines:
+  - 424
+  - 440
+  - 441
+  - 442
+  - 467
+  - 469
+  - 470
+  - 471
+  - 473
+  - 474
+  - 475
+  - 478
+  - 479
+  - 481
+  - 482
+  - 483
+  - 484
+  - 485
+  - 486
+  - 487
+  - 488
+  - 492
+  - 493
+  - 495
+  - 496
+  - 497
+  - 498
+  - 499
+  req_ids:
+  - REQ-F-033
+  - REQ-F-037
+  - REQ-F-040
+- rule_id: id-a662ca95f5
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Create new category balance record
+  rule_text: 'WHEN no category balance exists for the transaction''s account, type
+    and category, THE Category Balance Posting SHALL create and store a new category
+    balance record whose balance equals the transaction amount, and abend if storing
+    fails. (physical store: `TCATBAL-FILE`)'
+  traceability_lines:
+  - 503
+  - 504
+  - 505
+  - 506
+  - 507
+  - 508
+  - 510
+  - 517
+  - 518
+  - 519
+  - 523
+  - 524
+  req_id: REQ-F-038
+- rule_id: id-dd339388c1
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Accumulate amount into existing category balance
+  rule_text: 'WHEN a category balance already exists for the transaction''s account,
+    type and category, THE Category Balance Posting SHALL add the transaction amount
+    to the category balance and store the updated record, abending if storing fails.
+    (physical store: `TCATBAL-FILE`)'
+  traceability_lines:
+  - 526
+  - 527
+  - 528
+  - 535
+  - 536
+  - 537
+  - 541
+  - 542
+  req_ids:
+  - REQ-F-039
+  - REQ-F-042
+- rule_id: id-cf8276901b
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Route each daily transaction to posting or rejection
+  rule_text: WHILE daily transactions remain to be processed (end-of-file indicator
+    `END-OF-FILE` is `'N'`), THE Daily Transaction Posting Run SHALL reset the failure
+    reason to 0, validate each transaction, post it when the failure reason (`WS-VALIDATION-FAIL-REASON`)
+    remains 0, and otherwise write it as a reject
+  traceability_lines:
+  - 193
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 202
+  - 203
+  - 204
+  - 205
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  req_ids:
+  - REQ-F-020
+  - REQ-F-021
+  - REQ-F-022
+- rule_id: id-b4fdac9244
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject unknown card number
+  rule_text: 'IF the transaction''s card number has no cross-reference entry, THEN
+    THE Transaction Validation SHALL set failure reason 100 with description ''INVALID
+    CARD NUMBER FOUND'' (physical store: `XREF-FILE`)'
+  traceability_lines:
+  - 380
+  - 382
+  - 383
+  - 384
+  - 385
+  - 386
+  - 387
+  - 391
+  req_id: REQ-F-023
+- rule_id: id-f5bcb646c9
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject when account not found
+  rule_text: IF no account exists for the card's linked account id, THEN THE Transaction
+    Validation SHALL set failure reason 101 with description 'ACCOUNT RECORD (`ACCOUNT-FILE`)
+    NOT FOUND'
+  traceability_lines:
+  - 393
+  - 394
+  - 395
+  - 396
+  - 397
+  - 398
+  - 399
+  req_id: REQ-F-025
+- rule_id: id-d567c4ba67
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject over-limit transaction
+  rule_text: WHILE the account for the card has been found, WHEN the credit limit
+    is less than current cycle credit minus current cycle debit plus the transaction
+    amount, THE Transaction Validation SHALL set failure reason 102 with description
+    'OVERLIMIT TRANSACTION'
+  traceability_lines:
+  - 400
+  - 403
+  - 404
+  - 405
+  - 407
+  - 408
+  - 409
+  - 410
+  - 411
+  - 412
+  - 413
+  req_id: REQ-F-026
+- rule_id: id-def302023b
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Reject transaction after account expiration
+  rule_text: WHILE the account for the card has been found, WHEN the account expiration
+    date is earlier than the transaction's original date, THE Transaction Validation
+    SHALL set failure reason 103 with description 'TRANSACTION RECEIVED AFTER ACCT
+    EXPIRATION'
+  traceability_lines:
+  - 414
+  - 415
+  - 416
+  - 417
+  - 418
+  - 419
+  - 420
+  - 421
+  req_id: REQ-F-027
+- rule_id: id-6c220891ce
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Post validated transaction in sequence
+  rule_text: WHEN a transaction passes validation, THE Transaction Posting SHALL update
+    the category balance, update the account and record the transaction, abending
+    if recording the transaction is unsuccessful
+  traceability_lines:
+  - 424
+  - 440
+  - 441
+  - 442
+  - 562
+  - 571
+  - 572
+  - 573
+  - 577
+  - 578
+  req_id: REQ-F-033
+- rule_id: id-22e69ad581
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Write rejected transaction with reason
+  rule_text: WHEN a transaction has a non-zero validation failure reason, THE Transaction
+    Rejection SHALL write the transaction data and its failure reason trailer to the
+    daily rejects store (`DALYREJS-FILE`), abending if the write fails
+  traceability_lines:
+  - 446
+  - 447
+  - 448
+  - 451
+  - 457
+  - 458
+  - 459
+  - 463
+  - 464
+  req_id: REQ-F-030
+- rule_id: id-6cd21a64fd
+  program: CBTRN02C
+  disposition: captured
+  rule_name: Update account balances for posted transaction
+  rule_text: 'WHEN a validated transaction is posted to its account, THE Account Balance
+    Posting SHALL add the amount to the current balance and to cycle credit (amount
+    >= 0) or cycle debit (amount < 0), save the account, and set failure reason 109
+    if the account is not found (physical store: `ACCOUNT-FILE`)'
+  traceability_lines:
+  - 545
+  - 547
+  - 548
+  - 549
+  - 550
+  - 551
+  - 552
+  - 554
+  - 555
+  - 556
+  - 557
+  - 558
+  - 559
+  req_ids:
+  - REQ-F-043
+  - REQ-F-044
+- rule_id: id-c733e833a6
+  program: POSTTRAN
+  disposition: captured
+  rule_name: Post daily transactions and capture rejects
+  rule_text: THE Daily Transaction Posting Run SHALL run the transaction posting program
+    (`CBTRN02C`) over the daily transaction file (`DALYTRAN`), with shared access
+    to the transaction master (`TRANFILE`), card cross-reference (`XREFFILE`), account
+    master (`ACCTFILE`) and transaction category balance store (`TCATBALF`); write
+    a new generation of the daily rejects file (`DALYREJS`) of fixed-length 430-byte
+    records, cataloged when the step ends and deleted if the step fails
+  traceability_lines:
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  req_ids:
+  - REQ-F-019
+  - REQ-N-002
+  - REQ-N-003
+- rule_id: id-49194cde65
+  program: DISCGRP
+  disposition: captured
+  rule_name: Load disclosure groups into keyed file
+  rule_text: THE Disclosure Group Master Load SHALL copy all disclosure group records
+    from the disclosure group flat file (`DISCGRP`, `AWS.M2.CARDDEMO.DISCGRP.PS`),
+    read under shared access, into the existing keyed disclosure group file (`DISCVSAM`,
+    `AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS`), held for exclusive use during the load
+  traceability_lines:
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  req_ids:
+  - REQ-F-050
+  - REQ-F-051
+  - REQ-F-052
+  - REQ-N-006
+  - REQ-N-007
+- rule_id: id-846c63e75d
+  program: TCATBALF
+  disposition: captured
+  rule_name: Load category balances into the keyed master
+  rule_text: THE Transaction Category Balance Load SHALL copy all transaction category
+    balance records from the flat file (`TCATBAL`) into the keyed transaction category
+    balance master (`TCATBALV`). The flat file is read under shared access and the
+    master is held for exclusive use during the load.
+  traceability_lines:
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  req_ids:
+  - REQ-F-053
+  - REQ-F-054
+  - REQ-F-055
+  - REQ-N-008
+  - REQ-N-009
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-c77390ba0c
+- req_id: REQ-F-002
+  rule_ids:
+  - id-c77390ba0c
+- req_id: REQ-F-003
+  rule_ids:
+  - id-9060ef4444
+- req_id: REQ-F-004
+  rule_ids:
+  - id-9060ef4444
+- req_id: REQ-F-005
+  rule_ids:
+  - id-5c02f1dd2d
+- req_id: REQ-F-006
+  rule_ids:
+  - id-5c02f1dd2d
+- req_id: REQ-F-007
+  rule_ids:
+  - id-5c02f1dd2d
+- req_id: REQ-F-008
+  rule_ids:
+  - id-106a472824
+- req_id: REQ-F-009
+  rule_ids:
+  - id-4469c280d4
+- req_id: REQ-F-010
+  rule_ids:
+  - id-4469c280d4
+- req_id: REQ-F-011
+  rule_ids:
+  - id-106a472824
+- req_id: REQ-F-012
+  rule_ids:
+  - id-19f118ac98
+- req_id: REQ-F-013
+  rule_ids:
+  - id-7f75a236c9
+  - id-19f118ac98
+  - id-c77390ba0c
+- req_id: REQ-F-014
+  rule_ids:
+  - id-7f75a236c9
+- req_id: REQ-F-015
+  rule_ids:
+  - id-7f75a236c9
+- req_id: REQ-F-016
+  rule_ids:
+  - id-7f75a236c9
+- req_id: REQ-F-017
+  rule_ids:
+  - id-a2df08a99b
+- req_id: REQ-F-018
+  rule_ids:
+  - id-a2df08a99b
+- req_id: REQ-F-019
+  rule_ids:
+  - id-c733e833a6
+- req_id: REQ-F-020
+  rule_ids:
+  - id-ef1d1ca760
+  - id-1f099f6b1e
+  - id-cf8276901b
+- req_id: REQ-F-021
+  rule_ids:
+  - id-ef1d1ca760
+  - id-1f099f6b1e
+  - id-cf8276901b
+- req_id: REQ-F-022
+  rule_ids:
+  - id-1f099f6b1e
+  - id-cf8276901b
+- req_id: REQ-F-023
+  rule_ids:
+  - id-33dcc140ab
+  - id-e6d82fe2e8
+  - id-b4fdac9244
+- req_id: REQ-F-024
+  rule_ids:
+  - id-1378a9901d
+  - id-33dcc140ab
+- req_id: REQ-F-025
+  rule_ids:
+  - id-eca47ad557
+  - id-f5bcb646c9
+- req_id: REQ-F-026
+  rule_ids:
+  - id-4404bb99ec
+  - id-d567c4ba67
+- req_id: REQ-F-027
+  rule_ids:
+  - id-7f552dc6de
+  - id-def302023b
+- req_id: REQ-F-028
+  rule_ids:
+  - id-7f552dc6de
+- req_id: REQ-F-029
+  rule_ids:
+  - id-299d519341
+- req_id: REQ-F-030
+  rule_ids:
+  - id-22e69ad581
+  - id-299d519341
+- req_id: REQ-F-031
+  rule_ids:
+  - id-299d519341
+- req_id: REQ-F-032
+  rule_ids:
+  - id-60206d25bc
+- req_id: REQ-F-033
+  rule_ids:
+  - id-2bc883b349
+  - id-6c220891ce
+  - id-50fdd72c10
+- req_id: REQ-F-034
+  rule_ids:
+  - id-a6ad69d612
+- req_id: REQ-F-035
+  rule_ids:
+  - id-53a38acbdf
+- req_id: REQ-F-036
+  rule_ids:
+  - id-53a38acbdf
+- req_id: REQ-F-037
+  rule_ids:
+  - id-50fdd72c10
+  - id-d3bd49272e
+- req_id: REQ-F-038
+  rule_ids:
+  - id-a662ca95f5
+  - id-d3bd49272e
+- req_id: REQ-F-039
+  rule_ids:
+  - id-dd339388c1
+  - id-d3bd49272e
+- req_id: REQ-F-040
+  rule_ids:
+  - id-50fdd72c10
+- req_id: REQ-F-041
+  rule_ids:
+  - id-d3bd49272e
+- req_id: REQ-F-042
+  rule_ids:
+  - id-dd339388c1
+- req_id: REQ-F-043
+  rule_ids:
+  - id-9da52d32b8
+  - id-6cd21a64fd
+- req_id: REQ-F-044
+  rule_ids:
+  - id-6cd21a64fd
+- req_id: REQ-F-045
+  rule_ids:
+  - id-0c165ecd4e
+- req_id: REQ-F-046
+  rule_ids:
+  - id-0c165ecd4e
+- req_id: REQ-F-047
+  rule_ids:
+  - id-7580703263
+- req_id: REQ-F-048
+  rule_ids:
+  - id-7580703263
+- req_id: REQ-F-049
+  rule_ids:
+  - id-e6ca4446da
+- req_id: REQ-F-050
+  rule_ids:
+  - id-49194cde65
+- req_id: REQ-F-051
+  rule_ids:
+  - id-49194cde65
+- req_id: REQ-F-052
+  rule_ids:
+  - id-49194cde65
+- req_id: REQ-F-053
+  rule_ids:
+  - id-846c63e75d
+- req_id: REQ-F-054
+  rule_ids:
+  - id-846c63e75d
+- req_id: REQ-F-055
+  rule_ids:
+  - id-846c63e75d
+- req_id: REQ-F-056
+  rule_ids:
+  - id-bc4ff37ff6
+- req_id: REQ-F-057
+  rule_ids:
+  - id-bc4ff37ff6
+- req_id: REQ-F-058
+  rule_ids:
+  - id-173b2bf1b9
+- req_id: REQ-F-059
+  rule_ids:
+  - id-173b2bf1b9
+- req_id: REQ-N-001
+  rule_ids:
+  - id-c77390ba0c
+- req_id: REQ-N-002
+  rule_ids:
+  - id-c733e833a6
+- req_id: REQ-N-003
+  rule_ids:
+  - id-c733e833a6
+- req_id: REQ-N-004
+  rule_ids:
+  - id-7580703263
+- req_id: REQ-N-005
+  rule_ids:
+  - id-7580703263
+- req_id: REQ-N-006
+  rule_ids:
+  - id-49194cde65
+- req_id: REQ-N-007
+  rule_ids:
+  - id-49194cde65
+- req_id: REQ-N-008
+  rule_ids:
+  - id-846c63e75d
+- req_id: REQ-N-009
+  rule_ids:
+  - id-846c63e75d
+- req_id: REQ-N-010
+  rule_ids:
+  - id-bc4ff37ff6

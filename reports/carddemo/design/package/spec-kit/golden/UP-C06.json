@@ -1,7 +1,7 @@
 {
  "dataset": "UP-C06-GD",
  "capability": "UP-C06",
- "title": "List the customer master",
+ "title": "Convert a date between compact and dashed formats",
  "status": "draft",
  "runs_as": "scheduled job",
  "expected_from": "the rules",
@@ -10,35 +10,89 @@
   {
    "id": "UP-C06-GD-01",
    "capability": "UP-C06",
-   "rule": "UP-BR-020",
-   "rule_class": "formatting",
-   "from": "worked example 1 of UP-BR-020",
-   "program": "CBCUS01C",
+   "rule": "UP-BR-039",
+   "rule_class": "business rule",
+   "from": "worked example 1 of UP-BR-039",
+   "program": "COBDATFT",
    "source": [
-    "app/cbl/CBCUS01C.cbl:70-87",
-    "app/cbl/CBCUS01C.cbl:92-116",
-    "app/cbl/CBCUS01C.cbl:118-158"
+    "app/asm/COBDATFT.asm:30-39",
+    "app/asm/COBDATFT.asm:46-50",
+    "app/asm/COBDATFT.asm:55-62",
+    "app/maclib/COCDATFT.mac:17-23"
    ],
    "input": [
     {
-     "field": "customer file",
-     "value": "3 customer records",
-     "kind": "id"
+     "field": "input date type",
+     "value": "'1'",
+     "kind": "date"
+    },
+    {
+     "field": "output type",
+     "value": "'2'",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "All 3 customer records are printed between 'START OF EXECUTION OF PROGRAM CBCUS01C' and 'END OF EXECUTION OF PROGRAM CBCUS01C'",
+    "outcome": "Error message 'INVALID INPUT'; output date not written",
     "literals": [
-     "START OF EXECUTION OF PROGRAM CBCUS01C",
-     "END OF EXECUTION OF PROGRAM CBCUS01C"
+     "INVALID INPUT"
     ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "job",
     "names": [
-     "CBCUS01C"
+     "COBDATFT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C06-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C06-GD-02",
+   "capability": "UP-C06",
+   "rule": "UP-BR-040",
+   "rule_class": "business rule",
+   "from": "worked example 1 of UP-BR-040",
+   "program": "COBDATFT",
+   "source": [
+    "app/asm/COBDATFT.asm:30-39",
+    "app/asm/COBDATFT.asm:46-50",
+    "app/asm/COBDATFT.asm:55-62",
+    "app/maclib/COCDATFT.mac:17-23"
+   ],
+   "input": [
+    {
+     "field": "input date type",
+     "value": "'2'",
+     "kind": "date"
+    },
+    {
+     "field": "output type",
+     "value": "'1'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Error message 'INVALID INPUT'; output date not written",
+    "literals": [
+     "INVALID INPUT"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "COBDATFT"
     ],
     "runs_as": "scheduled job"
    },
@@ -52,26 +106,79 @@
    }
   },
   {
-   "id": "UP-C06-GD-02",
+   "id": "UP-C06-GD-03",
    "capability": "UP-C06",
-   "rule": "UP-BR-021",
-   "rule_class": "formatting",
-   "from": "worked example 1 of UP-BR-021",
-   "program": "CBCUS01C",
+   "rule": "UP-BR-039",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COBDATFT",
    "source": [
-    "app/cbl/CBCUS01C.cbl:70-87",
-    "app/cbl/CBCUS01C.cbl:92-116",
-    "app/cbl/CBCUS01C.cbl:118-158"
+    "app/asm/COBDATFT.asm:30-39",
+    "app/asm/COBDATFT.asm:46-50",
+    "app/asm/COBDATFT.asm:55-62",
+    "app/maclib/COCDATFT.mac:17-23"
    ],
    "input": [
     {
-     "field": "customer file",
-     "value": "1 record for customer 000000001",
-     "kind": "id"
+     "field": "Input date type",
+     "value": "'1' (YYYYMMDD)",
+     "kind": "date"
+    },
+    {
+     "field": "Output type",
+     "value": "'2'",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "The record for customer 000000001 appears twice in the output",
+    "outcome": "Reject with 'INVALID INPUT'; output date not written",
+    "literals": [
+     "INVALID INPUT"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "COBDATFT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C06-GD-04",
+   "capability": "UP-C06",
+   "rule": "UP-BR-035",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 2",
+   "program": "COBDATFT",
+   "source": [
+    "app/asm/COBDATFT.asm:40-45",
+    "app/asm/COBDATFT.asm:51-54",
+    "app/maclib/COCDATFT.mac:20-22",
+    "app/cbl/CBACT01C.cbl:223-233"
+   ],
+   "input": [
+    {
+     "field": "Input date type",
+     "value": "'1' (YYYYMMDD)",
+     "kind": "date"
+    },
+    {
+     "field": "Output type",
+     "value": "Any other than '2'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Write YYYY-MM-DD in first 10 characters of output date",
     "literals": [],
     "values": []
    },
@@ -79,13 +186,150 @@
    "target": {
     "kind": "job",
     "names": [
-     "CBCUS01C"
+     "COBDATFT"
     ],
     "runs_as": "scheduled job"
    },
-   "criteria": [
-    "UP-C06-AC-03"
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C06-GD-05",
+   "capability": "UP-C06",
+   "rule": "UP-BR-040",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COBDATFT",
+   "source": [
+    "app/asm/COBDATFT.asm:30-39",
+    "app/asm/COBDATFT.asm:46-50",
+    "app/asm/COBDATFT.asm:55-62",
+    "app/maclib/COCDATFT.mac:17-23"
    ],
+   "input": [
+    {
+     "field": "Input date type",
+     "value": "'2' (YYYY-MM-DD)",
+     "kind": "date"
+    },
+    {
+     "field": "Output type",
+     "value": "'1'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with 'INVALID INPUT'; output date not written",
+    "literals": [
+     "INVALID INPUT"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "COBDATFT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C06-GD-06",
+   "capability": "UP-C06",
+   "rule": "UP-BR-036",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 4",
+   "program": "COBDATFT",
+   "source": [
+    "app/asm/COBDATFT.asm:40-45",
+    "app/asm/COBDATFT.asm:51-54",
+    "app/maclib/COCDATFT.mac:20-22",
+    "app/cbl/CBACT01C.cbl:223-233"
+   ],
+   "input": [
+    {
+     "field": "Input date type",
+     "value": "'2' (YYYY-MM-DD)",
+     "kind": "date"
+    },
+    {
+     "field": "Output type",
+     "value": "Any other than '1'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Write YYYYMMDD in first 8 characters of output date",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "COBDATFT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C06-GD-07",
+   "capability": "UP-C06",
+   "rule": "UP-BR-038",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "COBDATFT",
+   "source": [
+    "app/asm/COBDATFT.asm:30-39",
+    "app/asm/COBDATFT.asm:46-50",
+    "app/asm/COBDATFT.asm:55-62",
+    "app/maclib/COCDATFT.mac:17-23"
+   ],
+   "input": [
+    {
+     "field": "Input date type",
+     "value": "Anything other than '1' or '2'",
+     "kind": "date"
+    },
+    {
+     "field": "Output type",
+     "value": "Any",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with 'INVALID INPUT'; output date unchanged; return code 0",
+    "literals": [
+     "INVALID INPUT"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "COBDATFT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -95,10 +339,10 @@
  ],
  "uncovered": [],
  "counts": {
-  "cases": 2,
-  "edge": 0,
+  "cases": 7,
+  "edge": 5,
   "from_examples": 2,
-  "from_tables": 0,
+  "from_tables": 5,
   "uncovered": 0
  }
 }

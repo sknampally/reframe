@@ -1,0 +1,1919 @@
+function: SystemOperationsandApplicationAdministration
+generated_at: '2026-12-05T22:06:32Z'
+summary:
+  total_rules: 93
+  captured: 48
+  not_applicable: 45
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 93
+    written: 93
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 93
+      staged: 93
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 69
+    backed: 69
+    ungrounded: 0
+rules:
+- rule_id: id-fa584f0053
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture administrator menu input
+  rule_text: THE Administrator Menu Screen SHALL capture the user's menu entries and
+    record the capture outcome
+  traceability_lines:
+  - 192
+  - 194
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+- rule_id: id-83877c4fa6
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Report missing target function
+  rule_text: IF the target function of a selected menu option cannot be found, THEN
+    THE Administrator Menu SHALL redisplay the menu with the green message 'This option
+    is not installed ...'
+  traceability_lines:
+  - 270
+  - 271
+  - 272
+  - 273
+  - 276
+  - 277
+  - 279
+- rule_id: id-c1f1cff033
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display menu with header and message
+  rule_text: THE Administrator Menu Display SHALL populate the header with titles,
+    transaction 'CA00', program 'COADM01C', the date as MM/DD/YY and the time as HH:MM:SS,
+    build the options, set the message, and display the cleared menu screen
+  traceability_lines:
+  - 175
+  - 177
+  - 178
+  - 180
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 205
+  - 207
+  - 209
+  - 210
+  - 211
+  - 212
+  - 214
+  - 215
+  - 216
+  - 218
+  - 220
+  - 221
+  - 222
+  - 224
+- rule_id: id-5c2dd8ec90
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Compose numbered administrator option entries
+  rule_text: WHILE the current option position (`WS-IDX`) has not exceeded the configured
+    administrator option count (`CDEMO-ADMIN-OPT-COUNT`, `6`), THE Administrator Menu
+    Builder SHALL compose each option's display text as its number (`CDEMO-ADMIN-OPT-NUM`),
+    then `'. '`, then its description (`CDEMO-ADMIN-OPT-NAME`), and route it to the
+    screen option line that matches its position
+  traceability_lines:
+  - 229
+  - 231
+  - 232
+  - 234
+  - 236
+  - 237
+  - 238
+  - 239
+  - 241
+  - 264
+  - 266
+- rule_id: id-18f729c106
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 1
+  rule_text: WHEN the option position (`WS-IDX`) is `1`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 1 (`OPTN001O`)
+  traceability_lines:
+  - 242
+  - 243
+- rule_id: id-0845b588f3
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 2
+  rule_text: WHEN the option position (`WS-IDX`) is `2`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 2 (`OPTN002O`)
+  traceability_lines:
+  - 244
+  - 245
+- rule_id: id-a331ae5b30
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 3
+  rule_text: WHEN the option position (`WS-IDX`) is `3`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 3 (`OPTN003O`)
+  traceability_lines:
+  - 246
+  - 247
+- rule_id: id-89c45eb5e4
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 4
+  rule_text: WHEN the option position (`WS-IDX`) is `4`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 4 (`OPTN004O`)
+  traceability_lines:
+  - 248
+  - 249
+- rule_id: id-6394752683
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 5
+  rule_text: WHEN the option position (`WS-IDX`) is `5`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 5 (`OPTN005O`)
+  traceability_lines:
+  - 250
+  - 251
+- rule_id: id-a572cfffe2
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 6
+  rule_text: WHEN the option position (`WS-IDX`) is `6`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 6 (`OPTN006O`)
+  traceability_lines:
+  - 252
+  - 253
+- rule_id: id-4c3e465c3a
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 7
+  rule_text: WHEN the option position (`WS-IDX`) is `7`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 7 (`OPTN007O`)
+  traceability_lines:
+  - 254
+  - 255
+- rule_id: id-d1ca9d645f
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 8
+  rule_text: WHEN the option position (`WS-IDX`) is `8`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 8 (`OPTN008O`)
+  traceability_lines:
+  - 256
+  - 257
+- rule_id: id-6a117b8fce
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 9
+  rule_text: WHEN the option position (`WS-IDX`) is `9`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 9 (`OPTN009O`)
+  traceability_lines:
+  - 258
+  - 259
+- rule_id: id-cc64f4e0d8
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option entry into menu line 10
+  rule_text: WHEN the option position (`WS-IDX`) is `10`, THE Administrator Menu Builder
+    SHALL place the composed option text into menu option line 10 (`OPTN010O`)
+  traceability_lines:
+  - 260
+  - 261
+- rule_id: id-7f6185ac6d
+  program: COADM01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Ignore option positions beyond ten
+  rule_text: IF the option position (`WS-IDX`) is outside slots 1 to 10, THEN THE
+    Administrator Menu Builder SHALL skip placing the composed option text on the
+    screen
+  traceability_lines:
+  - 262
+  - 263
+- rule_id: id-ce87ea27a7
+  program: COADM01C
+  disposition: captured
+  rule_name: Show administrator menu on first entry
+  rule_text: WHEN the administrator menu is invoked with caller context (`EIBCALEN`
+    not zero) that is not a re-entry (`CDEMO-PGM-REENTER` not set), THE Administrator
+    Menu SHALL reset the error indicator to no error (`'N'`), clear any message, and
+    display the administrator menu with empty input
+  traceability_lines:
+  - 75
+  - 81
+  - 83
+  - 84
+  - 86
+  - 89
+  - 90
+  - 91
+  - 93
+  - 94
+  req_ids:
+  - REQ-F-001
+  - REQ-F-002
+- rule_id: id-e1dfae96df
+  program: COADM01C
+  disposition: captured
+  rule_name: Process option on Enter at re-entry
+  rule_text: WHILE the administrator menu is being re-entered (`CDEMO-PGM-REENTER`
+    = 1), WHEN the operator presses Enter (`DFHENTER`), THE Administrator Menu SHALL
+    capture the operator's entry from the menu and process the selected administration
+    option
+  traceability_lines:
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 107
+  - 108
+  - 109
+  req_id: REQ-F-003
+- rule_id: id-d3aadb2da1
+  program: COADM01C
+  disposition: captured
+  rule_name: Reject unsupported key on menu
+  rule_text: IF the operator presses a key other than Enter (`DFHENTER`) or PF3 (`DFHPF3`)
+    on the re-entered menu, THEN THE Administrator Menu SHALL redisplay the menu with
+    the message 'Invalid key pressed. Please see below...'
+  traceability_lines:
+  - 103
+  - 105
+  - 106
+  req_id: REQ-F-004
+- rule_id: id-bae1d5be44
+  program: COADM01C
+  disposition: captured
+  rule_name: Normalize entered option number
+  rule_text: WHEN the operator submits an option selection with Enter, THE Administrator
+    Menu Option Selection SHALL trim trailing blanks, right-justify the entry, replace
+    blanks with '0', convert it to an option number, and echo it on the screen
+  traceability_lines:
+  - 119
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  req_ids:
+  - REQ-F-005
+  - REQ-F-006
+- rule_id: id-3c97f3597f
+  program: COADM01C
+  disposition: captured
+  rule_name: Reject invalid option number
+  rule_text: IF the option number is not numeric, exceeds the administrator option
+    count (`CDEMO-ADMIN-OPT-COUNT` = 6), or equals zero, THEN THE Administrator Menu
+    Option Selection SHALL flag the error ('Y') and redisplay the menu with 'Please
+    enter a valid option number...'
+  traceability_lines:
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  - 137
+  - 138
+  req_id: REQ-F-007
+- rule_id: id-2650f4c56e
+  program: COADM01C
+  disposition: captured
+  rule_name: Transfer to selected administration function
+  rule_text: WHILE the option selection has no error (`WS-ERR-FLG` not 'Y'), WHEN
+    the selected option's target function name does not begin with 'DUMMY', THE Administrator
+    Menu Navigation SHALL transfer control to the option's target function (`CDEMO-ADMIN-OPT-PGMNAME`)
+    with the caller's context, ending the menu
+  traceability_lines:
+  - 140
+  - 141
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  req_id: REQ-F-008
+- rule_id: id-e72cfbc5a5
+  program: COADM01C
+  disposition: captured
+  rule_name: Report uninstalled placeholder option
+  rule_text: WHEN a valid option is selected whose target function name begins with
+    'DUMMY', THE Administrator Menu Navigation SHALL redisplay the menu with the green
+    message 'This option is not installed ...'
+  traceability_lines:
+  - 150
+  - 151
+  - 152
+  - 155
+  - 156
+  - 157
+  - 158
+  req_id: REQ-F-009
+- rule_id: id-1c7a385d0b
+  program: FTPJCL
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open authenticated session to remote file server
+  rule_text: THE Outbound File Delivery SHALL run the file-transfer program (`FTP`)
+    to connect to the remote server `172.31.21.124`, log in as user `carddemousr`
+    with password `ftpdemo1`, select text transfer mode (`ASCII`), display (`pwd`)
+    and list (`dir`) the remote location, and change the remote working folder to
+    `/ftpfolder`
+  traceability_lines:
+  - 30
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+- rule_id: id-8338a9a5e1
+  program: FTPJCL
+  disposition: captured
+  rule_name: Send test dataset to remote folder
+  rule_text: WHEN the authenticated session to the remote server is open in folder
+    `/ftpfolder`, THE Outbound File Delivery SHALL send the mainframe dataset `'AWS.M2.CARDEMO.FTP.TEST'`
+    to the remote server as the file `welcome.txt`, then end the session (`QUIT`)
+  traceability_lines:
+  - 40
+  - 41
+  req_ids:
+  - REQ-F-053
+  - REQ-F-054
+- rule_id: id-9bf1f884ee
+  program: INTRDRJ1
+  disposition: captured
+  rule_name: Submit the follow-on job for execution
+  rule_text: THE Batch Job Chaining SHALL copy the stored job definition (`AWS.M2.CARDDEMO.JCL(INTRDRJ2)`)
+    unchanged from the shared job library (`SYSUT1`) to the internal reader in output
+    class `A` (`INTRDR`) as 80-byte records, so it is submitted as a new job
+  traceability_lines:
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  req_ids:
+  - REQ-F-057
+  - REQ-F-058
+  - REQ-N-002
+- rule_id: id-0232bfa489
+  program: CBADMCDJ
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open the online definition repository for update
+  rule_text: THE CardDemo Online Resource Registration SHALL run the resource definition
+    utility (`DFHCSDUP`) with parameter `'CSD(READWRITE),PAGESIZE(60),NOCOMPAT'` against
+    the shared online resource definition repository (`OEM.CICSTS.DFHCSD`), opening
+    it for update, and send the report to print output
+  traceability_lines:
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 35
+  - 37
+  - 38
+  - 40
+  - 42
+- rule_id: id-dbdd7e53f6
+  program: CBADMCDJ
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Register the application load library
+  rule_text: THE CardDemo Online Resource Registration SHALL define the library `COM2DOLL`
+    in group `CARDDEMO` pointing to the load library `&HLQ..LOADLIB`, and leave the
+    queues `CSSD` and `IRDC` undefined
+  traceability_lines:
+  - 44
+  - 45
+  - 47
+  - 48
+- rule_id: id-9c14da8121
+  program: CBADMCDJ
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Register the application screen definitions
+  rule_text: THE CardDemo Online Resource Registration SHALL define the screen sets
+    `COSGN00M`, `COACT00S`, `COACTVWS`, `COACTUPS`, `COACTDES`, `COTRN00S`, `COTRNVWS`,
+    `COTRNVDS`, `COTRNATS`, `COBIL00S`, `COADM00S`, `COTSTP1S`, `COTSTP2S`, `COTSTP3S`
+    and `COTSTP4S` in group `CARDDEMO` with their descriptions
+  traceability_lines:
+  - 50
+  - 51
+  - 53
+  - 54
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 83
+  - 84
+  - 86
+  - 87
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+- rule_id: id-5c483f984b
+  program: CBADMCDJ
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Register the application programs
+  rule_text: THE CardDemo Online Resource Registration SHALL define the programs `COSGN00C`
+    (transaction `CC00`), `COACT00C`, `COACTVWC`, `COACTUPC`, `COACTDEC`, `COTRN00C`,
+    `COTRNVWC`, `COTRNVDC`, `COTRNATC`, `COBIL00C`, `COADM00C` (transaction `CCAD`)
+    and `COTSTP1C`-`COTSTP4C` (transactions `CCT1`-`CCT4`) in group `CARDDEMO`, each
+    allowed to run with data anywhere
+  traceability_lines:
+  - 98
+  - 99
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 127
+  - 128
+  - 130
+  - 131
+  - 132
+  - 134
+  - 135
+  - 136
+  - 137
+  - 138
+  - 139
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 145
+- rule_id: id-1ee4bf6204
+  program: CBADMCDJ
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Register transaction codes for admin and tests
+  rule_text: THE CardDemo Online Resource Registration SHALL define the transactions
+    `CCDM` → `COADM00C`, `CCT1` → `COTSTP1C`, `CCT2` → `COTSTP2C`, `CCT3` → `COTSTP3C`
+    and `CCT4` → `COTSTP4C` in group `CARDDEMO`
+  traceability_lines:
+  - 147
+  - 148
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+- rule_id: id-9afcd3adbd
+  program: CBADMCDJ
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: List the registered CardDemo group
+  rule_text: THE CardDemo Online Resource Registration SHALL print a listing of every
+    resource registered in group `CARDDEMO`
+  traceability_lines:
+  - 159
+  - 161
+  - 163
+- rule_id: id-a7b3750ab5
+  program: INTRDRJ2
+  disposition: captured
+  rule_name: Copy FTP test backup to internal-reader copy
+  rule_text: 'THE FTP Test Backup Replication SHALL copy all records of the FTP test
+    backup (`AWS.M2.CARDEMO.FTP.TEST.BKUP`) into its existing internal-reader copy
+    (`AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR`), with both data sets held in shared access
+    during the copy (physical stores: `OUT`)'
+  traceability_lines:
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  req_ids:
+  - REQ-F-059
+  - REQ-F-060
+  - REQ-F-061
+  - REQ-N-003
+- rule_id: id-8f70c98ce6
+  program: INTRDRJ1
+  disposition: captured
+  rule_name: Back up the FTP test file
+  rule_text: 'THE FTP Test File Backup SHALL copy every record of the FTP test file
+    (`AWS.M2.CARDEMO.FTP.TEST`) into the existing FTP test backup file (`AWS.M2.CARDEMO.FTP.TEST.BKUP`),
+    with both files opened in shared mode so other jobs can access them during the
+    copy (physical stores: `OUT`)'
+  traceability_lines:
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  req_ids:
+  - REQ-F-055
+  - REQ-F-056
+  - REQ-N-001
+- rule_id: id-79009f10bb
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture the user's menu response
+  rule_text: WHEN the user submits the main menu screen on re-entry, THE Main Menu
+    SHALL collect the user's entry from the main menu screen
+  traceability_lines:
+  - 91
+  - 92
+  - 225
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 232
+  - 233
+- rule_id: id-b5b188fb92
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Route submission by pressed key
+  rule_text: WHEN the user presses Enter (`DFHENTER`) or PF3 (`DFHPF3`) on the main
+    menu, THE Main Menu SHALL process the selected option for Enter, and route PF3
+    to handling outside this capability
+  traceability_lines:
+  - 93
+  - 94
+  - 95
+  - 103
+- rule_id: id-a14243315b
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display main menu with header
+  rule_text: THE Main Menu Display SHALL populate the header with titles, transaction
+    id, program name, date and time, build the option list, show the current message
+    and display the menu
+  traceability_lines:
+  - 188
+  - 190
+  - 191
+  - 208
+  - 210
+  - 211
+  - 213
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 238
+  - 240
+  - 242
+  - 243
+  - 244
+  - 245
+  - 247
+  - 248
+  - 249
+  - 251
+  - 253
+  - 254
+  - 255
+  - 257
+- rule_id: id-cc0c519367
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option one in first slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 1, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the first option line (`OPTN001O`)
+  traceability_lines:
+  - 274
+  - 275
+  - 276
+- rule_id: id-d2cd29fc66
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option two in second slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 2, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the second option line (`OPTN002O`)
+  traceability_lines:
+  - 277
+  - 278
+- rule_id: id-427e2b7aef
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option three in third slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 3, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the third option line (`OPTN003O`)
+  traceability_lines:
+  - 279
+  - 280
+- rule_id: id-ba3594ed70
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option four in fourth slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 4, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the fourth option line (`OPTN004O`)
+  traceability_lines:
+  - 281
+  - 282
+- rule_id: id-698f4ba75d
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option five in fifth slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 5, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the fifth option line (`OPTN005O`)
+  traceability_lines:
+  - 283
+  - 284
+- rule_id: id-759f93bfe6
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option six in sixth slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 6, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the sixth option line (`OPTN006O`)
+  traceability_lines:
+  - 285
+  - 286
+- rule_id: id-e4e6fb9fd6
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option seven in seventh slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 7, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the seventh option line (`OPTN007O`)
+  traceability_lines:
+  - 287
+  - 288
+- rule_id: id-d51dd69869
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option eight in eighth slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 8, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the eighth option line (`OPTN008O`)
+  traceability_lines:
+  - 289
+  - 290
+- rule_id: id-6edf6b4470
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option nine in ninth slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 9, THE Main Menu Display SHALL place the formatted
+    option text (`WS-MENU-OPT-TXT`) into the ninth option line (`OPTN009O`)
+  traceability_lines:
+  - 291
+  - 292
+- rule_id: id-2fae769328
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option ten in tenth slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 10, THE Main Menu Display SHALL place the
+    formatted option text (`WS-MENU-OPT-TXT`) into the tenth option line (`OPTN010O`)
+  traceability_lines:
+  - 293
+  - 294
+- rule_id: id-a654655d46
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option eleven in eleventh slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 11, THE Main Menu Display SHALL place the
+    formatted option text (`WS-MENU-OPT-TXT`) into the eleventh option line (`OPTN011O`)
+  traceability_lines:
+  - 295
+  - 296
+- rule_id: id-b55d36299b
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Place option twelve in twelfth slot
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is 12, THE Main Menu Display SHALL place the
+    formatted option text (`WS-MENU-OPT-TXT`) into the twelfth option line (`OPTN012O`)
+  traceability_lines:
+  - 297
+  - 298
+- rule_id: id-7084e7cb0f
+  program: COMEN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Ignore positions beyond available slots
+  rule_text: WHILE the main menu option lines are being built for display, WHEN the
+    current menu position (`WS-IDX`) is not between 1 and 12, THE Main Menu Display
+    SHALL skip placement of the option text without filling any screen option line
+  traceability_lines:
+  - 299
+  - 300
+  - 301
+- rule_id: id-3cd74c655f
+  program: COMEN01C
+  disposition: captured
+  rule_name: Show menu on first entry
+  rule_text: WHEN the menu is reached with session context and the program is not
+    being re-entered (`CDEMO-PGM-REENTER` not 1), THE Main Menu SHALL reset the error
+    state and message, clear the menu screen and display the main menu
+  traceability_lines:
+  - 75
+  - 77
+  - 79
+  - 80
+  - 82
+  - 85
+  - 86
+  - 87
+  - 89
+  - 90
+  - 104
+  - 105
+  req_ids:
+  - REQ-F-010
+  - REQ-F-011
+  - REQ-F-012
+- rule_id: id-c02d8153bf
+  program: COMEN01C
+  disposition: captured
+  rule_name: Reject unsupported key press
+  rule_text: IF the user presses a key other than Enter or PF3 on the main menu, THEN
+    THE Main Menu SHALL redisplay the menu with the message 'Invalid key pressed.
+    Please see below...'
+  traceability_lines:
+  - 99
+  - 101
+  - 102
+  req_id: REQ-F-014
+- rule_id: id-b32b8ccfbc
+  program: COMEN01C
+  disposition: captured
+  rule_name: Normalize entered option number
+  rule_text: WHEN the user submits an option with Enter, THE Menu Option Selection
+    SHALL trim trailing blanks, right-justify the entry, pad blanks with '0', convert
+    it to a two-digit option number and echo it on the screen
+  traceability_lines:
+  - 115
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  req_id: REQ-F-015
+- rule_id: id-f78063d30d
+  program: COMEN01C
+  disposition: captured
+  rule_name: Reject invalid option number
+  rule_text: IF the option number is not numeric, is greater than the option count
+    (11), or is zero, THEN THE Menu Option Selection SHALL flag the error and redisplay
+    the menu with 'Please enter a valid option number...'
+  traceability_lines:
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  - 134
+  req_id: REQ-F-016
+- rule_id: id-2a5b503e84
+  program: COMEN01C
+  disposition: captured
+  rule_name: Deny admin-only option to regular user
+  rule_text: IF a regular user ('U') selects an option whose user type is 'A', THEN
+    THE Menu Access Control SHALL deny access, flag the error and redisplay the menu
+    with 'No access - Admin Only option... '
+  traceability_lines:
+  - 136
+  - 137
+  - 138
+  - 140
+  - 141
+  - 142
+  - 143
+  req_id: REQ-F-017
+- rule_id: id-6d43508c1e
+  program: COMEN01C
+  disposition: captured
+  rule_name: Open pending authorization view if installed
+  rule_text: WHILE no error has been flagged for the selection, WHEN the selected
+    option's program is 'COPAUS0C' and it is installed, THE Menu Navigation SHALL
+    transfer control to the Pending Authorization View with the session context
+  traceability_lines:
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 156
+  - 157
+  - 158
+  - 159
+  req_id: REQ-F-018
+- rule_id: id-f040e68cd1
+  program: COMEN01C
+  disposition: captured
+  rule_name: Report option not installed
+  rule_text: IF the selected 'COPAUS0C' option is not installed, THEN THE Menu Navigation
+    SHALL redisplay the menu with a red 'This option <name> is not installed...' message
+  traceability_lines:
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  req_id: REQ-F-019
+- rule_id: id-0772f693b9
+  program: COMEN01C
+  disposition: captured
+  rule_name: Announce coming-soon option
+  rule_text: WHILE no error has been flagged for the selection, WHEN the selected
+    option's program starts with 'DUMMY', THE Menu Navigation SHALL redisplay the
+    menu with a green 'This option <name> is coming soon ...' message
+  traceability_lines:
+  - 169
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+  - 175
+  - 176
+  req_id: REQ-F-020
+- rule_id: id-14391c58a4
+  program: COMEN01C
+  disposition: captured
+  rule_name: Transfer to selected business function
+  rule_text: WHILE no error has been flagged for the selection, WHEN the selected
+    option's program is neither 'COPAUS0C' nor prefixed 'DUMMY', THE Menu Navigation
+    SHALL transfer control to the selected option's program with the session context
+  traceability_lines:
+  - 177
+  - 184
+  - 185
+  - 186
+  - 187
+  req_id: REQ-F-021
+- rule_id: id-c12526a9ac
+  program: COMEN01C
+  disposition: captured
+  rule_name: Compose numbered option list
+  rule_text: WHILE options remain up to the option count of 11, THE Main Menu Display
+    SHALL compose each option's line as its number, '. ' and its name
+  traceability_lines:
+  - 262
+  - 264
+  - 265
+  - 267
+  - 269
+  - 270
+  - 271
+  - 272
+  - 303
+  req_id: REQ-F-013
+- rule_id: id-98157f34fd
+  program: RACFCMDS
+  disposition: captured
+  rule_name: Add transaction CT02 to card profile
+  rule_text: THE Online Transaction Security Administration SHALL add the online transaction
+    `CT02` as a member of the transaction-group profile `CARD` in the grouped online-transaction
+    resource class (`GCICSTRN`), and write the command results to the job's printed
+    output
+  traceability_lines:
+  - 19
+  - 21
+  - 23
+  - 24
+  - 25
+  - 26
+  req_ids:
+  - REQ-F-062
+  - REQ-F-063
+  - REQ-F-064
+- rule_id: id-f21dc003a6
+  program: RACFCMDS
+  disposition: captured
+  rule_name: Connect developer user to development group
+  rule_text: THE User Group Membership Administration SHALL connect the user `AWSCODR`
+    to the group `M2APPDEV` so the user inherits that group's access
+  traceability_lines:
+  - 28
+  - 29
+  - 30
+  req_ids:
+  - REQ-F-065
+  - REQ-F-066
+- rule_id: id-fb54074915
+  program: CORPT00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture report request screen input
+  rule_text: THE Transaction Report Request SHALL capture the operator's report request
+    entries and record the outcome codes
+  traceability_lines:
+  - 596
+  - 598
+  - 599
+  - 600
+  - 601
+  - 602
+  - 603
+  - 604
+- rule_id: id-ff7adb83e2
+  program: CORPT00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Show blank report request screen on entry
+  rule_text: WHEN the report request function is reached with caller data and the
+    program is not being re-entered (`CDEMO-PGM-REENTER` not set), THE Report Request
+    Screen SHALL reset the error and message state, clear the screen, place the cursor
+    on the monthly option and display the empty report request screen
+  traceability_lines:
+  - 163
+  - 165
+  - 167
+  - 169
+  - 170
+  - 172
+  - 175
+  - 176
+  - 177
+  - 179
+  - 180
+  - 181
+- rule_id: id-d946fa42cf
+  program: CORPT00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Route re-entered request by pressed key
+  rule_text: WHILE the program is being re-entered (`CDEMO-PGM-REENTER`), WHEN the
+    operator presses a key on the report request screen, THE Report Request Screen
+    SHALL collect the screen entries and start report request processing when Enter
+    (`DFHENTER`) was pressed; route PF3 (`DFHPF3`) elsewhere
+  traceability_lines:
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 195
+  - 196
+  - 197
+- rule_id: id-7c01c9790b
+  program: CORPT00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Reject unsupported key press
+  rule_text: IF the operator presses a key other than Enter or PF3, THEN THE Report
+    Request Screen SHALL redisplay the screen with the invalid-key message and the
+    cursor on the monthly option
+  traceability_lines:
+  - 190
+  - 192
+  - 193
+  - 194
+- rule_id: id-736fbf4110
+  program: CORPT00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Write job line to submission queue
+  rule_text: WHEN a job line is ready to be submitted, THE Report Job Submission SHALL
+    write the job line to the job submission queue (`JOBS`) and, if the write fails,
+    display 'Unable to Write TDQ (JOBS)...'
+  traceability_lines:
+  - 515
+  - 517
+  - 518
+  - 519
+  - 520
+  - 521
+  - 522
+  - 523
+  - 525
+  - 526
+  - 527
+  - 528
+  - 531
+  - 532
+  - 533
+  - 534
+  - 535
+- rule_id: id-6df9904951
+  program: CORPT00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display report request screen with header
+  rule_text: THE Report Request Screen SHALL populate the header with titles, transaction,
+    program, date and time, show the current message and display the screen, erasing
+    it first when the erase option is set
+  traceability_lines:
+  - 556
+  - 558
+  - 560
+  - 562
+  - 563
+  - 564
+  - 565
+  - 566
+  - 567
+  - 568
+  - 569
+  - 570
+  - 571
+  - 572
+  - 573
+  - 574
+  - 576
+  - 577
+  - 578
+  - 609
+  - 611
+  - 613
+  - 614
+  - 615
+  - 616
+  - 618
+  - 619
+  - 620
+  - 622
+  - 624
+  - 625
+  - 626
+  - 628
+- rule_id: id-d2b08c45d6
+  program: CORPT00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Reset report request entry fields
+  rule_text: WHEN a request is declined or successfully submitted, THE Report Request
+    Screen SHALL clear all report entry fields and the message and place the cursor
+    on the monthly option
+  traceability_lines:
+  - 633
+  - 635
+  - 636
+  - 637
+  - 638
+  - 639
+  - 640
+  - 641
+  - 642
+  - 643
+  - 644
+  - 645
+  - 646
+- rule_id: id-6c9f0bd0cf
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Return date validation message to caller
+  rule_text: THE Date Validation Service SHALL reset the validation message (`WS-MESSAGE`),
+    perform the date validation, and return the completed validation message to the
+    caller's result area (`LS-RESULT`)
+  traceability_lines:
+  - 88
+  - 90
+  - 91
+  - 93
+  - 94
+  - 97
+  req_id: REQ-F-040
+- rule_id: id-ae3fac4087
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Submit date and mask for conversion
+  rule_text: THE Date Validation Service SHALL delegate to the date conversion service
+    (`CEEDAYS`) with the caller's date and format mask, then record the returned severity
+    (`SEVERITY`) and message number (`MSG-NO`) in the validation message
+  traceability_lines:
+  - 103
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 122
+  - 123
+  - 124
+  req_ids:
+  - REQ-F-041
+  - REQ-F-042
+- rule_id: id-c4325fbc6b
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report date as valid
+  rule_text: 'WHEN the conversion feedback token is all zeros (`FC-INVALID-DATE`:
+    `X''0000000000000000''`), THE Date Validation Service SHALL set the validation
+    verdict (`WS-RESULT`) to ''Date is valid'''
+  traceability_lines:
+  - 128
+  - 129
+  - 130
+  req_id: REQ-F-043
+- rule_id: id-de0e383a10
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report insufficient date data
+  rule_text: 'IF the date conversion feedback is the insufficient-data condition (`FC-INSUFFICIENT-DATA`:
+    X''000309CB59C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Insufficient'''
+  traceability_lines:
+  - 131
+  - 132
+  req_id: REQ-F-044
+- rule_id: id-9f2e5aec49
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report bad date value
+  rule_text: 'IF the date conversion feedback is the bad-date-value condition (`FC-BAD-DATE-VALUE`:
+    X''000309CC59C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Datevalue error'''
+  traceability_lines:
+  - 133
+  - 134
+  req_id: REQ-F-045
+- rule_id: id-d780e17b2e
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report invalid era
+  rule_text: 'IF the date conversion feedback is the invalid-era condition (`FC-INVALID-ERA`:
+    X''000309CD59C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Invalid Era    '''
+  traceability_lines:
+  - 135
+  - 136
+  req_id: REQ-F-046
+- rule_id: id-2161010cce
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report unsupported date range
+  rule_text: 'IF the date conversion feedback is the unsupported-range condition (`FC-UNSUPP-RANGE`:
+    X''000309D159C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Unsupp. Range  '''
+  traceability_lines:
+  - 137
+  - 138
+  req_id: REQ-F-047
+- rule_id: id-e5242b1dba
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report invalid month
+  rule_text: 'IF the date conversion feedback is the invalid-month condition (`FC-INVALID-MONTH`:
+    X''000309D559C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Invalid month  '''
+  traceability_lines:
+  - 139
+  - 140
+  req_id: REQ-F-048
+- rule_id: id-059f8cf734
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report bad format mask
+  rule_text: 'IF the date conversion feedback is the bad-picture-string condition
+    (`FC-BAD-PIC-STRING`: X''000309D659C3C5C5''), THEN THE Date Validation Result
+    Classification SHALL set the validation result text (`WS-RESULT`) to ''Bad Pic
+    String '''
+  traceability_lines:
+  - 141
+  - 142
+  req_id: REQ-F-049
+- rule_id: id-e41df764b9
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report non-numeric date data
+  rule_text: 'IF the date conversion feedback is the non-numeric-data condition (`FC-NON-NUMERIC-DATA`:
+    X''000309D859C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Nonnumeric data'''
+  traceability_lines:
+  - 143
+  - 144
+  req_id: REQ-F-050
+- rule_id: id-174aeec1fe
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report zero year in era
+  rule_text: 'IF the date conversion feedback is the year-in-era-zero condition (`FC-YEAR-IN-ERA-ZERO`:
+    X''000309D959C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''YearInEra is 0 '''
+  traceability_lines:
+  - 145
+  - 146
+  req_id: REQ-F-051
+- rule_id: id-617ce3a07c
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report date as generally invalid
+  rule_text: IF the conversion feedback matches none of the valid or recognised error
+    conditions, THEN THE Date Validation Service SHALL set the validation verdict
+    (`WS-RESULT`) to 'Date is invalid'
+  traceability_lines:
+  - 147
+  - 148
+  - 149
+  req_id: REQ-F-052
+- rule_id: id-f74e937ac0
+  program: CORPT00C
+  disposition: captured
+  rule_name: Derive current month report period
+  rule_text: WHEN the operator selects the monthly report option (`MONTHLYI` not blank),
+    THE Report Period Derivation SHALL set the report period from the first day to
+    the last day of the current month and request job submission for the 'Monthly'
+    report
+  traceability_lines:
+  - 208
+  - 212
+  - 213
+  - 214
+  - 215
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  - 232
+  - 233
+  - 234
+  - 235
+  - 236
+  - 238
+  req_ids:
+  - REQ-F-023
+  - REQ-F-024
+- rule_id: id-3293eab8dc
+  program: CORPT00C
+  disposition: captured
+  rule_name: Derive current year report period
+  rule_text: WHEN the operator selects the yearly report option (`YEARLYI` not blank)
+    without the monthly option, THE Report Period Derivation SHALL set the report
+    period from January 1 to December 31 of the current year and request job submission
+    for the 'Yearly' report
+  traceability_lines:
+  - 239
+  - 240
+  - 241
+  - 243
+  - 244
+  - 245
+  - 246
+  - 247
+  - 248
+  - 250
+  - 251
+  - 252
+  - 253
+  - 255
+  req_id: REQ-F-025
+- rule_id: id-f74bc5aa3e
+  program: CORPT00C
+  disposition: captured
+  rule_name: Require all custom date components
+  rule_text: IF a custom report is requested and any start or end month, day or year
+    component is blank, THEN THE Custom Report Date Validation SHALL reject the request
+    with the empty-component message for the first missing component and place the
+    cursor on that field
+  traceability_lines:
+  - 256
+  - 258
+  - 259
+  - 260
+  - 261
+  - 262
+  - 264
+  - 265
+  - 266
+  - 267
+  - 268
+  - 269
+  - 271
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 278
+  - 279
+  - 280
+  - 281
+  - 282
+  - 283
+  - 285
+  - 286
+  - 287
+  - 288
+  - 289
+  - 290
+  - 292
+  - 293
+  - 294
+  - 295
+  - 296
+  - 297
+  - 299
+  - 300
+  - 301
+  - 302
+  - 303
+  req_id: REQ-F-026
+- rule_id: id-dd5408e587
+  program: CORPT00C
+  disposition: captured
+  rule_name: Normalize entered custom date components
+  rule_text: WHEN all custom date components have been supplied, THE Custom Report
+    Date Validation SHALL convert each entered month, day and year to a zero-padded
+    numeric value of two or four digits
+  traceability_lines:
+  - 305
+  - 306
+  - 307
+  - 309
+  - 310
+  - 311
+  - 313
+  - 314
+  - 315
+  - 317
+  - 318
+  - 319
+  - 321
+  - 322
+  - 323
+  - 325
+  - 326
+  - 327
+  req_id: REQ-F-027
+- rule_id: id-4a4c942c07
+  program: CORPT00C
+  disposition: captured
+  rule_name: Validate custom date component ranges
+  rule_text: IF a custom month is non-numeric or above '12', a day is non-numeric
+    or above '31', or a year is non-numeric, THEN THE Custom Report Date Validation
+    SHALL reject the request with the matching not-valid message for the first failing
+    component and place the cursor on that field
+  traceability_lines:
+  - 329
+  - 330
+  - 331
+  - 332
+  - 334
+  - 335
+  - 336
+  - 338
+  - 339
+  - 340
+  - 341
+  - 343
+  - 344
+  - 345
+  - 347
+  - 348
+  - 349
+  - 351
+  - 352
+  - 353
+  - 355
+  - 356
+  - 357
+  - 358
+  - 360
+  - 361
+  - 362
+  - 364
+  - 365
+  - 366
+  - 367
+  - 369
+  - 370
+  - 371
+  - 373
+  - 374
+  - 375
+  - 377
+  - 378
+  - 379
+  req_id: REQ-F-028
+- rule_id: id-833d6f42fa
+  program: CORPT00C
+  disposition: captured
+  rule_name: Validate custom start date calendar
+  rule_text: WHEN the custom start date components pass the range checks, THE Custom
+    Report Date Validation SHALL delegate to the date validation service (`CSUTLDTC`)
+    with the start date and format 'YYYY-MM-DD'; accept on severity '0000' or message
+    number '2513', otherwise reject with 'Start Date - Not a valid date...'
+  traceability_lines:
+  - 381
+  - 382
+  - 383
+  - 384
+  - 385
+  - 386
+  - 388
+  - 389
+  - 390
+  - 392
+  - 393
+  - 394
+  - 396
+  - 397
+  - 398
+  - 399
+  - 400
+  - 401
+  - 403
+  - 404
+  - 405
+  - 406
+  req_ids:
+  - REQ-F-029
+  - REQ-F-030
+- rule_id: id-84df66d04a
+  program: CORPT00C
+  disposition: captured
+  rule_name: Validate custom end date calendar
+  rule_text: WHEN the custom start date has been accepted, THE Custom Report Date
+    Validation SHALL delegate to the date validation service (`CSUTLDTC`) with the
+    end date and format 'YYYY-MM-DD'; accept on severity '0000' or message number
+    '2513', otherwise reject with 'End Date - Not a valid date...'
+  traceability_lines:
+  - 408
+  - 409
+  - 410
+  - 412
+  - 413
+  - 414
+  - 416
+  - 417
+  - 418
+  - 419
+  - 420
+  - 421
+  - 423
+  - 424
+  - 425
+  - 426
+  req_ids:
+  - REQ-F-031
+  - REQ-F-032
+- rule_id: id-938489e044
+  program: CORPT00C
+  disposition: captured
+  rule_name: Prepare custom report job parameters
+  rule_text: WHEN both custom dates are validated, THE Custom Report Request SHALL
+    set the job date parameters to the entered period, name the report 'Custom' and
+    request job submission when no error is flagged
+  traceability_lines:
+  - 429
+  - 430
+  - 431
+  - 432
+  - 433
+  - 434
+  - 435
+  - 436
+  req_id: REQ-F-033
+- rule_id: id-37a763d9cf
+  program: CORPT00C
+  disposition: captured
+  rule_name: Require a report type selection
+  rule_text: IF no report type is selected, THEN THE Report Request Screen SHALL reject
+    the request with 'Select a report type to print report...' and place the cursor
+    on the monthly option
+  traceability_lines:
+  - 437
+  - 438
+  - 439
+  - 441
+  - 442
+  req_id: REQ-F-022
+- rule_id: id-64483b23f1
+  program: CORPT00C
+  disposition: captured
+  rule_name: Confirm successful report submission
+  rule_text: WHEN a report request completes with no error flagged, THE Report Request
+    Screen SHALL clear the entry fields and display a green '<report name> report
+    submitted for printing ...' message
+  traceability_lines:
+  - 443
+  - 445
+  - 447
+  - 448
+  - 449
+  - 450
+  - 451
+  - 452
+  - 453
+  - 454
+  - 456
+  req_id: REQ-F-039
+- rule_id: id-ee84eb8881
+  program: CORPT00C
+  disposition: captured
+  rule_name: Prompt for submission confirmation
+  rule_text: IF job submission is requested and the confirmation (`CONFIRMI`) is blank,
+    THEN THE Report Job Submission SHALL ask the operator to confirm printing of the
+    named report and place the cursor on the confirmation field
+  traceability_lines:
+  - 462
+  - 464
+  - 465
+  - 466
+  - 467
+  - 468
+  - 469
+  - 470
+  - 472
+  - 473
+  - 474
+  req_id: REQ-F-034
+- rule_id: id-6ffaedf363
+  program: CORPT00C
+  disposition: captured
+  rule_name: Interpret operator confirmation answer
+  rule_text: WHEN the operator supplies a confirmation value (`CONFIRMI`) of 'Y'/'y',
+    'N'/'n' or another value, THE Report Job Submission SHALL proceed with submission
+    for 'Y'/'y', reset the fields and redisplay for 'N'/'n', and reject any other
+    value as not valid
+  traceability_lines:
+  - 476
+  - 477
+  - 478
+  - 479
+  - 480
+  - 481
+  - 483
+  - 484
+  - 485
+  - 486
+  - 487
+  - 488
+  - 489
+  - 490
+  - 492
+  - 493
+  - 494
+  req_ids:
+  - REQ-F-035
+  - REQ-F-036
+  - REQ-F-037
+- rule_id: id-3c0f1c83f0
+  program: CORPT00C
+  disposition: captured
+  rule_name: Send report job lines for submission
+  rule_text: WHILE job lines remain, fewer than 1000 have been sent, the end marker
+    '/*EOF' or a blank line has not been reached, and no error is flagged, THE Report
+    Job Submission SHALL write each prepared job line to the job submission queue
+  traceability_lines:
+  - 496
+  - 498
+  - 499
+  - 501
+  - 502
+  - 503
+  - 504
+  - 505
+  - 507
+  - 508
+  - 510
+  req_id: REQ-F-038
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-ce87ea27a7
+- req_id: REQ-F-002
+  rule_ids:
+  - id-ce87ea27a7
+- req_id: REQ-F-003
+  rule_ids:
+  - id-e1dfae96df
+- req_id: REQ-F-004
+  rule_ids:
+  - id-d3aadb2da1
+- req_id: REQ-F-005
+  rule_ids:
+  - id-bae1d5be44
+- req_id: REQ-F-006
+  rule_ids:
+  - id-bae1d5be44
+- req_id: REQ-F-007
+  rule_ids:
+  - id-3c97f3597f
+- req_id: REQ-F-008
+  rule_ids:
+  - id-2650f4c56e
+- req_id: REQ-F-009
+  rule_ids:
+  - id-e72cfbc5a5
+- req_id: REQ-F-010
+  rule_ids:
+  - id-3cd74c655f
+- req_id: REQ-F-011
+  rule_ids:
+  - id-3cd74c655f
+- req_id: REQ-F-012
+  rule_ids:
+  - id-3cd74c655f
+- req_id: REQ-F-013
+  rule_ids:
+  - id-c12526a9ac
+- req_id: REQ-F-014
+  rule_ids:
+  - id-c02d8153bf
+- req_id: REQ-F-015
+  rule_ids:
+  - id-b32b8ccfbc
+- req_id: REQ-F-016
+  rule_ids:
+  - id-f78063d30d
+- req_id: REQ-F-017
+  rule_ids:
+  - id-2a5b503e84
+- req_id: REQ-F-018
+  rule_ids:
+  - id-6d43508c1e
+- req_id: REQ-F-019
+  rule_ids:
+  - id-f040e68cd1
+- req_id: REQ-F-020
+  rule_ids:
+  - id-0772f693b9
+- req_id: REQ-F-021
+  rule_ids:
+  - id-14391c58a4
+- req_id: REQ-F-022
+  rule_ids:
+  - id-37a763d9cf
+- req_id: REQ-F-023
+  rule_ids:
+  - id-f74e937ac0
+- req_id: REQ-F-024
+  rule_ids:
+  - id-f74e937ac0
+- req_id: REQ-F-025
+  rule_ids:
+  - id-3293eab8dc
+- req_id: REQ-F-026
+  rule_ids:
+  - id-f74bc5aa3e
+- req_id: REQ-F-027
+  rule_ids:
+  - id-dd5408e587
+- req_id: REQ-F-028
+  rule_ids:
+  - id-4a4c942c07
+- req_id: REQ-F-029
+  rule_ids:
+  - id-833d6f42fa
+- req_id: REQ-F-030
+  rule_ids:
+  - id-833d6f42fa
+- req_id: REQ-F-031
+  rule_ids:
+  - id-84df66d04a
+- req_id: REQ-F-032
+  rule_ids:
+  - id-84df66d04a
+- req_id: REQ-F-033
+  rule_ids:
+  - id-938489e044
+- req_id: REQ-F-034
+  rule_ids:
+  - id-ee84eb8881
+- req_id: REQ-F-035
+  rule_ids:
+  - id-6ffaedf363
+- req_id: REQ-F-036
+  rule_ids:
+  - id-6ffaedf363
+- req_id: REQ-F-037
+  rule_ids:
+  - id-6ffaedf363
+- req_id: REQ-F-038
+  rule_ids:
+  - id-3c0f1c83f0
+- req_id: REQ-F-039
+  rule_ids:
+  - id-64483b23f1
+- req_id: REQ-F-040
+  rule_ids:
+  - id-6c9f0bd0cf
+- req_id: REQ-F-041
+  rule_ids:
+  - id-ae3fac4087
+- req_id: REQ-F-042
+  rule_ids:
+  - id-ae3fac4087
+- req_id: REQ-F-043
+  rule_ids:
+  - id-c4325fbc6b
+- req_id: REQ-F-044
+  rule_ids:
+  - id-de0e383a10
+- req_id: REQ-F-045
+  rule_ids:
+  - id-9f2e5aec49
+- req_id: REQ-F-046
+  rule_ids:
+  - id-d780e17b2e
+- req_id: REQ-F-047
+  rule_ids:
+  - id-2161010cce
+- req_id: REQ-F-048
+  rule_ids:
+  - id-e5242b1dba
+- req_id: REQ-F-049
+  rule_ids:
+  - id-059f8cf734
+- req_id: REQ-F-050
+  rule_ids:
+  - id-e41df764b9
+- req_id: REQ-F-051
+  rule_ids:
+  - id-174aeec1fe
+- req_id: REQ-F-052
+  rule_ids:
+  - id-617ce3a07c
+- req_id: REQ-F-053
+  rule_ids:
+  - id-8338a9a5e1
+- req_id: REQ-F-054
+  rule_ids:
+  - id-8338a9a5e1
+- req_id: REQ-F-055
+  rule_ids:
+  - id-8f70c98ce6
+- req_id: REQ-F-056
+  rule_ids:
+  - id-8f70c98ce6
+- req_id: REQ-F-057
+  rule_ids:
+  - id-9bf1f884ee
+- req_id: REQ-F-058
+  rule_ids:
+  - id-9bf1f884ee
+- req_id: REQ-F-059
+  rule_ids:
+  - id-a7b3750ab5
+- req_id: REQ-F-060
+  rule_ids:
+  - id-a7b3750ab5
+- req_id: REQ-F-061
+  rule_ids:
+  - id-a7b3750ab5
+- req_id: REQ-F-062
+  rule_ids:
+  - id-98157f34fd
+- req_id: REQ-F-063
+  rule_ids:
+  - id-98157f34fd
+- req_id: REQ-F-064
+  rule_ids:
+  - id-98157f34fd
+- req_id: REQ-F-065
+  rule_ids:
+  - id-f21dc003a6
+- req_id: REQ-F-066
+  rule_ids:
+  - id-f21dc003a6
+- req_id: REQ-N-001
+  rule_ids:
+  - id-8f70c98ce6
+- req_id: REQ-N-002
+  rule_ids:
+  - id-9bf1f884ee
+- req_id: REQ-N-003
+  rule_ids:
+  - id-a7b3750ab5

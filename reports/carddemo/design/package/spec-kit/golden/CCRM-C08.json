@@ -1,7 +1,7 @@
 {
  "dataset": "CCRM-C08-GD",
  "capability": "CCRM-C08",
- "title": "Change and save a card's details",
+ "title": "Change card details",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,42 +10,31 @@
   {
    "id": "CCRM-C08-GD-01",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-100",
-   "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-100",
+   "rule": "CCRM-BR-098",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-098",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:187-188",
-    "app/cbl/COCRDUPC.cbl:641-693",
-    "app/cbl/COCRDUPC.cbl:971-977",
-    "app/cbl/COCRDUPC.cbl:1170-1197"
+    "app/cbl/COCRDUPC.cbl:1084-1086",
+    "app/cbl/COCRDUPC.cbl:1107-1112",
+    "app/cbl/COCRDUPC.cbl:1512-1517"
    ],
    "input": [
     {
-     "field": "fetched name",
-     "value": "JOHN SMITH",
-     "kind": "text"
+     "field": "Stored card",
+     "value": "JOHN SMITH, status Y, expiry 2025-03-15",
+     "kind": "id"
     },
     {
-     "field": "fetched status / expiry",
-     "value": "Y / 2027-05",
-     "kind": "date"
-    },
-    {
-     "field": "entered name",
-     "value": "john smith",
-     "kind": "text"
-    },
-    {
-     "field": "entered status / expiry",
-     "value": "Y / 05 / 2027",
-     "kind": "date"
+     "field": "Update state",
+     "value": "'S'",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "'No change detected with respect to values fetched.'; no confirmation prompt",
+    "outcome": "The screen shows JOHN SMITH, Y, day 15, month 03, year 2025, with 'Details of selected card shown above'.",
     "literals": [
-     "No change detected with respect to values fetched."
+     "Details of selected card shown above"
     ],
     "values": []
    },
@@ -53,7 +42,194 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C08-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C08-GD-02",
+   "capability": "CCRM-C08",
+   "rule": "CCRM-BR-099",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-099",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1143-1146",
+    "app/cbl/COCRDUPC.cbl:160-161",
+    "app/cbl/COCRDUPC.cbl:482-497",
+    "app/cbl/COCRDUPC.cbl:963-965"
+   ],
+   "input": [
+    {
+     "field": "account",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "card number",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "card on file",
+     "value": "yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Card details shown with 'Details of selected card shown above'",
+    "literals": [
+     "Details of selected card shown above"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C08-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C08-GD-03",
+   "capability": "CCRM-C08",
+   "rule": "CCRM-BR-100",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-100",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1168-1208",
+    "app/cbl/COCRDUPC.cbl:276-290",
+    "app/cbl/COCRDUPC.cbl:988-1001"
+   ],
+   "input": [
+    {
+     "field": "state",
+     "value": "details shown",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Name, status, expiry month and expiry year are editable; account and card number are protected",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C08-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C08-GD-04",
+   "capability": "CCRM-C08",
+   "rule": "CCRM-BR-100",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-100",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1168-1208",
+    "app/cbl/COCRDUPC.cbl:276-290",
+    "app/cbl/COCRDUPC.cbl:988-1001"
+   ],
+   "input": [
+    {
+     "field": "expiry month entered",
+     "value": "13",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Same fields stay editable so the user can correct the value",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C08-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C08-GD-05",
+   "capability": "CCRM-C08",
+   "rule": "CCRM-BR-106",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-106",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1084-1086",
+    "app/cbl/COCRDUPC.cbl:1113-1123",
+    "app/cbl/COCRDUPC.cbl:282-284"
+   ],
+   "input": [
+    {
+     "field": "Stored expiry",
+     "value": "2025-03-15",
+     "kind": "date"
+    },
+    {
+     "field": "Entered expiry month / year / day",
+     "value": "07 / 2027 / 30",
+     "kind": "date"
+    },
+    {
+     "field": "Update state",
+     "value": "'N' (changes validated)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen shows month 07, year 2027 and day 15 (the stored day, not 30).",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -67,40 +243,49 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-02",
+   "id": "CCRM-C08-GD-06",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-100",
+   "rule": "CCRM-BR-107",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-100",
+   "from": "worked example 1 of CCRM-BR-107",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:667-693",
     "app/cbl/COCRDUPC.cbl:187-188",
-    "app/cbl/COCRDUPC.cbl:641-693",
+    "app/cbl/COCRDUPC.cbl:278-287",
+    "app/cbl/COCRDUPC.cbl:295-313",
     "app/cbl/COCRDUPC.cbl:971-977",
-    "app/cbl/COCRDUPC.cbl:1170-1197"
+    "app/cbl/COCRDUPC.cbl:1006-1007"
    ],
    "input": [
     {
-     "field": "fetched name",
+     "field": "Stored name",
      "value": "JOHN SMITH",
      "kind": "text"
     },
     {
-     "field": "entered name",
-     "value": "JOHN SMYTH",
+     "field": "Entered name",
+     "value": "john smith",
      "kind": "text"
+    },
+    {
+     "field": "Expiry and status",
+     "value": "unchanged (2030-06, Y)",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Change detected; fields are checked",
-    "literals": [],
+    "outcome": "'No change detected with respect to values fetched.' is shown; nothing to confirm",
+    "literals": [
+     "No change detected with respect to values fetched."
+    ],
     "values": []
    },
    "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -114,35 +299,42 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-03",
+   "id": "CCRM-C08-GD-07",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-101",
+   "rule": "CCRM-BR-107",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-101",
+   "from": "worked example 2 of CCRM-BR-107",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:845,850-853,858-859,861,863,865-866,871-872",
-    "app/cbl/COCRDUPC.cbl:845-873"
+    "app/cbl/COCRDUPC.cbl:667-693",
+    "app/cbl/COCRDUPC.cbl:187-188",
+    "app/cbl/COCRDUPC.cbl:278-287",
+    "app/cbl/COCRDUPC.cbl:295-313",
+    "app/cbl/COCRDUPC.cbl:971-977",
+    "app/cbl/COCRDUPC.cbl:1006-1007"
    ],
    "input": [
     {
-     "field": "Card Active Status",
-     "value": "'0'",
-     "kind": "status"
+     "field": "Stored name",
+     "value": "JOHN SMITH",
+     "kind": "text"
+    },
+    {
+     "field": "Entered name",
+     "value": "JOHN SMYTH",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "An input error is flagged ('Card Active Status must be Y or N').",
-    "literals": [
-     "Card Active Status must be Y or N"
-    ],
+    "outcome": "Fields are checked and, if valid, confirmation is requested",
+    "literals": [],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -156,33 +348,43 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-04",
+   "id": "CCRM-C08-GD-08",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-101",
+   "rule": "CCRM-BR-108",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-101",
+   "from": "worked example 1 of CCRM-BR-108",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:845,850-853,858-859,861,863,865-866,871-872",
-    "app/cbl/COCRDUPC.cbl:845-873"
+    "app/cbl/COCRDUPC.cbl:607-612",
+    "app/cbl/COCRDUPC.cbl:679-698",
+    "app/cbl/COCRDUPC.cbl:806-843",
+    "app/cbl/COCRDUPC.cbl:180-184",
+    "app/cbl/COCRDUPC.cbl:255-259"
    ],
    "input": [
     {
-     "field": "Card Active Status",
-     "value": "'Y'",
+     "field": "Card name",
+     "value": "(blank)",
+     "kind": "text"
+    },
+    {
+     "field": "Card status",
+     "value": "N (changed from Y)",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "No error; the status is valid.",
-    "literals": [],
+    "outcome": "Input error; message 'Card name not provided'.",
+    "literals": [
+     "Card name not provided"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -196,27 +398,30 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-05",
+   "id": "CCRM-C08-GD-09",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-102",
+   "rule": "CCRM-BR-109",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-102",
+   "from": "worked example 1 of CCRM-BR-109",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:845,850-859,861,863-872",
-    "app/cbl/COCRDUPC.cbl:845-873"
+    "app/cbl/COCRDUPC.cbl:607-612",
+    "app/cbl/COCRDUPC.cbl:679-698",
+    "app/cbl/COCRDUPC.cbl:806-843",
+    "app/cbl/COCRDUPC.cbl:180-184",
+    "app/cbl/COCRDUPC.cbl:255-259"
    ],
    "input": [
     {
-     "field": "Card Active Status",
-     "value": "'X'",
-     "kind": "status"
+     "field": "Card name",
+     "value": "JOHN O'NEIL",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "The input is in error and 'Card Active Status must be Y or N' is shown.",
+    "outcome": "Input error; message 'Card name can only contain alphabets and spaces'.",
     "literals": [
-     "Card Active Status must be Y or N"
+     "Card name can only contain alphabets and spaces"
     ],
     "values": []
    },
@@ -224,7 +429,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -238,27 +443,30 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-06",
+   "id": "CCRM-C08-GD-10",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-102",
+   "rule": "CCRM-BR-109",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-102",
+   "from": "worked example 2 of CCRM-BR-109",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:845,850-859,861,863-872",
-    "app/cbl/COCRDUPC.cbl:845-873"
+    "app/cbl/COCRDUPC.cbl:607-612",
+    "app/cbl/COCRDUPC.cbl:679-698",
+    "app/cbl/COCRDUPC.cbl:806-843",
+    "app/cbl/COCRDUPC.cbl:180-184",
+    "app/cbl/COCRDUPC.cbl:255-259"
    ],
    "input": [
     {
-     "field": "Card Active Status",
-     "value": "blank",
-     "kind": "status"
+     "field": "Card name",
+     "value": "JANE DOE 2",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "The input is in error and 'Card Active Status must be Y or N' is shown.",
+    "outcome": "Input error; message 'Card name can only contain alphabets and spaces'.",
     "literals": [
-     "Card Active Status must be Y or N"
+     "Card name can only contain alphabets and spaces"
     ],
     "values": []
    },
@@ -266,7 +474,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -280,25 +488,28 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-07",
+   "id": "CCRM-C08-GD-11",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-102",
+   "rule": "CCRM-BR-109",
    "rule_class": "business rule",
-   "from": "worked example 3 of CCRM-BR-102",
+   "from": "worked example 3 of CCRM-BR-109",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:845,850-859,861,863-872",
-    "app/cbl/COCRDUPC.cbl:845-873"
+    "app/cbl/COCRDUPC.cbl:607-612",
+    "app/cbl/COCRDUPC.cbl:679-698",
+    "app/cbl/COCRDUPC.cbl:806-843",
+    "app/cbl/COCRDUPC.cbl:180-184",
+    "app/cbl/COCRDUPC.cbl:255-259"
    ],
    "input": [
     {
-     "field": "Card Active Status",
-     "value": "'N'",
-     "kind": "status"
+     "field": "Card name",
+     "value": "John Smith",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "The status is accepted as valid.",
+    "outcome": "Name accepted.",
     "literals": [],
     "values": []
    },
@@ -306,7 +517,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -320,43 +531,93 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-08",
+   "id": "CCRM-C08-GD-12",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-104",
+   "rule": "CCRM-BR-110",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-104",
+   "from": "worked example 1 of CCRM-BR-110",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:696-714",
-    "app/cbl/COCRDUPC.cbl:982-983",
-    "app/cbl/COCRDUPC.cbl:1006-1007",
-    "app/cbl/COCRDUPC.cbl:1113-1123",
-    "app/cbl/COCRDUPC.cbl:1147-1150"
+    "app/cbl/COCRDUPC.cbl:614-619",
+    "app/cbl/COCRDUPC.cbl:679-702",
+    "app/cbl/COCRDUPC.cbl:845-876",
+    "app/cbl/COCRDUPC.cbl:89-91",
+    "app/cbl/COCRDUPC.cbl:195-196"
    ],
    "input": [
     {
-     "field": "Card name entered",
-     "value": "J0HN",
-     "kind": "text"
+     "field": "Card status",
+     "value": "X",
+     "kind": "status"
     },
     {
-     "field": "Key pressed",
-     "value": "Enter",
-     "kind": "status"
+     "field": "Card name",
+     "value": "JOHN SMITH",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "No update; entered values shown with 'Update card details presented above.'",
+    "outcome": "Input error; message 'Card Active Status must be Y or N'.",
     "literals": [
-     "Update card details presented above."
+     "Card Active Status must be Y or N"
     ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C08-AC-20"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C08-GD-13",
+   "capability": "CCRM-C08",
+   "rule": "CCRM-BR-110",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-110",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:614-619",
+    "app/cbl/COCRDUPC.cbl:679-702",
+    "app/cbl/COCRDUPC.cbl:845-876",
+    "app/cbl/COCRDUPC.cbl:89-91",
+    "app/cbl/COCRDUPC.cbl:195-196"
+   ],
+   "input": [
+    {
+     "field": "Card status",
+     "value": "y",
+     "kind": "status"
+    },
+    {
+     "field": "Card name",
+     "value": "JOHN SMYTH (changed)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; message 'Card Active Status must be Y or N'.",
+    "literals": [
+     "Card Active Status must be Y or N"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -370,37 +631,36 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-09",
+   "id": "CCRM-C08-GD-14",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-105",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-105",
+   "rule": "CCRM-BR-110",
+   "rule_class": "business rule",
+   "from": "worked example 3 of CCRM-BR-110",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:1147-1148",
-    "app/cbl/COCRDUPC.cbl:164-165",
-    "app/cbl/COCRDUPC.cbl:696-712"
+    "app/cbl/COCRDUPC.cbl:614-619",
+    "app/cbl/COCRDUPC.cbl:679-702",
+    "app/cbl/COCRDUPC.cbl:845-876",
+    "app/cbl/COCRDUPC.cbl:89-91",
+    "app/cbl/COCRDUPC.cbl:195-196"
    ],
    "input": [
     {
-     "field": "new card active status",
-     "value": "X",
+     "field": "Card status",
+     "value": "N",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Error 'Card Active Status must be Y or N' and information 'Update card details presented above.'",
-    "literals": [
-     "Card Active Status must be Y or N",
-     "Update card details presented above."
-    ],
+    "outcome": "Status accepted.",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -414,43 +674,36 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-10",
+   "id": "CCRM-C08-GD-15",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-107",
-   "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-107",
+   "rule": "CCRM-BR-111",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-111",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:696-714",
-    "app/cbl/COCRDUPC.cbl:982-983",
-    "app/cbl/COCRDUPC.cbl:1006-1007",
-    "app/cbl/COCRDUPC.cbl:1113-1123",
-    "app/cbl/COCRDUPC.cbl:1147-1150"
+    "app/cbl/COCRDUPC.cbl:1140-1148",
+    "app/cbl/COCRDUPC.cbl:195-196",
+    "app/cbl/COCRDUPC.cbl:696-711"
    ],
    "input": [
     {
-     "field": "Change state",
-     "value": "'N'",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "Enter",
-     "kind": "status"
+     "field": "expiry month entered",
+     "value": "13",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "No update; 'Changes validated.Press F5 to save' shown again",
+    "outcome": "The screen shows 'Update card details presented above.' together with the validation error.",
     "literals": [
-     "Changes validated.Press F5 to save"
+     "Update card details presented above."
     ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -464,304 +717,53 @@
    }
   },
   {
-   "id": "CCRM-C08-GD-11",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-108",
-   "rule_class": "error handling",
-   "from": "worked example 1 of CCRM-BR-108",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1420-1449",
-    "app/cbl/COCRDUPC.cbl:988-994",
-    "app/cbl/COCRDUPC.cbl:205-206",
-    "app/cbl/COCRDUPC.cbl:1153-1154",
-    "app/cbl/COCRDUPC.cbl:251-252"
-   ],
-   "input": [
-    {
-     "field": "key pressed",
-     "value": "PF5",
-     "kind": "status"
-    },
-    {
-     "field": "change action",
-     "value": "'N'",
-     "kind": "status"
-    },
-    {
-     "field": "lock read result",
-     "value": "record held by another task",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "No update; error 'Could not lock record for update' and information 'Changes unsuccessful. Please try again'; change action becomes 'L'",
-    "literals": [
-     "Could not lock record for update",
-     "Changes unsuccessful. Please try again",
-     "L"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "CCRM-C08-AC-24"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-12",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-109",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-109",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:988-1001",
-    "app/cbl/COCRDUPC.cbl:1153-1156",
-    "app/cbl/COCRDUPC.cbl:170-171",
-    "app/cbl/COCRDUPC.cbl:289-290"
-   ],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "PF5 on 'Changes validated.Press F5 to save'",
-     "kind": "status"
-    },
-    {
-     "field": "Card record lock",
-     "value": "not obtained",
-     "kind": "id"
-    }
-   ],
-   "expected": {
-    "outcome": "Screen shows 'Changes unsuccessful. Please try again'",
-    "literals": [
-     "Changes unsuccessful. Please try again"
-    ],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "CCRM-C08-AC-25"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-13",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-109",
-   "rule_class": "formatting",
-   "from": "worked example 2 of CCRM-BR-109",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:988-1001",
-    "app/cbl/COCRDUPC.cbl:1153-1156",
-    "app/cbl/COCRDUPC.cbl:170-171",
-    "app/cbl/COCRDUPC.cbl:289-290"
-   ],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "PF5",
-     "kind": "status"
-    },
-    {
-     "field": "Card record rewrite",
-     "value": "failed after lock",
-     "kind": "id"
-    }
-   ],
-   "expected": {
-    "outcome": "Screen shows 'Changes unsuccessful. Please try again'",
-    "literals": [
-     "Changes unsuccessful. Please try again"
-    ],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "CCRM-C08-AC-26"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-14",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-110",
-   "rule_class": "error handling",
-   "from": "worked example 1 of CCRM-BR-110",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1453-1457,1498-1501,1503-1511,1513-1519",
-    "app/cbl/COCRDUPC.cbl:1420-1520"
-   ],
-   "input": [
-    {
-     "field": "name shown when the card was fetched",
-     "value": "JOHN SMITH",
-     "kind": "text"
-    },
-    {
-     "field": "name now on the card file",
-     "value": "JOHN A SMITH (changed by another user)",
-     "kind": "text"
-    },
-    {
-     "field": "key pressed",
-     "value": "PF5 to save changes",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "The card is not updated; the message 'Record changed by some one else. Please review' is shown with the details refreshed from the stored card.",
-    "literals": [
-     "Record changed by some one else. Please review"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "CCRM-C08-AC-27"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-15",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-110",
-   "rule_class": "error handling",
-   "from": "worked example 2 of CCRM-BR-110",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1453-1457,1498-1501,1503-1511,1513-1519",
-    "app/cbl/COCRDUPC.cbl:1420-1520"
-   ],
-   "input": [
-    {
-     "field": "active status shown when fetched",
-     "value": "'Y'",
-     "kind": "status"
-    },
-    {
-     "field": "active status now on the card file",
-     "value": "'N'",
-     "kind": "status"
-    },
-    {
-     "field": "key pressed",
-     "value": "PF5",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "The update is skipped, 'Record changed by some one else. Please review' is shown and the original status becomes 'N'.",
-    "literals": [
-     "Record changed by some one else. Please review",
-     "N"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "CCRM-C08-AC-28"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
    "id": "CCRM-C08-GD-16",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-110",
-   "rule_class": "error handling",
-   "from": "worked example 3 of CCRM-BR-110",
+   "rule": "CCRM-BR-107",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:1453-1457,1498-1501,1503-1511,1513-1519",
-    "app/cbl/COCRDUPC.cbl:1420-1520"
+    "app/cbl/COCRDUPC.cbl:667-693",
+    "app/cbl/COCRDUPC.cbl:187-188",
+    "app/cbl/COCRDUPC.cbl:278-287",
+    "app/cbl/COCRDUPC.cbl:295-313",
+    "app/cbl/COCRDUPC.cbl:971-977",
+    "app/cbl/COCRDUPC.cbl:1006-1007"
    ],
    "input": [
     {
-     "field": "stored CVV, name, expiry and status",
-     "value": "same as when fetched",
+     "field": "Entered values vs stored (ignoring case)",
+     "value": "match",
      "kind": "text"
     },
     {
-     "field": "key pressed",
-     "value": "PF5",
+     "field": "Embossed name",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Active status",
+     "value": "any",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "No change is detected and the card is rewritten with the new values.",
-    "literals": [],
+    "outcome": "Show 'No change detected with respect to values fetched.'; skip checks; no confirmation asked",
+    "literals": [
+     "No change detected with respect to values fetched."
+    ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "CCRM-C08-AC-29"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -771,29 +773,38 @@
   {
    "id": "CCRM-C08-GD-17",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-112",
-   "rule_class": "error handling",
-   "from": "worked example 1 of CCRM-BR-112",
+   "rule": "CCRM-BR-108",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:1420-1492",
-    "app/cbl/COCRDUPC.cbl:987-1001",
-    "app/cbl/COCRDUPC.cbl:621",
-    "app/cbl/COCRDUPC.cbl:1153-1156",
-    "app/cbl/COCRDUPC.cbl:209-210"
+    "app/cbl/COCRDUPC.cbl:607-612",
+    "app/cbl/COCRDUPC.cbl:679-698",
+    "app/cbl/COCRDUPC.cbl:806-843",
+    "app/cbl/COCRDUPC.cbl:180-184",
+    "app/cbl/COCRDUPC.cbl:255-259"
    ],
    "input": [
     {
-     "field": "Rewrite result",
-     "value": "not NORMAL",
+     "field": "Entered values vs stored (ignoring case)",
+     "value": "changed",
+     "kind": "text"
+    },
+    {
+     "field": "Embossed name",
+     "value": "blank, '*' or all zeros",
+     "kind": "text"
+    },
+    {
+     "field": "Active status",
+     "value": "any",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Message 'Update of record failed'; info line 'Changes unsuccessful. Please try again'",
+    "outcome": "Input error; show 'Card name not provided'",
     "literals": [
-     "Update of record failed",
-     "Changes unsuccessful. Please try again"
+     "Card name not provided"
     ],
     "values": []
    },
@@ -801,13 +812,11 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "CCRM-C08-AC-30"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -817,29 +826,38 @@
   {
    "id": "CCRM-C08-GD-18",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-113",
-   "rule_class": "error handling",
-   "from": "worked example 1 of CCRM-BR-113",
+   "rule": "CCRM-BR-109",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:1006-1007",
-    "app/cbl/COCRDUPC.cbl:1019-1027",
-    "app/cbl/COCRDUPC.cbl:1531-1553",
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:517-528"
+    "app/cbl/COCRDUPC.cbl:607-612",
+    "app/cbl/COCRDUPC.cbl:679-698",
+    "app/cbl/COCRDUPC.cbl:806-843",
+    "app/cbl/COCRDUPC.cbl:180-184",
+    "app/cbl/COCRDUPC.cbl:255-259"
    ],
    "input": [
     {
-     "field": "Change state carried between screens",
-     "value": "'X' (corrupted)",
+     "field": "Entered values vs stored (ignoring case)",
+     "value": "changed",
+     "kind": "text"
+    },
+    {
+     "field": "Embossed name",
+     "value": "contains other than A-Z, a-z and spaces",
+     "kind": "text"
+    },
+    {
+     "field": "Active status",
+     "value": "any",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "'UNEXPECTED DATA SCENARIO' sent and task abends with '9999'",
+    "outcome": "Input error; show 'Card name can only contain alphabets and spaces'",
     "literals": [
-     "UNEXPECTED DATA SCENARIO",
-     "9999"
+     "Card name can only contain alphabets and spaces"
     ],
     "values": []
    },
@@ -847,13 +865,11 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "CCRM-C08-AC-31"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -863,29 +879,38 @@
   {
    "id": "CCRM-C08-GD-19",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-114",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-114",
+   "rule": "CCRM-BR-110",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:1139-1164"
+    "app/cbl/COCRDUPC.cbl:614-619",
+    "app/cbl/COCRDUPC.cbl:679-702",
+    "app/cbl/COCRDUPC.cbl:845-876",
+    "app/cbl/COCRDUPC.cbl:89-91",
+    "app/cbl/COCRDUPC.cbl:195-196"
    ],
    "input": [
     {
-     "field": "Update state",
-     "value": "changes validated ('N')",
-     "kind": "status"
+     "field": "Entered values vs stored (ignoring case)",
+     "value": "changed",
+     "kind": "text"
     },
     {
-     "field": "Pending message",
-     "value": "(none)",
+     "field": "Embossed name",
+     "value": "only letters and spaces",
      "kind": "text"
+    },
+    {
+     "field": "Active status",
+     "value": "blank, '*', '0' or other than upper-case 'Y' or 'N'",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Information line 'Changes validated.Press F5 to save'; error line blank",
+    "outcome": "Input error; show 'Card Active Status must be Y or N'",
     "literals": [
-     "Changes validated.Press F5 to save"
+     "Card Active Status must be Y or N"
     ],
     "values": []
    },
@@ -893,13 +918,11 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "CCRM-C08-AC-32"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -909,44 +932,48 @@
   {
    "id": "CCRM-C08-GD-20",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-114",
-   "rule_class": "formatting",
-   "from": "worked example 2 of CCRM-BR-114",
+   "rule": "CCRM-BR-110",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:1139-1164"
+    "app/cbl/COCRDUPC.cbl:614-619",
+    "app/cbl/COCRDUPC.cbl:679-702",
+    "app/cbl/COCRDUPC.cbl:845-876",
+    "app/cbl/COCRDUPC.cbl:89-91",
+    "app/cbl/COCRDUPC.cbl:195-196"
    ],
    "input": [
     {
-     "field": "Update state",
-     "value": "not fetched",
-     "kind": "status"
+     "field": "Entered values vs stored (ignoring case)",
+     "value": "changed",
+     "kind": "text"
     },
     {
-     "field": "Pending message",
-     "value": "'Card number not provided'",
+     "field": "Embossed name",
+     "value": "name in error",
      "kind": "text"
+    },
+    {
+     "field": "Active status",
+     "value": "blank, '*', '0' or other than upper-case 'Y' or 'N'",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Information line 'Please enter Account and Card Number'; error line 'Card number not provided'",
-    "literals": [
-     "Please enter Account and Card Number",
-     "Card number not provided"
-    ],
+    "outcome": "Input error; the earlier name message is kept",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "CCRM-C08-AC-33"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -956,33 +983,20 @@
   {
    "id": "CCRM-C08-GD-21",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-117",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-117",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1100-1123",
-    "app/cbl/COCRDUPC.cbl:1269"
-   ],
+   "rule": "rec/claude:claude/RULE-259/1",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 1",
+   "program": "",
+   "source": [],
    "input": [
     {
-     "field": "Entered name / status / month / year",
-     "value": "JANE DOE / N / 11 / 2028",
+     "field": "Update stage",
+     "value": "no card details fetched yet",
      "kind": "text"
-    },
-    {
-     "field": "Original expiry day",
-     "value": "30",
-     "kind": "date"
-    },
-    {
-     "field": "Update state",
-     "value": "'N'",
-     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Screen shows JANE DOE, N, 11, 2028 and day 30",
+    "outcome": "Account and card number editable; name, status, expiry month and year protected",
     "literals": [],
     "values": []
    },
@@ -990,13 +1004,11 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "CCRM-C08-AC-34"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -1006,46 +1018,24 @@
   {
    "id": "CCRM-C08-GD-22",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-104",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 1",
+   "rule": "CCRM-BR-100",
+   "rule_class": "formatting",
+   "from": "decision table 2, row 2",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:696-714",
-    "app/cbl/COCRDUPC.cbl:982-983",
-    "app/cbl/COCRDUPC.cbl:1006-1007",
-    "app/cbl/COCRDUPC.cbl:1113-1123",
-    "app/cbl/COCRDUPC.cbl:1147-1150"
+    "app/cbl/COCRDUPC.cbl:1168-1208",
+    "app/cbl/COCRDUPC.cbl:276-290",
+    "app/cbl/COCRDUPC.cbl:988-1001"
    ],
    "input": [
     {
-     "field": "Change state",
-     "value": "E (validation failed)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "any",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "-",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "-",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "-",
+     "field": "Update stage",
+     "value": "details shown (state 'S') or changes failed validation (state 'E')",
      "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Save nothing; redisplay entered values for correction",
+    "outcome": "Account and card number protected; name, status, expiry month and year editable; expiry day never editable",
     "literals": [],
     "values": []
    },
@@ -1053,7 +1043,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -1067,46 +1057,20 @@
   {
    "id": "CCRM-C08-GD-23",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-107",
+   "rule": "rec/claude:claude/RULE-259/3",
    "rule_class": "business rule",
-   "from": "decision table 1, row 2",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:696-714",
-    "app/cbl/COCRDUPC.cbl:982-983",
-    "app/cbl/COCRDUPC.cbl:1006-1007",
-    "app/cbl/COCRDUPC.cbl:1113-1123",
-    "app/cbl/COCRDUPC.cbl:1147-1150"
-   ],
+   "from": "decision table 2, row 3",
+   "program": "",
+   "source": [],
    "input": [
     {
-     "field": "Change state",
-     "value": "N (awaiting confirmation)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "not PF5",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "-",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "-",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "-",
+     "field": "Update stage",
+     "value": "awaiting F5 confirmation (state 'N') or just saved (state 'C')",
      "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Save nothing; keep changes awaiting confirmation",
+    "outcome": "All account, card and card-detail fields protected",
     "literals": [],
     "values": []
    },
@@ -1114,7 +1078,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -1128,170 +1092,20 @@
   {
    "id": "CCRM-C08-GD-24",
    "capability": "CCRM-C08",
-   "rule": "CCRM-BR-108",
-   "rule_class": "error handling",
-   "from": "decision table 1, row 3",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1420-1449",
-    "app/cbl/COCRDUPC.cbl:988-994",
-    "app/cbl/COCRDUPC.cbl:205-206",
-    "app/cbl/COCRDUPC.cbl:1153-1154",
-    "app/cbl/COCRDUPC.cbl:251-252"
-   ],
-   "input": [
-    {
-     "field": "Change state",
-     "value": "N (awaiting confirmation)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "PF5",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "no",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "-",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "-",
-     "kind": "text"
-    }
-   ],
-   "expected": {
-    "outcome": "Card not changed; 'Could not lock record for update'; 'Changes unsuccessful. Please try again'",
-    "literals": [
-     "Could not lock record for update",
-     "Changes unsuccessful. Please try again"
-    ],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-25",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-110",
-   "rule_class": "error handling",
-   "from": "decision table 1, row 4",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1453-1457,1498-1501,1503-1511,1513-1519",
-    "app/cbl/COCRDUPC.cbl:1420-1520"
-   ],
-   "input": [
-    {
-     "field": "Change state",
-     "value": "N (awaiting confirmation)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "PF5",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "yes",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "no",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "-",
-     "kind": "text"
-    }
-   ],
-   "expected": {
-    "outcome": "Flag 'Record changed by some one else. Please review'; refresh originals; skip update",
-    "literals": [
-     "Record changed by some one else. Please review"
-    ],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-26",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-111",
+   "rule": "rec/claude:claude/RULE-259/4",
    "rule_class": "business rule",
-   "from": "decision table 1, row 5",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1420-1492",
-    "app/cbl/COCRDUPC.cbl:987-1001",
-    "app/cbl/COCRDUPC.cbl:621",
-    "app/cbl/COCRDUPC.cbl:1153-1156",
-    "app/cbl/COCRDUPC.cbl:209-210"
-   ],
+   "from": "decision table 2, row 4",
+   "program": "",
+   "source": [],
    "input": [
     {
-     "field": "Change state",
-     "value": "N (awaiting confirmation)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "PF5",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "yes",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "yes",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "yes",
+     "field": "Update stage",
+     "value": "lock failed (state 'L') or rewrite failed (state 'F')",
      "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Rewrite card master record with new name, status, account and expiry date",
+    "outcome": "Account and card number editable; card-detail fields protected",
     "literals": [],
     "values": []
    },
@@ -1299,136 +1113,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-27",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-112",
-   "rule_class": "error handling",
-   "from": "decision table 1, row 6",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1420-1492",
-    "app/cbl/COCRDUPC.cbl:987-1001",
-    "app/cbl/COCRDUPC.cbl:621",
-    "app/cbl/COCRDUPC.cbl:1153-1156",
-    "app/cbl/COCRDUPC.cbl:209-210"
-   ],
-   "input": [
-    {
-     "field": "Change state",
-     "value": "N (awaiting confirmation)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "PF5",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "yes",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "yes",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "no",
-     "kind": "text"
-    }
-   ],
-   "expected": {
-    "outcome": "'Update of record failed'; 'Changes unsuccessful. Please try again'",
-    "literals": [
-     "Update of record failed",
-     "Changes unsuccessful. Please try again"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C08-GD-28",
-   "capability": "CCRM-C08",
-   "rule": "CCRM-BR-113",
-   "rule_class": "error handling",
-   "from": "decision table 1, row 7",
-   "program": "COCRDUPC",
-   "source": [
-    "app/cbl/COCRDUPC.cbl:1006-1007",
-    "app/cbl/COCRDUPC.cbl:1019-1027",
-    "app/cbl/COCRDUPC.cbl:1531-1553",
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:517-528"
-   ],
-   "input": [
-    {
-     "field": "Change state",
-     "value": "not recognised",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "any",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "-",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "-",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "-",
-     "kind": "text"
-    }
-   ],
-   "expected": {
-    "outcome": "'UNEXPECTED DATA SCENARIO' (code '0001'); abend '9999'",
-    "literals": [
-     "UNEXPECTED DATA SCENARIO",
-     "0001",
-     "9999"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -1445,70 +1130,29 @@
    "table": 1,
    "input": [
     {
-     "field": "Change state",
-     "value": "S (details shown, no change detected)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "PF5",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "-",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "-",
+     "field": "Entered values vs stored (ignoring case)",
+     "value": "changed",
      "kind": "text"
     },
     {
-     "field": "Rewrite succeeds",
-     "value": "-",
+     "field": "Embossed name",
+     "value": "only letters and spaces",
      "kind": "text"
+    },
+    {
+     "field": "Active status",
+     "value": "'Y' or 'N'",
+     "kind": "status"
     }
    ],
-   "note": "No rule says what happens when PF5 is pressed while the card details are shown unchanged; R33 and R38 only describe the display."
-  },
-  {
-   "table": 1,
-   "input": [
-    {
-     "field": "Change state",
-     "value": "C, L or F (saved or failed)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "any key, user not from the card list",
-     "kind": "status"
-    },
-    {
-     "field": "Card record locked",
-     "value": "-",
-     "kind": "id"
-    },
-    {
-     "field": "Stored record matches originally fetched values",
-     "value": "-",
-     "kind": "text"
-    },
-    {
-     "field": "Rewrite succeeds",
-     "value": "-",
-     "kind": "text"
-    }
-   ],
-   "note": "R48 covers the return to the card list and R23 says a completed or failed save resets the search, but no rule states the full next step for a user who came from the menu."
+   "note": "No rule gives the checks on the entered expiry month and expiry year, nor states the outcome when all entered changes pass (moving to await F5 confirmation is implied by state 'N' only)."
   }
  ],
  "counts": {
-  "cases": 28,
-  "edge": 16,
-  "from_examples": 21,
-  "from_tables": 7,
-  "uncovered": 2
+  "cases": 24,
+  "edge": 12,
+  "from_examples": 15,
+  "from_tables": 9,
+  "uncovered": 1
  }
 }

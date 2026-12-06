@@ -1,0 +1,120 @@
+{
+ "dataset": "ASGD-C02-GD",
+ "capability": "ASGD-C02",
+ "title": "Produce one statement per card with holder and account details",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "ASGD-C02-GD-01",
+   "capability": "ASGD-C02",
+   "rule": "ASGD-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 1 of ASGD-BR-009",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:316-329",
+    "app/cbl/CBSTM03A.CBL:416-437",
+    "app/cbl/CBSTM03A.CBL:458-503",
+    "app/cbl/CBSTM03A.CBL:345-366",
+    "app/jcl/CREASTMT.JCL:44-55"
+   ],
+   "input": [
+    {
+     "field": "cross-reference card 4111111111111111",
+     "value": "account 00000000011, customer 000000001",
+     "kind": "id"
+    },
+    {
+     "field": "cross-reference card 4222222222222222",
+     "value": "account 00000000011, customer 000000001",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Two statements are written, one for card 4111111111111111 and one for card 4222222222222222.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C02-GD-02",
+   "capability": "ASGD-C02",
+   "rule": "ASGD-BR-010",
+   "rule_class": "formatting",
+   "from": "worked example 1 of ASGD-BR-010",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:316-329",
+    "app/cbl/CBSTM03A.CBL:416-437",
+    "app/cbl/CBSTM03A.CBL:458-503",
+    "app/cbl/CBSTM03A.CBL:345-366",
+    "app/jcl/CREASTMT.JCL:44-55"
+   ],
+   "input": [
+    {
+     "field": "card",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "account current balance",
+     "value": "1,250.00",
+     "kind": "money"
+    },
+    {
+     "field": "FICO score",
+     "value": "720",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The statement for card 4111111111111111 shows account 00000000011, current balance 1,250.00 and FICO score 720.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 2,
+  "edge": 0,
+  "from_examples": 2,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

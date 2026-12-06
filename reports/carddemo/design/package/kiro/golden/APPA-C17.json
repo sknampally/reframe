@@ -1,0 +1,429 @@
+{
+ "dataset": "APPA-C17-GD",
+ "capability": "APPA-C17",
+ "title": "Fetch account and customer for update",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C17-GD-01",
+   "capability": "APPA-C17",
+   "rule": "APPA-BR-121",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-121",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:3608-3649",
+    "app/cbl/COACTUPC.cbl:3650-3699",
+    "app/cbl/COACTUPC.cbl:3700-3749",
+    "app/cbl/COACTUPC.cbl:3751-3798",
+    "app/cbl/COACTUPC.cbl:389-407",
+    "app/cbl/COACTUPC.cbl:497-502",
+    "app/cbl/COACTUPC.cbl:573-582",
+    "app/cbl/COACTUPC.cbl:2568-2580",
+    "app/cbl/COACTUPC.cbl:3801-3810"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000042",
+     "kind": "id"
+    },
+    {
+     "field": "Cross-reference",
+     "value": "customer 000000042, card 4111111111111111",
+     "kind": "text"
+    },
+    {
+     "field": "Account and customer records",
+     "value": "both exist",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "The account and customer details are fetched, kept as the snapshot that later edits are compared against, and shown for update.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C17-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C17-GD-02",
+   "capability": "APPA-C17",
+   "rule": "APPA-BR-122",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-122",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:654-668",
+    "app/cbl/COACTUPC.cbl:897-910",
+    "app/cbl/COACTUPC.cbl:975-1016",
+    "app/cbl/COACTUPC.cbl:1429-1475",
+    "app/cbl/COACTUPC.cbl:1671-1675",
+    "app/cbl/COACTUPC.cbl:1681-1772",
+    "app/cbl/COACTUPC.cbl:2559-2645",
+    "app/cbl/COACTUPC.cbl:2955-2976",
+    "app/cbl/COACTUPC.cbl:2990-3006",
+    "app/cbl/COACTUPC.cbl:463-497",
+    "app/cbl/COACTUPC.cbl:515-524",
+    "app/cbl/COACTUPC.cbl:3905-3941",
+    "app/cbl/COACTUPC.cbl:4143"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "no account fetched",
+     "kind": "status"
+    },
+    {
+     "field": "Account number",
+     "value": "00000000001 (exists, customer found)",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Account and customer details are shown for editing (state 'S').",
+    "literals": [
+     "S"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C17-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C17-GD-03",
+   "capability": "APPA-C17",
+   "rule": "APPA-BR-122",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-122",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:654-668",
+    "app/cbl/COACTUPC.cbl:897-910",
+    "app/cbl/COACTUPC.cbl:975-1016",
+    "app/cbl/COACTUPC.cbl:1429-1475",
+    "app/cbl/COACTUPC.cbl:1671-1675",
+    "app/cbl/COACTUPC.cbl:1681-1772",
+    "app/cbl/COACTUPC.cbl:2559-2645",
+    "app/cbl/COACTUPC.cbl:2955-2976",
+    "app/cbl/COACTUPC.cbl:2990-3006",
+    "app/cbl/COACTUPC.cbl:463-497",
+    "app/cbl/COACTUPC.cbl:515-524",
+    "app/cbl/COACTUPC.cbl:3905-3941",
+    "app/cbl/COACTUPC.cbl:4143"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'N' (changes validated, awaiting F5)",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The stored account and customer are re-read and shown unchanged in state 'S'; the pending edits are discarded.",
+    "literals": [
+     "S"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C17-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C17-GD-04",
+   "capability": "APPA-C17",
+   "rule": "APPA-BR-123",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:3608-3649",
+    "app/cbl/COACTUPC.cbl:3650-3699",
+    "app/cbl/COACTUPC.cbl:3700-3749",
+    "app/cbl/COACTUPC.cbl:3751-3798",
+    "app/cbl/COACTUPC.cbl:389-407",
+    "app/cbl/COACTUPC.cbl:497-502",
+    "app/cbl/COACTUPC.cbl:573-582",
+    "app/cbl/COACTUPC.cbl:2568-2580",
+    "app/cbl/COACTUPC.cbl:3801-3810"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Account:<account number> not found in Cross ref file...', stop the lookup, details not shown",
+    "literals": [
+     "Account:<account number> not found in Cross ref file..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C17-GD-05",
+   "capability": "APPA-C17",
+   "rule": "APPA-BR-124",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:3608-3649",
+    "app/cbl/COACTUPC.cbl:3650-3699",
+    "app/cbl/COACTUPC.cbl:3700-3749",
+    "app/cbl/COACTUPC.cbl:3751-3798",
+    "app/cbl/COACTUPC.cbl:389-407",
+    "app/cbl/COACTUPC.cbl:497-502",
+    "app/cbl/COACTUPC.cbl:573-582",
+    "app/cbl/COACTUPC.cbl:2568-2580",
+    "app/cbl/COACTUPC.cbl:3801-3810"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Account:<account number> not found in Acct Master file...' and still show the details screen",
+    "literals": [
+     "Account:<account number> not found in Acct Master file..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C17-GD-06",
+   "capability": "APPA-C17",
+   "rule": "APPA-BR-125",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:3608-3649",
+    "app/cbl/COACTUPC.cbl:3650-3699",
+    "app/cbl/COACTUPC.cbl:3700-3749",
+    "app/cbl/COACTUPC.cbl:3751-3798",
+    "app/cbl/COACTUPC.cbl:389-407",
+    "app/cbl/COACTUPC.cbl:497-502",
+    "app/cbl/COACTUPC.cbl:573-582",
+    "app/cbl/COACTUPC.cbl:2568-2580",
+    "app/cbl/COACTUPC.cbl:3801-3810"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'CustId:<customer id> not found in customer master...' unless an earlier message is set; details not shown",
+    "literals": [
+     "CustId:<customer id> not found in customer master..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C17-GD-07",
+   "capability": "APPA-C17",
+   "rule": "APPA-BR-122",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:654-668",
+    "app/cbl/COACTUPC.cbl:897-910",
+    "app/cbl/COACTUPC.cbl:975-1016",
+    "app/cbl/COACTUPC.cbl:1429-1475",
+    "app/cbl/COACTUPC.cbl:1671-1675",
+    "app/cbl/COACTUPC.cbl:1681-1772",
+    "app/cbl/COACTUPC.cbl:2559-2645",
+    "app/cbl/COACTUPC.cbl:2955-2976",
+    "app/cbl/COACTUPC.cbl:2990-3006",
+    "app/cbl/COACTUPC.cbl:463-497",
+    "app/cbl/COACTUPC.cbl:515-524",
+    "app/cbl/COACTUPC.cbl:3905-3941",
+    "app/cbl/COACTUPC.cbl:4143"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show the details for editing (state 'S')",
+    "literals": [
+     "S"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 7,
+  "edge": 3,
+  "from_examples": 3,
+  "from_tables": 4,
+  "uncovered": 0
+ }
+}

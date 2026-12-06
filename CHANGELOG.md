@@ -2,7 +2,29 @@
 
 What changed in each release. Releases are tagged on `main`; the stories behind each are in [docs/plan.md](docs/plan.md).
 
-## Unreleased
+## 1.2.0 (6 December 2026)
+
+Proven end to end on CardDemo: run 974f62 went from `reframe run` through both assessments, the reconciliation and the design to a published copy with no code change; it stopped only once, for an expired sign-in, and `reframe resume` carried on. AWS Transform's chat is now answered by the job's structure rather than by its wordings, Claude's usage limit is waited out by itself, and every source file has a page with the rules marked on it. The example site is republished from that run.
+
+**The run, unattended**
+- AWS Transform's chat is answered by the job's phase and the effect of each reply, with a checked Claude step for any wording it has not seen; a replay of recorded conversations and a reworded check keep it that way (P1-29, P1-35).
+- Claude's usage limit is waited out by the assessment, the reconciliation and the design, every 30 minutes for up to 6 hours, by the clock (P2-19).
+- Claude's and AWS's sign-ins are checked before anything is created (P2-17, P2-18); a new graph checks the region's VPC room first (P1-27).
+- `reframe run --reuse <run>` reuses another run's AWS resources, and teardown deletes only what a run recorded making, in the right order (P1-31, P1-32).
+- A source can be read from S3 (P1-34).
+
+**The reviews and the source**
+- Every source file has a page: the rules marked on the lines they cite, what it connects to, and AWS Transform's own analysis beside Reframe's (RV-01 to RV-03). `reframe publish --with-source` includes them.
+- The plugin's brief, with `--brief` and `--stack` (P2-16).
+
+**The design**
+- Each requirement is stated as the business need it serves, with the legacy wording as built today, and every requirement has an acceptance criterion or the reason it has none (P4-15, P4-16, P4-18).
+- A mainframe's web front end and its Db2 tables are in the design (MP-09, MP-10).
+
+**Opening what a run made**
+- `reframe design --view` opens the design with no round, and `reframe publish --open` writes and opens the copy with every part linked; both are on the menu.
+
+**Every change**
 
 - The menu opens what a run made without starting anything: *Open the design* (`reframe design --view`) opens the latest design page with no Claude step, and *Publish and open the full report* (`reframe publish --open`) writes the cleaned copy to `~/reframe-reports/<project>` (or `--to`) and opens its index, where the bar on every page links the reviews, the design and the prototype. Before, the menu's design entry started a new paid round. Once a design is done, the home screen suggests both (release review, 6 December 2026).
 - A Claude-only run from an S3 source reads it with the AWS profile given (or the one saved by `reframe setup`), whatever signs Claude in; before, it was refused with "give --profile" even when one was given, and the guided run now asks for the AWS sign-in when its source is in S3.

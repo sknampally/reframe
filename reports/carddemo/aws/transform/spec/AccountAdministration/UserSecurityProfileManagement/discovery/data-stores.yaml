@@ -1,0 +1,104 @@
+offset_convention: 1-based
+data_stores:
+- name: AWS.M2.CARDDEMO.ESDSRRDS.PS
+  type: Dataset
+  internal_readers:
+  - ESDSRRDS
+  internal_writers:
+  - ESDSRRDS
+- name: AWS.M2.CARDDEMO.USRSEC.PS
+  type: Non VSAM
+  internal_readers:
+  - DUSRSECJ
+  internal_writers:
+  - DUSRSECJ
+- name: AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS
+  type: VSAM ESDS
+  internal_readers:
+  - ESDSRRDS
+  internal_writers:
+  - ESDSRRDS
+- name: AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CSUSR01Y
+  copybook_views:
+  - copybook: CSUSR01Y.cpy
+    programs:
+    - COSGN00C
+    - COUSR00C
+    - COUSR01C
+    - COUSR02C
+    - COUSR03C
+    - DUSRSECJ
+    fields:
+    - name: SEC-USR-ID
+      type: ALPHANUMERIC
+      offset: 1
+      length: 8
+      storage: DISPLAY
+      native_type: X(08)
+      description: Unique identifier for the user account
+    - name: SEC-USR-FNAME
+      type: ALPHANUMERIC
+      offset: 9
+      length: 20
+      storage: DISPLAY
+      native_type: X(20)
+      description: User's first name
+    - name: SEC-USR-LNAME
+      type: ALPHANUMERIC
+      offset: 29
+      length: 20
+      storage: DISPLAY
+      native_type: X(20)
+      description: User's last name
+    - name: SEC-USR-PWD
+      type: ALPHANUMERIC
+      offset: 49
+      length: 8
+      storage: DISPLAY
+      native_type: X(08)
+      description: User's password for authentication
+    - name: SEC-USR-TYPE
+      type: ALPHANUMERIC
+      offset: 57
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Classification code indicating the user's role or access level
+    - name: SEC-USR-FILLER
+      type: ALPHANUMERIC
+      offset: 58
+      length: 23
+      storage: DISPLAY
+      native_type: X(23)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 80
+  internal_readers:
+  - COSGN00C
+  - COUSR00C
+  - COUSR02C
+  - COUSR03C
+  - DUSRSECJ
+  internal_writers:
+  - COUSR01C
+  - COUSR02C
+  - COUSR03C
+  - DUSRSECJ
+- name: AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS
+  type: VSAM RRDS
+  internal_readers:
+  - ESDSRRDS
+  internal_writers:
+  - ESDSRRDS
+- name: USRSEC
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - COSGN00C
+  - COUSR00C
+  - COUSR01C
+  - COUSR02C
+  - COUSR03C

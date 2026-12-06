@@ -2,28 +2,12 @@
   "document_version": 1,
   "domains": [
     {
-      "name": "Account Statement Generation",
-      "description": "Produce periodic account statements summarizing transaction history and balances for customers."
+      "name": "Account Administration",
+      "description": "Manage the full lifecycle of account data including setup, payment configuration, data loading, branch migration, and reporting extraction."
     },
     {
-      "name": "Card Authorization Control",
-      "description": "Evaluate and decide on card authorization requests while managing fraud detection and safeguarding pending authorization data through backup and restore capabilities."
-    },
-    {
-      "name": "Credit Card Record Management",
-      "description": "Maintain and administer the core records associated with customer credit card accounts."
-    },
-    {
-      "name": "System Configuration Migration",
-      "description": "Configure operational system parameters and manage the export and import of branch data during migrations."
-    },
-    {
-      "name": "Transaction Type Reference Maintenance",
-      "description": "Manage the reference data that defines and classifies the types of transactions supported by the system."
-    },
-    {
-      "name": "User Security Profile Management",
-      "description": "Administer user access rights and security profiles to control system authentication and authorization."
+      "name": "Transaction Processing",
+      "description": "Handle all aspects of transaction activity including authorization, daily processing, interest posting, online entry, and reference data maintenance."
     }
   ]
 }

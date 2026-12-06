@@ -1,0 +1,169 @@
+# User Security Profile Management - Program Discovery
+# Generated: 2026-12-05T22:07:09Z
+# Source: TransformKG (Python discovery)
+
+function: UserSecurityProfileManagement
+programs:
+- name: COSGN00C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: null
+  screens:
+  - COSGN00.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_accessed:
+  - USRSEC
+  calls:
+  - COADM01C
+  - COMEN01C
+  includes:
+  - COCOM01Y
+  - COSGN00
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSUSR01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COUSR00C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CU00
+  transaction_ids:
+  - CU00
+  screens:
+  - COUSR00.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_accessed:
+  - USRSEC
+  calls:
+  - COADM01C
+  - COSGN00C
+  - COUSR02C
+  - COUSR03C
+  includes:
+  - COCOM01Y
+  - COTTL01Y
+  - COUSR00
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSUSR01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COUSR01C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CU01
+  transaction_ids:
+  - CU01
+  screens:
+  - COUSR01.bms
+  data_stores_write:
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_accessed:
+  - USRSEC
+  calls:
+  - COADM01C
+  - COSGN00C
+  includes:
+  - COCOM01Y
+  - COTTL01Y
+  - COUSR01
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSUSR01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COUSR02C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CU02
+  transaction_ids:
+  - CU02
+  screens:
+  - COUSR02.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_accessed:
+  - USRSEC
+  calls:
+  - COADM01C
+  - COSGN00C
+  includes:
+  - COCOM01Y
+  - COTTL01Y
+  - COUSR02
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSUSR01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COUSR03C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CU03
+  transaction_ids:
+  - CU03
+  screens:
+  - COUSR03.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_accessed:
+  - USRSEC
+  calls:
+  - COADM01C
+  - COSGN00C
+  includes:
+  - COCOM01Y
+  - COTTL01Y
+  - COUSR03
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSUSR01Y
+  - DFHAID
+  - DFHBMSCA
+- name: DUSRSECJ
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.USRSEC.PS
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.USRSEC.PS
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+  calls:
+  - IDCAMS
+  - IEBGENER
+  - IEFBR14
+  invokes: IDCAMS, IEBGENER, IEFBR14
+- name: ESDSRRDS
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ESDSRRDS.PS
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.ESDSRRDS.PS
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS
+  - AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS
+  calls:
+  - IDCAMS
+  - IEBGENER
+  - IEFBR14
+  invokes: IDCAMS, IEBGENER, IEFBR14

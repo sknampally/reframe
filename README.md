@@ -169,7 +169,7 @@ Every step is recorded before it starts and confirmed after it ends, so a run th
 You need macOS or Linux (on Windows, WSL2), Python 3.10 or later and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv tool install "git+https://github.com/sknampally/reframe@v1.1.0"
+uv tool install "git+https://github.com/sknampally/reframe@v1.2.0"
 ```
 
 ### With Claude only

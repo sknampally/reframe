@@ -1,51 +1,46 @@
 {
  "dataset": "USPM-C11-GD",
  "capability": "USPM-C11",
- "title": "Seed the sequential and relative user security files",
+ "title": "Navigate the Delete User screen",
  "status": "draft",
- "runs_as": "scheduled job",
+ "runs_as": "online",
  "expected_from": "the rules",
  "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
  "cases": [
   {
    "id": "USPM-C11-GD-01",
    "capability": "USPM-C11",
-   "rule": "USPM-BR-080",
+   "rule": "rec/aws:AccountAdministration/UserSecurityProfileManagement/id-05e77bd717/1",
    "rule_class": "business rule",
-   "from": "worked example 1 of USPM-BR-080",
-   "program": "ESDSRRDS",
-   "source": [
-    "app/jcl/ESDSRRDS.jcl:24-27",
-    "app/jcl/ESDSRRDS.jcl:33-53",
-    "app/cpy/CSUSR01Y.cpy:17-23"
-   ],
+   "from": "decision table 1, row 1",
+   "program": "",
+   "source": [],
    "input": [
     {
-     "field": "seed line",
-     "value": "USER0003LAURITZ             ALME                PASSWORDU",
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Calling program recorded",
+     "value": "-",
      "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "User 'USER0003', LAURITZ ALME, password 'PASSWORD', type 'U' is written to the staging file.",
-    "literals": [
-     "USER0003",
-     "PASSWORD",
-     "U"
-    ],
+    "outcome": "Look up the entered user",
+    "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "job",
+    "kind": "screen",
     "names": [
-     "ESDSRRDS"
+     "S-USER-LIST"
     ],
-    "runs_as": "scheduled job"
+    "runs_as": "online"
    },
-   "criteria": [
-    "USPM-C11-AC-01"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -55,41 +50,37 @@
   {
    "id": "USPM-C11-GD-02",
    "capability": "USPM-C11",
-   "rule": "USPM-BR-081",
+   "rule": "rec/aws:AccountAdministration/UserSecurityProfileManagement/id-05e77bd717/1",
    "rule_class": "business rule",
-   "from": "worked example 1 of USPM-BR-081",
-   "program": "ESDSRRDS",
-   "source": [
-    "app/jcl/ESDSRRDS.jcl:24-27",
-    "app/jcl/ESDSRRDS.jcl:33-53",
-    "app/cpy/CSUSR01Y.cpy:17-23"
-   ],
+   "from": "decision table 1, row 2",
+   "program": "",
+   "source": [],
    "input": [
     {
-     "field": "user ID",
-     "value": "ADMIN001",
-     "kind": "id"
+     "field": "Key pressed",
+     "value": "PF5",
+     "kind": "status"
+    },
+    {
+     "field": "Calling program recorded",
+     "value": "-",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "MARGARET GOLD is stored with password 'PASSWORD' and user type 'A'.",
-    "literals": [
-     "PASSWORD",
-     "A"
-    ],
+    "outcome": "Delete the entered user",
+    "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "job",
+    "kind": "screen",
     "names": [
-     "ESDSRRDS"
+     "S-USER-LIST"
     ],
-    "runs_as": "scheduled job"
+    "runs_as": "online"
    },
-   "criteria": [
-    "USPM-C11-AC-02"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -99,41 +90,220 @@
   {
    "id": "USPM-C11-GD-03",
    "capability": "USPM-C11",
-   "rule": "USPM-BR-082",
-   "rule_class": "business rule",
-   "from": "worked example 1 of USPM-BR-082",
-   "program": "ESDSRRDS",
+   "rule": "USPM-BR-098",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 3",
+   "program": "COUSR03C",
    "source": [
-    "app/jcl/ESDSRRDS.jcl:24-27",
-    "app/jcl/ESDSRRDS.jcl:33-53",
-    "app/cpy/CSUSR01Y.cpy:17-23"
+    "app/cbl/COUSR03C.cbl:106-122",
+    "app/cbl/COUSR03C.cbl:341-356"
    ],
    "input": [
     {
-     "field": "user ID",
-     "value": "USER0005",
-     "kind": "id"
+     "field": "Key pressed",
+     "value": "PF4",
+     "kind": "status"
+    },
+    {
+     "field": "Calling program recorded",
+     "value": "-",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "LEE TING is stored with password 'PASSWORD' and user type 'U'.",
-    "literals": [
-     "PASSWORD",
-     "U"
-    ],
+    "outcome": "Clear User ID, name, type and message; cursor on User ID",
+    "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "job",
+    "kind": "screen",
     "names": [
-     "ESDSRRDS"
+     "S-USER-LIST"
     ],
-    "runs_as": "scheduled job"
+    "runs_as": "online"
    },
-   "criteria": [
-    "USPM-C11-AC-03"
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C11-GD-04",
+   "capability": "USPM-C11",
+   "rule": "USPM-BR-099",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 4",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:111-118",
+    "app/cbl/COUSR03C.cbl:123-125",
+    "app/cbl/COUSR03C.cbl:197-208",
+    "app/cbl/COUSR00C.cbl:200-208"
    ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Calling program recorded",
+     "value": "Yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Return to the calling program",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C11-GD-05",
+   "capability": "USPM-C11",
+   "rule": "USPM-BR-099",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:111-118",
+    "app/cbl/COUSR03C.cbl:123-125",
+    "app/cbl/COUSR03C.cbl:197-208",
+    "app/cbl/COUSR00C.cbl:200-208"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Calling program recorded",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Return to Admin Menu (COADM01C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C11-GD-06",
+   "capability": "USPM-C11",
+   "rule": "USPM-BR-100",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 6",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:111-118",
+    "app/cbl/COUSR03C.cbl:123-125",
+    "app/cbl/COUSR03C.cbl:197-208",
+    "app/cbl/COUSR00C.cbl:200-208"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF12",
+     "kind": "status"
+    },
+    {
+     "field": "Calling program recorded",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Go to Admin Menu (COADM01C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C11-GD-07",
+   "capability": "USPM-C11",
+   "rule": "USPM-BR-101",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 7",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:106-130",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Any other key",
+     "kind": "status"
+    },
+    {
+     "field": "Calling program recorded",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Redisplay with 'Invalid key pressed. Please see below...'",
+    "literals": [
+     "Invalid key pressed. Please see below..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -143,10 +313,10 @@
  ],
  "uncovered": [],
  "counts": {
-  "cases": 3,
-  "edge": 0,
-  "from_examples": 3,
-  "from_tables": 0,
+  "cases": 7,
+  "edge": 1,
+  "from_examples": 0,
+  "from_tables": 7,
   "uncovered": 0
  }
 }

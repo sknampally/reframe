@@ -1,0 +1,236 @@
+{
+ "dataset": "DTPIP-C02-GD",
+ "capability": "DTPIP-C02",
+ "title": "Record rejected transactions and signal the run outcome",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "DTPIP-C02-GD-01",
+   "capability": "DTPIP-C02",
+   "rule": "DTPIP-BR-011",
+   "rule_class": "error handling",
+   "from": "worked example 1 of DTPIP-BR-011",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:176-182",
+    "app/cbl/CBTRN02C.cbl:202-233",
+    "app/cbl/CBTRN02C.cbl:424-465",
+    "app/cbl/CBTRN02C.cbl:562-579"
+   ],
+   "input": [
+    {
+     "field": "rejects file write",
+     "value": "fails, for example file full",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'ERROR WRITING TO REJECTS FILE' is displayed and the job abends.",
+    "literals": [
+     "ERROR WRITING TO REJECTS FILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C02-GD-02",
+   "capability": "DTPIP-C02",
+   "rule": "DTPIP-BR-012",
+   "rule_class": "side effect",
+   "from": "worked example 1 of DTPIP-BR-012",
+   "program": "POSTTRAN",
+   "source": [
+    "app/jcl/POSTTRAN.jcl:19-42"
+   ],
+   "input": [
+    {
+     "field": "step outcome",
+     "value": "ends normally",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "a new generation AWS.M2.CARDDEMO.DALYREJS(+1) is catalogued",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "POSTTRAN"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C02-GD-03",
+   "capability": "DTPIP-C02",
+   "rule": "DTPIP-BR-012",
+   "rule_class": "side effect",
+   "from": "worked example 2 of DTPIP-BR-012",
+   "program": "POSTTRAN",
+   "source": [
+    "app/jcl/POSTTRAN.jcl:19-42"
+   ],
+   "input": [
+    {
+     "field": "step outcome",
+     "value": "abends",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "the new rejects generation is deleted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "POSTTRAN"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C02-GD-04",
+   "capability": "DTPIP-C02",
+   "rule": "DTPIP-BR-013",
+   "rule_class": "formatting",
+   "from": "worked example 1 of DTPIP-BR-013",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:176-182",
+    "app/cbl/CBTRN02C.cbl:202-233",
+    "app/cbl/CBTRN02C.cbl:424-465",
+    "app/cbl/CBTRN02C.cbl:562-579"
+   ],
+   "input": [
+    {
+     "field": "transactions read",
+     "value": "10",
+     "kind": "text"
+    },
+    {
+     "field": "transactions rejected",
+     "value": "2",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The run shows 'TRANSACTIONS PROCESSED :' 10 and 'TRANSACTIONS REJECTED  :' 2.",
+    "literals": [
+     "TRANSACTIONS PROCESSED :",
+     "TRANSACTIONS REJECTED  :"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C02-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C02-GD-05",
+   "capability": "DTPIP-C02",
+   "rule": "DTPIP-BR-014",
+   "rule_class": "error handling",
+   "from": "worked example 1 of DTPIP-BR-014",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:229-231",
+    "app/cbl/CBTRN02C.cbl:227-231"
+   ],
+   "input": [
+    {
+     "field": "Daily transactions read",
+     "value": "120",
+     "kind": "text"
+    },
+    {
+     "field": "Transactions rejected (WS-REJECT-COUNT)",
+     "value": "0",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "The return code is left unchanged (0) and the run ends normally.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C02-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 5,
+  "edge": 4,
+  "from_examples": 5,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

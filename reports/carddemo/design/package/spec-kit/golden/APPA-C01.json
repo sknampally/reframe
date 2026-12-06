@@ -1,0 +1,245 @@
+{
+ "dataset": "APPA-C01-GD",
+ "capability": "APPA-C01",
+ "title": "Find the account to update",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C01-GD-01",
+   "capability": "APPA-C01",
+   "rule": "APPA-BR-001",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-001",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:880-886",
+    "app/cbl/COACTUPC.cbl:921",
+    "app/cbl/COACTUPC.cbl:964-973",
+    "app/cbl/COACTUPC.cbl:1007-1019"
+   ],
+   "input": [
+    {
+     "field": "Came from",
+     "value": "'COMEN01C'",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Blank account search screen is shown with 'Enter or update id of account to update'",
+    "literals": [
+     "Enter or update id of account to update"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C01-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C01-GD-02",
+   "capability": "APPA-C01",
+   "rule": "APPA-BR-002",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-002",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2955-2959",
+    "app/cbl/COACTUPC.cbl:468-469",
+    "app/cbl/COACTUPC.cbl:964-973",
+    "app/cbl/COACTUPC.cbl:978-990"
+   ],
+   "input": [
+    {
+     "field": "Entry",
+     "value": "first time from the menu",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'Enter or update id of account to update' is shown",
+    "literals": [
+     "Enter or update id of account to update"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C01-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C01-GD-03",
+   "capability": "APPA-C01",
+   "rule": "APPA-BR-003",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-003",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2955-2961",
+    "app/cbl/COACTUPC.cbl:468-469",
+    "app/cbl/COACTUPC.cbl:2976"
+   ],
+   "input": [
+    {
+     "field": "Entry",
+     "value": "from the main menu, option 2",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen shows 'Enter or update id of account to update'",
+    "literals": [
+     "Enter or update id of account to update"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C01-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C01-GD-04",
+   "capability": "APPA-C01",
+   "rule": "APPA-BR-003",
+   "rule_class": "formatting",
+   "from": "worked example 2 of APPA-BR-003",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2955-2961",
+    "app/cbl/COACTUPC.cbl:468-469",
+    "app/cbl/COACTUPC.cbl:2976"
+   ],
+   "input": [
+    {
+     "field": "Account details",
+     "value": "not yet retrieved",
+     "kind": "id"
+    },
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen shows 'Enter or update id of account to update'",
+    "literals": [
+     "Enter or update id of account to update"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C01-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C01-GD-05",
+   "capability": "APPA-C01",
+   "rule": "APPA-BR-006",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-006",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2649-2653",
+    "app/cbl/COACTUPC.cbl:2698-2725",
+    "app/cbl/COACTUPC.cbl:656-666",
+    "app/cbl/COACTUPC.cbl:2890-2895"
+   ],
+   "input": [
+    {
+     "field": "Arrival",
+     "value": "from main menu",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen is sent without prefilled account values.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C01-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 5,
+  "edge": 1,
+  "from_examples": 5,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

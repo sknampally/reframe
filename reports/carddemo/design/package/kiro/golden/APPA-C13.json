@@ -1,0 +1,254 @@
+{
+ "dataset": "APPA-C13-GD",
+ "capability": "APPA-C13",
+ "title": "Validate account amounts",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C13-GD-01",
+   "capability": "APPA-C13",
+   "rule": "APPA-BR-101",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-101",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1073-1140",
+    "app/cbl/COACTUPC.cbl:2180-2223",
+    "app/cbl/COACTUPC.cbl:1462-1527",
+    "app/cbl/COACTUPC.cbl:757-795",
+    "app/cbl/COACTUPC.cbl:3960-3974"
+   ],
+   "input": [
+    {
+     "field": "Credit Limit entered",
+     "value": "ABC",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Error 'Credit Limit is not valid'",
+    "literals": [
+     "Credit Limit is not valid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C13-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C13-GD-02",
+   "capability": "APPA-C13",
+   "rule": "APPA-BR-102",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-102",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1073-1140",
+    "app/cbl/COACTUPC.cbl:2180-2223",
+    "app/cbl/COACTUPC.cbl:1462-1527",
+    "app/cbl/COACTUPC.cbl:757-795",
+    "app/cbl/COACTUPC.cbl:3960-3974"
+   ],
+   "input": [
+    {
+     "field": "Credit Limit entered",
+     "value": "-1,000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Cash Credit Limit entered",
+     "value": "9,999,999.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Both amounts pass validation",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C13-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C13-GD-03",
+   "capability": "APPA-C13",
+   "rule": "APPA-BR-100",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1073-1140",
+    "app/cbl/COACTUPC.cbl:2180-2223",
+    "app/cbl/COACTUPC.cbl:1462-1527",
+    "app/cbl/COACTUPC.cbl:757-795",
+    "app/cbl/COACTUPC.cbl:3960-3974"
+   ],
+   "input": [
+    {
+     "field": "Entry",
+     "value": "'*' or blank",
+     "kind": "text"
+    },
+    {
+     "field": "Currency format",
+     "value": "n/a",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Not supplied; reject with '<field name> must be supplied.'",
+    "literals": [
+     "<field name> must be supplied."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C13-GD-04",
+   "capability": "APPA-C13",
+   "rule": "APPA-BR-101",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1073-1140",
+    "app/cbl/COACTUPC.cbl:2180-2223",
+    "app/cbl/COACTUPC.cbl:1462-1527",
+    "app/cbl/COACTUPC.cbl:757-795",
+    "app/cbl/COACTUPC.cbl:3960-3974"
+   ],
+   "input": [
+    {
+     "field": "Entry",
+     "value": "other entry",
+     "kind": "text"
+    },
+    {
+     "field": "Currency format",
+     "value": "not valid",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field name> is not valid'",
+    "literals": [
+     "<field name> is not valid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C13-GD-05",
+   "capability": "APPA-C13",
+   "rule": "APPA-BR-102",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1073-1140",
+    "app/cbl/COACTUPC.cbl:2180-2223",
+    "app/cbl/COACTUPC.cbl:1462-1527",
+    "app/cbl/COACTUPC.cbl:757-795",
+    "app/cbl/COACTUPC.cbl:3960-3974"
+   ],
+   "input": [
+    {
+     "field": "Entry",
+     "value": "other entry",
+     "kind": "text"
+    },
+    {
+     "field": "Currency format",
+     "value": "valid (including negative)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Accept as signed amount with two decimals; no range or cross-field check",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 5,
+  "edge": 3,
+  "from_examples": 2,
+  "from_tables": 3,
+  "uncovered": 0
+ }
+}

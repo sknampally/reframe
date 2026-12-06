@@ -1,0 +1,10 @@
+# Credit Card Record Management - Batch Job Discovery
+# Generated: 2026-12-05T22:06:42Z
+# Source: TransformKG (Python discovery)
+
+function: CreditCardRecordManagement
+jobs:
+  migrate: []
+  interface: []
+  setup: []
+  skip: []

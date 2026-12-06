@@ -1,7 +1,7 @@
 {
  "dataset": "CCRM-C03-GD",
  "capability": "CCRM-C03",
- "title": "Select a card to view or update",
+ "title": "Select a card from the list to view or update",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,31 +10,30 @@
   {
    "id": "CCRM-C03-GD-01",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-039",
+   "rule": "CCRM-BR-032",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-039",
+   "from": "worked example 1 of CCRM-BR-032",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
-     "field": "Row 4 action",
-     "value": "S",
-     "kind": "status"
+     "field": "Account filter",
+     "value": "0000012345A",
+     "kind": "id"
     },
     {
-     "field": "Other rows",
-     "value": "blank",
+     "field": "Row 3 selection",
+     "value": "X",
      "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Row 4 is the selected card and its details are opened",
+    "outcome": "Only the account filter message is shown; row 3 is not flagged.",
     "literals": [],
     "values": []
    },
@@ -58,36 +57,30 @@
   {
    "id": "CCRM-C03-GD-02",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-041",
+   "rule": "CCRM-BR-033",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-041",
+   "from": "worked example 1 of CCRM-BR-033",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
-     "field": "Row 2 action",
+     "field": "Row 2 selection",
      "value": "S",
-     "kind": "status"
+     "kind": "text"
     },
     {
-     "field": "Row 5 action",
+     "field": "Row 5 selection",
      "value": "U",
-     "kind": "status"
-    },
-    {
-     "field": "Key",
-     "value": "Enter",
-     "kind": "status"
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Message 'PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE'; rows 2 and 5 shown in red; the list stays on screen",
+    "outcome": "Message 'PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE'; rows 2 and 5 red.",
     "literals": [
      "PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE"
     ],
@@ -113,31 +106,25 @@
   {
    "id": "CCRM-C03-GD-03",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-042",
+   "rule": "CCRM-BR-034",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-042",
+   "from": "worked example 1 of CCRM-BR-034",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
-     "field": "Row 3 action",
+     "field": "Row 3 selection",
      "value": "X",
-     "kind": "status"
-    },
-    {
-     "field": "Key",
-     "value": "Enter",
-     "kind": "status"
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Row 3 shown in red with message 'INVALID ACTION CODE'; no transfer",
+    "outcome": "Row 3 red; message 'INVALID ACTION CODE'.",
     "literals": [
      "INVALID ACTION CODE"
     ],
@@ -163,38 +150,27 @@
   {
    "id": "CCRM-C03-GD-04",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-042",
+   "rule": "CCRM-BR-034",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-042",
+   "from": "worked example 2 of CCRM-BR-034",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
-     "field": "Row 1 action",
-     "value": "S",
-     "kind": "status"
-    },
-    {
-     "field": "Row 2 action",
-     "value": "U",
-     "kind": "status"
-    },
-    {
-     "field": "Row 4 action",
-     "value": "X",
-     "kind": "status"
+     "field": "Row 4 selection",
+     "value": "s",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Message stays 'PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE'; rows 1, 2 and 4 shown in red",
+    "outcome": "Lower-case is not accepted: row 4 red, 'INVALID ACTION CODE'.",
     "literals": [
-     "PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE"
+     "INVALID ACTION CODE"
     ],
     "values": []
    },
@@ -218,28 +194,26 @@
   {
    "id": "CCRM-C03-GD-05",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-043",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-043",
+   "rule": "CCRM-BR-034",
+   "rule_class": "business rule",
+   "from": "worked example 3 of CCRM-BR-034",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:748-832",
-    "app/cbl/COCRDLIC.cbl:1017-1020",
-    "app/cbl/COCRDLIC.cbl:1052-1055",
-    "app/cbl/COCRDLIC.cbl:1084-1113"
+    "app/cbl/COCRDLIC.cbl:1073-1117",
+    "app/cbl/COCRDLIC.cbl:72-88",
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
-     "field": "Row 3 selection",
-     "value": "X",
+     "field": "Row 6 selection",
+     "value": "S",
      "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Row 3 selection is red with 'INVALID ACTION CODE'; the cursor is placed on it.",
-    "literals": [
-     "INVALID ACTION CODE"
-    ],
+    "outcome": "No error; row 6 is the selected card.",
+    "literals": [],
     "values": []
    },
    "edge": true,
@@ -262,140 +236,35 @@
   {
    "id": "CCRM-C03-GD-06",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-043",
-   "rule_class": "formatting",
-   "from": "worked example 2 of CCRM-BR-043",
-   "program": "COCRDLIC",
-   "source": [
-    "app/cbl/COCRDLIC.cbl:748-832",
-    "app/cbl/COCRDLIC.cbl:1017-1020",
-    "app/cbl/COCRDLIC.cbl:1052-1055",
-    "app/cbl/COCRDLIC.cbl:1084-1113"
-   ],
-   "input": [
-    {
-     "field": "Row 1 selection",
-     "value": "S",
-     "kind": "text"
-    },
-    {
-     "field": "Row 2 selection",
-     "value": "U",
-     "kind": "text"
-    }
-   ],
-   "expected": {
-    "outcome": "Rows 1 and 2 selection fields are red with 'PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE'.",
-    "literals": [
-     "PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE"
-    ],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-LIST"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "CCRM-C03-AC-06"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C03-GD-07",
-   "capability": "CCRM-C03",
-   "rule": "CCRM-BR-044",
-   "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-044",
-   "program": "COCRDLIC",
-   "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
-    "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
-   ],
-   "input": [
-    {
-     "field": "Account filter",
-     "value": "ABC12345678",
-     "kind": "id"
-    },
-    {
-     "field": "Row 2 action",
-     "value": "S",
-     "kind": "status"
-    },
-    {
-     "field": "Row 5 action",
-     "value": "U",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Only 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER' is shown; the selections are not checked",
-    "literals": [
-     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-CARD-LIST"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "CCRM-C03-AC-07"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "CCRM-C03-GD-08",
-   "capability": "CCRM-C03",
-   "rule": "CCRM-BR-044",
+   "rule": "CCRM-BR-032",
    "rule_class": "business rule",
    "from": "decision table 1, row 1",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
      "field": "Filters valid",
-     "value": "No",
+     "value": "no",
      "kind": "text"
     },
     {
      "field": "Rows marked 'S' or 'U'",
-     "value": "-",
+     "value": "any",
      "kind": "text"
     },
     {
      "field": "Any row with a code other than 'S', 'U' or blank",
-     "value": "-",
+     "value": "any",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Row action codes are not checked",
+    "outcome": "Row selection codes not checked",
     "literals": [],
     "values": []
    },
@@ -415,38 +284,37 @@
    }
   },
   {
-   "id": "CCRM-C03-GD-09",
+   "id": "CCRM-C03-GD-07",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-041",
+   "rule": "CCRM-BR-033",
    "rule_class": "business rule",
    "from": "decision table 1, row 2",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
      "field": "Filters valid",
-     "value": "Yes",
+     "value": "yes",
      "kind": "text"
     },
     {
      "field": "Rows marked 'S' or 'U'",
-     "value": "More than one",
+     "value": "more than one",
      "kind": "text"
     },
     {
      "field": "Any row with a code other than 'S', 'U' or blank",
-     "value": "-",
+     "value": "any",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Reject with 'PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE', marked rows in red, redisplay the list",
+    "outcome": "Rejected with 'PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE'; every selected row in red",
     "literals": [
      "PLEASE SELECT ONLY ONE RECORD TO VIEW OR UPDATE"
     ],
@@ -468,38 +336,37 @@
    }
   },
   {
-   "id": "CCRM-C03-GD-10",
+   "id": "CCRM-C03-GD-08",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-042",
+   "rule": "CCRM-BR-034",
    "rule_class": "business rule",
    "from": "decision table 1, row 3",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:1073-1121",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:72-88",
-    "app/cbl/COCRDLIC.cbl:123-126",
-    "app/cbl/COCRDLIC.cbl:418-438",
-    "app/cbl/COCRDLIC.cbl:748-832"
+    "app/cbl/COCRDLIC.cbl:118-126",
+    "app/cbl/COCRDLIC.cbl:748-831"
    ],
    "input": [
     {
      "field": "Filters valid",
-     "value": "Yes",
+     "value": "yes",
      "kind": "text"
     },
     {
      "field": "Rows marked 'S' or 'U'",
-     "value": "-",
+     "value": "any",
      "kind": "text"
     },
     {
      "field": "Any row with a code other than 'S', 'U' or blank",
-     "value": "Yes",
+     "value": "yes",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Row in red, reject with 'INVALID ACTION CODE' unless another error message is already set",
+    "outcome": "Offending row in red; 'INVALID ACTION CODE' unless another message is already set",
     "literals": [
      "INVALID ACTION CODE"
     ],
@@ -521,40 +388,38 @@
    }
   },
   {
-   "id": "CCRM-C03-GD-11",
+   "id": "CCRM-C03-GD-09",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-038",
+   "rule": "CCRM-BR-035",
    "rule_class": "legacy interaction",
    "from": "decision table 1, row 4",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:514-569",
+    "app/cbl/COCRDLIC.cbl:515-569",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:195-210",
-    "app/cbl/COCRDLIC.cbl:1073-1115",
-    "app/cbl/COCRDLIC.cbl:252-260"
+    "app/cbl/COCRDLIC.cbl:419-421"
    ],
    "input": [
     {
      "field": "Filters valid",
-     "value": "Yes",
+     "value": "yes",
      "kind": "text"
     },
     {
      "field": "Rows marked 'S' or 'U'",
-     "value": "Exactly one 'S'",
+     "value": "exactly one 'S' (Enter)",
      "kind": "text"
     },
     {
      "field": "Any row with a code other than 'S', 'U' or blank",
-     "value": "No",
+     "value": "no",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Transfer to card detail program 'COCRDSLC' with the row's account and card numbers",
-    "literals": [
-     "COCRDSLC"
-    ],
+    "outcome": "Account and card number passed to card detail (COCRDSLC) with the card list as caller",
+    "literals": [],
     "values": []
    },
    "edge": false,
@@ -573,40 +438,38 @@
    }
   },
   {
-   "id": "CCRM-C03-GD-12",
+   "id": "CCRM-C03-GD-10",
    "capability": "CCRM-C03",
-   "rule": "CCRM-BR-040",
+   "rule": "CCRM-BR-036",
    "rule_class": "legacy interaction",
    "from": "decision table 1, row 5",
    "program": "COCRDLIC",
    "source": [
-    "app/cbl/COCRDLIC.cbl:514-569",
+    "app/cbl/COCRDLIC.cbl:515-569",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
     "app/cbl/COCRDLIC.cbl:195-210",
-    "app/cbl/COCRDLIC.cbl:1073-1115",
-    "app/cbl/COCRDLIC.cbl:252-260"
+    "app/cbl/COCRDLIC.cbl:419-421"
    ],
    "input": [
     {
      "field": "Filters valid",
-     "value": "Yes",
+     "value": "yes",
      "kind": "text"
     },
     {
      "field": "Rows marked 'S' or 'U'",
-     "value": "Exactly one 'U'",
+     "value": "exactly one 'U' (Enter)",
      "kind": "text"
     },
     {
      "field": "Any row with a code other than 'S', 'U' or blank",
-     "value": "No",
+     "value": "no",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Transfer to card update program 'COCRDUPC' with the row's account and card numbers",
-    "literals": [
-     "COCRDUPC"
-    ],
+    "outcome": "Account and card number passed to card update (COCRDUPC) with the card list as caller",
+    "literals": [],
     "values": []
    },
    "edge": false,
@@ -625,9 +488,9 @@
    }
   },
   {
-   "id": "CCRM-C03-GD-13",
+   "id": "CCRM-C03-GD-11",
    "capability": "CCRM-C03",
-   "rule": "rec/aws:CreditCardRecordManagement/CreditCardRecordManagement/id-c421ed6b15/1",
+   "rule": "rec/aws:TransactionProcessing/CreditCardRecordManagement/id-2f0c274935/1",
    "rule_class": "business rule",
    "from": "decision table 1, row 6",
    "program": "",
@@ -635,22 +498,22 @@
    "input": [
     {
      "field": "Filters valid",
-     "value": "Yes",
+     "value": "yes",
      "kind": "text"
     },
     {
      "field": "Rows marked 'S' or 'U'",
-     "value": "None",
+     "value": "none",
      "kind": "text"
     },
     {
      "field": "Any row with a code other than 'S', 'U' or blank",
-     "value": "No",
+     "value": "no",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Re-read and show up to 7 matching cards from the first card of the current page",
+    "outcome": "Current page re-read and displayed",
     "literals": [],
     "values": []
    },
@@ -670,12 +533,55 @@
    }
   }
  ],
- "uncovered": [],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Filters valid",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Rows marked 'S' or 'U'",
+     "value": "exactly one 'S' or 'U'",
+     "kind": "text"
+    },
+    {
+     "field": "Any row with a code other than 'S', 'U' or blank",
+     "value": "yes",
+     "kind": "status"
+    }
+   ],
+   "note": "R25 says a single 'S' or 'U' row is taken as the selected card, but does not say whether the transfer to detail or update still happens while another row is flagged 'INVALID ACTION CODE'."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Filters valid",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Rows marked 'S' or 'U'",
+     "value": "exactly one 'S' or 'U' (with PF7 or PF8 rather than Enter)",
+     "kind": "text"
+    },
+    {
+     "field": "Any row with a code other than 'S', 'U' or blank",
+     "value": "no",
+     "kind": "status"
+    }
+   ],
+   "note": "The rules do not say whether a paging key or the selection takes precedence when both are given on the same submission."
+  }
+ ],
  "counts": {
-  "cases": 13,
-  "edge": 8,
-  "from_examples": 7,
+  "cases": 11,
+  "edge": 7,
+  "from_examples": 5,
   "from_tables": 6,
-  "uncovered": 0
+  "uncovered": 2
  }
 }

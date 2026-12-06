@@ -1,0 +1,1052 @@
+{
+ "dataset": "APPA-C09-GD",
+ "capability": "APPA-C09",
+ "title": "Validate account and birth dates",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C09-GD-01",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-074",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-074",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "changes made",
+     "value": "no (screen values equal stored values)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "No date checks are run",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C09-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-02",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-077",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-077",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Open Date",
+     "value": "2099-12-31",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Year accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C09-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-03",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-079",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-079",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Open Date month",
+     "value": "07",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Month accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C09-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-04",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-082",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-082",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Open Date",
+     "value": "2023-08-31",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C09-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-05",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-084",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-084",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Open Date",
+     "value": "2024-02-29",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C09-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-06",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-085",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-085",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Open Date",
+     "value": "2024-03-15",
+     "kind": "date"
+    },
+    {
+     "field": "service severity",
+     "value": "0000",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Date accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C09-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-07",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-085",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-085",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Open Date",
+     "value": "2023-04-31",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected by the 31-day check; the date service is not called",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C09-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-08",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-075",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "blank",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "any",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field> : Year must be supplied.'",
+    "literals": [
+     "<field> : Year must be supplied."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-09",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-076",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "not a 4-digit number",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "any",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field> must be 4 digit number.'",
+    "literals": [
+     "<field> must be 4 digit number."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-10",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-077",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "does not begin with 19 or 20",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "any",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field> : Century is not valid.'",
+    "literals": [
+     "<field> : Century is not valid."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-11",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-078",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "blank",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "any",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field> : Month must be supplied.'",
+    "literals": [
+     "<field> : Month must be supplied."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-12",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-079",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "not a number from 1 to 12",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "any",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field>: Month must be a number between 1 and 12.'",
+    "literals": [
+     "<field>: Month must be a number between 1 and 12."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-13",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-080",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "blank",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field> : Day must be supplied.'",
+    "literals": [
+     "<field> : Day must be supplied."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-14",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-081",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "not a number from 1 to 31",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field>:day must be a number between 1 and 31.'",
+    "literals": [
+     "<field>:day must be a number between 1 and 31."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-15",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-082",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 8",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "not January, March, May, July, August, October or December",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "31",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field>:Cannot have 31 days in this month.'",
+    "literals": [
+     "<field>:Cannot have 31 days in this month."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-16",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-083",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 9",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "any",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "February",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "30",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field>:Cannot have 30 days in this month.'",
+    "literals": [
+     "<field>:Cannot have 30 days in this month."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-17",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-084",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 10",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "not a leap year",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "February",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "29",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: '<field>:Not a leap year.Cannot have 29 days in this month.'",
+    "literals": [
+     "<field>:Not a leap year.Cannot have 29 days in this month."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-18",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-084",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 11",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "leap year",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "February",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "29",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Accept (go on to the calendar date service)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C09-GD-19",
+   "capability": "APPA-C09",
+   "rule": "APPA-BR-085",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 12",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:18-87",
+    "app/cpy/CSUTLDPY.cpy:91-147",
+    "app/cpy/CSUTLDPY.cpy:150-207",
+    "app/cpy/CSUTLDPY.cpy:209-282",
+    "app/cpy/CSUTLDPY.cpy:284-331",
+    "app/cpy/CSUTLDWY.cpy:4-57",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1478-1507",
+    "app/cbl/COACTUPC.cbl:1533-1538",
+    "app/cbl/COACTUPC.cbl:4232"
+   ],
+   "input": [
+    {
+     "field": "Year",
+     "value": "passed all checks",
+     "kind": "date"
+    },
+    {
+     "field": "Month",
+     "value": "passed all checks",
+     "kind": "date"
+    },
+    {
+     "field": "Day",
+     "value": "passed all checks",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Confirm with the calendar date service; reject on non-zero severity",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 19,
+  "edge": 18,
+  "from_examples": 7,
+  "from_tables": 12,
+  "uncovered": 0
+ }
+}

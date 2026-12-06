@@ -1,0 +1,71 @@
+{
+ "dataset": "APPA-C22-GD",
+ "capability": "APPA-C22",
+ "title": "Navigate the Account View screen",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C22-GD-01",
+   "capability": "APPA-C22",
+   "rule": "APPA-BR-165",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-165",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:282-293",
+    "app/cbl/COACTVWC.cbl:299-315",
+    "app/cbl/COACTVWC.cbl:353-383",
+    "app/cbl/COACTVWC.cbl:394-406",
+    "app/cbl/COACTVWC.cbl:528-534",
+    "app/cbl/COACTVWC.cbl:577-581",
+    "app/cbl/COACTVWC.cbl:877-887"
+   ],
+   "input": [
+    {
+     "field": "Context",
+     "value": "first entry",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Empty screen with 'Enter or update id of account to display'; next input returns to CAVW as a re-entry",
+    "literals": [
+     "Enter or update id of account to display"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C22-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 1,
+  "edge": 1,
+  "from_examples": 1,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

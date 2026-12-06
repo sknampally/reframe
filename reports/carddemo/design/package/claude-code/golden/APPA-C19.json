@@ -1,0 +1,997 @@
+{
+ "dataset": "APPA-C19-GD",
+ "capability": "APPA-C19",
+ "title": "Confirm and save account and customer changes",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C19-GD-01",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-139",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-139",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Update state",
+     "value": "'N'",
+     "kind": "status"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Account",
+     "value": "00000000042",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account 00000000042 and its customer are both rewritten with the new values",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-02",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-140",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-140",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:654-668",
+    "app/cbl/COACTUPC.cbl:897-910",
+    "app/cbl/COACTUPC.cbl:975-1016",
+    "app/cbl/COACTUPC.cbl:1429-1475",
+    "app/cbl/COACTUPC.cbl:1671-1675",
+    "app/cbl/COACTUPC.cbl:1681-1772",
+    "app/cbl/COACTUPC.cbl:2559-2645",
+    "app/cbl/COACTUPC.cbl:2955-2976",
+    "app/cbl/COACTUPC.cbl:2990-3006",
+    "app/cbl/COACTUPC.cbl:463-497",
+    "app/cbl/COACTUPC.cbl:515-524",
+    "app/cbl/COACTUPC.cbl:3905-3941",
+    "app/cbl/COACTUPC.cbl:4143"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'N'",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Account and customer records",
+     "value": "locked and rewritten successfully",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "State 'C'; message 'Changes committed to database'.",
+    "literals": [
+     "C",
+     "Changes committed to database"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-03",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-141",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-141",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Both rewrites",
+     "value": "succeed",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Information line shows 'Changes committed to database'",
+    "literals": [
+     "Changes committed to database"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-04",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-142",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-142",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Account record",
+     "value": "held by another user",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Error 'Could not lock account record for update', information 'Changes unsuccessful. Please try again', nothing saved",
+    "literals": [
+     "Could not lock account record for update",
+     "Changes unsuccessful. Please try again"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-05",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-143",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-143",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:654-668",
+    "app/cbl/COACTUPC.cbl:897-910",
+    "app/cbl/COACTUPC.cbl:975-1016",
+    "app/cbl/COACTUPC.cbl:1429-1475",
+    "app/cbl/COACTUPC.cbl:1671-1675",
+    "app/cbl/COACTUPC.cbl:1681-1772",
+    "app/cbl/COACTUPC.cbl:2559-2645",
+    "app/cbl/COACTUPC.cbl:2955-2976",
+    "app/cbl/COACTUPC.cbl:2990-3006",
+    "app/cbl/COACTUPC.cbl:463-497",
+    "app/cbl/COACTUPC.cbl:515-524",
+    "app/cbl/COACTUPC.cbl:3905-3941",
+    "app/cbl/COACTUPC.cbl:4143"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'N'",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Account record",
+     "value": "held by another user",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "State 'L'; 'Changes unsuccessful. Please try again' and 'Could not lock account record for update'.",
+    "literals": [
+     "L",
+     "Changes unsuccessful. Please try again",
+     "Could not lock account record for update"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-06",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-143",
+   "rule_class": "error handling",
+   "from": "worked example 2 of APPA-BR-143",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:654-668",
+    "app/cbl/COACTUPC.cbl:897-910",
+    "app/cbl/COACTUPC.cbl:975-1016",
+    "app/cbl/COACTUPC.cbl:1429-1475",
+    "app/cbl/COACTUPC.cbl:1671-1675",
+    "app/cbl/COACTUPC.cbl:1681-1772",
+    "app/cbl/COACTUPC.cbl:2559-2645",
+    "app/cbl/COACTUPC.cbl:2955-2976",
+    "app/cbl/COACTUPC.cbl:2990-3006",
+    "app/cbl/COACTUPC.cbl:463-497",
+    "app/cbl/COACTUPC.cbl:515-524",
+    "app/cbl/COACTUPC.cbl:3905-3941",
+    "app/cbl/COACTUPC.cbl:4143"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'N'",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Rewrite",
+     "value": "fails",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "State 'F'; 'Changes unsuccessful. Please try again' and 'Update of record failed'.",
+    "literals": [
+     "F",
+     "Changes unsuccessful. Please try again",
+     "Update of record failed"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-07",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-144",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-144",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Customer record",
+     "value": "held by another user",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Error 'Could not lock customer record for update' with information 'Changes committed to database'; neither record is changed",
+    "literals": [
+     "Could not lock customer record for update",
+     "Changes committed to database"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-08",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-145",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-145",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Credit limit on file",
+     "value": "changed from 5000.00 to 6000.00 by another user",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "'Record changed by some one else. Please review'; no update",
+    "literals": [
+     "Record changed by some one else. Please review"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-09",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-147",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-147",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "F5",
+     "kind": "status"
+    },
+    {
+     "field": "Account rewrite",
+     "value": "fails",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Update of record failed', 'Changes unsuccessful. Please try again', customer not touched",
+    "literals": [
+     "Update of record failed",
+     "Changes unsuccessful. Please try again"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-10",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-148",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-148",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Account rewrite",
+     "value": "succeeds",
+     "kind": "id"
+    },
+    {
+     "field": "Customer rewrite",
+     "value": "fails",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account change rolled back; 'Update of record failed' and 'Changes unsuccessful. Please try again'",
+    "literals": [
+     "Update of record failed",
+     "Changes unsuccessful. Please try again"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C19-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-11",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-142",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Account record locked",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Customer record locked",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Records unchanged since shown",
+     "value": "-",
+     "kind": "count"
+    },
+    {
+     "field": "Account rewrite succeeds",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Customer rewrite succeeds",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing saved; state 'L'; 'Could not lock account record for update' and 'Changes unsuccessful. Please try again'",
+    "literals": [
+     "L",
+     "Could not lock account record for update",
+     "Changes unsuccessful. Please try again"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-12",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-144",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 2",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Account record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer record locked",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Records unchanged since shown",
+     "value": "-",
+     "kind": "count"
+    },
+    {
+     "field": "Account rewrite succeeds",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Customer rewrite succeeds",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing saved; 'Could not lock customer record for update'; yet state 'C' and 'Changes committed to database'",
+    "literals": [
+     "Could not lock customer record for update",
+     "C",
+     "Changes committed to database"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-13",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-145",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Account record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Records unchanged since shown",
+     "value": "No",
+     "kind": "count"
+    },
+    {
+     "field": "Account rewrite succeeds",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Customer rewrite succeeds",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing saved; state 'S'; 'Record changed by some one else. Please review'",
+    "literals": [
+     "S",
+     "Record changed by some one else. Please review"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-14",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-147",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Account record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Records unchanged since shown",
+     "value": "Yes",
+     "kind": "count"
+    },
+    {
+     "field": "Account rewrite succeeds",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Customer rewrite succeeds",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Customer not updated; state 'F'; 'Update of record failed' and 'Changes unsuccessful. Please try again'",
+    "literals": [
+     "F",
+     "Update of record failed",
+     "Changes unsuccessful. Please try again"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-15",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-148",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Account record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Records unchanged since shown",
+     "value": "Yes",
+     "kind": "count"
+    },
+    {
+     "field": "Account rewrite succeeds",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer rewrite succeeds",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account update rolled back, neither record changes; state 'F'; 'Update of record failed' and 'Changes unsuccessful. Please try again'",
+    "literals": [
+     "F",
+     "Update of record failed",
+     "Changes unsuccessful. Please try again"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C19-GD-16",
+   "capability": "APPA-C19",
+   "rule": "APPA-BR-141",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 6",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:2955-2978",
+    "app/cbl/COACTUPC.cbl:3888-3953",
+    "app/cbl/COACTUPC.cbl:4061-4103",
+    "app/cbl/COACTUPC.cbl:474-477",
+    "app/cbl/COACTUPC.cbl:517-524",
+    "app/cbl/COACTUPC.cbl:4143-4144",
+    "app/cbl/COACTUPC.cbl:664-668"
+   ],
+   "input": [
+    {
+     "field": "Account record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer record locked",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Records unchanged since shown",
+     "value": "Yes",
+     "kind": "count"
+    },
+    {
+     "field": "Account rewrite succeeds",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer rewrite succeeds",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Both records saved; state 'C'; 'Changes committed to database'",
+    "literals": [
+     "C",
+     "Changes committed to database"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 16,
+  "edge": 9,
+  "from_examples": 10,
+  "from_tables": 6,
+  "uncovered": 0
+ }
+}

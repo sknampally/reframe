@@ -1,7 +1,7 @@
 {
  "dataset": "UP-C08-GD",
  "capability": "UP-C08",
- "title": "Convert dates between YYYYMMDD and YYYY-MM-DD",
+ "title": "Set up transaction file generation groups",
  "status": "draft",
  "runs_as": "scheduled job",
  "expected_from": "the rules",
@@ -10,46 +10,37 @@
   {
    "id": "UP-C08-GD-01",
    "capability": "UP-C08",
-   "rule": "UP-BR-038",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 1",
-   "program": "COBDATFT",
+   "rule": "UP-BR-050",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-050",
+   "program": "DEFGDGB",
    "source": [
-    "app/asm/COBDATFT.asm:30-54",
-    "app/maclib/COCDATFT.mac:17-23",
-    "app/cbl/CBACT01C.cbl:223-233"
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:30-35"
    ],
    "input": [
     {
-     "field": "Input type",
-     "value": "'1'",
-     "kind": "status"
-    },
-    {
-     "field": "Output type",
-     "value": "not '2'",
-     "kind": "status"
-    },
-    {
-     "field": "5th position of input date",
-     "value": "not '-'",
-     "kind": "date"
+     "field": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+     "value": "already defined",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Return YYYY-MM-DD in first 10 positions",
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
     "literals": [],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "job",
     "names": [
-     "COBDATFT"
+     "DEFGDGB"
     ],
     "runs_as": "scheduled job"
    },
-   "criteria": [],
+   "criteria": [
+    "UP-C08-AC-06"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -59,48 +50,36 @@
   {
    "id": "UP-C08-GD-02",
    "capability": "UP-C08",
-   "rule": "UP-BR-040",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 2",
-   "program": "COBDATFT",
+   "rule": "UP-BR-051",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-051",
+   "program": "DEFGDGB",
    "source": [
-    "app/asm/COBDATFT.asm:30-39",
-    "app/asm/COBDATFT.asm:46-50",
-    "app/asm/COBDATFT.asm:55-62"
+    "app/jcl/DEFGDGB.jcl:21-29"
    ],
    "input": [
     {
-     "field": "Input type",
-     "value": "'1'",
-     "kind": "status"
-    },
-    {
-     "field": "Output type",
-     "value": "'2'",
-     "kind": "status"
-    },
-    {
-     "field": "5th position of input date",
-     "value": "any",
-     "kind": "date"
+     "field": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+     "value": "already defined",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "No conversion; 'INVALID INPUT'; return code 0",
-    "literals": [
-     "INVALID INPUT"
-    ],
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "job",
     "names": [
-     "COBDATFT"
+     "DEFGDGB"
     ],
     "runs_as": "scheduled job"
    },
-   "criteria": [],
+   "criteria": [
+    "UP-C08-AC-07"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -110,48 +89,37 @@
   {
    "id": "UP-C08-GD-03",
    "capability": "UP-C08",
-   "rule": "UP-BR-040",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 3",
-   "program": "COBDATFT",
+   "rule": "UP-BR-052",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-052",
+   "program": "DEFGDGB",
    "source": [
-    "app/asm/COBDATFT.asm:30-39",
-    "app/asm/COBDATFT.asm:46-50",
-    "app/asm/COBDATFT.asm:55-62"
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:36-41"
    ],
    "input": [
     {
-     "field": "Input type",
-     "value": "'1'",
-     "kind": "status"
-    },
-    {
-     "field": "Output type",
-     "value": "any",
-     "kind": "status"
-    },
-    {
-     "field": "5th position of input date",
-     "value": "'-'",
-     "kind": "date"
+     "field": "AWS.M2.CARDDEMO.TRANREPT",
+     "value": "already defined",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "No conversion; 'INVALID INPUT'; return code 0",
-    "literals": [
-     "INVALID INPUT"
-    ],
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "job",
     "names": [
-     "COBDATFT"
+     "DEFGDGB"
     ],
     "runs_as": "scheduled job"
    },
-   "criteria": [],
+   "criteria": [
+    "UP-C08-AC-08"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -161,46 +129,37 @@
   {
    "id": "UP-C08-GD-04",
    "capability": "UP-C08",
-   "rule": "UP-BR-039",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 4",
-   "program": "COBDATFT",
+   "rule": "UP-BR-053",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-053",
+   "program": "DEFGDGB",
    "source": [
-    "app/asm/COBDATFT.asm:30-54",
-    "app/maclib/COCDATFT.mac:17-23",
-    "app/cbl/CBACT01C.cbl:223-233"
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:48-53"
    ],
    "input": [
     {
-     "field": "Input type",
-     "value": "'2'",
-     "kind": "status"
-    },
-    {
-     "field": "Output type",
-     "value": "not '1'",
-     "kind": "status"
-    },
-    {
-     "field": "5th position of input date",
-     "value": "any",
-     "kind": "date"
+     "field": "AWS.M2.CARDDEMO.SYSTRAN",
+     "value": "already defined",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Return YYYYMMDD in first 8 positions",
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
     "literals": [],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "job",
     "names": [
-     "COBDATFT"
+     "DEFGDGB"
     ],
     "runs_as": "scheduled job"
    },
-   "criteria": [],
+   "criteria": [
+    "UP-C08-AC-09"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -210,44 +169,76 @@
   {
    "id": "UP-C08-GD-05",
    "capability": "UP-C08",
-   "rule": "UP-BR-041",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 5",
-   "program": "COBDATFT",
+   "rule": "UP-BR-054",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-054",
+   "program": "DEFGDGB",
    "source": [
-    "app/asm/COBDATFT.asm:30-39",
-    "app/asm/COBDATFT.asm:46-50",
-    "app/asm/COBDATFT.asm:55-62"
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:54-59"
    ],
    "input": [
     {
-     "field": "Input type",
-     "value": "'2'",
-     "kind": "status"
-    },
-    {
-     "field": "Output type",
-     "value": "'1'",
-     "kind": "status"
-    },
-    {
-     "field": "5th position of input date",
-     "value": "any",
-     "kind": "date"
+     "field": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+     "value": "already defined",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "No conversion; 'INVALID INPUT'; return code 0",
-    "literals": [
-     "INVALID INPUT"
-    ],
+    "outcome": "The define ends with code 12 and the job's return code is set back to 0.",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "job",
     "names": [
-     "COBDATFT"
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C08-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-06",
+   "capability": "UP-C08",
+   "rule": "UP-BR-050",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 1",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:30-35"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
     ],
     "runs_as": "scheduled job"
    },
@@ -259,46 +250,166 @@
    }
   },
   {
-   "id": "UP-C08-GD-06",
+   "id": "UP-C08-GD-07",
    "capability": "UP-C08",
-   "rule": "UP-BR-037",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 6",
-   "program": "COBDATFT",
+   "rule": "UP-BR-051",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 2",
+   "program": "DEFGDGB",
    "source": [
-    "app/asm/COBDATFT.asm:30-54",
-    "app/maclib/COCDATFT.mac:17-23",
-    "app/cbl/CBACT01C.cbl:223-233"
+    "app/jcl/DEFGDGB.jcl:21-29"
    ],
    "input": [
     {
-     "field": "Input type",
-     "value": "other",
-     "kind": "status"
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+     "kind": "text"
     },
     {
-     "field": "Output type",
-     "value": "any",
+     "field": "Definition condition code",
+     "value": "12",
      "kind": "status"
-    },
-    {
-     "field": "5th position of input date",
-     "value": "any",
-     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Reject with 'INVALID INPUT'; return code 0",
-    "literals": [
-     "INVALID INPUT"
-    ],
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "job",
     "names": [
-     "COBDATFT"
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-08",
+   "capability": "UP-C08",
+   "rule": "UP-BR-054",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:54-59"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-09",
+   "capability": "UP-C08",
+   "rule": "UP-BR-052",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:36-41"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANREPT",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-10",
+   "capability": "UP-C08",
+   "rule": "UP-BR-053",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:48-53"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.SYSTRAN",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
     ],
     "runs_as": "scheduled job"
    },
@@ -315,29 +426,24 @@
    "table": 1,
    "input": [
     {
-     "field": "Input type",
-     "value": "'2'",
-     "kind": "status"
+     "field": "Generation group",
+     "value": "Any group",
+     "kind": "text"
     },
     {
-     "field": "Output type",
-     "value": "not '1'",
+     "field": "Definition condition code",
+     "value": "Non-zero code other than 12",
      "kind": "status"
-    },
-    {
-     "field": "5th position of input date",
-     "value": "not '-'",
-     "kind": "date"
     }
    ],
-   "note": "A dashed request whose date has no dashes is still converted because the dash check is commented out; an expert should confirm whether this must be rejected."
+   "note": "No rule says what the job does when a group definition fails with a condition code other than 12."
   }
  ],
  "counts": {
-  "cases": 6,
-  "edge": 4,
-  "from_examples": 0,
-  "from_tables": 6,
+  "cases": 10,
+  "edge": 5,
+  "from_examples": 5,
+  "from_tables": 5,
   "uncovered": 1
  }
 }

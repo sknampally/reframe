@@ -1,0 +1,284 @@
+{
+ "dataset": "MDLBM-C05-GD",
+ "capability": "MDLBM-C05",
+ "title": "Export the complete branch data set for migration",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "MDLBM-C05-GD-01",
+   "capability": "MDLBM-C05",
+   "rule": "MDLBM-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-009",
+   "program": "CBEXPORT",
+   "source": [
+    "app/cbl/CBEXPORT.cbl:149-158",
+    "app/cbl/CBEXPORT.cbl:123",
+    "app/cbl/CBEXPORT.cbl:276-277",
+    "app/cbl/CBEXPORT.cbl:345-346",
+    "app/cbl/CBEXPORT.cbl:409-410",
+    "app/cbl/CBEXPORT.cbl:464-465",
+    "app/cbl/CBEXPORT.cbl:529-530",
+    "app/cbl/CBEXPORT.cbl:35-63"
+   ],
+   "input": [
+    {
+     "field": "Customers on file",
+     "value": "50",
+     "kind": "text"
+    },
+    {
+     "field": "Accounts on file",
+     "value": "50",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "All 50 customer records are written before the first account record.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBEXPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C05-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C05-GD-02",
+   "capability": "MDLBM-C05",
+   "rule": "MDLBM-BR-011",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-011",
+   "program": "CBEXPORT",
+   "source": [
+    "app/cbl/CBEXPORT.cbl:151-158",
+    "app/cbl/CBEXPORT.cbl:243-252",
+    "app/cbl/CBEXPORT.cbl:312-321",
+    "app/cbl/CBEXPORT.cbl:338-352",
+    "app/cbl/CBEXPORT.cbl:496-505",
+    "app/cbl/CBEXPORT.cbl:522-540"
+   ],
+   "input": [
+    {
+     "field": "Account active status",
+     "value": "'N'",
+     "kind": "status"
+    },
+    {
+     "field": "Card active status",
+     "value": "'N'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The account is written as an export record of type 'A' and the card as an export record of type 'D'; neither is skipped.",
+    "literals": [
+     "A",
+     "D"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBEXPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C05-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C05-GD-03",
+   "capability": "MDLBM-C05",
+   "rule": "MDLBM-BR-011",
+   "rule_class": "business rule",
+   "from": "worked example 2 of MDLBM-BR-011",
+   "program": "CBEXPORT",
+   "source": [
+    "app/cbl/CBEXPORT.cbl:151-158",
+    "app/cbl/CBEXPORT.cbl:243-252",
+    "app/cbl/CBEXPORT.cbl:312-321",
+    "app/cbl/CBEXPORT.cbl:338-352",
+    "app/cbl/CBEXPORT.cbl:496-505",
+    "app/cbl/CBEXPORT.cbl:522-540"
+   ],
+   "input": [
+    {
+     "field": "Accounts on file",
+     "value": "3 (two 'Y', one 'N')",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "3 type 'A' records are exported and the run reports 'CBEXPORT: Accounts Exported: ' with a count of 3.",
+    "literals": [
+     "A",
+     "CBEXPORT: Accounts Exported: "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBEXPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C05-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C05-GD-04",
+   "capability": "MDLBM-C05",
+   "rule": "MDLBM-BR-013",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-013",
+   "program": "CBEXPORT",
+   "source": [
+    "app/cbl/CBEXPORT.cbl:172-195",
+    "app/cbl/CBEXPORT.cbl:243-310",
+    "app/cbl/CBEXPORT.cbl:312-373",
+    "app/cbl/CBEXPORT.cbl:376-428",
+    "app/cbl/CBEXPORT.cbl:431-493",
+    "app/cbl/CBEXPORT.cbl:496-551",
+    "app/cbl/CBEXPORT.cbl:576-579",
+    "app/cpy/CVEXPORT.cpy:9-100"
+   ],
+   "input": [
+    {
+     "field": "Record",
+     "value": "any account, card or transaction record in the same run",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "It carries the same timestamp, branch '0001' and region 'NORTH', whatever the customer's actual location.",
+    "literals": [
+     "0001",
+     "NORTH"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBEXPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C05-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C05-GD-05",
+   "capability": "MDLBM-C05",
+   "rule": "MDLBM-BR-014",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-014",
+   "program": "CBEXPORT",
+   "source": [
+    "app/cbl/CBEXPORT.cbl:149-158",
+    "app/cbl/CBEXPORT.cbl:123",
+    "app/cbl/CBEXPORT.cbl:276-277",
+    "app/cbl/CBEXPORT.cbl:345-346",
+    "app/cbl/CBEXPORT.cbl:409-410",
+    "app/cbl/CBEXPORT.cbl:464-465",
+    "app/cbl/CBEXPORT.cbl:529-530",
+    "app/cbl/CBEXPORT.cbl:35-63"
+   ],
+   "input": [
+    {
+     "field": "Customers",
+     "value": "50",
+     "kind": "text"
+    },
+    {
+     "field": "Accounts",
+     "value": "50",
+     "kind": "text"
+    },
+    {
+     "field": "Cross-references",
+     "value": "50",
+     "kind": "text"
+    },
+    {
+     "field": "Transactions",
+     "value": "300",
+     "kind": "text"
+    },
+    {
+     "field": "Cards",
+     "value": "50",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Customers get numbers 1-50, accounts 51-100, cross-references 101-150, transactions 151-450 and cards 451-500.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBEXPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C05-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 5,
+  "edge": 0,
+  "from_examples": 5,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

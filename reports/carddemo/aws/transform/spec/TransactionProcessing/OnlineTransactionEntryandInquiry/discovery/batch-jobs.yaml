@@ -1,0 +1,10 @@
+# Online Transaction Entry and Inquiry - Batch Job Discovery
+# Generated: 2026-12-05T22:07:06Z
+# Source: TransformKG (Python discovery)
+
+function: OnlineTransactionEntryandInquiry
+jobs:
+  migrate: []
+  interface: []
+  setup: []
+  skip: []

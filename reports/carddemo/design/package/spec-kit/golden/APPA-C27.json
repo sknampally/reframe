@@ -1,0 +1,691 @@
+{
+ "dataset": "APPA-C27-GD",
+ "capability": "APPA-C27",
+ "title": "Handle failures while posting a payment",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C27-GD-01",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-200",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-200",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:170-171",
+    "app/cbl/COBIL00C.cbl:210-211",
+    "app/cbl/COBIL00C.cbl:225",
+    "app/cbl/COBIL00C.cbl:408-436"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000099",
+     "kind": "id"
+    },
+    {
+     "field": "Cross-reference record",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "Confirm",
+     "value": "'Y'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Account ID NOT found...' is set on the screen.",
+    "literals": [
+     "Account ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C27-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-02",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-201",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-201",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:170-171",
+    "app/cbl/COBIL00C.cbl:210-211",
+    "app/cbl/COBIL00C.cbl:225",
+    "app/cbl/COBIL00C.cbl:408-436"
+   ],
+   "input": [
+    {
+     "field": "Cross-reference file",
+     "value": "unavailable",
+     "kind": "text"
+    },
+    {
+     "field": "Confirm",
+     "value": "'Y'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Unable to lookup XREF AIX file...' is set on the screen.",
+    "literals": [
+     "Unable to lookup XREF AIX file..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C27-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-03",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-202",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-202",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Cross-reference lookup",
+     "value": "'Unable to lookup XREF AIX file...'",
+     "kind": "text"
+    },
+    {
+     "field": "Current balance",
+     "value": "1250.75",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction write is still attempted and the balance is still reduced to 0.00",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C27-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-04",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-203",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-203",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Current balance",
+     "value": "1250.75",
+     "kind": "money"
+    },
+    {
+     "field": "Transaction write result",
+     "value": "duplicate key",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Tran ID already exist...' is raised, yet the balance is rewritten as 0.00",
+    "literals": [
+     "Tran ID already exist..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C27-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-05",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-204",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-204",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Transaction write result",
+     "value": "successful",
+     "kind": "status"
+    },
+    {
+     "field": "Account rewrite result",
+     "value": "error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to Update Account...' is shown; the payment transaction remains recorded",
+    "literals": [
+     "Unable to Update Account..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C27-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-06",
+   "capability": "APPA-C27",
+   "rule": "rec/group:claude/RULE-025/3",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "found",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "succeeds",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "succeeds",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "succeeds",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Fields cleared, green 'Payment successful.  Your Transaction ID is <new ID>.'",
+    "literals": [
+     "Payment successful.  Your Transaction ID is <new ID>."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-07",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-202",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 2",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "no record for account",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "attempted",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "attempted",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Flag 'Account ID NOT found...', still write transaction and reduce balance",
+    "literals": [
+     "Account ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-08",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-202",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "fails for other reason",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "attempted",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "attempted",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Flag 'Unable to lookup XREF AIX file...', still write transaction and reduce balance",
+    "literals": [
+     "Unable to lookup XREF AIX file..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-09",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-202",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "fails",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "attempted",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "attempted",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Flag error, still write transaction and reduce balance",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-10",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-203",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "fails",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "succeeds",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Tran ID already exist...' or 'Unable to Add Bill pay Transaction...'; balance still reduced and account saved, no transaction recorded",
+    "literals": [
+     "Tran ID already exist...",
+     "Unable to Add Bill pay Transaction..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C27-GD-11",
+   "capability": "APPA-C27",
+   "rule": "APPA-BR-204",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 6",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "succeeds",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "fails",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to Update Account...' (or 'Account ID NOT found...'); written transaction stays on file",
+    "literals": [
+     "Unable to Update Account...",
+     "Account ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "no record or fails",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "succeeds",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "succeeds",
+     "kind": "id"
+    }
+   ],
+   "note": "No rule says whether the green success message replaces the earlier cross-reference error, or what card number the transaction carries."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "fails",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "succeeds",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "succeeds",
+     "kind": "id"
+    }
+   ],
+   "note": "No rule says which transaction ID is used when the browse fails, nor which message the user finally sees."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Card cross-reference lookup",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Transaction file browse",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Payment transaction write",
+     "value": "fails",
+     "kind": "money"
+    },
+    {
+     "field": "Account save",
+     "value": "fails",
+     "kind": "id"
+    }
+   ],
+   "note": "No rule says which message is shown when both the transaction write and the account save fail."
+  }
+ ],
+ "counts": {
+  "cases": 11,
+  "edge": 8,
+  "from_examples": 5,
+  "from_tables": 6,
+  "uncovered": 3
+ }
+}

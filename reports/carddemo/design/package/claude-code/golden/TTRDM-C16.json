@@ -1,257 +1,42 @@
 {
  "dataset": "TTRDM-C16-GD",
  "capability": "TTRDM-C16",
- "title": "Navigate the maintenance screen with function keys",
+ "title": "Extract transaction types and categories to reference files",
  "status": "draft",
- "runs_as": "online",
+ "runs_as": "scheduled job",
  "expected_from": "the rules",
  "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
  "cases": [
   {
    "id": "TTRDM-C16-GD-01",
    "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-153",
+   "rule": "TTRDM-BR-159",
    "rule_class": "business rule",
-   "from": "worked example 1 of TTRDM-BR-153",
-   "program": "COTRTUPC",
+   "from": "worked example 1 of TTRDM-BR-159",
+   "program": "TRANEXTR",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
    ],
    "input": [
     {
-     "field": "screen state",
-     "value": "record not found ('X')",
-     "kind": "status"
-    },
-    {
-     "field": "key pressed",
-     "value": "F4",
+     "field": "earlier return codes",
+     "value": "all 0",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "F4 is not accepted; 'Invalid key pressed' is shown",
-    "literals": [
-     "Invalid key pressed"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "TTRDM-C16-AC-01"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-02",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-153",
-   "rule_class": "business rule",
-   "from": "worked example 2 of TTRDM-BR-153",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
-   ],
-   "input": [
-    {
-     "field": "screen state",
-     "value": "record shown ('S')",
-     "kind": "status"
-    },
-    {
-     "field": "key pressed",
-     "value": "F4",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "F4 is accepted and the user is asked to confirm the delete",
-    "literals": [],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "TTRDM-C16-AC-02"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-03",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-154",
-   "rule_class": "business rule",
-   "from": "worked example 1 of TTRDM-BR-154",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
-   ],
-   "input": [
-    {
-     "field": "screen state",
-     "value": "record not found ('X')",
-     "kind": "status"
-    },
-    {
-     "field": "key pressed",
-     "value": "F5",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "F5 is accepted",
-    "literals": [],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "TTRDM-C16-AC-03"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-04",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-154",
-   "rule_class": "business rule",
-   "from": "worked example 2 of TTRDM-BR-154",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
-   ],
-   "input": [
-    {
-     "field": "screen state",
-     "value": "input errors ('E')",
-     "kind": "status"
-    },
-    {
-     "field": "key pressed",
-     "value": "F12",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "F12 is not accepted; 'Invalid key pressed' is shown",
-    "literals": [
-     "Invalid key pressed"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [
-    "TTRDM-C16-AC-04"
-   ],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-05",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-157",
-   "rule_class": "business rule",
-   "from": "worked example 1 of TTRDM-BR-157",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
-   ],
-   "input": [
-    {
-     "field": "Screen",
-     "value": "details of type '01' shown",
-     "kind": "text"
-    },
-    {
-     "field": "Key pressed",
-     "value": "F12",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Search screen is shown, nothing is saved.",
+    "outcome": "The transaction type file is rebuilt from the table.",
     "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "screen",
+    "kind": "job",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "TRANEXTR"
     ],
-    "runs_as": "online"
+    "runs_as": "scheduled job"
    },
    "criteria": [
     "TTRDM-C16-AC-05"
@@ -263,50 +48,35 @@
    }
   },
   {
-   "id": "TTRDM-C16-GD-06",
+   "id": "TTRDM-C16-GD-02",
    "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-157",
+   "rule": "TTRDM-BR-159",
    "rule_class": "business rule",
-   "from": "worked example 2 of TTRDM-BR-157",
-   "program": "COTRTUPC",
+   "from": "worked example 2 of TTRDM-BR-159",
+   "program": "TRANEXTR",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
    ],
    "input": [
     {
-     "field": "Screen",
-     "value": "'Press F05 to add. F12 to cancel'",
-     "kind": "text"
-    },
-    {
-     "field": "Key pressed",
-     "value": "F12",
+     "field": "category backup return code",
+     "value": "4",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Search screen is shown, no record is added.",
+    "outcome": "The transaction type extract is skipped.",
     "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "screen",
+    "kind": "job",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "TRANEXTR"
     ],
-    "runs_as": "online"
+    "runs_as": "scheduled job"
    },
    "criteria": [
     "TTRDM-C16-AC-06"
@@ -318,52 +88,34 @@
    }
   },
   {
-   "id": "TTRDM-C16-GD-07",
+   "id": "TTRDM-C16-GD-03",
    "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-158",
+   "rule": "TTRDM-BR-161",
    "rule_class": "business rule",
-   "from": "worked example 1 of TTRDM-BR-158",
-   "program": "COTRTUPC",
+   "from": "worked example 1 of TTRDM-BR-161",
+   "program": "TRANEXTR",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
    ],
    "input": [
     {
-     "field": "State",
-     "value": "'B' (changes backed out)",
-     "kind": "status"
-    },
-    {
-     "field": "Previously fetched type",
-     "value": "none",
+     "field": "highest earlier return code",
+     "value": "4",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Search screen is shown with 'Enter transaction type to be maintained'.",
-    "literals": [
-     "Enter transaction type to be maintained"
-    ],
+    "outcome": "The category extract runs.",
+    "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "screen",
+    "kind": "job",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "TRANEXTR"
     ],
-    "runs_as": "online"
+    "runs_as": "scheduled job"
    },
    "criteria": [
     "TTRDM-C16-AC-07"
@@ -375,44 +127,189 @@
    }
   },
   {
-   "id": "TTRDM-C16-GD-08",
+   "id": "TTRDM-C16-GD-04",
    "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-153",
+   "rule": "TTRDM-BR-161",
    "rule_class": "business rule",
-   "from": "decision table 1, row 1",
-   "program": "COTRTUPC",
+   "from": "worked example 2 of TTRDM-BR-161",
+   "program": "TRANEXTR",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
    ],
    "input": [
     {
-     "field": "Key pressed",
-     "value": "F3",
-     "kind": "status"
-    },
-    {
-     "field": "Screen state",
-     "value": "Any",
+     "field": "highest earlier return code",
+     "value": "8",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Accepted",
+    "outcome": "The category extract is skipped.",
     "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "screen",
+    "kind": "job",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "TRANEXTR"
     ],
-    "runs_as": "online"
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "TTRDM-C16-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-05",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-163",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-163",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
+   ],
+   "input": [
+    {
+     "field": "step outcome",
+     "value": "abend",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "AWS.M2.CARDDEMO.TRANCATG.PS is deleted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "TTRDM-C16-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-06",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-156",
+   "rule_class": "design note",
+   "from": "decision table 1, row 1",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:29-38",
+    "app/jcl/DEFGDGD.jcl:27-31"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "None (first step)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Previous TRANTYPE.PS copied to new TRANTYPE.BKUP generation",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-07",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-157",
+   "rule_class": "design note",
+   "from": "decision table 1, row 2",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:40-49",
+    "app/jcl/DEFGDGD.jcl:50-54"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "Transaction type backup 0",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Previous TRANCATG.PS copied to new TRANCATG.PS.BKUP generation",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-08",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-158",
+   "rule_class": "design note",
+   "from": "decision table 1, row 3",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "Both backups 0",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Previous TRANTYPE.PS and TRANCATG.PS deleted",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
    },
    "criteria": [],
    "compare": {
@@ -424,42 +321,33 @@
   {
    "id": "TTRDM-C16-GD-09",
    "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-153",
+   "rule": "TTRDM-BR-159",
    "rule_class": "business rule",
-   "from": "decision table 1, row 2",
-   "program": "COTRTUPC",
+   "from": "decision table 1, row 4",
+   "program": "TRANEXTR",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
    ],
    "input": [
     {
-     "field": "Key pressed",
-     "value": "Enter",
-     "kind": "status"
-    },
-    {
-     "field": "Screen state",
-     "value": "Any except delete awaiting confirmation",
+     "field": "Earlier steps' return codes",
+     "value": "Every earlier step, including the deletion, 0",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Accepted",
+    "outcome": "Transaction types written to new TRANTYPE.PS",
     "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "screen",
+    "kind": "job",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "TRANEXTR"
     ],
-    "runs_as": "online"
+    "runs_as": "scheduled job"
    },
    "criteria": [],
    "compare": {
@@ -471,412 +359,32 @@
   {
    "id": "TTRDM-C16-GD-10",
    "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-153",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 3",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
-   ],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "F4",
-     "kind": "status"
-    },
-    {
-     "field": "Screen state",
-     "value": "Record shown or delete awaiting confirmation",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Accepted",
-    "literals": [],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-11",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-154",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 4",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
-   ],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "F5",
-     "kind": "status"
-    },
-    {
-     "field": "Screen state",
-     "value": "Changes await saving, code not found, or delete in progress",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Accepted",
-    "literals": [],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-12",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-154",
+   "rule": "TTRDM-BR-161",
    "rule_class": "business rule",
    "from": "decision table 1, row 5",
-   "program": "COTRTUPC",
+   "program": "TRANEXTR",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
    ],
    "input": [
     {
-     "field": "Key pressed",
-     "value": "F12",
-     "kind": "status"
-    },
-    {
-     "field": "Screen state",
-     "value": "Changes await saving, record shown, code not found, delete awaiting confirmation, or new record being entered",
+     "field": "Earlier steps' return codes",
+     "value": "No earlier step above 4",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Accepted",
+    "outcome": "Transaction categories written to new TRANCATG.PS",
     "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
-    "kind": "screen",
+    "kind": "job",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "TRANEXTR"
     ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-13",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-155",
-   "rule_class": "legacy interaction",
-   "from": "decision table 1, row 6",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:398-401",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:193-194",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236"
-   ],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "Any key not accepted above",
-     "kind": "status"
-    },
-    {
-     "field": "Screen state",
-     "value": "Any",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "'Invalid key pressed', redisplay without action",
-    "literals": [
-     "Invalid key pressed"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-14",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-156",
-   "rule_class": "legacy interaction",
-   "from": "decision table 2, row 1",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
-   ],
-   "input": [
-    {
-     "field": "Screen state",
-     "value": "C, L, F, 7 or 6",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "Any key other than F3",
-     "kind": "status"
-    },
-    {
-     "field": "Transaction type fetched before",
-     "value": "-",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Start over, empty search screen, 'Enter transaction type to be maintained'",
-    "literals": [
-     "Enter transaction type to be maintained"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-15",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-157",
-   "rule_class": "business rule",
-   "from": "decision table 2, row 2",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
-   ],
-   "input": [
-    {
-     "field": "Screen state",
-     "value": "S, X or R",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "F12",
-     "kind": "status"
-    },
-    {
-     "field": "Transaction type fetched before",
-     "value": "-",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Abandon, empty search screen, 'Enter transaction type to be maintained'",
-    "literals": [
-     "Enter transaction type to be maintained"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-16",
-   "capability": "TTRDM-C16",
-   "rule": "TTRDM-BR-158",
-   "rule_class": "business rule",
-   "from": "decision table 2, row 3",
-   "program": "COTRTUPC",
-   "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
-   ],
-   "input": [
-    {
-     "field": "Screen state",
-     "value": "B (update backed out)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "-",
-     "kind": "status"
-    },
-    {
-     "field": "Transaction type fetched before",
-     "value": "No",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Start over, empty search screen, 'Enter transaction type to be maintained'",
-    "literals": [
-     "Enter transaction type to be maintained"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "TTRDM-C16-GD-17",
-   "capability": "TTRDM-C16",
-   "rule": "rec/group:claude/RULE-158/6",
-   "rule_class": "business rule",
-   "from": "decision table 2, row 4",
-   "program": "",
-   "source": [],
-   "input": [
-    {
-     "field": "Screen state",
-     "value": "N or 9",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "F12",
-     "kind": "status"
-    },
-    {
-     "field": "Transaction type fetched before",
-     "value": "Yes (valid code)",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Cancel pending action, read again, show stored details (state 'S')",
-    "literals": [
-     "S"
-    ],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-TRANTYPE-DETAIL"
-    ],
-    "runs_as": "online"
+    "runs_as": "scheduled job"
    },
    "criteria": [],
    "compare": {
@@ -891,45 +399,30 @@
    "table": 1,
    "input": [
     {
-     "field": "Key pressed",
-     "value": "F5",
-     "kind": "status"
-    },
-    {
-     "field": "Screen state",
-     "value": "Delete in progress (state '8')",
+     "field": "Earlier steps' return codes",
+     "value": "An earlier step ended with return code 1 to 4",
      "kind": "status"
     }
    ],
-   "note": "F5 is accepted while a delete is in progress, but no rule states what it then does."
+   "note": "The category extract (R38) still runs on return codes up to 4 while the type extract (R44) needs 0; confirm whether categories may be written when types were not."
   },
   {
-   "table": 2,
+   "table": 1,
    "input": [
     {
-     "field": "Screen state",
-     "value": "B (update backed out)",
-     "kind": "status"
-    },
-    {
-     "field": "Key pressed",
-     "value": "-",
-     "kind": "status"
-    },
-    {
-     "field": "Transaction type fetched before",
-     "value": "Yes",
+     "field": "Earlier steps' return codes",
+     "value": "A backup ended with a return code other than 0",
      "kind": "status"
     }
    ],
-   "note": "No rule states what the screen shows after an update is backed out when a transaction type had been fetched."
+   "note": "The rules skip the deletion of previous files but do not say how the failure is reported."
   }
  ],
  "counts": {
-  "cases": 17,
-  "edge": 8,
-  "from_examples": 7,
-  "from_tables": 10,
+  "cases": 10,
+  "edge": 1,
+  "from_examples": 5,
+  "from_tables": 5,
   "uncovered": 2
  }
 }

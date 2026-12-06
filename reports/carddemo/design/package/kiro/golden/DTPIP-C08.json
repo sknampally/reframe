@@ -1,0 +1,97 @@
+{
+ "dataset": "DTPIP-C08-GD",
+ "capability": "DTPIP-C08",
+ "title": "Combine and reload the transaction master",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "DTPIP-C08-GD-01",
+   "capability": "DTPIP-C08",
+   "rule": "DTPIP-BR-050",
+   "rule_class": "error handling",
+   "from": "worked example 1 of DTPIP-BR-050",
+   "program": "COMBTRAN",
+   "source": [
+    "app/jcl/COMBTRAN.jcl:22-37"
+   ],
+   "input": [
+    {
+     "field": "sort step",
+     "value": "abends",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "No new generation of the combined file is kept.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "COMBTRAN"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C08-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C08-GD-02",
+   "capability": "DTPIP-C08",
+   "rule": "DTPIP-BR-052",
+   "rule_class": "error handling",
+   "from": "worked example 1 of DTPIP-BR-052",
+   "program": "COMBTRAN",
+   "source": [
+    "app/jcl/COMBTRAN.jcl:41-48"
+   ],
+   "input": [
+    {
+     "field": "sort step return code",
+     "value": "4",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The load step still copies the combined file into the transaction master.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "COMBTRAN"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C08-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 2,
+  "edge": 2,
+  "from_examples": 2,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

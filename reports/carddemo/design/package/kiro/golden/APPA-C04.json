@@ -1,0 +1,872 @@
+{
+ "dataset": "APPA-C04-GD",
+ "capability": "APPA-C04",
+ "title": "Validate entered changes before saving",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C04-GD-01",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-041",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-041",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1449-1469",
+    "app/cbl/COACTUPC.cbl:1471-1675",
+    "app/cbl/COACTUPC.cbl:470-473",
+    "app/cbl/COACTUPC.cbl:2955-2967"
+   ],
+   "input": [
+    {
+     "field": "Credit limit",
+     "value": "changed to 'ABC'",
+     "kind": "money"
+    },
+    {
+     "field": "Zip",
+     "value": "changed to blank",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Both fields are marked as in error; only the credit limit's message is shown",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-02",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-042",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-042",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1460-1468",
+    "app/cbl/COACTUPC.cbl:1470-1527",
+    "app/cbl/COACTUPC.cbl:1681-1704"
+   ],
+   "input": [
+    {
+     "field": "Account status",
+     "value": "X",
+     "kind": "status"
+    },
+    {
+     "field": "Other fields",
+     "value": "unchanged",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Account status check fails and changes stay not valid",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-03",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-042",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-042",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1460-1468",
+    "app/cbl/COACTUPC.cbl:1470-1527",
+    "app/cbl/COACTUPC.cbl:1681-1704"
+   ],
+   "input": [
+    {
+     "field": "Credit limit",
+     "value": "unchanged",
+     "kind": "money"
+    },
+    {
+     "field": "Current balance",
+     "value": "-120.50",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Change detected; all account fields are checked and the balance passes as a signed amount",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-04",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-043",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-043",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1449-1469",
+    "app/cbl/COACTUPC.cbl:1471-1675",
+    "app/cbl/COACTUPC.cbl:470-473",
+    "app/cbl/COACTUPC.cbl:2955-2967"
+   ],
+   "input": [
+    {
+     "field": "Entered values",
+     "value": "identical to fetched values",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "No field checks run",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-05",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-044",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-044",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1460-1468",
+    "app/cbl/COACTUPC.cbl:1470-1527",
+    "app/cbl/COACTUPC.cbl:1681-1704"
+   ],
+   "input": [
+    {
+     "field": "All fields",
+     "value": "unchanged",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "No field checks are run",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-06",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-045",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-045",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1449-1469",
+    "app/cbl/COACTUPC.cbl:1471-1675",
+    "app/cbl/COACTUPC.cbl:470-473",
+    "app/cbl/COACTUPC.cbl:2955-2967"
+   ],
+   "input": [
+    {
+     "field": "Credit limit",
+     "value": "changed from 5000.00 to 6000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Other fields",
+     "value": "valid",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Prompt 'Changes validated.Press F5 to save'",
+    "literals": [
+     "Changes validated.Press F5 to save"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-07",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-046",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-046",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:341,343,345-348,350,354-356,367-368",
+    "app/cbl/COACTUPC.cbl:1533-1543"
+   ],
+   "input": [
+    {
+     "field": "Today's date",
+     "value": "2026-12-05",
+     "kind": "date"
+    },
+    {
+     "field": "Date of Birth",
+     "value": "1980-04-12",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-08",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-047",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-047",
+   "program": "COACTUPC",
+   "source": [
+    "app/cpy/CSUTLDPY.cpy:341,343,345-348,350,354-368",
+    "app/cbl/COACTUPC.cbl:1533-1543"
+   ],
+   "input": [
+    {
+     "field": "Today's date",
+     "value": "2026-12-05",
+     "kind": "date"
+    },
+    {
+     "field": "Date of Birth",
+     "value": "2026-12-04",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-09",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-048",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-048",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2514-2518,2528-2529",
+    "app/cbl/COACTUPC.cbl:2514-2533"
+   ],
+   "input": [
+    {
+     "field": "FICO Score",
+     "value": "300",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-10",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-048",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-048",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2514-2518,2528-2529",
+    "app/cbl/COACTUPC.cbl:2514-2533"
+   ],
+   "input": [
+    {
+     "field": "FICO Score",
+     "value": "851",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; the FICO score is flagged",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-11",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-049",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-049",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2514-2529",
+    "app/cbl/COACTUPC.cbl:2514-2533"
+   ],
+   "input": [
+    {
+     "field": "FICO Score",
+     "value": "850",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-12",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-049",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-049",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2514-2529",
+    "app/cbl/COACTUPC.cbl:2514-2533"
+   ],
+   "input": [
+    {
+     "field": "FICO Score",
+     "value": "900",
+     "kind": "text"
+    },
+    {
+     "field": "Earlier field already in error",
+     "value": "yes (message already set)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "FICO score is flagged invalid but the earlier message stays on screen",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-12"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-13",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-051",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-051",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1824-1851",
+    "app/cbl/COACTUPC.cbl:1584-1590"
+   ],
+   "input": [
+    {
+     "field": "Address line 1",
+     "value": "12 Main St",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Address line 1 is accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-13"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-14",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-052",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-052",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2955-2965",
+    "app/cbl/COACTUPC.cbl:470-471",
+    "app/cbl/COACTUPC.cbl:659-663"
+   ],
+   "input": [
+    {
+     "field": "Account",
+     "value": "found and details shown",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'Update account details presented above.' is shown",
+    "literals": [
+     "Update account details presented above."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-14"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-15",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-052",
+   "rule_class": "formatting",
+   "from": "worked example 2 of APPA-BR-052",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2955-2965",
+    "app/cbl/COACTUPC.cbl:470-471",
+    "app/cbl/COACTUPC.cbl:659-663"
+   ],
+   "input": [
+    {
+     "field": "Entered changes",
+     "value": "failed validation",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'Update account details presented above.' is shown with the error message",
+    "literals": [
+     "Update account details presented above."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C04-AC-15"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-16",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-043",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1449-1469",
+    "app/cbl/COACTUPC.cbl:1471-1675",
+    "app/cbl/COACTUPC.cbl:470-473",
+    "app/cbl/COACTUPC.cbl:2955-2967"
+   ],
+   "input": [
+    {
+     "field": "Entered values differ from fetched values",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Changes already validated or saved",
+     "value": "Any",
+     "kind": "text"
+    },
+    {
+     "field": "Every field check passes",
+     "value": "Not checked",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Skip the field checks",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-17",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-044",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1460-1468",
+    "app/cbl/COACTUPC.cbl:1470-1527",
+    "app/cbl/COACTUPC.cbl:1681-1704"
+   ],
+   "input": [
+    {
+     "field": "Entered values differ from fetched values",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Changes already validated or saved",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Every field check passes",
+     "value": "Not checked",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Skip the field checks",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-18",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-041",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1449-1469",
+    "app/cbl/COACTUPC.cbl:1471-1675",
+    "app/cbl/COACTUPC.cbl:470-473",
+    "app/cbl/COACTUPC.cbl:2955-2967"
+   ],
+   "input": [
+    {
+     "field": "Entered values differ from fetched values",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Changes already validated or saved",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Every field check passes",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Mark each failing field and show the message of the first failure only",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C04-GD-19",
+   "capability": "APPA-C04",
+   "rule": "APPA-BR-045",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1449-1469",
+    "app/cbl/COACTUPC.cbl:1471-1675",
+    "app/cbl/COACTUPC.cbl:470-473",
+    "app/cbl/COACTUPC.cbl:2955-2967"
+   ],
+   "input": [
+    {
+     "field": "Entered values differ from fetched values",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Changes already validated or saved",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Every field check passes",
+     "value": "Yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Mark changes validated and awaiting confirmation; prompt 'Changes validated.Press F5 to save'",
+    "literals": [
+     "Changes validated.Press F5 to save"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 19,
+  "edge": 13,
+  "from_examples": 15,
+  "from_tables": 4,
+  "uncovered": 0
+ }
+}

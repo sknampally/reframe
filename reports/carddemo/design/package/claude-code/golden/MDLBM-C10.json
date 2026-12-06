@@ -1,0 +1,439 @@
+{
+ "dataset": "MDLBM-C10-GD",
+ "capability": "MDLBM-C10",
+ "title": "Stop the import on any file error and leave no partial files",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "MDLBM-C10-GD-01",
+   "capability": "MDLBM-C10",
+   "rule": "MDLBM-BR-049",
+   "rule_class": "error handling",
+   "from": "worked example 1 of MDLBM-BR-049",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:196-245",
+    "app/cbl/CBIMPORT.cbl:259-267",
+    "app/cbl/CBIMPORT.cbl:312-318",
+    "app/cbl/CBIMPORT.cbl:341-347",
+    "app/cbl/CBIMPORT.cbl:361-367",
+    "app/cbl/CBIMPORT.cbl:391-397",
+    "app/cbl/CBIMPORT.cbl:414-420",
+    "app/cbl/CBIMPORT.cbl:481-484",
+    "app/jcl/CBIMPORT.jcl:33-60"
+   ],
+   "input": [
+    {
+     "field": "Export read status",
+     "value": "'10'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Normal end of file; the import finishes and prints its totals.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C10-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C10-GD-02",
+   "capability": "MDLBM-C10",
+   "rule": "MDLBM-BR-052",
+   "rule_class": "error handling",
+   "from": "worked example 1 of MDLBM-BR-052",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:196-245",
+    "app/cbl/CBIMPORT.cbl:259-267",
+    "app/cbl/CBIMPORT.cbl:312-318",
+    "app/cbl/CBIMPORT.cbl:341-347",
+    "app/cbl/CBIMPORT.cbl:361-367",
+    "app/cbl/CBIMPORT.cbl:391-397",
+    "app/cbl/CBIMPORT.cbl:414-420",
+    "app/cbl/CBIMPORT.cbl:481-484",
+    "app/jcl/CBIMPORT.jcl:33-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'A'",
+     "kind": "status"
+    },
+    {
+     "field": "Account write status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Account record written; accounts imported count goes up by 1.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C10-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C10-GD-03",
+   "capability": "MDLBM-C10",
+   "rule": "MDLBM-BR-032",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-032",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:270-274",
+    "app/cbl/CBIMPORT.cbl:312-318"
+   ],
+   "input": [
+    {
+     "field": "record type",
+     "value": "'C'",
+     "kind": "status"
+    },
+    {
+     "field": "customer file status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The customer record is written and counted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C10-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C10-GD-04",
+   "capability": "MDLBM-C10",
+   "rule": "MDLBM-BR-047",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 1",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:196-245",
+    "app/cbl/CBIMPORT.cbl:259-267",
+    "app/cbl/CBIMPORT.cbl:312-318",
+    "app/cbl/CBIMPORT.cbl:341-347",
+    "app/cbl/CBIMPORT.cbl:361-367",
+    "app/cbl/CBIMPORT.cbl:391-397",
+    "app/cbl/CBIMPORT.cbl:414-420",
+    "app/cbl/CBIMPORT.cbl:481-484",
+    "app/jcl/CBIMPORT.jcl:33-60"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Open export file or any output file",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Cannot open <file name>, Status: ' and 'CBIMPORT: ABENDING PROGRAM'; abend before any record is processed",
+    "literals": [
+     "ERROR: Cannot open <file name>, Status: ",
+     "CBIMPORT: ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C10-GD-05",
+   "capability": "MDLBM-C10",
+   "rule": "rec/aws:AccountAdministration/MasterDataLoadingandBranchMigration/id-7eb5fdd903/1",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Read export file",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "'10'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "End of processing; close files and report counts",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C10-GD-06",
+   "capability": "MDLBM-C10",
+   "rule": "MDLBM-BR-049",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:196-245",
+    "app/cbl/CBIMPORT.cbl:259-267",
+    "app/cbl/CBIMPORT.cbl:312-318",
+    "app/cbl/CBIMPORT.cbl:341-347",
+    "app/cbl/CBIMPORT.cbl:361-367",
+    "app/cbl/CBIMPORT.cbl:391-397",
+    "app/cbl/CBIMPORT.cbl:414-420",
+    "app/cbl/CBIMPORT.cbl:481-484",
+    "app/jcl/CBIMPORT.jcl:33-60"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Read export file",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "other than '00' or '10'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Reading EXPORT-INPUT, Status: '; abend the run",
+    "literals": [
+     "ERROR: Reading EXPORT-INPUT, Status: "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C10-GD-07",
+   "capability": "MDLBM-C10",
+   "rule": "MDLBM-BR-050",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:288-320",
+    "app/cbl/CBIMPORT.cbl:323-349",
+    "app/cbl/CBIMPORT.cbl:352-369",
+    "app/cbl/CBIMPORT.cbl:372-399",
+    "app/cbl/CBIMPORT.cbl:402-422",
+    "app/cbl/CBIMPORT.cbl:481-484"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Write customer, account, cross-reference, transaction or card record",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Writing <type> record, Status: ' and 'CBIMPORT: ABENDING PROGRAM'; abend the run",
+    "literals": [
+     "ERROR: Writing <type> record, Status: ",
+     "CBIMPORT: ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C10-GD-08",
+   "capability": "MDLBM-C10",
+   "rule": "MDLBM-BR-057",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:196-245",
+    "app/cbl/CBIMPORT.cbl:259-267",
+    "app/cbl/CBIMPORT.cbl:312-318",
+    "app/cbl/CBIMPORT.cbl:341-347",
+    "app/cbl/CBIMPORT.cbl:361-367",
+    "app/cbl/CBIMPORT.cbl:391-397",
+    "app/cbl/CBIMPORT.cbl:414-420",
+    "app/cbl/CBIMPORT.cbl:481-484",
+    "app/jcl/CBIMPORT.jcl:33-60"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Step ends abnormally",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "any",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Customer, account, cross-reference, transaction and error files being created are deleted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Write error record",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when writing to the error file fails."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Step ends abnormally",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "any",
+     "kind": "status"
+    }
+   ],
+   "note": "R47 names the customer, account, cross-reference, transaction and error files as deleted, but not the card output file (CARDOUT); whether a partial card file is left catalogued is not stated."
+  }
+ ],
+ "counts": {
+  "cases": 8,
+  "edge": 6,
+  "from_examples": 3,
+  "from_tables": 5,
+  "uncovered": 2
+ }
+}

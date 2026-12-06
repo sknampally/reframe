@@ -1,0 +1,72 @@
+# Account Data Extraction and Reporting - Program Discovery
+# Generated: 2026-12-05T22:05:05Z
+# Source: TransformKG (Python discovery)
+
+function: AccountDataExtractionandReporting
+programs:
+- name: CBACT01C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - READACCT
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.ACCTDATA.ARRYPS
+  - AWS.M2.CARDDEMO.ACCTDATA.PSCOMP
+  - AWS.M2.CARDDEMO.ACCTDATA.VBPS
+  data_stores_accessed:
+  - ACCTFILE-FILE
+  - ARRY-FILE
+  - ARRYFILE
+  - OUT-FILE
+  - OUTFILE
+  - VBRC-FILE
+  - VBRCFILE
+  calls:
+  - CEE3ABD
+  - COBDATFT
+  includes:
+  - CODATECN
+  - CVACT01Y
+- name: PRTCATBL
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TCATBALF.BKUP
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TCATBALF.BKUP
+  - AWS.M2.CARDDEMO.TCATBALF.REPT
+  calls:
+  - IEFBR14
+  - REPROC.prc
+  - SORT
+  invokes: IEFBR14, SORT
+- name: READACCT
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.ACCTDATA.ARRYPS
+  - AWS.M2.CARDDEMO.ACCTDATA.PSCOMP
+  - AWS.M2.CARDDEMO.ACCTDATA.VBPS
+  data_stores_accessed:
+  - ACCOUNT-FILE
+  - ACCOUNT-INPUT
+  - ACCT-FILE
+  - ACCTFILE-FILE
+  - ARRY-FILE
+  - OUT-FILE
+  - VBRC-FILE
+  calls:
+  - CBACT01C
+  - IEFBR14
+  invokes: CBACT01C, IEFBR14

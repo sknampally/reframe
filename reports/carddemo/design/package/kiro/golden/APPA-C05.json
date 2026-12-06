@@ -1,0 +1,450 @@
+{
+ "dataset": "APPA-C05-GD",
+ "capability": "APPA-C05",
+ "title": "Move through the account update dialogue",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C05-GD-01",
+   "capability": "APPA-C05",
+   "rule": "APPA-BR-058",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-058",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2649-2653",
+    "app/cbl/COACTUPC.cbl:2698-2725",
+    "app/cbl/COACTUPC.cbl:656-666",
+    "app/cbl/COACTUPC.cbl:2890-2895"
+   ],
+   "input": [
+    {
+     "field": "Details fetched",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "All account and customer fields are shown blank.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C05-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-02",
+   "capability": "APPA-C05",
+   "rule": "APPA-BR-059",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-059",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2649-2653",
+    "app/cbl/COACTUPC.cbl:2698-2725",
+    "app/cbl/COACTUPC.cbl:656-666",
+    "app/cbl/COACTUPC.cbl:2890-2895"
+   ],
+   "input": [
+    {
+     "field": "Change status",
+     "value": "'S'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The account's stored values are shown.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C05-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-03",
+   "capability": "APPA-C05",
+   "rule": "APPA-BR-060",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-060",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2649-2653",
+    "app/cbl/COACTUPC.cbl:2698-2725",
+    "app/cbl/COACTUPC.cbl:656-666",
+    "app/cbl/COACTUPC.cbl:2890-2895"
+   ],
+   "input": [
+    {
+     "field": "Change status",
+     "value": "'E'",
+     "kind": "status"
+    },
+    {
+     "field": "Current balance entered",
+     "value": "'12A'",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The balance field shows '12A' as typed.",
+    "literals": [
+     "12A"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C05-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-04",
+   "capability": "APPA-C05",
+   "rule": "APPA-BR-058",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2649-2653",
+    "app/cbl/COACTUPC.cbl:2698-2725",
+    "app/cbl/COACTUPC.cbl:656-666",
+    "app/cbl/COACTUPC.cbl:2890-2895"
+   ],
+   "input": [
+    {
+     "field": "Account details fetched and account number not zero",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Change status",
+     "value": "Any",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Show the account fields blank",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-05",
+   "capability": "APPA-C05",
+   "rule": "APPA-BR-059",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 2",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2649-2653",
+    "app/cbl/COACTUPC.cbl:2698-2725",
+    "app/cbl/COACTUPC.cbl:656-666",
+    "app/cbl/COACTUPC.cbl:2890-2895"
+   ],
+   "input": [
+    {
+     "field": "Account details fetched and account number not zero",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Change status",
+     "value": "'S' or any status other than a change status",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Show the values as stored on file",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-06",
+   "capability": "APPA-C05",
+   "rule": "APPA-BR-060",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 3",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2649-2653",
+    "app/cbl/COACTUPC.cbl:2698-2725",
+    "app/cbl/COACTUPC.cbl:656-666",
+    "app/cbl/COACTUPC.cbl:2890-2895"
+   ],
+   "input": [
+    {
+     "field": "Account details fetched and account number not zero",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Change status",
+     "value": "'E', 'N', 'C', 'L' or 'F'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Show the operator's new values, valid amounts as currency, invalid amounts as typed",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-07",
+   "capability": "APPA-C05",
+   "rule": "APPA-BR-053",
+   "rule_class": "design note",
+   "from": "decision table 2, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:905-916",
+    "app/cbl/COACTUPC.cbl:921-1004",
+    "app/cbl/COACTUPC.cbl:659-666"
+   ],
+   "input": [
+    {
+     "field": "Key pressed is PF3",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "First entry still needing an account number",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Update just completed or failed (status 'C', 'L' or 'F')",
+     "value": "No",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Read and check the entries, decide the next update step, redisplay the screen",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-08",
+   "capability": "APPA-C05",
+   "rule": "rec/aws:AccountAdministration/AccountProfileandPaymentAdministration/id-cc6989a291/1",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 2",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Key pressed is PF3",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "First entry still needing an account number",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Update just completed or failed (status 'C', 'L' or 'F')",
+     "value": "Any",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Clear working data, show the blank account search screen and wait for an account number",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C05-GD-09",
+   "capability": "APPA-C05",
+   "rule": "rec/aws:AccountAdministration/AccountProfileandPaymentAdministration/id-9ce6ec9611/1",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 3",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Key pressed is PF3",
+     "value": "Any",
+     "kind": "status"
+    },
+    {
+     "field": "First entry still needing an account number",
+     "value": "Any",
+     "kind": "id"
+    },
+    {
+     "field": "Update just completed or failed (status 'C', 'L' or 'F')",
+     "value": "Yes",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen reset, showing 'Enter or update id of account to update'",
+    "literals": [
+     "Enter or update id of account to update"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 2,
+   "input": [
+    {
+     "field": "Key pressed is PF3",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "First entry still needing an account number",
+     "value": "Any",
+     "kind": "id"
+    },
+    {
+     "field": "Update just completed or failed (status 'C', 'L' or 'F')",
+     "value": "Any",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when the operator presses PF3 (e.g. where control returns to)."
+  }
+ ],
+ "counts": {
+  "cases": 9,
+  "edge": 4,
+  "from_examples": 3,
+  "from_tables": 6,
+  "uncovered": 1
+ }
+}

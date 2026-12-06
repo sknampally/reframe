@@ -1,0 +1,355 @@
+{
+  "schema_version": "3",
+  "run_id": "237bb54339f9",
+  "business_functions": [
+    {
+      "bf_id": "BF-daily-transaction-reporting-and-backup-82939bd2",
+      "name": "Daily Transaction Reporting and Backup",
+      "description": "Produces the daily transaction detail report with page, account, and grand totals, and maintains backup copies of the transaction master to support audit and recovery needs.",
+      "business_domain_id": "BD-transaction-processing-f1e515dd",
+      "business_domain_placement": "data",
+      "quality_summary": {
+        "proven": 0,
+        "structural": 4,
+        "incomplete": 0,
+        "paths_with_notes": 4
+      },
+      "data_paths": [
+        {
+          "path_id": "DP-REPRTEST-ee57f515",
+          "display_name": "Transaction File Backup",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "samples/jcl/REPRTEST.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=samples/jcl/REPRTEST.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+          "terminal_type": "DD:FILEOUT",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 20,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "samples/jcl/REPRTEST.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TRANSACT.BKUP"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_16a0974af714_f986df8e34e9",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+                    "type": "DD:FILEOUT",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-SORTTEST-952ec6ee",
+          "display_name": "Daily Transaction File Sort",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "samples/jcl/SORTTEST.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=samples/jcl/SORTTEST.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+          "terminal_type": "DD:SORTOUT",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 17,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "samples/jcl/SORTTEST.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.TRANSACT.BKUP"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TRANSACT.DALY"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_b3d34e91f780_8446ac0c0024",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+                    "type": "DD:SORTOUT",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-TRANBKP-5b745cf8",
+          "display_name": "Transaction Master File Backup",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/TRANBKP.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/TRANBKP.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+          "terminal_type": "DD:FILEOUT",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 21,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/TRANBKP.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TRANSACT.BKUP"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_f94f902cc13d_d0ba324560d2",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+                    "type": "DD:FILEOUT",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-TRANREPT-d5a81a61",
+          "display_name": "Daily Transaction Detail Report Generation",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/TRANREPT.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/TRANREPT.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+          "terminal_type": "DD:SORTOUT",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.TRANREPT",
+              "display": "AWS.M2.CARDDEMO.TRANREPT",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 3,
+          "program_count": 2,
+          "loc": 271,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.7692307692307693,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 2,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/TRANREPT.jcl",
+            "app/cbl/CBTRN03C.cbl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.DATEPARM",
+            "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+            "AWS.M2.CARDDEMO.TRANSACT.DALY",
+            "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TRANREPT",
+            "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+            "AWS.M2.CARDDEMO.TRANSACT.DALY"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "d1117b5353860a43": {
+                "expression": "NumberUtils::computeModulo(WS-LINE-COUNTER, WS-PAGE-SIZE) == \"0\"",
+                "variables": [
+                  "WS-LINE-COUNTER",
+                  "WS-PAGE-SIZE"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_112e37a599ce_1df23093c6ca",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+                    "type": "DD:FILEOUT",
+                    "guard_sets": [
+                      []
+                    ]
+                  },
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+                    "type": "DD:SORTOUT",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_313a2941cb8f_7c05c467d775",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANREPT",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "d1117b5353860a43"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "readiness": {
+        "missing_programs": 0,
+        "missing_entry_points": 0,
+        "missing_other": 0,
+        "missing_file_names": [],
+        "unsupported_file_count": 3,
+        "unsupported_file_names": [
+          {
+            "name": "cardxref",
+            "file_type": "txt"
+          },
+          {
+            "name": "trancatg",
+            "file_type": "txt"
+          },
+          {
+            "name": "trantype",
+            "file_type": "txt"
+          }
+        ],
+        "total_files": 7,
+        "sources": {
+          "evidence_deps": true,
+          "missing_manifest": true,
+          "classification_errors": true,
+          "file_catalog": true,
+          "bi_graph": true
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
  "dataset": "TTRDM-C12-GD",
  "capability": "TTRDM-C12",
- "title": "Find a transaction type to maintain",
+ "title": "Cancel pending work and restart",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,44 +10,54 @@
   {
    "id": "TTRDM-C12-GD-01",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-121",
-   "rule_class": "formatting",
-   "from": "worked example 1 of TTRDM-BR-121",
+   "rule": "TTRDM-BR-145",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-145",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:978-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1463",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1469-1511",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1527",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1219-1220",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:149-150",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:175-176",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:185-192",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1377-1381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1405-1422",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533"
    ],
    "input": [
     {
-     "field": "Coming from",
-     "value": "COADM01C (admin menu option 6)",
-     "kind": "text"
+     "field": "State",
+     "value": "N (changes validated)",
+     "kind": "status"
+    },
+    {
+     "field": "Code validity flag",
+     "value": "not valid",
+     "kind": "status"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F12",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Empty search screen, only the code field editable, message 'Enter transaction type to be maintained'.",
+    "outcome": "Message 'Update was cancelled', state 'B'.",
     "literals": [
-     "Enter transaction type to be maintained"
+     "Update was cancelled",
+     "B"
     ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL",
-     "S-APP-SHELL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
@@ -63,40 +73,45 @@
   {
    "id": "TTRDM-C12-GD-02",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-121",
-   "rule_class": "formatting",
-   "from": "worked example 2 of TTRDM-BR-121",
+   "rule": "TTRDM-BR-145",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-145",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:298-327",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1066",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1218",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1240",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1295",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1589",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:147-148"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:978-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1463",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1469-1511",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1527",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1219-1220",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:149-150",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:175-176",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:185-192",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1377-1381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1405-1422",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533"
    ],
    "input": [
     {
-     "field": "Coming from",
-     "value": "COTRTLIC",
-     "kind": "text"
+     "field": "State",
+     "value": "delete awaiting confirmation",
+     "kind": "status"
     },
     {
-     "field": "First time in",
-     "value": "yes",
-     "kind": "date"
+     "field": "Code validity flag",
+     "value": "not valid",
+     "kind": "status"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F12",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Saved context cleared; search screen with 'Enter transaction type to be maintained'.",
+    "outcome": "Message 'Delete was cancelled'; screen returns to asking for a transaction type.",
     "literals": [
-     "Enter transaction type to be maintained"
+     "Delete was cancelled"
     ],
     "values": []
    },
@@ -104,8 +119,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL",
-     "S-APP-SHELL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
@@ -121,30 +135,45 @@
   {
    "id": "TTRDM-C12-GD-03",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-127",
-   "rule_class": "business rule",
-   "from": "worked example 1 of TTRDM-BR-127",
+   "rule": "TTRDM-BR-140",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 1",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-684",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-737",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-842",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-976",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:296-301",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:35",
     "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1340"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:352-354",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1146-1168",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1228",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1452",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1590"
    ],
    "input": [
     {
-     "field": "Transaction type code entered",
-     "value": "'5'",
+     "field": "Current state",
+     "value": "'N' (changes await confirmation)",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Entered code marked valid",
+     "value": "Yes",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "The code becomes '05' and transaction type '05' is looked up.",
+    "outcome": "Changes discarded, 'Update was cancelled', stored code and description redisplayed, description open for editing",
     "literals": [
-     "05"
+     "Update was cancelled"
     ],
     "values": []
    },
@@ -152,13 +181,11 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "TTRDM-C12-AC-05"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -168,30 +195,45 @@
   {
    "id": "TTRDM-C12-GD-04",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-127",
+   "rule": "TTRDM-BR-141",
    "rule_class": "business rule",
-   "from": "worked example 2 of TTRDM-BR-127",
+   "from": "decision table 1, row 2",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-684",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-737",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-842",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-976",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:296-301",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1340"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:978-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1463",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1469-1511",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1527",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1219-1220",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:149-150",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:175-176",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:185-192",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1377-1381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1405-1422",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533"
    ],
    "input": [
     {
-     "field": "Transaction type code entered",
-     "value": "'12'",
+     "field": "Current state",
+     "value": "'N' (changes await confirmation)",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Entered code marked valid",
+     "value": "Yes",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "The code stays '12' and transaction type '12' is looked up.",
+    "outcome": "Pending action discarded, transaction type re-read and shown as held (state 'S')",
     "literals": [
-     "12"
+     "S"
     ],
     "values": []
    },
@@ -199,13 +241,11 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "TTRDM-C12-AC-06"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -215,50 +255,58 @@
   {
    "id": "TTRDM-C12-GD-05",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-131",
+   "rule": "TTRDM-BR-142",
    "rule_class": "business rule",
-   "from": "worked example 1 of TTRDM-BR-131",
+   "from": "decision table 1, row 3",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1530",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:978-997",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
     "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1210-1236",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:145-176",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1053-1055"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:35",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:352-354",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1146-1168",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1228",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1452",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1590"
    ],
    "input": [
     {
-     "field": "Transaction type entered",
-     "value": "42",
+     "field": "Current state",
+     "value": "'N' (changes await confirmation)",
      "kind": "status"
     },
     {
-     "field": "Table holds type 42",
-     "value": "no",
+     "field": "Transaction type stored in table",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Entered code marked valid",
+     "value": "any",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Message 'No record found for this key in database' with prompt 'Press F05 to add. F12 to cancel'.",
+    "outcome": "'Update was cancelled', fields cleared, prompt 'Enter transaction type to be maintained'",
     "literals": [
-     "No record found for this key in database",
-     "Press F05 to add. F12 to cancel"
+     "Update was cancelled",
+     "Enter transaction type to be maintained"
     ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "TTRDM-C12-AC-08"
-   ],
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -268,49 +316,54 @@
   {
    "id": "TTRDM-C12-GD-06",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-124",
+   "rule": "TTRDM-BR-145",
    "rule_class": "business rule",
-   "from": "decision table 1, row 1",
+   "from": "decision table 1, row 4",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-684",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-737",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-842",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-976",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:296-301",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1340"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:978-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1463",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1469-1511",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1527",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1219-1220",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:149-150",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:175-176",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:185-192",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1377-1381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1405-1422",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533"
    ],
    "input": [
     {
-     "field": "Code supplied (not blank or '*')",
+     "field": "Current state",
+     "value": "'N' (changes await confirmation)",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
+     "value": "any",
+     "kind": "status"
+    },
+    {
+     "field": "Entered code marked valid",
      "value": "No",
-     "kind": "status"
-    },
-    {
-     "field": "Code is numeric",
-     "value": "-",
-     "kind": "status"
-    },
-    {
-     "field": "Code is zero",
-     "value": "-",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Show 'Tran Type code must be supplied.', '*' in red, ask again for a search key",
+    "outcome": "'Update was cancelled' (state 'B')",
     "literals": [
-     "Tran Type code must be supplied.",
-     "*"
+     "Update was cancelled",
+     "B"
     ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
@@ -324,40 +377,45 @@
   {
    "id": "TTRDM-C12-GD-07",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-125",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 2",
+   "rule": "TTRDM-BR-143",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-684",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-737",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-842",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-976",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:296-301",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:35",
     "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1340"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:352-354",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1146-1168",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1228",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1452",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1590"
    ],
    "input": [
     {
-     "field": "Code supplied (not blank or '*')",
+     "field": "Current state",
+     "value": "'9' (delete confirmation)",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
      "value": "Yes",
      "kind": "status"
     },
     {
-     "field": "Code is numeric",
-     "value": "No",
-     "kind": "status"
-    },
-    {
-     "field": "Code is zero",
-     "value": "-",
+     "field": "Entered code marked valid",
+     "value": "Yes",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Show 'Tran Type code must be numeric.', code in red, no lookup",
+    "outcome": "Not deleted, 'Delete was cancelled', empty search screen",
     "literals": [
-     "Tran Type code must be numeric."
+     "Delete was cancelled"
     ],
     "values": []
    },
@@ -365,7 +423,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
@@ -379,40 +437,45 @@
   {
    "id": "TTRDM-C12-GD-08",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-126",
+   "rule": "TTRDM-BR-141",
    "rule_class": "business rule",
-   "from": "decision table 1, row 3",
+   "from": "decision table 1, row 6",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-684",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-737",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-842",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-976",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:296-301",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1340"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:978-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1463",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1469-1511",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1527",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1219-1220",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:149-150",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:175-176",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:185-192",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1377-1381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1405-1422",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533"
    ],
    "input": [
     {
-     "field": "Code supplied (not blank or '*')",
+     "field": "Current state",
+     "value": "'9' (delete confirmation)",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
      "value": "Yes",
      "kind": "status"
     },
     {
-     "field": "Code is numeric",
-     "value": "Yes",
-     "kind": "status"
-    },
-    {
-     "field": "Code is zero",
+     "field": "Entered code marked valid",
      "value": "Yes",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Show 'Tran Type code must not be zero.', code in red, no lookup",
+    "outcome": "Pending delete discarded, transaction type re-read and shown (state 'S')",
     "literals": [
-     "Tran Type code must not be zero."
+     "S"
     ],
     "values": []
    },
@@ -420,7 +483,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
@@ -434,46 +497,113 @@
   {
    "id": "TTRDM-C12-GD-09",
    "capability": "TTRDM-C12",
-   "rule": "TTRDM-BR-127",
+   "rule": "TTRDM-BR-145",
    "rule_class": "business rule",
-   "from": "decision table 1, row 4",
+   "from": "decision table 1, row 7",
    "program": "COTRTUPC",
    "source": [
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-684",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-737",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-842",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-976",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:296-301",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
-    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1340"
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:978-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1463",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1469-1511",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1527",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1219-1220",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:149-150",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:175-176",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:185-192",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1377-1381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1405-1422",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533"
    ],
    "input": [
     {
-     "field": "Code supplied (not blank or '*')",
-     "value": "Yes",
+     "field": "Current state",
+     "value": "'9' (delete confirmation)",
      "kind": "status"
     },
     {
-     "field": "Code is numeric",
-     "value": "Yes",
+     "field": "Transaction type stored in table",
+     "value": "any",
      "kind": "status"
     },
     {
-     "field": "Code is zero",
+     "field": "Entered code marked valid",
      "value": "No",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Accept, pad to two digits with a leading zero, look up the type",
-    "literals": [],
+    "outcome": "'Delete was cancelled', return to search step",
+    "literals": [
+     "Delete was cancelled"
+    ],
     "values": []
    },
    "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-TRANTYPE-DETAIL"
+     "S-TRAN-TYPE-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C12-GD-10",
+   "capability": "TTRDM-C12",
+   "rule": "TTRDM-BR-144",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 8",
+   "program": "COTRTUPC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:35",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:94-97",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:352-354",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1146-1168",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1228",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1276-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1447-1452",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1590"
+   ],
+   "input": [
+    {
+     "field": "Current state",
+     "value": "'S', 'X' or 'R'",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
+     "value": "any",
+     "kind": "status"
+    },
+    {
+     "field": "Entered code marked valid",
+     "value": "any",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Anything typed discarded, empty search screen prompting 'Enter transaction type to be maintained'",
+    "literals": [
+     "Enter transaction type to be maintained"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-EDIT"
     ],
     "runs_as": "online"
    },
@@ -485,12 +615,55 @@
    }
   }
  ],
- "uncovered": [],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Current state",
+     "value": "'9' (delete confirmation)",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Entered code marked valid",
+     "value": "Yes",
+     "kind": "status"
+    }
+   ],
+   "note": "R18 returns to an empty search screen while R25 re-reads the type and shows it in state 'S'; an expert must say which applies."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Current state",
+     "value": "'N' (changes await confirmation)",
+     "kind": "status"
+    },
+    {
+     "field": "Transaction type stored in table",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Entered code marked valid",
+     "value": "Yes",
+     "kind": "status"
+    }
+   ],
+   "note": "R16 and R25 both apply; R25 says state 'S' and re-read, R16 says 'Update was cancelled' with description open for editing \u2014 confirm they describe one outcome."
+  }
+ ],
  "counts": {
-  "cases": 9,
-  "edge": 4,
-  "from_examples": 5,
-  "from_tables": 4,
-  "uncovered": 0
+  "cases": 10,
+  "edge": 2,
+  "from_examples": 2,
+  "from_tables": 8,
+  "uncovered": 2
  }
 }

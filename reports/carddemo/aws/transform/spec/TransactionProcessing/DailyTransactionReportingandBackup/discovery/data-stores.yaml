@@ -1,0 +1,928 @@
+offset_convention: 1-based
+data_stores:
+- name: AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBACT03C:FD-XREFFILE-REC
+  - name: CBACT04C:FD-XREFFILE-REC
+  - name: CBSTM03B:FD-XREFFILE-REC
+  - name: CBTRN02C:FD-XREFFILE-REC
+  - name: CBTRN03C:FD-CARDXREF-REC
+  - name: CVACT03Y
+  copybook_views:
+  - copybook: CBACT03C:FD-XREFFILE-REC.cpy
+    programs:
+    - CBTRN03C
+    - TRANREPT
+    fields:
+    - name: FD-XREF-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Card number for cross-reference lookup
+    - name: FD-XREF-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Card number in cross-reference file
+    - name: FD-XREF-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Card number used as cross-reference key
+    - name: FD-XREF-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Card number used for cross-reference lookup
+    - name: FD-XREF-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Cross-reference card number
+    - name: XREF-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Card number in alphanumeric form
+    - name: FD-XREF-CUST-NUM
+      type: NUMERIC
+      offset: 17
+      length: 9
+      storage: DISPLAY
+      native_type: 9(09)
+      description: Customer number in cross-reference file
+    - name: FD-XREF-DATA
+      type: ALPHANUMERIC
+      offset: 17
+      length: 34
+      storage: DISPLAY
+      native_type: X(34)
+      description: Associated data linked to the card number
+    - name: FD-XREF-DATA
+      type: ALPHANUMERIC
+      offset: 17
+      length: 34
+      storage: DISPLAY
+      native_type: X(34)
+      description: Cross-reference data
+    - name: FD-XREF-DATA
+      type: ALPHANUMERIC
+      offset: 17
+      length: 34
+      storage: DISPLAY
+      native_type: X(34)
+      description: Cross-reference data associated with the card number
+    - name: FD-XREF-DATA
+      type: ALPHANUMERIC
+      offset: 17
+      length: 34
+      storage: DISPLAY
+      native_type: X(34)
+      description: Cross-reference data associated with the card number
+    - name: XREF-CUST-ID
+      type: NUMERIC
+      offset: 17
+      length: 9
+      storage: DISPLAY
+      native_type: 9(09)
+      description: Customer identifier associated with the card
+    - name: FD-XREF-ACCT-ID
+      type: NUMERIC
+      offset: 26
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier in cross-reference file
+    - name: XREF-ACCT-ID
+      type: NUMERIC
+      offset: 26
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier associated with the card
+    - name: FD-XREF-FILLER
+      type: ALPHANUMERIC
+      offset: 37
+      length: 14
+      storage: DISPLAY
+      native_type: X(14)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 37
+      length: 14
+      storage: DISPLAY
+      native_type: X(14)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 300
+  internal_readers:
+  - CBTRN03C
+  - TRANREPT
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.DATEPARM
+  type: Non VSAM
+  record_formats:
+  - name: CBTRN03C:FD-DATEPARM-REC
+  copybook_views:
+  - copybook: CBTRN03C:FD-DATEPARM-REC.cpy
+    programs:
+    - CBTRN03C
+    - TRANREPT
+    fields:
+    - name: FD-DATEPARM-REC
+      type: ALPHANUMERIC
+      offset: 1
+      length: 80
+      storage: DISPLAY
+      native_type: X(80)
+      description: Date parameter record containing date range information
+  record_length: 80
+  internal_readers:
+  - CBTRN03C
+  - TRANREPT
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBTRN03C:FD-TRAN-CAT-RECORD
+  - name: CVTRA04Y
+  copybook_views:
+  - copybook: CBTRN03C:FD-TRAN-CAT-RECORD.cpy
+    programs:
+    - CBTRN03C
+    - TRANREPT
+    fields:
+    - name: FD-TRAN-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Two-character transaction type code for category
+    - name: TRAN-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Transaction type code
+    - name: FD-TRAN-CAT-CD
+      type: NUMERIC
+      offset: 3
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Four-digit transaction category code
+    - name: TRAN-CAT-CD
+      type: NUMERIC
+      offset: 3
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Transaction category code
+    - name: FD-TRAN-CAT-DATA
+      type: ALPHANUMERIC
+      offset: 7
+      length: 54
+      storage: DISPLAY
+      native_type: X(54)
+      description: Category data and attributes for the transaction
+    - name: TRAN-CAT-TYPE-DESC
+      type: ALPHANUMERIC
+      offset: 7
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: Description of the transaction category type
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 57
+      length: 4
+      storage: DISPLAY
+      native_type: X(04)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 120
+  internal_readers:
+  - CBTRN03C
+  - TRANREPT
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.TRANREPT
+  type: GDG Base
+  record_formats:
+  - name: CBTRN03C:FD-REPTFILE-REC
+  - name: CVTRA07Y
+  copybook_views:
+  - copybook: CBTRN03C:FD-REPTFILE-REC.cpy
+    programs:
+    - CBTRN03C
+    - TRANREPT
+    fields:
+    - name: FD-REPTFILE-REC
+      type: ALPHANUMERIC
+      offset: 1
+      length: 133
+      storage: DISPLAY
+      native_type: X(133)
+      description: Report file record containing formatted report line
+    - name: FILLER-10
+      type: ALPHANUMERIC
+      offset: 1
+      length: 17
+      storage: DISPLAY
+      native_type: X(17)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-17
+      type: ALPHANUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: X(11)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-19
+      type: ALPHANUMERIC
+      offset: 1
+      length: 13
+      storage: DISPLAY
+      native_type: X(13)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-21
+      type: ALPHANUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: X(11)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: REPT-SHORT-NAME
+      type: ALPHANUMERIC
+      offset: 1
+      length: 38
+      storage: DISPLAY
+      native_type: X(38)
+      description: Short code identifier for the Daily Transaction Report
+    - name: TRAN-REPORT-TRANS-ID
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Unique identifier for the transaction being reported
+    - name: TRANSACTION-HEADER-2
+      type: ALPHANUMERIC
+      offset: 1
+      length: 133
+      storage: DISPLAY
+      native_type: X(133)
+      description: Separator line for the transaction detail report
+    - name: FILLER-18
+      type: ALPHANUMERIC
+      offset: 12
+      length: 86
+      storage: DISPLAY
+      native_type: X(86)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-22
+      type: ALPHANUMERIC
+      offset: 12
+      length: 86
+      storage: DISPLAY
+      native_type: X(86)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-20
+      type: ALPHANUMERIC
+      offset: 14
+      length: 84
+      storage: DISPLAY
+      native_type: X(84)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-2
+      type: ALPHANUMERIC
+      offset: 17
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-11
+      type: ALPHANUMERIC
+      offset: 18
+      length: 12
+      storage: DISPLAY
+      native_type: X(12)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: TRAN-REPORT-ACCOUNT-ID
+      type: ALPHANUMERIC
+      offset: 18
+      length: 11
+      storage: DISPLAY
+      native_type: X(11)
+      description: Account number associated with the transaction
+    - name: FILLER-3
+      type: ALPHANUMERIC
+      offset: 29
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-12
+      type: ALPHANUMERIC
+      offset: 30
+      length: 19
+      storage: DISPLAY
+      native_type: X(19)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: TRAN-REPORT-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 30
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Two-character code classifying the type of transaction
+    - name: FILLER-4
+      type: ALPHANUMERIC
+      offset: 32
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: TRAN-REPORT-TYPE-DESC
+      type: ALPHANUMERIC
+      offset: 33
+      length: 15
+      storage: DISPLAY
+      native_type: X(15)
+      description: Description of the transaction type
+    - name: REPT-LONG-NAME
+      type: ALPHANUMERIC
+      offset: 39
+      length: 41
+      storage: DISPLAY
+      native_type: X(41)
+      description: Full descriptive name of the Daily Transaction Report
+    - name: FILLER-5
+      type: ALPHANUMERIC
+      offset: 48
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-13
+      type: ALPHANUMERIC
+      offset: 49
+      length: 35
+      storage: DISPLAY
+      native_type: X(35)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: TRAN-REPORT-CAT-CD
+      type: NUMERIC
+      offset: 49
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Numeric category code for transaction classification
+    - name: FILLER-6
+      type: ALPHANUMERIC
+      offset: 53
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: TRAN-REPORT-CAT-DESC
+      type: ALPHANUMERIC
+      offset: 54
+      length: 29
+      storage: DISPLAY
+      native_type: X(29)
+      description: Description of the transaction category
+    - name: REPT-DATE-HEADER
+      type: ALPHANUMERIC
+      offset: 80
+      length: 12
+      storage: DISPLAY
+      native_type: X(12)
+      description: Label text for the date range section of the report
+    - name: FILLER-7
+      type: ALPHANUMERIC
+      offset: 83
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-14
+      type: ALPHANUMERIC
+      offset: 84
+      length: 14
+      storage: DISPLAY
+      native_type: X(14)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: TRAN-REPORT-SOURCE
+      type: ALPHANUMERIC
+      offset: 84
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Origin or system source of the transaction
+    - name: REPT-START-DATE
+      type: ALPHANUMERIC
+      offset: 92
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Beginning date of the transaction reporting period
+    - name: FILLER-8
+      type: ALPHANUMERIC
+      offset: 94
+      length: 4
+      storage: DISPLAY
+      native_type: X(04)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-15
+      type: ALPHANUMERIC
+      offset: 98
+      length: 1
+      storage: DISPLAY
+      native_type: X
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: REPT-ACCOUNT-TOTAL
+      type: DECIMAL
+      offset: 98
+      length: 15
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: '''+ZZZ,ZZZ,ZZZ.ZZ'
+      description: Sum of all transaction amounts for the current account
+    - name: REPT-GRAND-TOTAL
+      type: DECIMAL
+      offset: 98
+      length: 15
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: '''+ZZZ,ZZZ,ZZZ.ZZ'
+      description: Sum of all transaction amounts in the entire report
+    - name: REPT-PAGE-TOTAL
+      type: DECIMAL
+      offset: 98
+      length: 15
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: '''+ZZZ,ZZZ,ZZZ.ZZ'
+      description: Sum of all transaction amounts on the current page
+    - name: TRAN-REPORT-AMT
+      type: DECIMAL
+      offset: 98
+      length: 15
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: '''-ZZZ,ZZZ,ZZZ.ZZ'
+      description: Transaction amount in currency format with sign and decimals
+    - name: FILLER-16
+      type: ALPHANUMERIC
+      offset: 99
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 102
+      length: 4
+      storage: DISPLAY
+      native_type: X(04)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: REPT-END-DATE
+      type: ALPHANUMERIC
+      offset: 106
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Ending date of the transaction reporting period
+    - name: FILLER-9
+      type: ALPHANUMERIC
+      offset: 113
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 945
+  internal_readers: []
+  internal_writers:
+  - CBTRN03C
+  - TRANREPT
+- name: AWS.M2.CARDDEMO.TRANSACT.BKUP
+  type: GDG Base
+  internal_readers:
+  - SORTTEST
+  - TRANREPT
+  internal_writers:
+  - REPRTEST
+  - TRANBKP
+  - TRANREPT
+- name: AWS.M2.CARDDEMO.TRANSACT.DALY
+  type: GDG Base
+  record_formats:
+  - name: CBTRN03C:FD-TRANFILE-REC
+  - name: CVTRA05Y
+  copybook_views:
+  - copybook: CBTRN03C:FD-TRANFILE-REC.cpy
+    programs:
+    - CBTRN03C
+    - SORTTEST
+    - TRANREPT
+    fields:
+    - name: FD-TRANS-DATA
+      type: ALPHANUMERIC
+      offset: 1
+      length: 304
+      storage: DISPLAY
+      native_type: X(304)
+      description: Transaction details and information
+    - name: TRAN-ID
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Unique identifier for the transaction
+    - name: TRAN-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 17
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Code indicating the type of transaction
+    - name: TRAN-CAT-CD
+      type: NUMERIC
+      offset: 19
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Numeric code categorizing the transaction
+    - name: TRAN-SOURCE
+      type: ALPHANUMERIC
+      offset: 23
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Source system or channel originating the transaction
+    - name: TRAN-DESC
+      type: ALPHANUMERIC
+      offset: 33
+      length: 100
+      storage: DISPLAY
+      native_type: X(100)
+      description: Description of the transaction
+    - name: TRAN-AMT
+      type: DECIMAL
+      offset: 133
+      length: 11
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(09)V99
+      description: Transaction amount in currency
+    - name: TRAN-MERCHANT-ID
+      type: NUMERIC
+      offset: 144
+      length: 9
+      storage: DISPLAY
+      native_type: 9(09)
+      description: Unique identifier for the merchant
+    - name: TRAN-MERCHANT-NAME
+      type: ALPHANUMERIC
+      offset: 153
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: Name of the merchant
+    - name: TRAN-MERCHANT-CITY
+      type: ALPHANUMERIC
+      offset: 203
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: City where the merchant is located
+    - name: TRAN-MERCHANT-ZIP
+      type: ALPHANUMERIC
+      offset: 253
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Postal code of the merchant location
+    - name: TRAN-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 263
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Card number used for the transaction
+    - name: TRAN-ORIG-TS
+      type: ALPHANUMERIC
+      offset: 279
+      length: 26
+      storage: DISPLAY
+      native_type: X(26)
+      description: Timestamp when the transaction originated
+    - name: FD-TRAN-PROC-TS
+      type: ALPHANUMERIC
+      offset: 305
+      length: 26
+      storage: DISPLAY
+      native_type: X(26)
+      description: Timestamp when the transaction was processed
+    - name: TRAN-PROC-TS
+      type: ALPHANUMERIC
+      offset: 305
+      length: 26
+      storage: DISPLAY
+      native_type: X(26)
+      description: Timestamp when the transaction was processed
+    - name: FD-FILLER
+      type: ALPHANUMERIC
+      offset: 331
+      length: 20
+      storage: DISPLAY
+      native_type: X(20)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 331
+      length: 20
+      storage: DISPLAY
+      native_type: X(20)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 700
+  internal_readers:
+  - CBTRN03C
+  - TRANREPT
+  internal_writers:
+  - SORTTEST
+  - TRANREPT
+- name: AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBTRN02C:FD-TRANFILE-REC
+  - name: CVTRA05Y
+  copybook_views:
+  - copybook: CBTRN02C:FD-TRANFILE-REC.cpy
+    programs:
+    - REPRTEST
+    - TRANBKP
+    - TRANREPT
+    fields:
+    - name: FD-TRANS-ID
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Unique identifier for the transaction in the transaction file
+    - name: TRAN-ID
+      type: ALPHANUMERIC
+      offset: 1
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Unique identifier for the transaction
+    - name: FD-ACCT-DATA
+      type: ALPHANUMERIC
+      offset: 17
+      length: 334
+      storage: DISPLAY
+      native_type: X(334)
+      description: Account information associated with the transaction
+    - name: TRAN-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 17
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Code indicating the type of transaction
+    - name: TRAN-CAT-CD
+      type: NUMERIC
+      offset: 19
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Numeric code categorizing the transaction
+    - name: TRAN-SOURCE
+      type: ALPHANUMERIC
+      offset: 23
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Source system or channel originating the transaction
+    - name: TRAN-DESC
+      type: ALPHANUMERIC
+      offset: 33
+      length: 100
+      storage: DISPLAY
+      native_type: X(100)
+      description: Description of the transaction
+    - name: TRAN-AMT
+      type: DECIMAL
+      offset: 133
+      length: 11
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(09)V99
+      description: Transaction amount in currency
+    - name: TRAN-MERCHANT-ID
+      type: NUMERIC
+      offset: 144
+      length: 9
+      storage: DISPLAY
+      native_type: 9(09)
+      description: Unique identifier for the merchant
+    - name: TRAN-MERCHANT-NAME
+      type: ALPHANUMERIC
+      offset: 153
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: Name of the merchant
+    - name: TRAN-MERCHANT-CITY
+      type: ALPHANUMERIC
+      offset: 203
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: City where the merchant is located
+    - name: TRAN-MERCHANT-ZIP
+      type: ALPHANUMERIC
+      offset: 253
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Postal code of the merchant location
+    - name: TRAN-CARD-NUM
+      type: ALPHANUMERIC
+      offset: 263
+      length: 16
+      storage: DISPLAY
+      native_type: X(16)
+      description: Card number used for the transaction
+    - name: TRAN-ORIG-TS
+      type: ALPHANUMERIC
+      offset: 279
+      length: 26
+      storage: DISPLAY
+      native_type: X(26)
+      description: Timestamp when the transaction originated
+    - name: TRAN-PROC-TS
+      type: ALPHANUMERIC
+      offset: 305
+      length: 26
+      storage: DISPLAY
+      native_type: X(26)
+      description: Timestamp when the transaction was processed
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 331
+      length: 20
+      storage: DISPLAY
+      native_type: X(20)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 700
+  internal_readers:
+  - REPRTEST
+  - TRANBKP
+  - TRANREPT
+  internal_writers:
+  - TRANBKP
+- name: AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBTRN03C:FD-TRANTYPE-REC
+  - name: CVTRA03Y
+  copybook_views:
+  - copybook: CBTRN03C:FD-TRANTYPE-REC.cpy
+    programs:
+    - CBTRN03C
+    - TRANREPT
+    fields:
+    - name: FD-TRAN-TYPE
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Two-character transaction type code
+    - name: TRAN-TYPE
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Transaction type code (2-character code)
+    - name: FD-TRAN-DATA
+      type: ALPHANUMERIC
+      offset: 3
+      length: 58
+      storage: DISPLAY
+      native_type: X(58)
+      description: Transaction data associated with the transaction type
+    - name: TRAN-TYPE-DESC
+      type: ALPHANUMERIC
+      offset: 3
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: Description of the transaction type
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 53
+      length: 8
+      storage: DISPLAY
+      native_type: X(08)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 120
+  internal_readers:
+  - CBTRN03C
+  - TRANREPT
+  internal_writers: []
+- name: DATE-PARMS-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBTRN03C
+  - TRANREPT
+- name: DATEPARM
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBTRN03C
+- name: REPORT-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBTRN03C
+  - TRANREPT
+- name: TRANCATG-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBTRN03C
+  - TRANREPT
+- name: TRANSACT-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBTRN03C
+  - TRANREPT
+- name: TRANTYPE-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBTRN03C
+  - TRANREPT
+- name: XREF-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBTRN03C
+  - TRANREPT

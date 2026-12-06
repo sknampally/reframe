@@ -7,364 +7,339 @@
 - Processing constraints and scheduling dependencies are documented in the Job Dependencies section.
 
 
-## 1. Batch Program Build
-As a build engineer, I want a selected source member compiled and linked into the load library so that an executable module exists under the member's name.
+## 1. Caller-Requested Processing Delay
+As a calling program, I want to pause my processing for a delay interval I supply so that I can wait before continuing.
 
 ### Requirements
 
-REQ-F-001: [Ubiquitous] The system shall compile the selected source member from the COBOL member source file (AWS.M2.CARDDEMO.CBL(&MEM)) with the options APOST, LIST, MAP, NUMBER and NOSEQ, resolving copy members from the copybook library and the LE sample library file (CEE.SCEESAMP), writing the compile listing to the Compile member listing file (AWS.M2.CARDDEMO.LISTING(&MEM)) and writing the object output to the Batch object load file (BATCMP.jcl-&&LOADSET), which is created or extended and passed to the link step.
+REQ-F-001: [Event-driven] When a calling program requests a processing delay, the system shall take the fullword delay value referenced by the caller's first parameter (offset 0), place it in the timer control area, and start the interval timer with that delay.
 
-REQ-F-002: [Event-driven] When the compile step ended with a return code of 8 or lower, the system shall link the temporary object dataset (&&LOADSET) with parameters LIST,XREF, resolving references from the system link library (SYS1.LINKLIB); the cryptographic services library (CSF.SCSFMOD0); the runtime link libraries (CEE.SCEELKED, CEE.SCEELKEX); and the target load library (&LOADLIB), and store the resulting module as the member of the load library (&LOADLIB(&MEM)).
-
-REQ-F-003: [Unwanted] If the compile step returned a return code above 8, then the system shall skip the link step.
-
-REQ-F-004: [Event-driven] When the link step completes, the system shall delete the Batch object load file so that no intermediate object output survives the build.
-
-
----
-
-
-## 2. Date Format Conversion
-As a calling program, I want a date converted between the undashed layout (YYYYMMDD) and the dashed layout (YYYY-MM-DD) so that I receive the date in the requested layout or an error message.
-
-### Requirements
-
-REQ-F-005: [Event-driven] When a date conversion request arrives, the system shall route an input format type of '1' (undashed, YYYYMMDD) to undashed-input conversion, route an input format type of '2' (dashed, YYYY-MM-DD) to dashed-input conversion, and reject every other input format type as invalid input.
-
-REQ-F-006: [Complex] While the input format type is '1', when the input date has a dash ('-') at offset +4, the system shall reject the request as invalid input.
-
-REQ-F-007: [Complex] While the input format type is '1', when the output format type is '2', the system shall reject the request as invalid input.
-
-REQ-F-008: [Event-driven] When an undashed date conversion request has passed validation, the system shall build the output date as the first 4 input characters (year), a dash, 2 characters from input offset +4 (month), a dash and 2 characters from input offset +6 (day), producing YYYY-MM-DD, and return to the caller.
-
-REQ-F-009: [Complex] While the input format type is '2', when the output format type is '1', the system shall reject the request as invalid input.
-
-REQ-F-010: [Complex] While the input format type is '2', when the output format type is not '1', the system shall proceed to build the undashed output date without verifying the dash positions of the input date.
-
-REQ-F-011: [Event-driven] When a dashed date conversion request has passed validation, the system shall build the output date from the first 4 input characters (year), 2 characters from input offset +5 (month) and 2 characters from input offset +8 (day) without separators, producing YYYYMMDD, and return to the caller.
-
-REQ-F-012: [Unwanted] If a date conversion request fails input-type, date-layout or output-type validation, then the system shall set the request's error message to 'INVALID INPUT' and return to the caller.
+REQ-F-002: [Ubiquitous] The system shall use the caller-supplied delay value as received, without validating or changing it before starting the interval timer.
 
 
 ### Open Questions
 
-OQ-001: The dash-position check for dashed input dates exists in the legacy source but is disabled, so malformed dashed input is converted without verification. Should the modernized service validate the dashed input layout? — Owner: application owner
+OQ-001: The delay value is used without validation, so a zero, negative or excessively large value is passed directly to the interval timer. Should the modernized service validate or bound the delay value? — Owner: application architecture team
 
 
 ---
 
 
-## 3. Caller-Requested Timed Delay
-As a calling program, I want processing suspended for an interval I supply so that I can pause before continuing.
+## 2. Card Cross-Reference Record Listing
+As a batch operations team, I want every card cross-reference record listed so that the cross-reference content can be reviewed.
 
 ### Requirements
 
-REQ-F-013: [Event-driven] When a calling program requests a delay and passes a delay value, the system shall take the caller-supplied delay value as the timer interval and suspend the caller's processing until that interval expires.
+REQ-F-003: [State-driven] While the end-of-file flag is 'N', the system shall open the card cross-reference data store, then repeatedly retrieve the next card cross-reference record and show it while the end-of-file flag remains 'N', stopping once the flag is 'Y'.
 
 
 ### Open Questions
 
-OQ-002: The units of the caller-supplied delay value are not stated. What unit (for example, hundredths of a second or seconds) must the modernized delay service accept? — Owner: application owner
+OQ-002: The retrieval step also shows the record on a successful read, so each card cross-reference record is shown twice. Should the modernized listing show each record once? — Owner: batch operations team
 
 
 ---
 
 
-## 4. Card Cross-Reference Record Listing
-As a batch operations team, I want every card cross-reference record listed so that the cross-reference contents can be reviewed.
+## 3. Card Record Listing
+As a batch operations team, I want every card record listed in sequence so that card content can be reviewed.
 
 ### Requirements
 
-REQ-F-014: [State-driven] While the end-of-file flag is not 'Y', the system shall retrieve the next card cross-reference record and, if the end-of-file flag is still 'N' after the retrieval, display that record.
+
+REQ-F-005: [Event-driven] When the end-of-file flag becomes 'Y', the system shall stop the listing and shall not show a card for the read that reached end of file.
 
 
 ### Open Questions
 
-OQ-003: The legacy listing displays each card cross-reference record twice (once in the read step and once in the loop). Should the modernized listing display each record once? — Owner: application owner
-
+OQ-009: [Unverified — no traceable business rule; confirm] While the end-of-file flag is not 'Y', the system shall retrieve the next card from the card data store (CARDFILE-FILE) and show the card record, including its card number, account and cardholder details, whenever the end-of-file flag is still 'N' after the retrieval.
 
 ---
 
 
-## 5. Card Cross-Reference Master Read Run
-As a batch operations team, I want the card cross-reference master read in a batch run so that its contents appear in the run's print output.
+## 4. Catalog Inventory Report
+As a batch operations team, I want a fresh catalog inventory report of all CardDemo entries so that the current set of catalogued files is documented.
 
 ### Requirements
 
-REQ-F-015: [Ubiquitous] The system shall run the card cross-reference reader against the Card xref data store (AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS) with read access, directing its messages and printed output to the run's print output, and shall not create, replace or delete any data.
+REQ-F-006: [Event-driven] When the prior report cleanup ended with return code 0, the system shall list all catalog entries under the CardDemo qualifier (AWS.M2.CARDDEMO) with full catalog detail into a new Listcat file (AWS.M2.CARDDEMO.LISTCAT).
+
+REQ-F-007: [Unwanted] If any earlier step ended with a return code other than 0, the system shall not produce the catalog listing report.
+
+REQ-F-008: [Event-driven] When the listing step ends successfully, the system shall keep and catalogue the Listcat file.
 
 
 ### Non-Functional Requirements
 
-REQ-N-001: [Ubiquitous] The system shall open the Card xref data store with shared read access so that other runs can read it at the same time.
+REQ-N-001: [Unwanted] If the listing step fails, the system shall delete the Listcat file so that no partial report survives.
 
 
 ---
 
 
-## 6. Card File Sequential Listing
-As a batch operations team, I want every card record listed in file order so that the card file contents can be reviewed.
+## 5. Customer Record Listing
+As a batch operations team, I want every customer record listed so that customer content can be reviewed.
 
 ### Requirements
 
-REQ-F-016: [State-driven] While the end-of-file flag is 'N', the system shall retrieve the next record from the Card file (CARDFILE-FILE) and display the card record whenever the retrieval did not reach end of file.
+REQ-F-009: [State-driven] While the end-of-file flag is not 'Y', the system shall fetch the next customer record from the customer data store (CUSTFILE-FILE) and show the customer record whenever the end-of-file flag is still 'N' after the fetch.
 
-REQ-F-017: [Event-driven] When the end-of-file flag becomes 'Y', the system shall stop the listing without displaying a record for the retrieval that reached end of file.
+REQ-F-010: [Event-driven] When the end-of-file flag becomes 'Y', the system shall end the listing loop.
+
+
+### Open Questions
+
+OQ-003: A successfully read customer record is shown twice, once by the fetch step and once by the listing loop. Should the modernized listing show each record once? — Owner: batch operations team
 
 
 ---
 
 
-## 7. Card Master Review Run
-As a batch operations team, I want the card master read in a batch run so that its output is available for review in the run's output listing.
+## 6. Customer Master Reading Run
+As a batch operations team, I want the customer master reader run against the customer master so that its output is available in the run's output listing.
 
 ### Requirements
 
-REQ-F-018: [Ubiquitous] The system shall run the card master reader against the Card master data store (AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS) with read access and send its runtime and print output to the run's output listing.
+REQ-F-011: [Ubiquitous] The system shall run the customer master reader against the customer data store (AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS) and direct the reader's output and messages to the run's output listing.
+
+REQ-F-012: [Ubiquitous] The system shall not update the customer data store during the customer master reading run.
 
 
 ### Non-Functional Requirements
 
-REQ-N-002: [Ubiquitous] The system shall open the Card master data store in shared mode so that the run does not take exclusive use of the card data.
+REQ-N-002: [Ubiquitous] The system shall open the customer data store for shared read-only access during the customer master reading run so that other runs may read it at the same time.
 
 
 ---
 
 
-## 8. DB2 Package and Plan Binding
-As a build engineer, I want the program's database request module bound as a package and the plan rebound over all CARDDEMO packages so that the program is ready for use against the CARDDEMO schema.
+## 7. Daily Transaction Account Verification
+As a batch operations team, I want each daily transaction's card resolved to an account and the account verified so that transactions referring to missing accounts are reported.
 
 ### Requirements
 
-REQ-F-019: [Event-driven] When every earlier step ended with return code 0, the system shall bind the member's database request module from the DBRM member file (AWS.M2.CARDDEMO.DBRMLIB(&MEMNAME)) as a package in collection CARDDEMO on subsystem &SSID, with qualifier CARDDEMO, action REPLACE, isolation CS, current data YES, explain NO and encoding EBCDIC.
+REQ-F-013: [Event-driven] When the run starts, the system shall prepare its input files in order: daily transactions; customers; card cross-reference; cards; accounts; transactions.
 
-REQ-F-020: [Unwanted] If any earlier step ended with a non-zero return code, then the system shall skip the package bind.
+REQ-F-014: [State-driven] While the end-of-daily-transactions indicator is 'N', the system shall retrieve the next daily transaction and process it, repeating until the indicator is set to 'Y', with the indicator starting at 'N'.
 
-REQ-F-021: [Event-driven] When the package bind ended with a return code of 4 or less, or did not run, the system shall bind plan &PLAN on subsystem &SSID with package list CARDDEMO.*, qualifier CARDDEMO, action REPLACE retaining existing authorizations (RETAIN), isolation CS, current data YES and encoding EBCDIC.
+REQ-F-015: [Event-driven] When a transaction's card number must be resolved to an account, the system shall retrieve the entry from the card cross-reference data store keyed by the card number and set the cross-reference read status to 4 when no entry exists.
 
-REQ-F-022: [Unwanted] If the package bind ended with a return code above 4, then the system shall skip the plan bind.
+REQ-F-016: [Event-driven] When the account linked to a transaction's card must be verified, the system shall retrieve the account record from the account file (ACCOUNT-FILE) keyed by the account identifier and set the account read status to 4 when no account exists.
 
-
----
-
-
-## 9. Category Balance Backup Retention
-As a batch operations team, I want a bounded history of category balance backups so that expired backups do not linger in storage.
-
-### Requirements
-
-REQ-F-023: [Ubiquitous] The system shall define the version history for the Category balance backup file (AWS.M2.CARDDEMO.TCATBALF.BKUP) so that it keeps at most 5 versions and erases each version that expires beyond that limit.
-
-
----
-
-
-## 10. Customer Record Listing
-As a batch operations team, I want every customer record listed so that the customer file contents can be reviewed.
-
-### Requirements
-
-REQ-F-024: [State-driven] While the end-of-file flag is not 'Y', the system shall retrieve the next record from the Customer file (CUSTFILE-FILE) and, while the end-of-file flag is still 'N', display the customer record.
+REQ-F-017: [Complex] While the transaction's card number was found in the card cross-reference (cross-reference read status = 0), when the account lookup for the linked account returns a status other than 0, the system shall display 'ACCOUNT ' followed by the account identifier and ' NOT FOUND'.
 
 
 ### Open Questions
 
-OQ-004: The legacy listing displays each customer record twice (once in the retrieval step and once in the loop). Should the modernized listing display each record once? — Owner: application owner
+OQ-004: The handling for a daily transaction whose card number is not found in the card cross-reference is not stated for the account verification run. What should happen in that case? — Owner: batch operations team
 
 
 ---
 
 
-## 11. Customer Master Read Run
-As a batch operations team, I want the customer master read in a batch run so that its results appear in the run's print output.
+## 8. Daily Transaction Card Cross-Reference Inquiry
+As a batch operations team, I want each daily transaction's card looked up in the card cross-reference so that the linked account and customer are shown.
 
 ### Requirements
 
-REQ-F-025: [Ubiquitous] The system shall run the customer master reader against the Customer master data store (AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS) with read-only access, sending its messages and printed output to the run's print output.
+REQ-F-018: [Event-driven] When the run starts, the system shall perform startup checks for these files in order: daily transaction; customer; cross-reference; card; account; transaction.
+
+REQ-F-019: [State-driven] While the daily-transaction-processed flag is not 'Y', the system shall read the next daily transaction while the flag is 'N', carry its card number into the cross-reference card number, and look up its cross-reference details.
+
+REQ-F-020: [Event-driven] When a daily transaction's card number is found in the card cross-reference data store, the system shall show the card number labelled 'CARD NUMBER: ', the linked account identifier labelled 'ACCOUNT ID : ' and the linked customer identifier labelled 'CUSTOMER ID: '.
+
+
+### Open Questions
+
+OQ-005: The handling for a daily transaction whose card number is not found in the card cross-reference is not stated for the cross-reference inquiry run. What should happen in that case? — Owner: batch operations team
+
+
+---
+
+
+## 9. Daily Transaction Card Verification
+As a batch operations team, I want each daily transaction shown and its card verified so that transactions with unverifiable cards are skipped and reported.
+
+### Requirements
+
+REQ-F-021: [Event-driven] When the run starts, the system shall prepare its input and output stores in sequence: daily transactions; customers; card cross-reference; cards; accounts; transactions.
+
+REQ-F-022: [State-driven] While the end-of-file indicator is 'N', the system shall retrieve the next daily transaction and show the full daily transaction record whenever the indicator is still 'N' after the retrieval, stopping once the indicator becomes 'Y'.
+
+REQ-F-023: [Event-driven] When a daily transaction is processed, the system shall reset the verification status to 0 and check the transaction's card number against the card cross-reference.
+
+REQ-F-024: [Unwanted] If the transaction's card number is not found in the card cross-reference (verification status is not 0), then the system shall show 'CARD NUMBER ' followed by the card number, ' COULD NOT BE VERIFIED. SKIPPING TRANSACTION ID-' and the transaction identifier, and skip the transaction.
+
+
+### Open Questions
+
+OQ-006: The follow-up handling for a daily transaction whose card is verified (verification status 0) is not stated. What processing should a verified transaction receive? — Owner: batch operations team
+
+
+---
+
+
+## 10. Date Format Conversion Service
+As a calling program, I want a supplied date converted between compact YYYYMMDD and dashed YYYY-MM-DD formats so that I receive the date in the format I need.
+
+### Requirements
+
+REQ-F-025: [Event-driven] When a date conversion request is received, the system shall validate the input date as compact (YYYYMMDD) for input format type '1', validate it as dashed (YYYY-MM-DD) for input format type '2', and reject the request as invalid input for any other input format type.
+
+REQ-F-026: [Complex] While the input format type is '1', when the input date has a dash ('-') at position 5 or the output format type is '2', the system shall reject the request as invalid input.
+
+REQ-F-027: [Complex] While the input format type is '1' and the request passed validation, when the compact date conversion is performed, the system shall build the output date as YYYY-MM-DD from the YYYYMMDD input date by inserting dashes ('-') after the year and the month, and return to the caller.
+
+REQ-F-028: [Complex] While the input format type is '2', when the output format type is '1', the system shall reject the request as invalid input.
+
+REQ-F-029: [Complex] While the input format type is '2' and the request passed validation, when the dashed date conversion is performed, the system shall build the output date as YYYYMMDD by taking the year, month and day from the YYYY-MM-DD input date and dropping the separators, and return to the caller.
+
+REQ-F-030: [Ubiquitous] The system shall not verify the dash positions of a dashed (input format type '2') input date before converting it.
+
+REQ-F-031: [Unwanted] If the date conversion request fails input-type, date, or output-type validation, then the system shall set the error message to 'INVALID INPUT' and return without building an output date.
+
+
+### Open Questions
+
+OQ-007: A check that would reject dashed input dates without a dash at position 5 exists but is inactive, so malformed dashed dates are converted without validation. Should the modernized service validate dashed input dates? — Owner: application architecture team
+
+
+---
+
+
+## 11. CICSMAP Physical Screen Map Build
+As a build team, I want the CICSMAP physical screen map built into the load library so that the map is available for online use.
+
+### Requirements
+
+REQ-F-032: [Ubiquitous] The system shall run the map build procedure for the map CICSMAP using the supplied high-level qualifier, so that its copy, assembly and link-edit steps all act on the CICSMAP map member.
+
+REQ-F-033: [Ubiquitous] The system shall assemble the map source work copy (Bmscmp tempm file) in physical-map mode with parameter 'SYSPARM(MAP),DECK,NOLOAD', resolving macros from the online-region macro library, the system macro library and the CEE SCEEMAC data store (CEE.SCEEMAC), and write a temporary object deck (Bmscmp map file) that is passed to the link-edit step.
+
+REQ-F-034: [Ubiquitous] The system shall link-edit the Bmscmp map file with parameter 'LIST,LET,XREF', store the result as the map member in the Carddemo LOADLIB data store (AWS.M2.CARDDEMO.LOADLIB), and delete the Bmscmp map file afterwards.
+
+
+---
+
+
+## 12. Screen Map Definition Copybook Generation
+As a build team, I want the map definition copybook generated from the staged map source so that a current map definition member is available.
+
+### Requirements
+
+REQ-F-035: [Event-driven] When the staged map source work copy is available from the previous step, the system shall assemble the Bmscmp tempm file with parameter 'SYSPARM(DSECT),DECK,NOLOAD' using the online-system macro library, the system macro library and the CEE SCEEMAC data store.
+
+REQ-F-036: [Ubiquitous] The system shall write the definition-generation listing to the map's member of the listing library and the punched output to the map's member of the copybook library, producing no load output.
 
 
 ### Non-Functional Requirements
 
-REQ-N-003: [Ubiquitous] The system shall open the Customer master data store with shared, read-only access so that other users can keep using it during the run.
+REQ-N-003: [Ubiquitous] The system shall hold the map's copybook-library member for exclusive use while the punched output is written.
 
 
 ---
 
 
-## 12. Daily Transaction Account Verification
-As a batch operations team, I want each daily transaction's card resolved to its linked account so that transactions whose account cannot be found are reported.
+## 13. Daily Transaction History Retention
+As a batch operations team, I want the daily transaction file history bounded so that only recent daily transaction files are kept.
 
 ### Requirements
 
-REQ-F-026: [Event-driven] When the run starts, the system shall open its input sources in the order daily transactions, customers, card cross-references, cards, accounts and transactions.
+REQ-F-037: [Ubiquitous] The system shall define the daily transaction file (AWS.M2.CARDDEMO.TRANSACT.DALY) as a generation group retaining up to 5 generations, with each generation that rolls off the limit erased.
 
-REQ-F-027: [State-driven] While the end-of-daily-transactions indicator is 'N', the system shall obtain the next daily transaction from the Daily transaction input file (DALYTRAN-FILE), reset the cross-reference read status to 0, and look up the transaction's card number in the card cross-reference records.
 
-REQ-F-028: [Event-driven] When a transaction's card number must be resolved to an account, the system shall retrieve the card cross-reference record keyed by that card number, including its linked account identifier.
+---
 
-REQ-F-029: [Unwanted] If no card cross-reference record matches the card number, then the system shall set the cross-reference read status to 4 (card not found).
 
-REQ-F-030: [Event-driven] When the linked account of a transaction's card must be retrieved, the system shall retrieve the record from the Account master file (ACCOUNT-FILE) keyed by the account identifier.
+## 14. System Transaction History Retention
+As a batch operations team, I want the system transaction file history bounded so that older system transaction data does not accumulate.
 
-REQ-F-031: [Unwanted] If no account record matches the account identifier, then the system shall set the account read status to 4 (account not found).
+### Requirements
 
-REQ-F-032: [Complex] While the card cross-reference lookup succeeded (cross-reference read status 0), when the account lookup for the linked account returns a status other than 0, the system shall report 'ACCOUNT <id> NOT FOUND' naming the account identifier.
+REQ-F-038: [Ubiquitous] The system shall define the generation group base for the system transaction file (AWS.M2.CARDDEMO.SYSTRAN) so that it retains at most 5 generations and erases the oldest generation when the limit is exceeded.
+
+
+---
+
+
+## 15. Transaction Alternate Index Build
+As a batch operations team, I want the transaction alternate index built from the transaction master so that transactions are accessible by their alternate key.
+
+### Requirements
+
+REQ-F-039: [Ubiquitous] The system shall build the Transact AIX data store (AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX) from the records of the transaction data store (AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS), so that transactions are accessible by their alternate key as well as their primary key, and report the build outcome in the run's printed output.
+
+
+---
+
+
+## 16. Transaction Report History Retention
+As a batch operations team, I want the transaction report history bounded so that each report run is kept as its own edition and outdated reports do not accumulate.
+
+### Requirements
+
+REQ-F-040: [Ubiquitous] The system shall establish the transaction report file (AWS.M2.CARDDEMO.TRANREPT) as a generation group that keeps at most 10 report generations, so that each report run is retained as its own edition and the oldest edition beyond the limit is no longer kept.
+
+REQ-F-041: [Ubiquitous] The system shall define the transaction report file generation group so that it keeps at most 5 generations and erases any generation that rolls off beyond that limit.
 
 
 ### Open Questions
 
-OQ-005: No rule states the handling of a daily transaction whose card is not found in the card cross-reference records for this run. What must happen in that case? — Owner: application owner
+OQ-008: Two definitions of the transaction report file generation group state different limits (10 generations and 5 generations with erasure). Which retention limit applies, and should rolled-off editions be erased? — Owner: batch operations team
 
 
 ---
 
 
-## 13. Daily Transaction Card Cross-Reference Display
-As a batch operations team, I want the card cross-reference details shown for each daily transaction so that the linked account and customer can be reviewed.
+## 17. Card Cross-Reference Master Reading Run
+As a batch operations team, I want the card cross-reference reading program run against the card cross-reference master so that its output is available in the run's output listing.
 
 ### Requirements
 
-REQ-F-033: [State-driven] While the end-of-daily-transactions indicator is 'N', the system shall read the next daily transaction, take its card number as the cross-reference card number, and look up the card cross-reference records.
-
-REQ-F-034: [Event-driven] When a matching card cross-reference entry is found for the transaction's card number, the system shall display the card number labelled 'CARD NUMBER: ', the account identifier labelled 'ACCOUNT ID : ' and the customer identifier labelled 'CUSTOMER ID: '.
+REQ-F-042: [Ubiquitous] The system shall run the card cross-reference reading program with the card cross-reference data store (AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS) as read-only input and route its messages and printed output to the run's output listing, leaving the store unchanged.
 
 
-### Open Questions
+### Non-Functional Requirements
 
-OQ-006: No rule states the handling of a card not found in the card cross-reference records for this run. What must happen in that case? — Owner: application owner
+REQ-N-004: [Ubiquitous] The system shall open the card cross-reference data store in shared read mode during this run so that it stays available to other users.
 
 
 ---
 
 
-## 14. Daily Transaction Card Verification
-As a batch operations team, I want each daily transaction displayed and its card verified so that transactions with unverifiable cards are skipped and reported.
+## 18. Card Master Listing Run
+As a batch operations team, I want the card master reading program run against the card master so that its output is available in the run's print output.
 
 ### Requirements
 
-REQ-F-035: [State-driven] While the end-of-file flag is not 'Y', the system shall fetch the next daily transaction and, when one was found (flag still 'N'), display the full daily transaction record before verifying its card.
-
-REQ-F-036: [Unwanted] If the transaction card number is not found in the card cross-reference records (read status 4, not 0), then the system shall display 'CARD NUMBER <card> COULD NOT BE VERIFIED. SKIPPING TRANSACTION ID-<transaction id>' and skip the transaction.
+REQ-F-043: [Ubiquitous] The system shall run the card master reading program with no parameters against the card data store (AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS), opened read-only, and send the program's output to the run's print output.
 
 
-### Open Questions
+### Non-Functional Requirements
 
-OQ-007: No rule states the processing applied to a transaction whose card is verified (read status 0). What must happen in that case? — Owner: application owner
+REQ-N-005: [Ubiquitous] The system shall open the card data store with shared access during the card master listing run so that other users can keep using it during the run.
 
 
 ---
 
 
-## 15. Daily Transaction Extract Retention
-As a batch operations team, I want daily transaction history held to a rolling window so that expired data does not survive.
+## 19. Combined Transaction History Retention
+As a batch operations team, I want the combined transaction file history bounded so that only the latest combined transaction files are kept.
 
 ### Requirements
 
-REQ-F-037: [Ubiquitous] The system shall define the version history for the Daily transaction extract file (AWS.M2.CARDDEMO.TRANSACT.DALY) to retain at most 5 versions, and remove and physically erase the oldest version whenever a new one would exceed that limit.
+REQ-F-044: [Ubiquitous] The system shall define the Transact combined file (AWS.M2.CARDDEMO.TRANSACT.COMBINED) as a generation group that retains at most 5 generations and erases each generation that rolls off beyond that limit.
 
 
 ---
 
 
-## 16. Physical Screen Map Build
-As a build engineer, I want the physical screen map assembled and stored in the load library so that the online region can use map CICSMAP.
+## 20. Transaction Backup Generation Retention
+As a batch operations team, I want rolling transaction backups bounded so that only the most recent backups are kept and superseded backup storage is released.
 
 ### Requirements
 
-REQ-F-038: [Event-driven] When the screen map source has been staged in the Temporary map file (BMSCMP.jcl-&&TEMPM), the system shall assemble the staged source with the options 'SYSPARM(MAP),DECK,NOLOAD' (SYSPARM(MAP), DECK and NOLOAD) to generate the physical map, using the online macro library, the system macro library and the LE macro library file (CEE.SCEEMAC), and write the object records to a new Map temporary file (BMSCMP.jcl-&&MAP) passed to the link-edit step.
-
-REQ-F-039: [Event-driven] When the assembled object records for the map are available in the Map temporary file, the system shall link-edit them with the options 'LIST,LET,XREF' (LIST, LET and XREF) to store map CICSMAP as the CICS map load file (AWS.M2.CARDDEMO.LOADLIB(CICSMAP)), opening the load library under shared access.
-
-REQ-F-040: [Event-driven] When the map link-edit step ends, the system shall delete the Map temporary file so that no intermediate object output remains.
-
-
----
-
-
-## 17. Symbolic Map Copybook Build
-As a build engineer, I want the symbolic map copybook generated so that application programs can include the CICSMAP layout.
-
-### Requirements
-
-REQ-F-041: [Ubiquitous] The system shall assemble the staged map source in the Temporary map file with the options 'SYSPARM(DSECT),DECK,NOLOAD' (SYSPARM(DSECT), DECK and NOLOAD), using the online macro library, the system macro library and the LE macro library file, write the punched output to the CICS map copybook file (AWS.M2.CARDDEMO.CPY(CICSMAP)) opened for exclusive use, write the listing to the CICS map listing file (AWS.M2.CARDDEMO.LST(CICSMAP)), and keep no object module. A disabled alternative configuration of this step uses the options 'SYSPARM(DSECT),DECK'.
-
-
----
-
-
-## 18. System Transaction Retention
-As a batch operations team, I want only the five most recent system transaction versions kept so that older data does not survive.
-
-### Requirements
-
-REQ-F-042: [Ubiquitous] The system shall establish the version history for the System transaction file (AWS.M2.CARDDEMO.SYSTRAN) retaining at most 5 versions, removing and erasing the oldest version whenever the limit is exceeded.
-
-
----
-
-
-## 19. Transaction Report Retention
-As a batch operations team, I want successive transaction reports kept as a bounded history so that report data does not accumulate.
-
-### Requirements
-
-REQ-F-043: [Ubiquitous] The system shall define the version history for the Transaction report file (AWS.M2.CARDDEMO.TRANREPT) so that each successive transaction report is kept as a new version, retaining at most 10 versions.
-
-REQ-F-044: [Ubiquitous] The system shall define the version history for the Transaction report file so that it retains at most 5 report versions and erases each older version as it rolls off the limit.
-
-
-### Open Questions
-
-OQ-008: Two rules state conflicting retention limits for the Transaction report file: at most 10 versions and at most 5 versions with erasure. Which limit, and whether rolled-off reports are erased, must the modernized system apply? — Owner: operations team
-
-
----
-
-
-## 20. Combined Transaction Retention
-As a batch operations team, I want only the five most recent combined transaction files kept so that no older data survives.
-
-### Requirements
-
-REQ-F-045: [Ubiquitous] The system shall define the version history for the Combined transactions file (AWS.M2.CARDDEMO.TRANSACT.COMBINED), keeping up to 5 versions and erasing the oldest version's data when it rolls off.
-
-
----
-
-
-## 21. Customer Cluster Data Store Creation
-As a batch operations team, I want an empty keyed customer master created so that customer data can be loaded and accessed by customer key.
-
-### Requirements
-
-REQ-F-046: [Ubiquitous] The system shall create the Customer cluster data store (AWS.CUSTDATA.CLUSTER) as an empty keyed data store of fixed-length records keyed on their first 10 bytes, with its Aws customer data file (AWS.CUSTDATA.CLUSTER.DATA) holding the records and its Aws customer index file (AWS.CUSTDATA.CLUSTER.INDEX) providing keyed access.
-
-
-### Open Questions
-
-OQ-009: The legacy customer record is fixed at 500 bytes. Must the modernized Customer cluster data store preserve that record size constraint? — Owner: data architect
-
-
----
-
-
-## 22. Transaction Alternate Index Build
-As a batch operations team, I want the transaction alternate index populated so that transactions can be retrieved by their secondary key.
-
-### Requirements
-
-REQ-F-047: [Ubiquitous] The system shall populate the Transaction alternate index file (AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX) from the records of the Transaction master data store (AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS) so that transactions are accessible by their secondary key, sending the processing report to the run's printed output.
-
-
----
-
-
-## 23. Transaction Backup Retention
-As a batch operations team, I want the transaction backup history bounded so that it always holds the five most recent backups.
-
-### Requirements
-
-REQ-F-048: [Ubiquitous] The system shall establish the version history for the Transaction backup file (AWS.M2.CARDDEMO.TRANSACT.BKUP) so that it keeps at most 5 backup versions, erasing the oldest version when a newer one is added beyond that limit.
+REQ-F-045: [Ubiquitous] The system shall create the Transact backup file (AWS.M2.CARDDEMO.TRANSACT.BKUP) generation group retaining at most 5 backup generations and erasing each oldest generation when a newer one exceeds the limit.
 
 
 ---
