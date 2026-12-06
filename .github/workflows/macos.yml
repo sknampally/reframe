@@ -1,0 +1,33 @@
+# The offline tests on macOS, after each merge into develop or main. Its own workflow, run on pushes only, so pull requests
+# do not list it as skipped: from 30 November 2026 GitHub often gave this repository's macOS jobs no runner, so on pull
+# requests they were cancelled after 15 minutes or sat queued, with no test run. Linux runs every version on every pull
+# request (ci.yml); macOS still runs on every change once it is merged. Branch protection does not require it.
+name: CI (macOS)
+
+on:
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: Offline tests (macOS, 3.12)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e .
+      - name: Offline tests
+        run: python -m unittest discover -s tests -t .
+      - name: CLI
+        run: reframe --help
