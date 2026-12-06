@@ -30,133 +30,138 @@ python3 golden/compare.py golden/<capability>.json actual.json --report report.j
 
 A case with nothing to compare (no quoted message and no stated value) is *unchecked*, and an unchecked case is never a pass: `compare.py` exits 0 only when every case was checked and none differs, 1 when a case differs or was not answered, and 2 when nothing differs but some cases were unchecked. Assert those outcomes in your own tests, then run it with `--allow-unchecked`.
 
-## The datasets (126, 1420 cases)
+## The datasets (131, 1435 cases)
 
 | Capability | Status | Cases | Edge cases | Uncovered |
 |---|---|---|---|---|
-| [ABTP-C01](ABTP-C01.json) Export account master extracts | draft | 8 | 2 | 0 |
-| [ABTP-C02](ABTP-C02.json) Calculate and post monthly interest | draft | 23 | 7 | 1 |
-| [ABTP-C03](ABTP-C03.json) Validate daily transactions | draft | 31 | 27 | 1 |
-| [ABTP-C04](ABTP-C04.json) Post daily transactions | draft | 24 | 13 | 0 |
-| [ABTP-C05](ABTP-C05.json) Validate customer date of birth | draft | 2 | 2 | 0 |
-| [ABTP-C06](ABTP-C06.json) Enter and check the account to update | draft | 12 | 8 | 0 |
-| [ABTP-C07](ABTP-C07.json) Retrieve account and customer details | draft | 13 | 8 | 1 |
-| [ABTP-C08](ABTP-C08.json) Show account and customer values on the update screen | draft | 11 | 5 | 1 |
-| [ABTP-C10](ABTP-C10.json) Validate proposed account and customer changes | draft | 16 | 13 | 3 |
-| [ABTP-C11](ABTP-C11.json) Protect the save against concurrent changes | draft | 3 | 3 | 0 |
-| [ABTP-C12](ABTP-C12.json) Edit account and customer details on the update screen | draft | 9 | 1 | 2 |
-| [ABTP-C13](ABTP-C13.json) Detect changes and control the update flow | draft | 8 | 1 | 1 |
-| [ABTP-C14](ABTP-C14.json) Validate account and customer dates | draft | 16 | 14 | 0 |
-| [ABTP-C15](ABTP-C15.json) Validate account status, holder flag and amounts | draft | 4 | 3 | 0 |
-| [ABTP-C16](ABTP-C16.json) Validate customer names, address and phone numbers | draft | 18 | 17 | 2 |
-| [ABTP-C17](ABTP-C17.json) Validate credit score, SSN and EFT account | draft | 11 | 10 | 0 |
-| [ABTP-C19](ABTP-C19.json) Validate phone numbers on account update | draft | 9 | 9 | 3 |
-| [ABTP-C20](ABTP-C20.json) Validate account changes before saving | draft | 9 | 5 | 0 |
-| [ABTP-C21](ABTP-C21.json) Save confirmed account and customer changes | draft | 14 | 8 | 0 |
-| [ABTP-C22](ABTP-C22.json) Navigate the account update screen | draft | 14 | 3 | 1 |
-| [ABTP-C23](ABTP-C23.json) Look up an account to view | draft | 16 | 13 | 1 |
-| [ABTP-C24](ABTP-C24.json) View account and customer details | draft | 6 | 1 | 0 |
-| [ABTP-C25](ABTP-C25.json) Enter and navigate the bill payment screen | draft | 2 | 1 | 0 |
-| [ABTP-C26](ABTP-C26.json) Validate and confirm a bill payment request | draft | 20 | 14 | 3 |
-| [ABTP-C27](ABTP-C27.json) Post a confirmed bill payment | draft | 15 | 6 | 1 |
-| [ABTP-C28](ABTP-C28.json) Validate a calendar date against a format mask | draft | 24 | 17 | 2 |
-| [ABTP-C29](ABTP-C29.json) Run batch interest calculation and daily transaction posting | draft | 5 | 0 | 0 |
-| [ABTP-C30](ABTP-C30.json) Load master files and produce account extracts | draft | 2 | 2 | 0 |
-| [ASG-C02](ASG-C02.json) Produce one statement per card | draft | 7 | 0 | 0 |
-| [ASG-C03](ASG-C03.json) Show holder and account details on the statement | draft | 3 | 0 | 0 |
-| [ASG-C04](ASG-C04.json) List card transactions and statement total | draft | 3 | 0 | 0 |
-| [ASG-C05](ASG-C05.json) Stop the statement run on file errors | draft | 10 | 8 | 0 |
-| [ASG-C06](ASG-C06.json) Read statement data sources safely | draft | 5 | 0 | 0 |
-| [TIRC-C01](TIRC-C01.json) Produce the daily transaction report | draft | 17 | 4 | 1 |
-| [TIRC-C02](TIRC-C02.json) Consolidate transactions into the transaction master | draft | 1 | 0 | 0 |
-| [TIRC-C03](TIRC-C03.json) Request a transaction report for a period | draft | 27 | 11 | 1 |
-| [TIRC-C04](TIRC-C04.json) Confirm and submit the report job | draft | 7 | 1 | 0 |
-| [TIRC-C05](TIRC-C05.json) Browse the transaction list | draft | 20 | 6 | 3 |
-| [TIRC-C06](TIRC-C06.json) Browse and select transactions from the transaction list | draft | 17 | 2 | 2 |
-| [TIRC-C07](TIRC-C07.json) View a transaction's details | draft | 18 | 9 | 0 |
-| [TIRC-C08](TIRC-C08.json) Identify the account and card for a new transaction | draft | 17 | 13 | 0 |
-| [TIRC-C09](TIRC-C09.json) Validate the details of a new transaction | draft | 25 | 25 | 0 |
-| [TIRC-C10](TIRC-C10.json) Confirm and record a new transaction | draft | 9 | 5 | 2 |
-| [TIRC-C11](TIRC-C11.json) Enter and leave the Transaction Add screen | draft | 6 | 2 | 2 |
-| [TIRC-C12](TIRC-C12.json) Add a transaction online | draft | 23 | 16 | 1 |
-| [TIRC-C13](TIRC-C13.json) Date check result codes | draft | 14 | 7 | 4 |
-| [TIRC-C14](TIRC-C14.json) Category balance report | draft | 1 | 0 | 0 |
-| [TIRC-C15](TIRC-C15.json) Back up the transaction master | draft | 2 | 2 | 0 |
-| [TIRC-C16](TIRC-C16.json) Extract one day's transactions | draft | 2 | 0 | 0 |
-| [TIRC-C17](TIRC-C17.json) Transaction report for a period | draft | 15 | 4 | 0 |
-| [CADFM-C01](CADFM-C01.json) Decide card authorization requests | draft | 17 | 10 | 2 |
-| [CADFM-C02](CADFM-C02.json) Look up card, account, customer and pending summary | draft | 7 | 7 | 0 |
-| [CADFM-C03](CADFM-C03.json) Record authorization in pending summary and detail | draft | 7 | 2 | 0 |
-| [CADFM-C05](CADFM-C05.json) Purge expired pending authorizations | draft | 17 | 5 | 0 |
-| [CADFM-C06](CADFM-C06.json) Run the expired authorization purge batch with checkpoints | draft | 2 | 1 | 0 |
-| [CADFM-C07](CADFM-C07.json) Answer account inquiry requests | draft | 8 | 6 | 0 |
-| [CADFM-C08](CADFM-C08.json) Answer system date and time requests | draft | 9 | 6 | 0 |
-| [CADFM-C09](CADFM-C09.json) Decide and answer card authorization requests | draft | 14 | 4 | 3 |
-| [CADFM-C10](CADFM-C10.json) Record each authorization as pending | draft | 4 | 2 | 0 |
-| [CADFM-C11](CADFM-C11.json) Look up an account's pending authorizations | draft | 14 | 6 | 1 |
-| [CADFM-C12](CADFM-C12.json) Browse pending authorizations page by page | draft | 10 | 1 | 0 |
-| [CADFM-C13](CADFM-C13.json) View an authorization's details | draft | 21 | 9 | 0 |
-| [CADFM-C14](CADFM-C14.json) Mark or clear fraud on an authorization | draft | 12 | 1 | 1 |
-| [CADFM-C15](CADFM-C15.json) Step through an account's authorizations | draft | 3 | 1 | 0 |
-| [CADFM-C16](CADFM-C16.json) Mark or unmark an authorization as fraud | draft | 9 | 3 | 1 |
-| [CADFM-C17](CADFM-C17.json) Record fraud actions in the authorization fraud table | draft | 7 | 2 | 0 |
-| [PADBR-C01](PADBR-C01.json) Full image unload of the pending authorization database | draft | 2 | 2 | 0 |
-| [PADBR-C02](PADBR-C02.json) Unload pending authorization summaries and details to GSAM files | draft | 7 | 1 | 2 |
-| [PADBR-C03](PADBR-C03.json) Extract pending authorizations to root and child sequential files | draft | 11 | 4 | 1 |
-| [PADBR-C04](PADBR-C04.json) Reload pending authorization summaries into the database | draft | 10 | 3 | 0 |
-| [PADBR-C05](PADBR-C05.json) Reload pending authorization details under their summaries | draft | 10 | 4 | 0 |
-| [CCRM-C01](CCRM-C01.json) Find cards in the card list | draft | 33 | 13 | 0 |
-| [CCRM-C02](CCRM-C02.json) Page through the card list | draft | 10 | 0 | 0 |
-| [CCRM-C03](CCRM-C03.json) Select a card to view or update | draft | 13 | 8 | 0 |
-| [CCRM-C05](CCRM-C05.json) View card details | draft | 28 | 21 | 1 |
-| [CCRM-C06](CCRM-C06.json) View a card's details | draft | 15 | 9 | 1 |
-| [CCRM-C07](CCRM-C07.json) Find a card to update | draft | 19 | 12 | 2 |
-| [CCRM-C08](CCRM-C08.json) Change and save a card's details | draft | 28 | 16 | 2 |
-| [CCRM-C10](CCRM-C10.json) Find a card to update | draft | 6 | 3 | 4 |
-| [CCRM-C11](CCRM-C11.json) Edit and validate card details | draft | 17 | 13 | 0 |
-| [CCRM-C12](CCRM-C12.json) Save confirmed card changes | draft | 8 | 3 | 1 |
-| [CCRM-C13](CCRM-C13.json) Start over after an update | draft | 2 | 0 | 0 |
-| [UP-C03](UP-C03.json) Bind DB2 package and plan for CICS-DB2 programs | draft | 4 | 1 | 1 |
-| [UP-C04](UP-C04.json) List the card master | draft | 8 | 3 | 2 |
-| [UP-C05](UP-C05.json) List the card cross-reference master | draft | 2 | 0 | 0 |
-| [UP-C06](UP-C06.json) List the customer master | draft | 2 | 0 | 0 |
-| [UP-C07](UP-C07.json) Verify daily transactions against cards and accounts | draft | 11 | 4 | 2 |
-| [UP-C08](UP-C08.json) Convert dates between YYYYMMDD and YYYY-MM-DD | draft | 6 | 4 | 1 |
-| [UP-C11](UP-C11.json) Retain generations of transaction files and reports | draft | 7 | 0 | 0 |
-| [BMDEI-C01](BMDEI-C01.json) Export the full card portfolio to one migration file | draft | 7 | 0 | 0 |
-| [BMDEI-C02](BMDEI-C02.json) Stop the export on any file failure | draft | 5 | 5 | 0 |
-| [BMDEI-C03](BMDEI-C03.json) Import the migration file into normalized target files | draft | 15 | 10 | 0 |
-| [BMDEI-C04](BMDEI-C04.json) Log unknown record types during import | draft | 5 | 4 | 0 |
-| [BMDEI-C05](BMDEI-C05.json) Abort the import on any file failure | draft | 10 | 7 | 1 |
-| [SSOU-C04](SSOU-C04.json) Deliver a test file to a remote server | draft | 1 | 0 | 0 |
-| [SSOU-C06](SSOU-C06.json) Grant card transaction to its security group | draft | 1 | 0 | 0 |
-| [AMS-C01](AMS-C01.json) Sign on to CardDemo and be routed by user type | draft | 23 | 8 | 0 |
-| [AMS-C02](AMS-C02.json) Choose a function from the main menu | draft | 17 | 6 | 1 |
-| [AMS-C03](AMS-C03.json) Choose an administrator function from the admin menu | draft | 14 | 3 | 0 |
-| [TTRDM-C01](TTRDM-C01.json) Batch maintenance of transaction types | draft | 12 | 5 | 0 |
-| [TTRDM-C02](TTRDM-C02.json) Browse and page the transaction type list | draft | 14 | 3 | 0 |
-| [TTRDM-C03](TTRDM-C03.json) Filter the transaction type list | draft | 19 | 5 | 0 |
-| [TTRDM-C04](TTRDM-C04.json) Select a row action and edit a description | draft | 19 | 13 | 2 |
-| [TTRDM-C05](TTRDM-C05.json) Confirm and apply an online update or delete | draft | 15 | 7 | 2 |
-| [TTRDM-C06](TTRDM-C06.json) Delete or update a transaction type from the list with F10 confirmation | draft | 15 | 3 | 1 |
-| [TTRDM-C07](TTRDM-C07.json) Browse the transaction type list and leave it | draft | 11 | 2 | 0 |
-| [TTRDM-C08](TTRDM-C08.json) Edit and validate a transaction type description | draft | 18 | 8 | 2 |
-| [TTRDM-C09](TTRDM-C09.json) Cancel a pending maintenance action with F12 | draft | 6 | 4 | 1 |
-| [TTRDM-C10](TTRDM-C10.json) Show transaction type values and guidance on the maintenance screen | draft | 14 | 5 | 0 |
-| [TTRDM-C12](TTRDM-C12.json) Find a transaction type to maintain | draft | 9 | 4 | 0 |
-| [TTRDM-C13](TTRDM-C13.json) Change a transaction type description | draft | 17 | 5 | 3 |
-| [TTRDM-C14](TTRDM-C14.json) Add a new transaction type | draft | 2 | 0 | 0 |
-| [TTRDM-C15](TTRDM-C15.json) Delete a transaction type | draft | 6 | 2 | 1 |
-| [TTRDM-C16](TTRDM-C16.json) Navigate the maintenance screen with function keys | draft | 17 | 8 | 2 |
-| [TTRDM-C17](TTRDM-C17.json) Apply batch maintenance and extract transaction reference data | draft | 2 | 2 | 0 |
-| [USPM-C01](USPM-C01.json) Browse user security records | draft | 18 | 2 | 1 |
-| [USPM-C02](USPM-C02.json) Select a user to update or delete from the list | draft | 11 | 2 | 0 |
-| [USPM-C03](USPM-C03.json) Add a new user | draft | 20 | 15 | 1 |
-| [USPM-C04](USPM-C04.json) Look up a user for update | draft | 13 | 6 | 0 |
-| [USPM-C05](USPM-C05.json) Update a user's security record | draft | 20 | 15 | 2 |
-| [USPM-C06](USPM-C06.json) Leave or navigate the Update User screen | draft | 3 | 1 | 0 |
-| [USPM-C07](USPM-C07.json) Look up a user before deletion | draft | 9 | 5 | 0 |
-| [USPM-C08](USPM-C08.json) Delete a user | draft | 5 | 3 | 0 |
-| [USPM-C09](USPM-C09.json) Navigate the Delete User screen | draft | 7 | 2 | 0 |
-| [USPM-C10](USPM-C10.json) Set up the keyed user security file for sign-on | draft | 3 | 0 | 0 |
-| [USPM-C11](USPM-C11.json) Seed the sequential and relative user security files | draft | 3 | 0 | 0 |
+| [ADER-C01](ADER-C01.json) Extract account master into account extract file | draft | 7 | 2 | 0 |
+| [ADER-C04](ADER-C04.json) Print sorted transaction category balance report | draft | 1 | 0 | 0 |
+| [APPA-C01](APPA-C01.json) Find the account to update | draft | 5 | 1 | 0 |
+| [APPA-C02](APPA-C02.json) Keep fetched details as the change baseline | draft | 3 | 3 | 0 |
+| [APPA-C04](APPA-C04.json) Validate entered changes before saving | draft | 19 | 13 | 0 |
+| [APPA-C05](APPA-C05.json) Move through the account update dialogue | draft | 9 | 4 | 1 |
+| [APPA-C06](APPA-C06.json) Find the account to update | draft | 10 | 8 | 0 |
+| [APPA-C07](APPA-C07.json) Edit account and customer details | draft | 4 | 2 | 0 |
+| [APPA-C08](APPA-C08.json) Detect changes and decide whether to validate | draft | 8 | 2 | 0 |
+| [APPA-C09](APPA-C09.json) Validate account and birth dates | draft | 19 | 18 | 0 |
+| [APPA-C10](APPA-C10.json) Validate names and address | draft | 10 | 7 | 1 |
+| [APPA-C11](APPA-C11.json) Validate yes/no indicators | draft | 1 | 1 | 0 |
+| [APPA-C12](APPA-C12.json) Validate required numeric entries | draft | 6 | 5 | 1 |
+| [APPA-C13](APPA-C13.json) Validate account amounts | draft | 5 | 3 | 0 |
+| [APPA-C14](APPA-C14.json) Validate phone numbers | draft | 13 | 13 | 1 |
+| [APPA-C15](APPA-C15.json) Report validation errors | draft | 2 | 2 | 0 |
+| [APPA-C17](APPA-C17.json) Fetch account and customer for update | draft | 7 | 3 | 0 |
+| [APPA-C18](APPA-C18.json) Validate customer profile changes | draft | 15 | 9 | 0 |
+| [APPA-C19](APPA-C19.json) Confirm and save account and customer changes | draft | 16 | 9 | 0 |
+| [APPA-C20](APPA-C20.json) Control the account update dialogue and its keys | draft | 13 | 1 | 1 |
+| [APPA-C21](APPA-C21.json) Enter and check the account to view | draft | 9 | 7 | 0 |
+| [APPA-C22](APPA-C22.json) Navigate the Account View screen | draft | 1 | 1 | 0 |
+| [APPA-C23](APPA-C23.json) Look up and display account and customer details | draft | 10 | 6 | 2 |
+| [APPA-C24](APPA-C24.json) Enter Bill Payment from an active session | draft | 2 | 1 | 0 |
+| [APPA-C25](APPA-C25.json) Select account and confirm a bill payment | draft | 19 | 11 | 0 |
+| [APPA-C26](APPA-C26.json) Post a full-balance bill payment | draft | 8 | 0 | 0 |
+| [APPA-C27](APPA-C27.json) Handle failures while posting a payment | draft | 11 | 8 | 3 |
+| [APPA-C28](APPA-C28.json) Validate dates against a format mask | draft | 16 | 10 | 0 |
+| [MDLBM-C05](MDLBM-C05.json) Export the complete branch data set for migration | draft | 5 | 0 | 0 |
+| [MDLBM-C06](MDLBM-C06.json) Stop the export on any file error | draft | 5 | 4 | 1 |
+| [MDLBM-C08](MDLBM-C08.json) Carry sensitive customer and card data through migration in clear | draft | 3 | 0 | 0 |
+| [MDLBM-C09](MDLBM-C09.json) Import the branch export into entity files by record type | draft | 17 | 8 | 1 |
+| [MDLBM-C10](MDLBM-C10.json) Stop the import on any file error and leave no partial files | draft | 8 | 6 | 2 |
+| [MDLBM-C11](MDLBM-C11.json) Report import reconciliation counts | draft | 2 | 2 | 0 |
+| [USPM-C01](USPM-C01.json) Sign on and route by user type | draft | 22 | 8 | 0 |
+| [USPM-C02](USPM-C02.json) Browse the user list | draft | 22 | 4 | 0 |
+| [USPM-C03](USPM-C03.json) Choose a user to update or delete | draft | 6 | 1 | 1 |
+| [USPM-C04](USPM-C04.json) Add a user | draft | 20 | 15 | 0 |
+| [USPM-C05](USPM-C05.json) Update a user | draft | 2 | 2 | 0 |
+| [USPM-C06](USPM-C06.json) Look up a user for update | draft | 13 | 5 | 0 |
+| [USPM-C07](USPM-C07.json) Update a user's security profile | draft | 18 | 15 | 0 |
+| [USPM-C08](USPM-C08.json) Navigate the Update User screen | draft | 10 | 2 | 2 |
+| [USPM-C09](USPM-C09.json) Look up a user for deletion | draft | 4 | 4 | 0 |
+| [USPM-C10](USPM-C10.json) Delete a user | draft | 13 | 6 | 0 |
+| [USPM-C11](USPM-C11.json) Navigate the Delete User screen | draft | 7 | 1 | 0 |
+| [USPM-C12](USPM-C12.json) Load the initial user security files | draft | 8 | 1 | 0 |
+| [UP-C02](UP-C02.json) List the card master | draft | 9 | 4 | 0 |
+| [UP-C03](UP-C03.json) List the card cross-reference | draft | 4 | 1 | 0 |
+| [UP-C04](UP-C04.json) List the customer master | draft | 3 | 0 | 0 |
+| [UP-C05](UP-C05.json) Verify daily transactions against card and account | draft | 10 | 6 | 1 |
+| [UP-C06](UP-C06.json) Convert a date between compact and dashed formats | draft | 7 | 5 | 0 |
+| [UP-C08](UP-C08.json) Set up transaction file generation groups | draft | 10 | 5 | 1 |
+| [UP-C09](UP-C09.json) Produce the catalog listing report | draft | 2 | 0 | 0 |
+| [SOAA-C01](SOAA-C01.json) Administration menu routing | draft | 16 | 6 | 1 |
+| [SOAA-C02](SOAA-C02.json) Main menu routing | draft | 16 | 4 | 1 |
+| [SOAA-C03](SOAA-C03.json) Transaction report request and submission | draft | 38 | 15 | 0 |
+| [SOAA-C04](SOAA-C04.json) Date validation service | draft | 9 | 4 | 2 |
+| [SOAA-C05](SOAA-C05.json) Batch file transfer and job submission | draft | 1 | 0 | 0 |
+| [SOAA-C07](SOAA-C07.json) Secure online transaction CT02 under the CARD profile | draft | 1 | 0 | 0 |
+| [ASGD-C02](ASGD-C02.json) Produce one statement per card with holder and account details | draft | 2 | 0 | 0 |
+| [ASGD-C03](ASGD-C03.json) List the card's transactions and total expenses | draft | 5 | 0 | 0 |
+| [ASGD-C04](ASGD-C04.json) Read master data read-only and stop on file errors | draft | 8 | 5 | 4 |
+| [CAPAM-C01](CAPAM-C01.json) Decide card authorization requests | draft | 20 | 11 | 0 |
+| [CAPAM-C02](CAPAM-C02.json) Record pending authorizations and account totals | draft | 4 | 2 | 0 |
+| [CAPAM-C03](CAPAM-C03.json) Purge expired pending authorizations | draft | 17 | 5 | 0 |
+| [CAPAM-C04](CAPAM-C04.json) Control purge run parameters and checkpoints | draft | 6 | 2 | 0 |
+| [CAPAM-C05](CAPAM-C05.json) Answer account inquiries over the message queue | draft | 10 | 8 | 0 |
+| [CAPAM-C06](CAPAM-C06.json) Answer system date and time inquiries over the message queue | draft | 8 | 6 | 0 |
+| [CAPAM-C07](CAPAM-C07.json) Decide a card authorization request | draft | 13 | 8 | 1 |
+| [CAPAM-C08](CAPAM-C08.json) Record the pending authorization | draft | 3 | 3 | 0 |
+| [CAPAM-C09](CAPAM-C09.json) Reply to the authorization request | draft | 1 | 1 | 0 |
+| [CAPAM-C10](CAPAM-C10.json) Look up an account's pending authorization summary | draft | 7 | 4 | 0 |
+| [CAPAM-C11](CAPAM-C11.json) Page through an account's pending authorizations | draft | 12 | 1 | 0 |
+| [CAPAM-C12](CAPAM-C12.json) Navigate and select from the pending authorization list | draft | 12 | 4 | 1 |
+| [CAPAM-C13](CAPAM-C13.json) View authorization details and mark fraud | draft | 8 | 2 | 1 |
+| [CAPAM-C14](CAPAM-C14.json) View pending authorization detail | draft | 19 | 9 | 3 |
+| [CAPAM-C15](CAPAM-C15.json) Mark or unmark an authorization as fraud | draft | 17 | 4 | 1 |
+| [CAPAM-C16](CAPAM-C16.json) Back up the pending authorization database | draft | 2 | 2 | 0 |
+| [CAPAM-C17](CAPAM-C17.json) Extract pending authorizations to summary and detail files | draft | 9 | 2 | 0 |
+| [CAPAM-C18](CAPAM-C18.json) Load the pending authorization database | draft | 15 | 9 | 0 |
+| [CAPAM-C19](CAPAM-C19.json) Unload pending authorization summaries and details to extract files | draft | 11 | 3 | 0 |
+| [CAPAM-C20](CAPAM-C20.json) Run the pending authorization database unload job | draft | 2 | 2 | 0 |
+| [CCRM-C01](CCRM-C01.json) Browse and filter the credit card list | draft | 30 | 14 | 0 |
+| [CCRM-C02](CCRM-C02.json) Page through the credit card list | draft | 10 | 0 | 1 |
+| [CCRM-C03](CCRM-C03.json) Select a card from the list to view or update | draft | 11 | 7 | 2 |
+| [CCRM-C04](CCRM-C04.json) Enter and leave the credit card list | draft | 3 | 0 | 0 |
+| [CCRM-C05](CCRM-C05.json) View a credit card's details | draft | 35 | 26 | 1 |
+| [CCRM-C06](CCRM-C06.json) View card details | draft | 10 | 4 | 0 |
+| [CCRM-C07](CCRM-C07.json) Find a card to update | draft | 33 | 25 | 1 |
+| [CCRM-C08](CCRM-C08.json) Change card details | draft | 24 | 12 | 1 |
+| [CCRM-C09](CCRM-C09.json) Save confirmed card changes | draft | 13 | 8 | 1 |
+| [CCRM-C10](CCRM-C10.json) Fetch a card for editing | draft | 3 | 1 | 0 |
+| [CCRM-C11](CCRM-C11.json) Validate card changes | draft | 21 | 17 | 1 |
+| [CCRM-C12](CCRM-C12.json) Save confirmed card changes | draft | 12 | 3 | 0 |
+| [CCRM-C13](CCRM-C13.json) Navigate and leave the card update screen | draft | 3 | 0 | 0 |
+| [DTPIP-C01](DTPIP-C01.json) Validate daily transactions | draft | 23 | 20 | 0 |
+| [DTPIP-C02](DTPIP-C02.json) Record rejected transactions and signal the run outcome | draft | 5 | 4 | 0 |
+| [DTPIP-C03](DTPIP-C03.json) Post valid transactions to the transaction master | draft | 4 | 2 | 0 |
+| [DTPIP-C04](DTPIP-C04.json) Maintain transaction category balances during posting | draft | 10 | 4 | 0 |
+| [DTPIP-C05](DTPIP-C05.json) Update account balances for posted transactions | draft | 5 | 1 | 0 |
+| [DTPIP-C06](DTPIP-C06.json) Calculate monthly interest per category balance | draft | 19 | 5 | 0 |
+| [DTPIP-C07](DTPIP-C07.json) Post accumulated interest to accounts | draft | 4 | 1 | 0 |
+| [DTPIP-C08](DTPIP-C08.json) Combine and reload the transaction master | draft | 2 | 2 | 0 |
+| [DTRB-C01](DTRB-C01.json) Back up the transaction master | draft | 2 | 2 | 0 |
+| [DTRB-C02](DTRB-C02.json) Select the period's transactions sorted by card | draft | 5 | 2 | 0 |
+| [DTRB-C03](DTRB-C03.json) Control the report by its date range | draft | 6 | 2 | 1 |
+| [DTRB-C04](DTRB-C04.json) Print transaction details with page, account and grand totals | draft | 13 | 1 | 2 |
+| [OTEI-C01](OTEI-C01.json) Require a signed-on session | draft | 6 | 0 | 0 |
+| [OTEI-C02](OTEI-C02.json) Browse and search the transaction list | draft | 30 | 7 | 1 |
+| [OTEI-C03](OTEI-C03.json) Select a transaction from the list | draft | 9 | 3 | 0 |
+| [OTEI-C04](OTEI-C04.json) View transaction details | draft | 13 | 8 | 0 |
+| [OTEI-C05](OTEI-C05.json) Identify the account and card for a new transaction | draft | 19 | 12 | 0 |
+| [OTEI-C06](OTEI-C06.json) Enter and add a new transaction | draft | 13 | 9 | 2 |
+| [OTEI-C07](OTEI-C07.json) Check a new transaction entry | draft | 35 | 34 | 0 |
+| [OTEI-C08](OTEI-C08.json) Confirm and record a new transaction | draft | 6 | 2 | 2 |
+| [OTEI-C09](OTEI-C09.json) Validate a date | draft | 11 | 6 | 2 |
+| [TTRDM-C01](TTRDM-C01.json) Batch maintenance of transaction types | draft | 19 | 9 | 0 |
+| [TTRDM-C02](TTRDM-C02.json) Browse and filter the transaction type list | draft | 44 | 24 | 1 |
+| [TTRDM-C03](TTRDM-C03.json) Update or delete a transaction type from the list | draft | 32 | 15 | 4 |
+| [TTRDM-C04](TTRDM-C04.json) Browse and filter the transaction type list | draft | 4 | 0 | 1 |
+| [TTRDM-C05](TTRDM-C05.json) Update a transaction type description from the list | draft | 11 | 8 | 0 |
+| [TTRDM-C06](TTRDM-C06.json) Delete a transaction type from the list | draft | 12 | 6 | 0 |
+| [TTRDM-C07](TTRDM-C07.json) Look up a transaction type for maintenance | draft | 17 | 9 | 0 |
+| [TTRDM-C08](TTRDM-C08.json) Edit, confirm and cancel transaction type changes on the maintenance screen | draft | 23 | 8 | 3 |
+| [TTRDM-C09](TTRDM-C09.json) Look up a transaction type | draft | 4 | 2 | 0 |
+| [TTRDM-C10](TTRDM-C10.json) Change or add a transaction type description | draft | 11 | 3 | 2 |
+| [TTRDM-C11](TTRDM-C11.json) Delete a transaction type | draft | 6 | 1 | 1 |
+| [TTRDM-C12](TTRDM-C12.json) Cancel pending work and restart | draft | 10 | 2 | 2 |
+| [TTRDM-C13](TTRDM-C13.json) Allow only the keys valid at each step | draft | 10 | 4 | 2 |
+| [TTRDM-C14](TTRDM-C14.json) Set up reference data backup generations | draft | 3 | 0 | 1 |
+| [TTRDM-C16](TTRDM-C16.json) Extract transaction types and categories to reference files | draft | 10 | 1 | 2 |

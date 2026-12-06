@@ -1,0 +1,97 @@
+# Credit Card Record Management - Program Discovery
+# Generated: 2026-12-05T22:06:42Z
+# Source: TransformKG (Python discovery)
+
+function: CreditCardRecordManagement
+programs:
+- name: COCRDLIC
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CCLI
+  transaction_ids:
+  - CCLI
+  screens:
+  - COCRDLI.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_accessed:
+  - CARDDAT
+  calls:
+  - COCRDSLC
+  - COCRDUPC
+  - COMEN01C
+  includes:
+  - COCOM01Y
+  - COCRDLI
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSSTRPFY
+  - CSUSR01Y
+  - CVACT02Y
+  - CVCRD01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COCRDSLC
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CCDL
+  transaction_ids:
+  - CCDL
+  screens:
+  - COCRDSL.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_accessed:
+  - CARDAIX
+  - CARDDAT
+  calls:
+  - COMEN01C
+  includes:
+  - COCOM01Y
+  - COCRDSL
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSMSG02Y
+  - CSSTRPFY
+  - CSUSR01Y
+  - CVACT02Y
+  - CVCRD01Y
+  - CVCUS01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COCRDUPC
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CCUP
+  transaction_ids:
+  - CCUP
+  screens:
+  - COCRDUP.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_accessed:
+  - CARDDAT
+  calls:
+  - COMEN01C
+  includes:
+  - COCOM01Y
+  - COCRDUP
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSMSG02Y
+  - CSSTRPFY
+  - CSUSR01Y
+  - CVACT02Y
+  - CVCRD01Y
+  - CVCUS01Y
+  - DFHAID
+  - DFHBMSCA

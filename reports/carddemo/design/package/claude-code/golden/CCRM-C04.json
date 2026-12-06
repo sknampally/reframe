@@ -1,0 +1,163 @@
+{
+ "dataset": "CCRM-C04-GD",
+ "capability": "CCRM-C04",
+ "title": "Enter and leave the credit card list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CCRM-C04-GD-01",
+   "capability": "CCRM-C04",
+   "rule": "CCRM-BR-037",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-037",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:336-343",
+    "app/cbl/COCRDLIC.cbl:384-406",
+    "app/cbl/COCRDLIC.cbl:458-482",
+    "app/cbl/COCRDLIC.cbl:119-120",
+    "app/cbl/COCRDSLC.cbl:305-333",
+    "app/cbl/COMEN01C.cbl:175-186"
+   ],
+   "input": [
+    {
+     "field": "Coming from",
+     "value": "COMEN01C",
+     "kind": "text"
+    },
+    {
+     "field": "Previous page shown",
+     "value": "3",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 1 is shown, starting from the lowest card number.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C04-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C04-GD-02",
+   "capability": "CCRM-C04",
+   "rule": "CCRM-BR-038",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-038",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:336-343",
+    "app/cbl/COCRDLIC.cbl:384-406",
+    "app/cbl/COCRDLIC.cbl:458-482",
+    "app/cbl/COCRDLIC.cbl:119-120",
+    "app/cbl/COCRDSLC.cbl:305-333",
+    "app/cbl/COMEN01C.cbl:175-186"
+   ],
+   "input": [
+    {
+     "field": "Coming from",
+     "value": "COCRDSLC",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "PF3",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Card list page 1 is shown with no filters.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C04-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C04-GD-03",
+   "capability": "CCRM-C04",
+   "rule": "CCRM-BR-040",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of CCRM-BR-040",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:336-343",
+    "app/cbl/COCRDLIC.cbl:384-406",
+    "app/cbl/COCRDLIC.cbl:458-482",
+    "app/cbl/COCRDLIC.cbl:119-120",
+    "app/cbl/COCRDSLC.cbl:305-333",
+    "app/cbl/COMEN01C.cbl:175-186"
+   ],
+   "input": [
+    {
+     "field": "Key",
+     "value": "PF3",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Main menu appears; 'PF03 PRESSED.EXITING' is not shown.",
+    "literals": [
+     "PF03 PRESSED.EXITING"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C04-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 3,
+  "edge": 0,
+  "from_examples": 3,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

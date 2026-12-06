@@ -1,7 +1,7 @@
 {
  "dataset": "CCRM-C11-GD",
  "capability": "CCRM-C11",
- "title": "Edit and validate card details",
+ "title": "Validate card changes",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,29 +10,44 @@
   {
    "id": "CCRM-C11-GD-01",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-125",
+   "rule": "CCRM-BR-123",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-125",
+   "from": "worked example 1 of CCRM-BR-123",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:806-843",
-    "app/cbl/COCRDUPC.cbl:255-259",
-    "app/cbl/COCRDUPC.cbl:181-184",
-    "app/cbl/COCRDUPC.cbl:696-699",
-    "app/cbl/COCRDUPC.cbl:1263-1272"
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
    ],
    "input": [
     {
-     "field": "Card name entered",
-     "value": "(blank)",
+     "field": "Fetched name",
+     "value": "JOHN SMITH",
+     "kind": "text"
+    },
+    {
+     "field": "Entered name",
+     "value": "john smith",
+     "kind": "text"
+    },
+    {
+     "field": "Other fields",
+     "value": "unchanged",
      "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Change rejected with 'Card name not provided'; the name field shows '*' in red",
+    "outcome": "'No change detected with respect to values fetched.' and nothing is saved",
     "literals": [
-     "Card name not provided",
-     "*"
+     "No change detected with respect to values fetched."
     ],
     "values": []
    },
@@ -40,7 +55,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -56,28 +71,35 @@
   {
    "id": "CCRM-C11-GD-02",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-126",
+   "rule": "CCRM-BR-124",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-126",
+   "from": "worked example 1 of CCRM-BR-124",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:806-843",
-    "app/cbl/COCRDUPC.cbl:255-259",
-    "app/cbl/COCRDUPC.cbl:181-184",
-    "app/cbl/COCRDUPC.cbl:696-699",
-    "app/cbl/COCRDUPC.cbl:1263-1272"
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
    ],
    "input": [
     {
-     "field": "Card name entered",
-     "value": "JOHN O'BRIEN 2",
-     "kind": "text"
+     "field": "Active status entered",
+     "value": "X",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Change rejected with 'Card name can only contain alphabets and spaces'; the name field is shown in red",
+    "outcome": "'Card Active Status must be Y or N' and state 'E'",
     "literals": [
-     "Card name can only contain alphabets and spaces"
+     "Card Active Status must be Y or N",
+     "E"
     ],
     "values": []
    },
@@ -85,7 +107,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -101,34 +123,43 @@
   {
    "id": "CCRM-C11-GD-03",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-126",
+   "rule": "CCRM-BR-124",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-126",
+   "from": "worked example 2 of CCRM-BR-124",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:806-843",
-    "app/cbl/COCRDUPC.cbl:255-259",
-    "app/cbl/COCRDUPC.cbl:181-184",
-    "app/cbl/COCRDUPC.cbl:696-699",
-    "app/cbl/COCRDUPC.cbl:1263-1272"
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
    ],
    "input": [
     {
-     "field": "Card name entered",
-     "value": "Jane Doe",
-     "kind": "text"
+     "field": "Expiry month entered",
+     "value": "13",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Name accepted; the other fields are checked next",
-    "literals": [],
+    "outcome": "'Card expiry month must be between 1 and 12' and state 'E'",
+    "literals": [
+     "Card expiry month must be between 1 and 12",
+     "E"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -144,35 +175,37 @@
   {
    "id": "CCRM-C11-GD-04",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-127",
+   "rule": "CCRM-BR-125",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-127",
+   "from": "worked example 1 of CCRM-BR-125",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry month",
+     "field": "Expiry month",
      "value": "(blank)",
      "kind": "date"
     },
     {
-     "field": "expiry year",
+     "field": "Expiry year",
      "value": "2030",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Rejected with 'Card expiry month must be between 1 and 12'; month shows '*' in red",
+    "outcome": "Change rejected with 'Card expiry month must be between 1 and 12'",
     "literals": [
-     "Card expiry month must be between 1 and 12",
-     "*"
+     "Card expiry month must be between 1 and 12"
     ],
     "values": []
    },
@@ -180,7 +213,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -196,32 +229,30 @@
   {
    "id": "CCRM-C11-GD-05",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-128",
+   "rule": "CCRM-BR-125",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-128",
+   "from": "worked example 2 of CCRM-BR-125",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry month",
-     "value": "13",
-     "kind": "date"
-    },
-    {
-     "field": "expiry year",
-     "value": "2030",
+     "field": "Expiry month",
+     "value": "00",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Rejected with 'Card expiry month must be between 1 and 12'; the year 2030 passes",
+    "outcome": "Change rejected with 'Card expiry month must be between 1 and 12'",
     "literals": [
      "Card expiry month must be between 1 and 12"
     ],
@@ -231,7 +262,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -247,35 +278,45 @@
   {
    "id": "CCRM-C11-GD-06",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-128",
+   "rule": "CCRM-BR-126",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-128",
+   "from": "worked example 1 of CCRM-BR-126",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry month",
-     "value": "05",
+     "field": "Expiry month",
+     "value": "13",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "2030",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Month accepted",
-    "literals": [],
+    "outcome": "Change rejected with 'Card expiry month must be between 1 and 12'",
+    "literals": [
+     "Card expiry month must be between 1 and 12"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -291,38 +332,43 @@
   {
    "id": "CCRM-C11-GD-07",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-129",
+   "rule": "CCRM-BR-126",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-129",
+   "from": "worked example 2 of CCRM-BR-126",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry year",
-     "value": "(blank)",
+     "field": "Expiry month",
+     "value": "06",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "2030",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Rejected with 'Invalid card expiry year'; year shows '*' in red",
-    "literals": [
-     "Invalid card expiry year",
-     "*"
-    ],
+    "outcome": "Month accepted",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -338,27 +384,35 @@
   {
    "id": "CCRM-C11-GD-08",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-130",
+   "rule": "CCRM-BR-127",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-130",
+   "from": "worked example 1 of CCRM-BR-127",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry year",
-     "value": "2100",
+     "field": "Expiry month",
+     "value": "06",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "(blank)",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Rejected with 'Invalid card expiry year'",
+    "outcome": "Change rejected with 'Invalid card expiry year'",
     "literals": [
      "Invalid card expiry year"
     ],
@@ -368,7 +422,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -384,35 +438,45 @@
   {
    "id": "CCRM-C11-GD-09",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-130",
+   "rule": "CCRM-BR-128",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-130",
+   "from": "worked example 1 of CCRM-BR-128",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry year",
-     "value": "2030",
+     "field": "Expiry month",
+     "value": "06",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "1949",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Year accepted",
-    "literals": [],
+    "outcome": "Change rejected with 'Invalid card expiry year'",
+    "literals": [
+     "Invalid card expiry year"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -428,35 +492,45 @@
   {
    "id": "CCRM-C11-GD-10",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-130",
+   "rule": "CCRM-BR-128",
    "rule_class": "business rule",
-   "from": "worked example 3 of CCRM-BR-130",
+   "from": "worked example 2 of CCRM-BR-128",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry year",
-     "value": "1960",
+     "field": "Expiry month",
+     "value": "06",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "2100",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Year accepted, although it is in the past",
-    "literals": [],
+    "outcome": "Change rejected with 'Invalid card expiry year'",
+    "literals": [
+     "Invalid card expiry year"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -472,42 +546,43 @@
   {
    "id": "CCRM-C11-GD-11",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-131",
+   "rule": "CCRM-BR-128",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-131",
+   "from": "worked example 3 of CCRM-BR-128",
    "program": "COCRDUPC",
    "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
     "app/cbl/COCRDUPC.cbl:92-99",
     "app/cbl/COCRDUPC.cbl:197-200",
-    "app/cbl/COCRDUPC.cbl:623-635",
-    "app/cbl/COCRDUPC.cbl:698-714",
-    "app/cbl/COCRDUPC.cbl:877-944",
-    "app/cbl/COCRDUPC.cbl:1286-1308"
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "expiry month",
-     "value": "13",
+     "field": "Expiry month",
+     "value": "06",
      "kind": "date"
     },
     {
-     "field": "expiry year",
-     "value": "2100",
+     "field": "Expiry year",
+     "value": "2030",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Message 'Card expiry month must be between 1 and 12'; both month and year shown in red",
-    "literals": [
-     "Card expiry month must be between 1 and 12"
-    ],
+    "outcome": "Month and year accepted",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -523,38 +598,37 @@
   {
    "id": "CCRM-C11-GD-12",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-132",
+   "rule": "CCRM-BR-129",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-132",
+   "from": "worked example 1 of CCRM-BR-129",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
-    "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:877-947",
+    "app/cbl/COCRDUPC.cbl:92-99",
+    "app/cbl/COCRDUPC.cbl:197-200",
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "State",
-     "value": "'S'",
-     "kind": "status"
+     "field": "Expiry month",
+     "value": "13",
+     "kind": "date"
     },
     {
-     "field": "Expiry year entered",
-     "value": "1899",
+     "field": "Expiry year",
+     "value": "1949",
      "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "State becomes 'E' and the edited values are shown again with the error message 'Invalid card expiry year'.",
+    "outcome": "Only 'Card expiry month must be between 1 and 12' is shown",
     "literals": [
-     "E",
-     "Invalid card expiry year"
+     "Card expiry month must be between 1 and 12"
     ],
     "values": []
    },
@@ -562,7 +636,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -578,42 +652,43 @@
   {
    "id": "CCRM-C11-GD-13",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-133",
+   "rule": "CCRM-BR-130",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-133",
+   "from": "worked example 1 of CCRM-BR-130",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
     "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
    ],
    "input": [
     {
-     "field": "State",
-     "value": "'S'",
-     "kind": "status"
-    },
-    {
-     "field": "Embossed name changed to",
-     "value": "JANE Q PUBLIC",
+     "field": "Name changed to",
+     "value": "JANE SMITH",
      "kind": "text"
     },
     {
-     "field": "Key pressed",
-     "value": "Enter",
+     "field": "Status",
+     "value": "Y",
      "kind": "status"
+    },
+    {
+     "field": "Expiry",
+     "value": "12/2028",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "State becomes 'N' and the screen shows 'Changes validated.Press F5 to save'.",
+    "outcome": "'Changes validated.Press F5 to save'; nothing is written yet",
     "literals": [
-     "N",
      "Changes validated.Press F5 to save"
     ],
     "values": []
@@ -622,7 +697,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -638,50 +713,48 @@
   {
    "id": "CCRM-C11-GD-14",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-134",
+   "rule": "CCRM-BR-131",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-134",
+   "from": "worked example 1 of CCRM-BR-131",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
-    "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:877-947",
+    "app/cbl/COCRDUPC.cbl:92-99",
+    "app/cbl/COCRDUPC.cbl:197-200",
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "Stored name",
-     "value": "JANE PUBLIC",
-     "kind": "text"
+     "field": "Stored expiry date",
+     "value": "2030-06-15",
+     "kind": "date"
     },
     {
-     "field": "Entered name",
-     "value": "jane public",
-     "kind": "text"
+     "field": "New expiry month",
+     "value": "09",
+     "kind": "date"
     },
     {
-     "field": "State",
-     "value": "'S'",
-     "kind": "status"
+     "field": "New expiry year",
+     "value": "2031",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "State stays 'S'; no save confirmation is requested.",
-    "literals": [
-     "S"
-    ],
+    "outcome": "Card saved with expiry date 2031-09-15",
+    "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -697,43 +770,57 @@
   {
    "id": "CCRM-C11-GD-15",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-134",
+   "rule": "CCRM-BR-123",
    "rule_class": "business rule",
    "from": "decision table 1, row 1",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
     "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
    ],
    "input": [
     {
-     "field": "Entered data differs from stored data (ignoring case)",
-     "value": "No",
+     "field": "Values differ from those fetched",
+     "value": "No (same, ignoring case)",
      "kind": "text"
     },
     {
-     "field": "All changed fields pass their checks",
+     "field": "Name and active status checks",
      "value": "-",
      "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "-",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "-",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Treat as no change, skip field checks, do not ask for confirmation",
-    "literals": [],
+    "outcome": "No change; keep showing details with 'No change detected with respect to values fetched.'",
+    "literals": [
+     "No change detected with respect to values fetched."
+    ],
     "values": []
    },
    "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -747,37 +834,48 @@
   {
    "id": "CCRM-C11-GD-16",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-132",
+   "rule": "CCRM-BR-124",
    "rule_class": "business rule",
    "from": "decision table 1, row 2",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
     "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
    ],
    "input": [
     {
-     "field": "Entered data differs from stored data (ignoring case)",
+     "field": "Values differ from those fetched",
      "value": "Yes",
      "kind": "text"
     },
     {
-     "field": "All changed fields pass their checks",
-     "value": "No",
+     "field": "Name and active status checks",
+     "value": "Fail",
      "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "-",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "-",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Stay in 'changes have errors' state ('E') showing entered values for correction",
+    "outcome": "State 'E'; details shown again with the failing check's message (first failure only, name checked before active status)",
     "literals": [
-     "changes have errors",
      "E"
     ],
     "values": []
@@ -786,7 +884,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -800,35 +898,299 @@
   {
    "id": "CCRM-C11-GD-17",
    "capability": "CCRM-C11",
-   "rule": "CCRM-BR-133",
+   "rule": "CCRM-BR-125",
    "rule_class": "business rule",
    "from": "decision table 1, row 3",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
-    "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:877-947",
+    "app/cbl/COCRDUPC.cbl:92-99",
+    "app/cbl/COCRDUPC.cbl:197-200",
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
    ],
    "input": [
     {
-     "field": "Entered data differs from stored data (ignoring case)",
+     "field": "Values differ from those fetched",
      "value": "Yes",
      "kind": "text"
     },
     {
-     "field": "All changed fields pass their checks",
-     "value": "Yes",
+     "field": "Name and active status checks",
+     "value": "Pass",
      "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "Blank, '*' or '00'",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "-",
+     "kind": "date"
     }
    ],
    "expected": {
-    "outcome": "Move to awaiting confirmation (state 'N') and show 'Changes validated.Press F5 to save'",
+    "outcome": "State 'E'; 'Card expiry month must be between 1 and 12'",
+    "literals": [
+     "E",
+     "Card expiry month must be between 1 and 12"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C11-GD-18",
+   "capability": "CCRM-C11",
+   "rule": "CCRM-BR-126",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
+    "app/cbl/COCRDUPC.cbl:92-99",
+    "app/cbl/COCRDUPC.cbl:197-200",
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
+   ],
+   "input": [
+    {
+     "field": "Values differ from those fetched",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Name and active status checks",
+     "value": "Pass",
+     "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "Not a number from 1 to 12",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "-",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "State 'E'; 'Card expiry month must be between 1 and 12'",
+    "literals": [
+     "E",
+     "Card expiry month must be between 1 and 12"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C11-GD-19",
+   "capability": "CCRM-C11",
+   "rule": "CCRM-BR-127",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
+    "app/cbl/COCRDUPC.cbl:92-99",
+    "app/cbl/COCRDUPC.cbl:197-200",
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
+   ],
+   "input": [
+    {
+     "field": "Values differ from those fetched",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Name and active status checks",
+     "value": "Pass",
+     "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "Number from 1 to 12",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "Blank, '*' or '0000'",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "State 'E'; 'Invalid card expiry year'",
+    "literals": [
+     "E",
+     "Invalid card expiry year"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C11-GD-20",
+   "capability": "CCRM-C11",
+   "rule": "CCRM-BR-128",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:877-947",
+    "app/cbl/COCRDUPC.cbl:92-99",
+    "app/cbl/COCRDUPC.cbl:197-200",
+    "app/cbl/COCRDUPC.cbl:621-635",
+    "app/cbl/COCRDUPC.cbl:698-708",
+    "app/cbl/COCRDUPC.cbl:1107-1127",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1466-1474",
+    "app/bms/COCRDUP.bms:142-146"
+   ],
+   "input": [
+    {
+     "field": "Values differ from those fetched",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Name and active status checks",
+     "value": "Pass",
+     "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "Number from 1 to 12",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "Not a number from 1950 to 2099",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "State 'E'; 'Invalid card expiry year'",
+    "literals": [
+     "E",
+     "Invalid card expiry year"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C11-GD-21",
+   "capability": "CCRM-C11",
+   "rule": "CCRM-BR-130",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
+   ],
+   "input": [
+    {
+     "field": "Values differ from those fetched",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Name and active status checks",
+     "value": "Pass",
+     "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "Number from 1 to 12",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "Number from 1950 to 2099",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "State 'N'; 'Changes validated.Press F5 to save'",
     "literals": [
      "N",
      "Changes validated.Press F5 to save"
@@ -839,7 +1201,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -851,12 +1213,39 @@
    }
   }
  ],
- "uncovered": [],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Values differ from those fetched",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Name and active status checks",
+     "value": "Fail",
+     "kind": "text"
+    },
+    {
+     "field": "Expiry month",
+     "value": "-",
+     "kind": "date"
+    },
+    {
+     "field": "Expiry year",
+     "value": "-",
+     "kind": "date"
+    }
+   ],
+   "note": "The rules do not state what the name and active status checks require, nor the messages they show when they fail."
+  }
+ ],
  "counts": {
-  "cases": 17,
-  "edge": 13,
+  "cases": 21,
+  "edge": 17,
   "from_examples": 14,
-  "from_tables": 3,
-  "uncovered": 0
+  "from_tables": 7,
+  "uncovered": 1
  }
 }

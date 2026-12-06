@@ -1,7 +1,7 @@
 {
  "dataset": "UP-C04-GD",
  "capability": "UP-C04",
- "title": "List the card master",
+ "title": "List the customer master",
  "status": "draft",
  "runs_as": "scheduled job",
  "expected_from": "the rules",
@@ -10,33 +10,32 @@
   {
    "id": "UP-C04-GD-01",
    "capability": "UP-C04",
-   "rule": "UP-BR-010",
+   "rule": "UP-BR-018",
    "rule_class": "formatting",
-   "from": "worked example 1 of UP-BR-010",
-   "program": "CBACT02C",
+   "from": "worked example 1 of UP-BR-018",
+   "program": "CBCUS01C",
    "source": [
-    "app/cbl/CBACT02C.cbl:70,72,74-81",
-    "app/cbl/CBACT02C.cbl:70-87"
+    "app/cbl/CBCUS01C.cbl:70-87",
+    "app/cbl/CBCUS01C.cbl:92-116",
+    "app/cbl/CBCUS01C.cbl:118-158"
    ],
    "input": [
     {
-     "field": "Card file",
-     "value": "3 card records",
-     "kind": "id"
+     "field": "customers in file",
+     "value": "000000001, 000000002",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Each of the 3 card records is printed to SYSOUT, then the program closes the file and shows 'END OF EXECUTION OF PROGRAM CBACT02C'",
-    "literals": [
-     "END OF EXECUTION OF PROGRAM CBACT02C"
-    ],
+    "outcome": "4 lines: customer 000000001 twice, then customer 000000002 twice",
+    "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
     "kind": "job",
     "names": [
-     "CBACT02C"
+     "CBCUS01C"
     ],
     "runs_as": "scheduled job"
    },
@@ -52,33 +51,32 @@
   {
    "id": "UP-C04-GD-02",
    "capability": "UP-C04",
-   "rule": "UP-BR-010",
+   "rule": "UP-BR-019",
    "rule_class": "formatting",
-   "from": "worked example 2 of UP-BR-010",
-   "program": "CBACT02C",
+   "from": "worked example 1 of UP-BR-019",
+   "program": "CBCUS01C",
    "source": [
-    "app/cbl/CBACT02C.cbl:70,72,74-81",
-    "app/cbl/CBACT02C.cbl:70-87"
+    "app/cbl/CBCUS01C.cbl:29-40",
+    "app/cbl/CBCUS01C.cbl:74-81",
+    "app/cbl/CBCUS01C.cbl:92-96"
    ],
    "input": [
     {
-     "field": "Card file",
-     "value": "empty",
-     "kind": "id"
+     "field": "customers in file",
+     "value": "2",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "No card record is printed; the first read reaches end of file (status '10') and the listing stops",
-    "literals": [
-     "10"
-    ],
+    "outcome": "4 customer record lines are printed, each customer twice in a row",
+    "literals": [],
     "values": []
    },
    "edge": false,
    "target": {
     "kind": "job",
     "names": [
-     "CBACT02C"
+     "CBCUS01C"
     ],
     "runs_as": "scheduled job"
    },
@@ -94,24 +92,24 @@
   {
    "id": "UP-C04-GD-03",
    "capability": "UP-C04",
-   "rule": "UP-BR-011",
+   "rule": "UP-BR-019",
    "rule_class": "formatting",
-   "from": "worked example 1 of UP-BR-011",
-   "program": "CBACT02C",
+   "from": "worked example 2 of UP-BR-019",
+   "program": "CBCUS01C",
    "source": [
-    "app/cbl/CBACT02C.cbl:74-81",
-    "app/cbl/CBACT02C.cbl:92-116",
-    "app/cbl/CBACT02C.cbl:154-174"
+    "app/cbl/CBCUS01C.cbl:29-40",
+    "app/cbl/CBCUS01C.cbl:74-81",
+    "app/cbl/CBCUS01C.cbl:92-96"
    ],
    "input": [
     {
-     "field": "Read file status",
-     "value": "00",
-     "kind": "status"
+     "field": "customers in file",
+     "value": "0",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "The card record is shown once in the job output and the listing continues",
+    "outcome": "no customer record lines are printed",
     "literals": [],
     "values": []
    },
@@ -119,7 +117,7 @@
    "target": {
     "kind": "job",
     "names": [
-     "CBACT02C"
+     "CBCUS01C"
     ],
     "runs_as": "scheduled job"
    },
@@ -131,278 +129,14 @@
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
     "tolerance": "none"
    }
-  },
-  {
-   "id": "UP-C04-GD-04",
-   "capability": "UP-C04",
-   "rule": "UP-BR-013",
-   "rule_class": "error handling",
-   "from": "decision table 1, row 1",
-   "program": "CBACT02C",
-   "source": [
-    "app/cbl/CBACT02C.cbl:118-134",
-    "app/cbl/CBACT02C.cbl:136-152",
-    "app/cbl/CBACT02C.cbl:154-174"
-   ],
-   "input": [
-    {
-     "field": "File operation",
-     "value": "open",
-     "kind": "text"
-    },
-    {
-     "field": "File status",
-     "value": "other than '00'",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Show 'ERROR OPENING CARDFILE' and status, 'ABENDING PROGRAM', abend 999",
-    "literals": [
-     "ERROR OPENING CARDFILE",
-     "ABENDING PROGRAM"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "job",
-    "names": [
-     "CBACT02C"
-    ],
-    "runs_as": "scheduled job"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "UP-C04-GD-05",
-   "capability": "UP-C04",
-   "rule": "UP-BR-011",
-   "rule_class": "formatting",
-   "from": "decision table 1, row 2",
-   "program": "CBACT02C",
-   "source": [
-    "app/cbl/CBACT02C.cbl:74-81",
-    "app/cbl/CBACT02C.cbl:92-116",
-    "app/cbl/CBACT02C.cbl:154-174"
-   ],
-   "input": [
-    {
-     "field": "File operation",
-     "value": "read",
-     "kind": "text"
-    },
-    {
-     "field": "File status",
-     "value": "'00'",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Show the card record once and read the next one",
-    "literals": [],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "job",
-    "names": [
-     "CBACT02C"
-    ],
-    "runs_as": "scheduled job"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "UP-C04-GD-06",
-   "capability": "UP-C04",
-   "rule": "UP-BR-012",
-   "rule_class": "design note",
-   "from": "decision table 1, row 3",
-   "program": "CBACT02C",
-   "source": [
-    "app/cbl/CBACT02C.cbl:74-81",
-    "app/cbl/CBACT02C.cbl:92-116",
-    "app/cbl/CBACT02C.cbl:154-174"
-   ],
-   "input": [
-    {
-     "field": "File operation",
-     "value": "read",
-     "kind": "text"
-    },
-    {
-     "field": "File status",
-     "value": "'10'",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Stop reading, close file, end normally with 'END OF EXECUTION OF PROGRAM CBACT02C'",
-    "literals": [
-     "END OF EXECUTION OF PROGRAM CBACT02C"
-    ],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "job",
-    "names": [
-     "CBACT02C"
-    ],
-    "runs_as": "scheduled job"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "UP-C04-GD-07",
-   "capability": "UP-C04",
-   "rule": "UP-BR-014",
-   "rule_class": "error handling",
-   "from": "decision table 1, row 4",
-   "program": "CBACT02C",
-   "source": [
-    "app/cbl/CBACT02C.cbl:74-81",
-    "app/cbl/CBACT02C.cbl:92-116",
-    "app/cbl/CBACT02C.cbl:154-174"
-   ],
-   "input": [
-    {
-     "field": "File operation",
-     "value": "read",
-     "kind": "text"
-    },
-    {
-     "field": "File status",
-     "value": "other than '00' or '10'",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Show 'ERROR READING CARDFILE' and status, 'ABENDING PROGRAM', abend 999",
-    "literals": [
-     "ERROR READING CARDFILE",
-     "ABENDING PROGRAM"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "job",
-    "names": [
-     "CBACT02C"
-    ],
-    "runs_as": "scheduled job"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "UP-C04-GD-08",
-   "capability": "UP-C04",
-   "rule": "UP-BR-015",
-   "rule_class": "error handling",
-   "from": "decision table 1, row 5",
-   "program": "CBACT02C",
-   "source": [
-    "app/cbl/CBACT02C.cbl:118-134",
-    "app/cbl/CBACT02C.cbl:136-152",
-    "app/cbl/CBACT02C.cbl:154-174"
-   ],
-   "input": [
-    {
-     "field": "File operation",
-     "value": "close",
-     "kind": "text"
-    },
-    {
-     "field": "File status",
-     "value": "other than '00'",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Show 'ERROR CLOSING CARDFILE' and status, 'ABENDING PROGRAM', abend 999",
-    "literals": [
-     "ERROR CLOSING CARDFILE",
-     "ABENDING PROGRAM"
-    ],
-    "values": []
-   },
-   "edge": true,
-   "target": {
-    "kind": "job",
-    "names": [
-     "CBACT02C"
-    ],
-    "runs_as": "scheduled job"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
   }
  ],
- "uncovered": [
-  {
-   "table": 1,
-   "input": [
-    {
-     "field": "File operation",
-     "value": "open",
-     "kind": "text"
-    },
-    {
-     "field": "File status",
-     "value": "'00'",
-     "kind": "status"
-    }
-   ],
-   "note": "No rule states the successful-open outcome explicitly (assumed to proceed to reading)."
-  },
-  {
-   "table": 1,
-   "input": [
-    {
-     "field": "File operation",
-     "value": "close",
-     "kind": "text"
-    },
-    {
-     "field": "File status",
-     "value": "'00'",
-     "kind": "status"
-    }
-   ],
-   "note": "No rule states the successful-close outcome on its own; R10 only says the job ends normally after end of file."
-  }
- ],
+ "uncovered": [],
  "counts": {
-  "cases": 8,
-  "edge": 3,
+  "cases": 3,
+  "edge": 0,
   "from_examples": 3,
-  "from_tables": 5,
-  "uncovered": 2
+  "from_tables": 0,
+  "uncovered": 0
  }
 }

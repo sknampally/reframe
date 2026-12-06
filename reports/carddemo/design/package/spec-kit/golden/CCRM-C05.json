@@ -1,7 +1,7 @@
 {
  "dataset": "CCRM-C05-GD",
  "capability": "CCRM-C05",
- "title": "View card details",
+ "title": "View a credit card's details",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,34 +10,48 @@
   {
    "id": "CCRM-C05-GD-01",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-048",
-   "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-048",
+   "rule": "CCRM-BR-041",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-041",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:339-340,342-348",
+    "app/cbl/COCRDSLC.cbl:339-348"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "'*'",
+     "field": "Came from",
+     "value": "card list program 'COCRDLIC', first entry",
+     "kind": "text"
+    },
+    {
+     "field": "Row selected with",
+     "value": "'S'",
+     "kind": "text"
+    },
+    {
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (on the card file)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The account number is treated as not supplied.",
-    "literals": [],
+    "outcome": "The card is read and its details (embossed name, expiry month and year, status) are shown with the message '   Displaying requested details'",
+    "literals": [
+     "   Displaying requested details"
+    ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -53,34 +67,38 @@
   {
    "id": "CCRM-C05-GD-02",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-048",
-   "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-048",
+   "rule": "CCRM-BR-041",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-041",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:339-340,342-348",
+    "app/cbl/COCRDSLC.cbl:339-348"
    ],
    "input": [
     {
-     "field": "Card number entered",
-     "value": "(blank)",
+     "field": "Came from",
+     "value": "card list program 'COCRDLIC', first entry",
+     "kind": "text"
+    },
+    {
+     "field": "Card number",
+     "value": "4222222222222222 (no longer on the card file)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The card number is treated as not supplied.",
-    "literals": [],
+    "outcome": "No details are shown, and the message is 'Did not find cards for this search condition'",
+    "literals": [
+     "Did not find cards for this search condition"
+    ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -96,26 +114,23 @@
   {
    "id": "CCRM-C05-GD-03",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-048",
-   "rule_class": "business rule",
-   "from": "worked example 3 of CCRM-BR-048",
+   "rule": "CCRM-BR-041",
+   "rule_class": "formatting",
+   "from": "worked example 3 of CCRM-BR-041",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:339-340,342-348",
+    "app/cbl/COCRDSLC.cbl:339-348"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "00000012345",
-     "kind": "id"
+     "field": "Came from",
+     "value": "main menu option 4 'Credit Card View' (not the card list)",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "The value is passed on to the account number checks.",
+    "outcome": "Nothing is looked up. The screen is shown empty, waiting for an account and card number",
     "literals": [],
     "values": []
    },
@@ -123,7 +138,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -139,34 +154,28 @@
   {
    "id": "CCRM-C05-GD-04",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-049",
-   "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-049",
+   "rule": "CCRM-BR-042",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-042",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:268-272",
+    "app/cbl/COCRDSLC.cbl:349-356",
+    "app/cbl/COCRDSLC.cbl:457-496",
+    "app/cbl/COCRDSLC.cbl:505-523",
+    "app/cbl/COCRDSLC.cbl:126-132"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "00000000000",
-     "kind": "id"
-    },
-    {
-     "field": "Card number entered",
-     "value": "4111111111111111",
-     "kind": "id"
+     "field": "Entry",
+     "value": "Main menu option 4 'Credit Card View'",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Search rejected with 'Account number not provided'; the account field shows '*' in red.",
+    "outcome": "The card detail screen appears with blank, editable Account and Card fields and the message 'Please enter Account and Card Number'.",
     "literals": [
-     "Account number not provided",
-     "*"
+     "Please enter Account and Card Number"
     ],
     "values": []
    },
@@ -174,7 +183,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -190,47 +199,36 @@
   {
    "id": "CCRM-C05-GD-05",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-049",
-   "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-049",
+   "rule": "CCRM-BR-042",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-042",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:268-272",
+    "app/cbl/COCRDSLC.cbl:349-356",
+    "app/cbl/COCRDSLC.cbl:457-496",
+    "app/cbl/COCRDSLC.cbl:505-523",
+    "app/cbl/COCRDSLC.cbl:126-132"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "(blank)",
-     "kind": "id"
-    },
-    {
-     "field": "Card number entered",
-     "value": "4111111111111111",
-     "kind": "id"
+     "field": "Entry",
+     "value": "Transaction CCDL typed on a clear screen",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Search rejected with 'Account number not provided'; the remembered account number becomes 0.",
+    "outcome": "The same empty search screen appears with 'Please enter Account and Card Number'.",
     "literals": [
-     "Account number not provided"
+     "Please enter Account and Card Number"
     ],
-    "values": [
-     {
-      "field": "remembered account number",
-      "value": "0",
-      "kind": "id"
-     }
-    ]
+    "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -246,28 +244,26 @@
   {
    "id": "CCRM-C05-GD-06",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-050",
-   "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-050",
+   "rule": "CCRM-BR-043",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-043",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:514-551",
+    "app/cbl/COCRDSLC.cbl:755-758",
+    "app/cbl/COCRDSLC.cbl:563-567"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "1234ABC",
-     "kind": "id"
+     "field": "Entry",
+     "value": "Main menu option 4",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Search rejected with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'; account field red.",
+    "outcome": "Account and card fields are empty, with no '*' markers.",
     "literals": [
-     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+     "*"
     ],
     "values": []
    },
@@ -275,7 +271,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -291,34 +287,33 @@
   {
    "id": "CCRM-C05-GD-07",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-050",
-   "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-050",
+   "rule": "CCRM-BR-044",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-044",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:489-497",
+    "app/cbl/COCRDSLC.cbl:126-132"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "12345",
-     "kind": "id"
+     "field": "Entry",
+     "value": "first entry from the main menu",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "Search rejected with the same message, because the unfilled positions are not digits.",
-    "literals": [],
+    "outcome": "Information line 'Please enter Account and Card Number'; error line empty.",
+    "literals": [
+     "Please enter Account and Card Number"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -334,34 +329,39 @@
   {
    "id": "CCRM-C05-GD-08",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-051",
-   "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-051",
+   "rule": "CCRM-BR-044",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-044",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:489-497",
+    "app/cbl/COCRDSLC.cbl:126-132"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "00000012345",
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "9999999999999999 (no such card)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The account number is accepted and used for the card lookup.",
-    "literals": [],
+    "outcome": "Information line 'Please enter Account and Card Number'; error line 'Did not find cards for this search condition'.",
+    "literals": [
+     "Please enter Account and Card Number",
+     "Did not find cards for this search condition"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -377,41 +377,39 @@
   {
    "id": "CCRM-C05-GD-09",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-052",
+   "rule": "CCRM-BR-046",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-052",
+   "from": "worked example 1 of CCRM-BR-046",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:614-627",
+    "app/cbl/COCRDSLC.cbl:637-640",
+    "app/cbl/COCRDSLC.cbl:650-660",
+    "app/cbl/COCRDSLC.cbl:690-701",
+    "app/cbl/COCRDSLC.cbl:138-143"
    ],
    "input": [
     {
-     "field": "Account number",
-     "value": "00000000001",
+     "field": "Account",
+     "value": "*",
      "kind": "id"
     },
     {
-     "field": "Card number",
-     "value": "(blank)",
+     "field": "Card",
+     "value": "4111111111111111",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "No card is looked up; the card field shows '*' in red and the message is 'Card number not provided'.",
-    "literals": [
-     "*",
-     "Card number not provided"
-    ],
+    "outcome": "The account is treated as not supplied.",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -427,41 +425,34 @@
   {
    "id": "CCRM-C05-GD-10",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-052",
+   "rule": "CCRM-BR-046",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-052",
+   "from": "worked example 2 of CCRM-BR-046",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:614-627",
+    "app/cbl/COCRDSLC.cbl:637-640",
+    "app/cbl/COCRDSLC.cbl:650-660",
+    "app/cbl/COCRDSLC.cbl:690-701",
+    "app/cbl/COCRDSLC.cbl:138-143"
    ],
    "input": [
     {
-     "field": "Account number",
-     "value": "00000000001",
-     "kind": "id"
-    },
-    {
-     "field": "Card number",
+     "field": "Card",
      "value": "0000000000000000",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Treated as not provided: 'Card number not provided', card field '*' in red.",
-    "literals": [
-     "Card number not provided",
-     "*"
-    ],
+    "outcome": "The card is treated as not supplied.",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -477,15 +468,16 @@
   {
    "id": "CCRM-C05-GD-11",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-052",
+   "rule": "CCRM-BR-047",
    "rule_class": "business rule",
-   "from": "worked example 3 of CCRM-BR-052",
+   "from": "worked example 1 of CCRM-BR-047",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:614-640",
+    "app/cbl/COCRDSLC.cbl:647-661",
+    "app/cbl/COCRDSLC.cbl:691-702",
+    "app/cbl/COCRDSLC.cbl:136-143",
+    "app/cbl/COCRDSLC.cbl:514-551"
    ],
    "input": [
     {
@@ -495,15 +487,14 @@
     },
     {
      "field": "Card number",
-     "value": "(blank)",
+     "value": "4111111111111111",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The card message is not set because the account message 'Account number not provided' was set first (it is then replaced by 'No input received').",
+    "outcome": "No card lookup is made; the screen is shown again with 'Account number not provided'.",
     "literals": [
-     "Account number not provided",
-     "No input received"
+     "Account number not provided"
     ],
     "values": []
    },
@@ -511,7 +502,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -527,32 +518,33 @@
   {
    "id": "CCRM-C05-GD-12",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-053",
+   "rule": "CCRM-BR-047",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-053",
+   "from": "worked example 2 of CCRM-BR-047",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:614-640",
+    "app/cbl/COCRDSLC.cbl:647-661",
+    "app/cbl/COCRDSLC.cbl:691-702",
+    "app/cbl/COCRDSLC.cbl:136-143",
+    "app/cbl/COCRDSLC.cbl:514-551"
    ],
    "input": [
     {
      "field": "Account number",
-     "value": "00000000001",
+     "value": "00000000000",
      "kind": "id"
     },
     {
      "field": "Card number",
-     "value": "4111-1111",
+     "value": "4111111111111111",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "No card is looked up; card field in red; message 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'.",
+    "outcome": "Input is in error with 'Account number not provided'.",
     "literals": [
-     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
+     "Account number not provided"
     ],
     "values": []
    },
@@ -560,7 +552,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -576,32 +568,33 @@
   {
    "id": "CCRM-C05-GD-13",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-053",
+   "rule": "CCRM-BR-048",
    "rule_class": "business rule",
-   "from": "worked example 2 of CCRM-BR-053",
+   "from": "worked example 1 of CCRM-BR-048",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:614-627",
+    "app/cbl/COCRDSLC.cbl:637-640",
+    "app/cbl/COCRDSLC.cbl:650-660",
+    "app/cbl/COCRDSLC.cbl:690-701",
+    "app/cbl/COCRDSLC.cbl:138-143"
    ],
    "input": [
     {
-     "field": "Account number",
-     "value": "ABC",
+     "field": "Account",
+     "value": "(blank)",
      "kind": "id"
     },
     {
-     "field": "Card number",
-     "value": "4111-1111",
+     "field": "Card",
+     "value": "4111111111111111",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Both fields are rejected; the account message 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER' is shown, not the card message.",
+    "outcome": "'Account number not provided'",
     "literals": [
-     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+     "Account number not provided"
     ],
     "values": []
    },
@@ -609,7 +602,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -625,38 +618,41 @@
   {
    "id": "CCRM-C05-GD-14",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-054",
+   "rule": "CCRM-BR-048",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-054",
+   "from": "worked example 2 of CCRM-BR-048",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:614-627",
+    "app/cbl/COCRDSLC.cbl:637-640",
+    "app/cbl/COCRDSLC.cbl:650-660",
+    "app/cbl/COCRDSLC.cbl:690-701",
+    "app/cbl/COCRDSLC.cbl:138-143"
    ],
    "input": [
     {
-     "field": "Account number",
+     "field": "Account",
      "value": "00000000001",
      "kind": "id"
     },
     {
-     "field": "Card number",
-     "value": "4111111111111111",
+     "field": "Card",
+     "value": "*",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The card number is accepted and, with a valid account, the card is looked up.",
-    "literals": [],
+    "outcome": "'Card number not provided'",
+    "literals": [
+     "Card number not provided"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -672,40 +668,41 @@
   {
    "id": "CCRM-C05-GD-15",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-055",
+   "rule": "CCRM-BR-048",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-055",
+   "from": "worked example 3 of CCRM-BR-048",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:736-773",
-    "app/cbl/COCRDSLC.cbl:97-121",
-    "app/cbl/COCRDSLC.cbl:126-130",
-    "app/cbl/COCRDSLC.cbl:151-154",
-    "app/cbl/COCRDSLC.cbl:339-345",
-    "app/cbl/COCRDSLC.cbl:364-368"
+    "app/cbl/COCRDSLC.cbl:614-627",
+    "app/cbl/COCRDSLC.cbl:637-640",
+    "app/cbl/COCRDSLC.cbl:650-660",
+    "app/cbl/COCRDSLC.cbl:690-701",
+    "app/cbl/COCRDSLC.cbl:138-143"
    ],
    "input": [
     {
-     "field": "Account number",
-     "value": "00000000001",
+     "field": "Account",
+     "value": "(blank)",
      "kind": "id"
     },
     {
-     "field": "Card number",
-     "value": "4111111111111111 (belongs to account 00000000099)",
+     "field": "Card",
+     "value": "(blank)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The card is found and its details are shown, even though it belongs to another account.",
-    "literals": [],
+    "outcome": "'No input received'",
+    "literals": [
+     "No input received"
+    ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -721,43 +718,39 @@
   {
    "id": "CCRM-C05-GD-16",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-056",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-056",
+   "rule": "CCRM-BR-049",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-049",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:457-496",
-    "app/cbl/COCRDSLC.cbl:84-92",
-    "app/cbl/COCRDSLC.cbl:126-132",
-    "app/bms/COCRDSL.bms:126-136"
+    "app/cbl/COCRDSLC.cbl:622-627",
+    "app/cbl/COCRDSLC.cbl:685-702",
+    "app/cbl/COCRDSLC.cbl:140-141"
    ],
    "input": [
     {
-     "field": "Embossed name",
-     "value": "JOHN DOE",
-     "kind": "text"
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
     },
     {
-     "field": "Expiry date",
-     "value": "2027-09-30",
-     "kind": "date"
-    },
-    {
-     "field": "Active status",
-     "value": "Y",
-     "kind": "status"
+     "field": "Card number",
+     "value": "(blank)",
+     "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Screen shows name JOHN DOE, expiry month 09, expiry year 2027, status Y.",
-    "literals": [],
+    "outcome": "No lookup; message 'Card number not provided'.",
+    "literals": [
+     "Card number not provided"
+    ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -773,38 +766,40 @@
   {
    "id": "CCRM-C05-GD-17",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-057",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-057",
+   "rule": "CCRM-BR-049",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-049",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:457-496",
-    "app/cbl/COCRDSLC.cbl:84-92",
-    "app/cbl/COCRDSLC.cbl:126-132",
-    "app/bms/COCRDSL.bms:126-136"
+    "app/cbl/COCRDSLC.cbl:622-627",
+    "app/cbl/COCRDSLC.cbl:685-702",
+    "app/cbl/COCRDSLC.cbl:140-141"
    ],
    "input": [
     {
      "field": "Account number",
-     "value": "00000000001",
+     "value": "(blank)",
      "kind": "id"
     },
     {
      "field": "Card number",
-     "value": "0",
+     "value": "(blank)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The account field shows 00000000001 and the card field is blank.",
-    "literals": [],
+    "outcome": "The account message is set first, so 'Card number not provided' is not shown (the final message is 'No input received').",
+    "literals": [
+     "Card number not provided",
+     "No input received"
+    ],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -820,34 +815,40 @@
   {
    "id": "CCRM-C05-GD-18",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-058",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-058",
+   "rule": "CCRM-BR-050",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-050",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:125-141",
-    "app/cbl/COCRDSLC.cbl:489-497",
-    "app/cbl/COCRDSLC.cbl:754"
+    "app/cbl/COCRDSLC.cbl:647-679",
+    "app/cbl/COCRDSLC.cbl:462-466",
+    "app/cbl/COCRDSLC.cbl:515-518",
+    "app/cbl/COCRDSLC.cbl:533-535"
    ],
    "input": [
     {
-     "field": "Entry",
-     "value": "first display from the menu",
-     "kind": "text"
+     "field": "Account",
+     "value": "1234A678901",
+     "kind": "id"
+    },
+    {
+     "field": "Card",
+     "value": "4111111111111111",
+     "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Information line reads 'Please enter Account and Card Number'.",
+    "outcome": "The screen is redisplayed with the account field empty in red and 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'.",
     "literals": [
-     "Please enter Account and Card Number"
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
     ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -863,34 +864,33 @@
   {
    "id": "CCRM-C05-GD-19",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-058",
-   "rule_class": "formatting",
-   "from": "worked example 2 of CCRM-BR-058",
+   "rule": "CCRM-BR-051",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-051",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:125-141",
-    "app/cbl/COCRDSLC.cbl:489-497",
-    "app/cbl/COCRDSLC.cbl:754"
+    "app/cbl/COCRDSLC.cbl:647-679",
+    "app/cbl/COCRDSLC.cbl:462-466",
+    "app/cbl/COCRDSLC.cbl:515-518",
+    "app/cbl/COCRDSLC.cbl:533-535"
    ],
    "input": [
     {
-     "field": "Card lookup",
-     "value": "card found",
+     "field": "Account",
+     "value": "00000000001",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Information line reads '   Displaying requested details' instead.",
-    "literals": [
-     "   Displaying requested details"
-    ],
+    "outcome": "The account is accepted and kept on the screen.",
+    "literals": [],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -906,35 +906,40 @@
   {
    "id": "CCRM-C05-GD-20",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-059",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-059",
+   "rule": "CCRM-BR-052",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-052",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:457-496",
-    "app/cbl/COCRDSLC.cbl:84-92",
-    "app/cbl/COCRDSLC.cbl:126-132",
-    "app/bms/COCRDSL.bms:126-136"
+    "app/cbl/COCRDSLC.cbl:685-719",
+    "app/cbl/COCRDSLC.cbl:468-472",
+    "app/cbl/COCRDSLC.cbl:537-539",
+    "app/cbl/COCRDSLC.cbl:630-634"
    ],
    "input": [
     {
-     "field": "Session data",
-     "value": "none (transaction CCDL started directly)",
-     "kind": "text"
+     "field": "Account",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card",
+     "value": "41111111ABCD1111",
+     "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Screen shows 'Please enter Account and Card Number'.",
+    "outcome": "The screen is redisplayed with the card field empty in red and 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'.",
     "literals": [
-     "Please enter Account and Card Number"
+     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
     ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -950,27 +955,32 @@
   {
    "id": "CCRM-C05-GD-21",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-059",
-   "rule_class": "formatting",
-   "from": "worked example 2 of CCRM-BR-059",
+   "rule": "CCRM-BR-052",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-052",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:457-496",
-    "app/cbl/COCRDSLC.cbl:84-92",
-    "app/cbl/COCRDSLC.cbl:126-132",
-    "app/bms/COCRDSL.bms:126-136"
+    "app/cbl/COCRDSLC.cbl:685-719",
+    "app/cbl/COCRDSLC.cbl:468-472",
+    "app/cbl/COCRDSLC.cbl:537-539",
+    "app/cbl/COCRDSLC.cbl:630-634"
    ],
    "input": [
     {
-     "field": "Card number",
-     "value": "4999999999999999 (not on file)",
+     "field": "Account",
+     "value": "12AB",
+     "kind": "id"
+    },
+    {
+     "field": "Card",
+     "value": "41111111ABCD1111",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The information line also shows 'Please enter Account and Card Number', beside the error message.",
+    "outcome": "Only the account message 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER' is shown; the card field is still cleared and red.",
     "literals": [
-     "Please enter Account and Card Number"
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
     ],
     "values": []
    },
@@ -978,7 +988,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -994,34 +1004,38 @@
   {
    "id": "CCRM-C05-GD-22",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-060",
-   "rule_class": "formatting",
-   "from": "worked example 1 of CCRM-BR-060",
+   "rule": "CCRM-BR-053",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-053",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:125-141",
-    "app/cbl/COCRDSLC.cbl:489-497",
-    "app/cbl/COCRDSLC.cbl:754"
+    "app/cbl/COCRDSLC.cbl:685-719",
+    "app/cbl/COCRDSLC.cbl:468-472",
+    "app/cbl/COCRDSLC.cbl:537-539",
+    "app/cbl/COCRDSLC.cbl:630-634"
    ],
    "input": [
     {
-     "field": "Account number entered",
-     "value": "blank",
+     "field": "Account",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card",
+     "value": "4111111111111111",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Error line shows 'Account number not provided'.",
-    "literals": [
-     "Account number not provided"
-    ],
+    "outcome": "The card number is accepted and used to look up the card.",
+    "literals": [],
     "values": []
    },
    "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -1037,41 +1051,46 @@
   {
    "id": "CCRM-C05-GD-23",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-049",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 1",
+   "rule": "CCRM-BR-054",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-054",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:514-551",
+    "app/cbl/COCRDSLC.cbl:755-758",
+    "app/cbl/COCRDSLC.cbl:563-567"
    ],
    "input": [
     {
-     "field": "Account number entry",
-     "value": "Blank, '*' or all zeros",
+     "field": "Account",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card",
+     "value": "(blank)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Reject search, 'Account number not provided' if no earlier message, account set to 0, field shown as '*' in red",
+    "outcome": "Card field shows '*' in red, cursor on the card field, message 'Card number not provided'.",
     "literals": [
-     "Account number not provided",
-     "*"
+     "*",
+     "Card number not provided"
     ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "CCRM-C05-AC-23"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -1081,40 +1100,45 @@
   {
    "id": "CCRM-C05-GD-24",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-050",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 2",
+   "rule": "CCRM-BR-055",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-055",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:514-551",
+    "app/cbl/COCRDSLC.cbl:755-758",
+    "app/cbl/COCRDSLC.cbl:563-567"
    ],
    "input": [
     {
-     "field": "Account number entry",
-     "value": "Supplied but not entirely digits",
+     "field": "Account",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card",
+     "value": "4111111111111111",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Reject search, 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER' if no earlier message, account set to 0, field in red",
+    "outcome": "Account field shows '*' in red with the cursor on it.",
     "literals": [
-     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+     "*"
     ],
     "values": []
    },
-   "edge": true,
+   "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "CCRM-C05-AC-24"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -1124,26 +1148,34 @@
   {
    "id": "CCRM-C05-GD-25",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-051",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 3",
+   "rule": "CCRM-BR-055",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-055",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:608-627",
-    "app/cbl/COCRDSLC.cbl:647-679",
-    "app/cbl/COCRDSLC.cbl:134-140",
-    "app/cbl/COCRDSLC.cbl:533-545",
-    "app/cbl/COCRDSLC.cbl:357-363"
+    "app/cbl/COCRDSLC.cbl:514-551",
+    "app/cbl/COCRDSLC.cbl:755-758",
+    "app/cbl/COCRDSLC.cbl:563-567"
    ],
    "input": [
     {
-     "field": "Account number entry",
-     "value": "11-digit number other than all zeros",
+     "field": "Account",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card",
+     "value": "9999999999999999",
+     "kind": "id"
+    },
+    {
+     "field": "Card on file",
+     "value": "no",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Accept as the account to search on and remember it for the session",
+    "outcome": "Both fields red, cursor on the account field.",
     "literals": [],
     "values": []
    },
@@ -1151,11 +1183,13 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "CCRM-C05-AC-25"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -1165,28 +1199,33 @@
   {
    "id": "CCRM-C05-GD-26",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-052",
+   "rule": "CCRM-BR-057",
    "rule_class": "business rule",
-   "from": "decision table 2, row 1",
+   "from": "worked example 1 of CCRM-BR-057",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:736-773",
+    "app/cbl/COCRDSLC.cbl:97-121",
+    "app/cbl/COCRDSLC.cbl:126-130",
+    "app/cbl/COCRDSLC.cbl:151-154",
+    "app/cbl/COCRDSLC.cbl:533-539"
    ],
    "input": [
     {
-     "field": "Card number entry",
-     "value": "Blank, '*' or all zeros",
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (belongs to account 00000000099)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Reject search, card number stored as 0, '*' in red, 'Card number not provided' unless an account message is already set",
+    "outcome": "The card is displayed with 'Displaying requested details'; no mismatch error.",
     "literals": [
-     "*",
-     "Card number not provided"
+     "Displaying requested details"
     ],
     "values": []
    },
@@ -1194,11 +1233,13 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "CCRM-C05-AC-26"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -1208,27 +1249,33 @@
   {
    "id": "CCRM-C05-GD-27",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-053",
+   "rule": "CCRM-BR-059",
    "rule_class": "business rule",
-   "from": "decision table 2, row 2",
+   "from": "worked example 1 of CCRM-BR-059",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:736-773",
+    "app/cbl/COCRDSLC.cbl:97-121",
+    "app/cbl/COCRDSLC.cbl:126-130",
+    "app/cbl/COCRDSLC.cbl:151-154",
+    "app/cbl/COCRDSLC.cbl:533-539"
    ],
    "input": [
     {
-     "field": "Card number entry",
-     "value": "Not a 16-digit number",
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "9999999999999999 (no such card)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Reject search, card number stored as 0, field in red, 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an account message is already set",
+    "outcome": "Both fields red; message 'Did not find cards for this search condition'.",
     "literals": [
-     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
+     "Did not find cards for this search condition"
     ],
     "values": []
    },
@@ -1236,7 +1283,62 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C05-AC-27"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C05-GD-28",
+   "capability": "CCRM-C05",
+   "rule": "CCRM-BR-048",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COCRDSLC",
+   "source": [
+    "app/cbl/COCRDSLC.cbl:614-627",
+    "app/cbl/COCRDSLC.cbl:637-640",
+    "app/cbl/COCRDSLC.cbl:650-660",
+    "app/cbl/COCRDSLC.cbl:690-701",
+    "app/cbl/COCRDSLC.cbl:138-143"
+   ],
+   "input": [
+    {
+     "field": "Account entered",
+     "value": "not supplied (blank, '*' or all zeros)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "not supplied (blank, '*' or all zeros)",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "not done",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Search rejected with 'No input received'",
+    "literals": [
+     "No input received"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -1248,35 +1350,364 @@
    }
   },
   {
-   "id": "CCRM-C05-GD-28",
+   "id": "CCRM-C05-GD-29",
    "capability": "CCRM-C05",
-   "rule": "CCRM-BR-054",
+   "rule": "CCRM-BR-047",
    "rule_class": "business rule",
-   "from": "decision table 2, row 3",
+   "from": "decision table 1, row 2",
    "program": "COCRDSLC",
    "source": [
-    "app/cbl/COCRDSLC.cbl:622-627",
-    "app/cbl/COCRDSLC.cbl:685-720",
-    "app/cbl/COCRDSLC.cbl:134-141",
-    "app/cbl/COCRDSLC.cbl:537-551"
+    "app/cbl/COCRDSLC.cbl:614-640",
+    "app/cbl/COCRDSLC.cbl:647-661",
+    "app/cbl/COCRDSLC.cbl:691-702",
+    "app/cbl/COCRDSLC.cbl:136-143",
+    "app/cbl/COCRDSLC.cbl:514-551"
    ],
    "input": [
     {
-     "field": "Card number entry",
-     "value": "Non-zero 16-digit number",
+     "field": "Account entered",
+     "value": "not supplied (blank, '*' or all zeros)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "supplied",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "not done",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "Accept as the card to look up and keep it for the session",
-    "literals": [],
+    "outcome": "'Account number not provided'; account shown as '*' in red with cursor; account cleared to zero",
+    "literals": [
+     "Account number not provided",
+     "*"
+    ],
     "values": []
    },
    "edge": false,
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-DETAIL"
+     "S-CARD-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C05-GD-30",
+   "capability": "CCRM-C05",
+   "rule": "CCRM-BR-054",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 3",
+   "program": "COCRDSLC",
+   "source": [
+    "app/cbl/COCRDSLC.cbl:514-551",
+    "app/cbl/COCRDSLC.cbl:755-758",
+    "app/cbl/COCRDSLC.cbl:563-567"
+   ],
+   "input": [
+    {
+     "field": "Account entered",
+     "value": "all digits and not zero",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "not supplied (blank, '*' or all zeros)",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "not done",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Card number not provided'; card shown as '*' in red with cursor on card field",
+    "literals": [
+     "Card number not provided",
+     "*"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C05-GD-31",
+   "capability": "CCRM-C05",
+   "rule": "CCRM-BR-050",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COCRDSLC",
+   "source": [
+    "app/cbl/COCRDSLC.cbl:647-679",
+    "app/cbl/COCRDSLC.cbl:462-466",
+    "app/cbl/COCRDSLC.cbl:515-518",
+    "app/cbl/COCRDSLC.cbl:533-535"
+   ],
+   "input": [
+    {
+     "field": "Account entered",
+     "value": "not entirely digits (including fewer than 11)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "not done",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account cleared and in red with cursor; 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'",
+    "literals": [
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C05-GD-32",
+   "capability": "CCRM-C05",
+   "rule": "CCRM-BR-052",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COCRDSLC",
+   "source": [
+    "app/cbl/COCRDSLC.cbl:685-719",
+    "app/cbl/COCRDSLC.cbl:468-472",
+    "app/cbl/COCRDSLC.cbl:537-539",
+    "app/cbl/COCRDSLC.cbl:630-634"
+   ],
+   "input": [
+    {
+     "field": "Account entered",
+     "value": "all digits and not zero",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "not entirely digits (including fewer than 16)",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "not done",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Card cleared and in red; 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'",
+    "literals": [
+     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C05-GD-33",
+   "capability": "CCRM-C05",
+   "rule": "CCRM-BR-057",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COCRDSLC",
+   "source": [
+    "app/cbl/COCRDSLC.cbl:736-773",
+    "app/cbl/COCRDSLC.cbl:97-121",
+    "app/cbl/COCRDSLC.cbl:126-130",
+    "app/cbl/COCRDSLC.cbl:151-154",
+    "app/cbl/COCRDSLC.cbl:533-539"
+   ],
+   "input": [
+    {
+     "field": "Account entered",
+     "value": "all digits and not zero",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "all digits",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "card found",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Card shown with 'Displaying requested details' (account not cross-checked)",
+    "literals": [
+     "Displaying requested details"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C05-GD-34",
+   "capability": "CCRM-C05",
+   "rule": "CCRM-BR-059",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COCRDSLC",
+   "source": [
+    "app/cbl/COCRDSLC.cbl:736-773",
+    "app/cbl/COCRDSLC.cbl:97-121",
+    "app/cbl/COCRDSLC.cbl:126-130",
+    "app/cbl/COCRDSLC.cbl:151-154",
+    "app/cbl/COCRDSLC.cbl:533-539"
+   ],
+   "input": [
+    {
+     "field": "Account entered",
+     "value": "all digits and not zero",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "all digits",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "card not found",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Both fields in red, cursor on account; 'Did not find cards for this search condition'",
+    "literals": [
+     "Did not find cards for this search condition"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C05-GD-35",
+   "capability": "CCRM-C05",
+   "rule": "CCRM-BR-060",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 8",
+   "program": "COCRDSLC",
+   "source": [
+    "app/cbl/COCRDSLC.cbl:736-773",
+    "app/cbl/COCRDSLC.cbl:97-121",
+    "app/cbl/COCRDSLC.cbl:126-130",
+    "app/cbl/COCRDSLC.cbl:151-154",
+    "app/cbl/COCRDSLC.cbl:533-539"
+   ],
+   "input": [
+    {
+     "field": "Account entered",
+     "value": "all digits and not zero",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "all digits",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "read failed for another reason",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account field in red; 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <reason>'",
+    "literals": [
+     "File Error: READ on CARDDAT returned RESP <code>,RESP2 <reason>"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-VIEW"
     ],
     "runs_as": "online"
    },
@@ -1293,19 +1724,29 @@
    "table": 1,
    "input": [
     {
-     "field": "Account number entry",
-     "value": "All digits but fewer than 11 digits",
+     "field": "Account entered",
+     "value": "not supplied (blank, '*' or all zeros)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "not entirely digits (including fewer than 16)",
+     "kind": "id"
+    },
+    {
+     "field": "Card file read",
+     "value": "not done",
      "kind": "id"
     }
    ],
-   "note": "No rule says whether a shorter all-digit account number is accepted or rejected."
+   "note": "The rules do not settle which message wins: 'Account number not provided' (shown only if no other message is set) or the card number format message (shown unless an account error message is already shown)."
   }
  ],
  "counts": {
-  "cases": 28,
-  "edge": 21,
-  "from_examples": 22,
-  "from_tables": 6,
+  "cases": 35,
+  "edge": 26,
+  "from_examples": 27,
+  "from_tables": 8,
   "uncovered": 1
  }
 }

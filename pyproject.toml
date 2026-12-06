@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reframe"
-version = "1.1.0"
+version = "1.2.0"
 description = "From legacy source to reviewed requirements, business rules and a design to build from, with Claude, or Claude and AWS Transform; tested on mainframe code"
 readme = "README.md"
 requires-python = ">=3.10"

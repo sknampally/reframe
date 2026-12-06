@@ -1,6 +1,6 @@
 # Start here
 
-This package was written by Reframe from aws-mainframe-modernization's legacy source (COBOL, mainframe), its reconciled requirements and rules, and the reviewers' sign-offs. It holds what
+This package was written by Reframe from aws-carddemo's legacy source (COBOL, mainframe), its reconciled requirements and rules, and the reviewers' sign-offs. It holds what
 those settle. What only your team can give is marked `[FILL IN: ...]`. These steps make it ready for forward engineering.
 
 **kiro**
@@ -29,7 +29,7 @@ carry your filled-in files across; `CHANGES.md` says what changed, by ID.
 
 ## 2. Give the target stack
 
-The stack is not given yet. Give or change it with
+The stack is given: Blazor (.NET); .NET serverless APIs on AWS (API Gateway and Lambda); Amazon Aurora PostgreSQL. Give or change it with
 `reframe design --stack "<front end>; <back end>; <data>"` (today: `python -m reframe.design.specs --stack ...`, then write the package again).
 Reframe adds the stack's code and column types to the data contracts, with no model step. It never chooses a stack for you.
 
@@ -45,34 +45,35 @@ Reframe adds the stack's code and column types to the data contracts, with no mo
 
 ## 4. Settle what is still open
 
-- **Draft capabilities:** 144 of 144 are draft because their function is not signed off. Sign off
+- **Draft capabilities:** 152 of 152 are draft because their function is not signed off. Sign off
   each function on the reconciliation page, read the review download with `reframe reconcile --context <folder>`, and write the design again.
-  - Account Balance and Transaction Processing: 30 draft
-  - Account Statement Generation: 7 draft
-  - Application Menu and Signon: 3 draft
-  - Branch Migration Data Export and Import: 5 draft
-  - Card Authorization Decision and Fraud Management: 17 draft
+  - Account Data Extraction and Reporting: 4 draft
+  - Account Profile and Payment Administration: 28 draft
+  - Account Statement Generation and Delivery: 6 draft
+  - Card Authorization and Pending Authorization Management: 21 draft
   - Credit Card Record Management: 13 draft
-  - Pending Authorization Database Backup and Restore: 5 draft
-  - System Setup and Operational Utilities: 6 draft
-  - Transaction Inquiry Reporting and Consolidation: 17 draft
-  - Transaction Type Reference Data Maintenance: 18 draft
-  - Unassigned-Programs: 12 draft
-  - User Security Profile Management: 11 draft
-- **SME questions:** 485 open. Answer them in `reconcile/questions.csv` and run `reframe reconcile --context <folder>`.
-- **Decision table gaps:** 87 combinations no rule covers, listed in each design. Decide each with the owner.
-- **Historical artifacts:** rules to keep or drop with the owner before anyone builds them: ABTP-BR-005, ABTP-BR-007, ABTP-BR-017, ABTP-BR-217, ABTP-BR-278, ABTP-BR-279, ABTP-BR-280, ABTP-BR-281, ABTP-BR-282, ABTP-BR-283, ABTP-BR-284, ABTP-BR-285, ABTP-BR-289, AMS-BR-028, AMS-BR-036, ASG-BR-038, BMDEI-BR-036, CADFM-BR-064, PADBR-BR-006, PADBR-BR-011, PADBR-BR-018, TIRC-BR-139, TIRC-BR-140, TIRC-BR-141, TIRC-BR-142, TIRC-BR-143, TIRC-BR-144, TIRC-BR-145, TTRDM-BR-099, TTRDM-BR-100, TTRDM-BR-107, UP-BR-025.
+  - Daily Transaction Processing and Interest Posting: 9 draft
+  - Daily Transaction Reporting and Backup: 4 draft
+  - Master Data Loading and Branch Migration: 12 draft
+  - Online Transaction Entry and Inquiry: 9 draft
+  - System Operations and Application Administration: 7 draft
+  - Transaction Type Reference Data Maintenance: 17 draft
+  - Unassigned-Programs: 10 draft
+  - User Security Profile Management: 12 draft
+- **SME questions:** 473 open. Answer them in `reconcile/questions.csv` and run `reframe reconcile --context <folder>`.
+- **Decision table gaps:** 71 combinations no rule covers, listed in each design. Decide each with the owner.
+- **Historical artifacts:** rules to keep or drop with the owner before anyone builds them: ADER-BR-009, CAPAM-BR-039, CAPAM-BR-057, CAPAM-BR-067, CAPAM-BR-164, CAPAM-BR-165, CCRM-BR-040, CCRM-BR-116, DTPIP-BR-032, DTPIP-BR-041, MDLBM-BR-060, OTEI-BR-093, SOAA-BR-008, SOAA-BR-018, TTRDM-BR-095, UP-BR-022, USPM-BR-109, USPM-BR-110.
 
 ## 5. Check what is left
 
 `python -m reframe.design.package --check <your copy>` lists every `[FILL IN: ...]` still there and the draft capabilities. It is ready when no
 placeholder is left and the capabilities you are building are final.
 
-## 6. Prove it: build Find and view an account
+## 6. Prove it: build Sign in
 
 In a scratch repository, with the Claude Code form and the stack filled in, ask Claude Code to build the slice behind the screen most journeys
 start on (COSGN0A):
-  - AMS-C01 Sign on to CardDemo and be routed by user type (15 acceptance criteria; draft: confirm it with the owner first, or sign off its function)
+  - USPM-C01 Sign on and route by user type (16 acceptance criteria; draft: confirm it with the owner first, or sign off its function)
 
 Use the `build-capability` and `write-acceptance-tests` skills. Record whether it builds and which acceptance criteria pass, by ID, then run
 the slice's golden datasets through `golden/compare.py` (`golden/README.md` says how). A failure here is a gap in the package or the

@@ -1,0 +1,83 @@
+# Feature specification: Prepare card-ordered transactions for statements
+
+**Feature:** ASGD-C01 · Account Statement Generation and Delivery · Transaction Processing
+
+**Status: DRAFT**: the function is not signed off yet. Confirm with the owner before building to it.
+
+**Built as part of ASGD-C03 List the card's transactions and total expenses.** This capability only moves or prepares data for that one: build its business needs there, not as a step of its own. Its legacy wording is kept below, as built today.
+
+## User scenarios and testing
+
+### User story (ASGD-C01)
+
+As a statement operations team, I want all transactions sorted, stored and grouped by card before statements are produced, so that each card's statement can list that card's transactions in order.
+
+Before statements are produced, gathers every transaction and groups it by card, in card number then transaction ID order, so each card's statement can be built from its own transactions. It serves the statement run, not a person directly. It must never drop a transaction, put one under the wrong card, or let statements start before the grouping is complete.
+
+**Acceptance scenarios:**
+
+1. **Given** transaction 1: card 4111000000000002, ID 0000000000000005; transaction 2: card 4111000000000001, ID 0000000000000009; transaction 3: card 4111000000000001, ID 0000000000000003, **when** the Card Statement Production processes these inputs, **then** The work file holds them in the order 3, 2, 1. (ASGD-C01-AC-01)
+2. **Given** store setup step return code: 0; sort step return code: 0, **when** the Card Statement Production processes these inputs, **then** All work-file records are loaded into the keyed store. (ASGD-C01-AC-02)
+3. **Given** sort step return code: 16, **when** the Card Statement Production processes these inputs, **then** The load step is skipped. (ASGD-C01-AC-03)
+4. **Given** starting stage: 'TRNXFILE', **when** the statement batch processes these inputs, **then** Stages run 'TRNXFILE', 'READTRNX', 'XREFFILE', 'CUSTFILE', 'ACCTFILE', then statement production. (ASGD-C01-AC-04)
+5. **Given** transaction file in order: 3 transactions for card A, then 2 for card B, **when** the statement batch processes these inputs, **then** Card slot 1 holds card A with count 3 and card slot 2 holds card B with count 2. (ASGD-C01-AC-05)
+6. **Given** cards with transactions: 40; most transactions on one card: 8, **when** the statement batch processes these inputs, **then** All transactions fit in the table and appear on statements. (ASGD-C01-AC-06)
+7. **Given** transactions on one card: 12, **when** the statement batch processes these inputs, **then** The program does not stop or warn; the 11th and 12th go beyond the card's 10 slots, with unpredictable results. (ASGD-C01-AC-07)
+8. **Given** loaded cards in order: 4111111111111111, 4222222222222222, 4333333333333333; statement card: 4222222222222222, **when** the statement batch processes these inputs, **then** The search lists the 4222222222222222 transactions and stops on reaching 4333333333333333. (ASGD-C01-AC-08)
+9. **Given** Transactions 0000000000000002 and 0000000000000001 for card 4111111111111111 and transaction 0000000000000003 for card 4000000000000002, sorted by card number then transaction ID, **when** The preparation step writes the card-ordered transactions and succeeds, **then** The card-ordered set is kept and holds three entries in the order 4000000000000002/0000000000000003, 4111111111111111/0000000000000001, 4111111111111111/0000000000000002, each carrying the card number, then the transaction ID, then the other transaction details (ASGD-C01-AC-09)
+10. **Given** The preparation step has started writing the card-ordered transactions, **when** The step fails, **then** No card-ordered set from that step is kept (ASGD-C01-AC-10)
+11. **Given** The card-ordered transactions end with two transactions for card 4111111111111111, **when** The end of the transactions is reached, **then** Card 4111111111111111 is recorded with a transaction count of 2 and the run moves on to reading the card cross-reference (ASGD-C01-AC-11)
+
+## Business needs
+
+What the business needs from this capability, in the reimagined application. Each restates the requirements it names; their legacy wording follows, as built today.
+
+- **ASGD-C01-N-01**: The system shall make each card's statement list only that card's transactions, in transaction order, so that no transaction is missed or shown under another card. (restates ASGD-REQ-F-001, ASGD-REQ-F-002, ASGD-REQ-F-003, ASGD-REQ-F-005, ASGD-REQ-F-006, ASGD-REQ-F-007)
+- **ASGD-C01-N-02**: The system shall produce statements only after all of the run's transactions have been gathered by card and the card, customer and account details are available. (restates ASGD-REQ-F-004)
+- **ASGD-C01-N-03**: The system shall include every transaction of every card in the statement run, without the legacy unchecked ceiling of 51 cards and 10 transactions per card silently losing or corrupting transactions. (restates ASGD-REQ-N-001)
+
+## Requirements
+
+### Functional requirements
+
+- **ASGD-REQ-F-001** (design note): The system shall make each card's statement list only that card's transactions, in transaction order, so that no transaction is missed or shown under another card. *As built today:* The system shall sort every transaction in the transaction master by card number and then by transaction ID, both ascending. Rules: ASGD-BR-001.
+- **ASGD-REQ-F-002** (design note): The system shall make each card's statement list only that card's transactions, in transaction order, so that no transaction is missed or shown under another card. *As built today:* The system shall write each sorted transaction to a new card-ordered work file of fixed 350-byte records, each starting with the card number followed by the transaction ID and the other transaction details, cataloged when the step succeeds and deleted when it fails. Rules: ASGD-BR-002.
+- **ASGD-REQ-F-003** (design note): The system shall make each card's statement list only that card's transactions, in transaction order, so that no transaction is missed or shown under another card. *As built today:* When every earlier step of the statement job ended with return code 0, the system shall copy all records of the card-ordered work file into the transaction-by-card store keyed by card number plus transaction ID, and otherwise shall skip the load. Rules: ASGD-BR-003.
+- **ASGD-REQ-F-004** (design note): The system shall produce statements only after all of the run's transactions have been gathered by card and the card, customer and account details are available. *As built today:* The system shall run the statement stages in this order: open and load the whole transaction file into memory, then open the cross-reference, customer and account files, and only then produce the statements. Rules: ASGD-BR-004.
+- **ASGD-REQ-F-005** (design note): The system shall make each card's statement list only that card's transactions, in transaction order, so that no transaction is missed or shown under another card. *As built today:* While loading the card-and-transaction-sorted transaction file, the system shall add a transaction for the same card as the previous one to that card's group and count, and start a new group with a count of 1 for a different card after saving the previous card's count. Rules: ASGD-BR-005.
+- **ASGD-REQ-F-006** (design note): The system shall make each card's statement list only that card's transactions, in transaction order, so that no transaction is missed or shown under another card. *As built today:* When the transaction file reaches end of file, the system shall save the last card's transaction count and move on to opening the cross-reference file. Rules: ASGD-BR-006.
+- **ASGD-REQ-N-001** (design note): The system shall include every transaction of every card in the statement run, without the legacy unchecked ceiling of 51 cards and 10 transactions per card silently losing or corrupting transactions. *As built today:* The system shall hold the loaded transactions in a fixed in-memory table of at most 51 cards with at most 10 transactions per card, without checking either limit. Rules: ASGD-BR-007.
+- **ASGD-REQ-F-007** (design note): The system shall make each card's statement list only that card's transactions, in transaction order, so that no transaction is missed or shown under another card. *As built today:* When searching the loaded transactions for a statement's card, the system shall stop at the first loaded card number greater than the statement's card number, relying on transactions being sorted by card number and transaction ID first. Rules: ASGD-BR-008.
+
+### Business rules
+
+| ID | Name | Class | Rule | Confidence | Evidence |
+|---|---|---|---|---|---|
+| ASGD-BR-001 | Sort transactions by card and transaction | design note | THE Card Statement Production SHALL sort every transaction in the transaction master (AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS) by card number and then by transaction ID, both ascending. | medium | app/jcl/CREASTMT.JCL:44-55, app/cpy/CVTRA05Y.cpy:5-18, app/cpy/COSTM01.CPY:20-36 |
+| ASGD-BR-002 | Sort transactions by card and transaction | design note | THE Card Statement Production SHALL write each sorted transaction to a new card-ordered work file (AWS.M2.CARDDEMO.TRXFL.SEQ) of fixed 350-byte records. Each record starts with the card number, followed by the transaction ID and the other transaction details. The file is cataloged when the step succeeds and deleted when it fails. | medium | app/jcl/CREASTMT.JCL:44-55, app/cpy/CVTRA05Y.cpy:5-18, app/cpy/COSTM01.CPY:20-36 |
+| ASGD-BR-003 | Load card-keyed transaction store | design note | WHEN every earlier step of the statement job ended with return code 0, THE Card Statement Production SHALL copy all records of the card-ordered work file (AWS.M2.CARDDEMO.TRXFL.SEQ) into the transaction-by-card store (AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS), keyed by card number plus transaction ID. Otherwise it SHALL skip the load. | medium | app/jcl/CREASTMT.JCL:56-61, app/jcl/CREASTMT.JCL:22-39 |
+| ASGD-BR-004 | Batch processing sequence: load transactions, then open reference files, then produce statements | design note | THE statement batch SHALL run its stages in this order: open and load the whole transaction file into memory, then open the cross-reference, customer and account files, and only then produce the statements. | medium | app/cbl/CBSTM03A.CBL:67, app/cbl/CBSTM03A.CBL:296-314, app/cbl/CBSTM03A.CBL:760, app/cbl/CBSTM03A.CBL:779 |
+| ASGD-BR-005 | Group transactions by card number | design note | WHILE loading the card-and-transaction-sorted transaction file, THE statement batch SHALL group transactions by card number: a transaction for the same card as the previous one is added to that card's slot and count, and a different card starts a new slot with a count of 1 after saving the previous card's count. | high | app/cbl/CBSTM03A.CBL:818-853, app/cbl/CBSTM03A.CBL:730-761, app/cbl/CBSTM03A.CBL:224-233 |
+| ASGD-BR-006 | Finalize last card count after loading | design note | WHEN the transaction file reaches end of file, THE statement batch SHALL save the last card's transaction count and move on to opening the cross-reference file. | high | app/cbl/CBSTM03A.CBL:818-853, app/cbl/CBSTM03A.CBL:730-761, app/cbl/CBSTM03A.CBL:224-233 |
+| ASGD-BR-007 | Transactions are grouped by card in a fixed-size in-memory table (51 cards x 10 transactions) | design note | THE statement batch SHALL hold the loaded transactions in a fixed in-memory table of at most 51 cards with at most 10 transactions per card (WS-CARD-TBL OCCURS 51, WS-TRAN-TBL OCCURS 10), without checking either limit. | high | app/cbl/CBSTM03A.CBL:818-853, app/cbl/CBSTM03A.CBL:730-761, app/cbl/CBSTM03A.CBL:224-233 |
+| ASGD-BR-008 | List the card's transactions on the statement | design note | WHEN searching the loaded transactions for a statement's card, THE statement batch SHALL stop at the first loaded card number greater than the statement's card number, relying on transactions being sorted by card number (the job sorts them by card and transaction ID first). | high | app/cbl/CBSTM03A.CBL:316-329, app/cbl/CBSTM03A.CBL:416-437, app/cbl/CBSTM03A.CBL:458-503, app/cbl/CBSTM03A.CBL:345-366 |
+
+### Key entities
+
+- COSTM01 (working storage)
+- CUSTREC (working storage)
+- CVACT01Y (working storage)
+- CVACT03Y (working storage)
+
+### Needs clarification
+
+- SME-038: How should customer names and addresses appear on card statements? Today the text statement cuts each name and address part at the first space, and the HTML statement cuts at the first double space, so multi-word names and cities are shortened. Is that acceptable, should the two formats match, and should the bank's name and address be configurable rather than fixed in the program? (Card statements business owner) On ASGD-BR-003, ASGD-BR-002, ASGD-BR-008, ASGD-BR-005, ASGD-BR-006.
+- SME-039: What must the HTML statement show after the list of transactions, such as a total line or a footer? (Card statements business owner) On ASGD-BR-003, ASGD-BR-002, ASGD-BR-008, ASGD-BR-005, ASGD-BR-006.
+- SME-040: What is the most cards, and the most transactions per card, that a statement run must handle, and what should happen when a run goes over those limits? (Batch operations / architecture) On ASGD-BR-003, ASGD-BR-002, ASGD-BR-008, ASGD-BR-005, ASGD-BR-006.
+- SME-041: What should a statement contain for a card that has no transactions, and what should happen when the customer or account for a card cannot be found? (Card statements business owner) On ASGD-BR-003, ASGD-BR-002, ASGD-BR-008, ASGD-BR-005, ASGD-BR-006.
+- DEF-092: Is this intended? The card table holds only 51 cards of 10 transactions each and nothing checks the slot or transaction count before storing, so a larger transaction file overruns the table instead of being reported. (Subject-matter expert) On ASGD-BR-005, ASGD-BR-006, ASGD-BR-007.
+- DEF-115: Is this intended? The output step copies only 50 bytes from position 279. That covers the original timestamp (26 bytes) but only the first 24 bytes of the processed timestamp, so its last 2 digits and the trailing filler are lost and replaced by padding to 350 bytes. (Subject-matter expert) On ASGD-BR-002.
+
+### Decision table gaps
+
+None.

@@ -1,0 +1,103 @@
+# Daily Transaction Reporting and Backup - Program Discovery
+# Generated: 2026-12-05T22:06:21Z
+# Source: TransformKG (Python discovery)
+
+function: DailyTransactionReportingandBackup
+programs:
+- name: CBTRN03C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - TRANREPT
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.DATEPARM
+  - AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TRANSACT.DALY
+  - AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANREPT
+  data_stores_accessed:
+  - DATE-PARMS-FILE
+  - DATEPARM
+  - REPORT-FILE
+  - TRANCATG-FILE
+  - TRANSACT-FILE
+  - TRANTYPE-FILE
+  - XREF-FILE
+  calls:
+  - CEE3ABD
+  includes:
+  - CVACT03Y
+  - CVTRA03Y
+  - CVTRA04Y
+  - CVTRA05Y
+  - CVTRA07Y
+- name: REPRTEST
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANSACT.BKUP
+  calls:
+  - REPROC.prc
+- name: SORTTEST
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TRANSACT.BKUP
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANSACT.DALY
+  calls:
+  - SORT
+  invokes: SORT
+- name: TRANBKP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANSACT.BKUP
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  calls:
+  - IDCAMS
+  - REPROC.prc
+  invokes: IDCAMS
+- name: TRANREPT
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.DATEPARM
+  - AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TRANSACT.BKUP
+  - AWS.M2.CARDDEMO.TRANSACT.DALY
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANREPT
+  - AWS.M2.CARDDEMO.TRANSACT.BKUP
+  - AWS.M2.CARDDEMO.TRANSACT.DALY
+  data_stores_accessed:
+  - DATE-PARMS-FILE
+  - REPORT-FILE
+  - TRANCATG-FILE
+  - TRANSACT-FILE
+  - TRANTYPE-FILE
+  - XREF-FILE
+  calls:
+  - CBTRN03C
+  - REPROC.prc
+  - SORT
+  invokes: CBTRN03C, SORT

@@ -1,0 +1,103 @@
+{
+ "dataset": "DTRB-C01-GD",
+ "capability": "DTRB-C01",
+ "title": "Back up the transaction master",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "DTRB-C01-GD-01",
+   "capability": "DTRB-C01",
+   "rule": "DTRB-BR-003",
+   "rule_class": "error handling",
+   "from": "worked example 1 of DTRB-BR-003",
+   "program": "REPRTEST",
+   "source": [
+    "samples/jcl/REPRTEST.jcl:22-33",
+    "app/proc/REPROC.prc:21-28",
+    "app/ctl/REPROCT.ctl:15",
+    "app/app-transaction-type-db2/ctl/REPROCT.ctl:15"
+   ],
+   "input": [
+    {
+     "field": "copy step outcome",
+     "value": "ends normally",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The new generation AWS.M2.CARDDEMO.TRANSACT.BKUP(+1) is cataloged and becomes the current backup",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "REPRTEST"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTRB-C01-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTRB-C01-GD-02",
+   "capability": "DTRB-C01",
+   "rule": "DTRB-BR-003",
+   "rule_class": "error handling",
+   "from": "worked example 2 of DTRB-BR-003",
+   "program": "REPRTEST",
+   "source": [
+    "samples/jcl/REPRTEST.jcl:22-33",
+    "app/proc/REPROC.prc:21-28",
+    "app/ctl/REPROCT.ctl:15",
+    "app/app-transaction-type-db2/ctl/REPROCT.ctl:15"
+   ],
+   "input": [
+    {
+     "field": "copy step outcome",
+     "value": "abends partway through",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The partly written generation is deleted and the previous backup stays the current one",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "REPRTEST"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTRB-C01-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 2,
+  "edge": 2,
+  "from_examples": 2,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

@@ -1,7 +1,7 @@
 {
  "dataset": "CCRM-C13-GD",
  "capability": "CCRM-C13",
- "title": "Start over after an update",
+ "title": "Navigate and leave the card update screen",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,40 +10,35 @@
   {
    "id": "CCRM-C13-GD-01",
    "capability": "CCRM-C13",
-   "rule": "CCRM-BR-140",
+   "rule": "CCRM-BR-141",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-140",
+   "from": "worked example 1 of CCRM-BR-141",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
-    "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:435-476",
+    "app/cbl/COCRDUPC.cbl:236-238",
+    "app/cbl/COCRDUPC.cbl:232"
    ],
    "input": [
     {
-     "field": "State",
-     "value": "'C'",
+     "field": "update state",
+     "value": "'C' (committed)",
      "kind": "status"
     },
     {
-     "field": "Came from",
-     "value": "main menu option 5",
+     "field": "previous screen",
+     "value": "card list (COCRDLI)",
      "kind": "text"
     },
     {
-     "field": "Key pressed",
+     "field": "key",
      "value": "Enter",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Account and card fields are cleared and the user is asked to enter new search keys.",
+    "outcome": "Control returns to the card list.",
     "literals": [],
     "values": []
    },
@@ -51,7 +46,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
@@ -69,38 +64,28 @@
    "capability": "CCRM-C13",
    "rule": "CCRM-BR-141",
    "rule_class": "business rule",
-   "from": "worked example 1 of CCRM-BR-141",
+   "from": "decision table 1, row 1",
    "program": "COCRDUPC",
    "source": [
-    "app/cbl/COCRDUPC.cbl:276-290",
-    "app/cbl/COCRDUPC.cbl:413-419",
-    "app/cbl/COCRDUPC.cbl:434-475",
-    "app/cbl/COCRDUPC.cbl:517-528",
-    "app/cbl/COCRDUPC.cbl:680-714",
-    "app/cbl/COCRDUPC.cbl:948-1003",
-    "app/cbl/COCRDUPC.cbl:1140-1157",
-    "app/cbl/COCRDUPC.cbl:164-171",
-    "app/cbl/COCRDUPC.cbl:205-210"
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:435-476",
+    "app/cbl/COCRDUPC.cbl:236-238",
+    "app/cbl/COCRDUPC.cbl:232"
    ],
    "input": [
     {
-     "field": "State",
-     "value": "'C'",
+     "field": "Update state",
+     "value": "'C', 'L' or 'F'",
      "kind": "status"
     },
     {
-     "field": "Came from",
-     "value": "card list screen",
-     "kind": "text"
-    },
-    {
-     "field": "Key pressed",
-     "value": "Enter",
-     "kind": "status"
+     "field": "Came from card list",
+     "value": "Yes",
+     "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The user is returned to the card list program.",
+    "outcome": "Return to the card list (calling program, or main menu if none), as for F3",
     "literals": [],
     "values": []
    },
@@ -108,13 +93,63 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-CARD-UPDATE"
+     "S-CARD-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [
-    "CCRM-C13-AC-02"
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C13-GD-03",
+   "capability": "CCRM-C13",
+   "rule": "CCRM-BR-140",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 2",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
    ],
+   "input": [
+    {
+     "field": "Update state",
+     "value": "'C', 'L' or 'F'",
+     "kind": "status"
+    },
+    {
+     "field": "Came from card list",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Clear account, card and update state; ask for a fresh account and card number",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -124,10 +159,10 @@
  ],
  "uncovered": [],
  "counts": {
-  "cases": 2,
+  "cases": 3,
   "edge": 0,
-  "from_examples": 2,
-  "from_tables": 0,
+  "from_examples": 1,
+  "from_tables": 2,
   "uncovered": 0
  }
 }

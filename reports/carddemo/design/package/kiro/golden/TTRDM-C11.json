@@ -1,0 +1,333 @@
+{
+ "dataset": "TTRDM-C11-GD",
+ "capability": "TTRDM-C11",
+ "title": "Delete a transaction type",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "TTRDM-C11-GD-01",
+   "capability": "TTRDM-C11",
+   "rule": "TTRDM-BR-135",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-135",
+   "program": "COTRTUPC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-498",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1229-1234",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1334",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1624-1662",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:151-154",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:164-165"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "details of type '01' shown",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F4",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Type '01' stays on screen with the message 'Delete this record ? Press F4 to confirm'; nothing is deleted yet.",
+    "literals": [
+     "01",
+     "Delete this record ? Press F4 to confirm"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C11-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C11-GD-02",
+   "capability": "TTRDM-C11",
+   "rule": "TTRDM-BR-136",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-136",
+   "program": "COTRTUPC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-498",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1229-1234",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1334",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1624-1662",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:151-154",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:164-165"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'Delete this record ? Press F4 to confirm' shown for type '01'",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F4",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "A delete of type '01' is attempted and its outcome is shown.",
+    "literals": [
+     "01"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C11-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C11-GD-03",
+   "capability": "TTRDM-C11",
+   "rule": "TTRDM-BR-137",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-137",
+   "program": "COTRTUPC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-498",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1229-1234",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1334",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1624-1662",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:151-154",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:164-165"
+   ],
+   "input": [
+    {
+     "field": "Type",
+     "value": "'01'",
+     "kind": "status"
+    },
+    {
+     "field": "Other records using type '01'",
+     "value": "none",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "Type '01' is removed and committed; message 'Delete successful.'.",
+    "literals": [
+     "01",
+     "Delete successful."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C11-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C11-GD-04",
+   "capability": "TTRDM-C11",
+   "rule": "TTRDM-BR-137",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COTRTUPC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-498",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1229-1234",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1334",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1624-1662",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:151-154",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:164-165"
+   ],
+   "input": [
+    {
+     "field": "Delete database result",
+     "value": "Success",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Committed, state '7', 'Delete successful.'; next key returns to search prompt",
+    "literals": [
+     "7",
+     "Delete successful."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C11-GD-05",
+   "capability": "TTRDM-C11",
+   "rule": "TTRDM-BR-138",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 2",
+   "program": "COTRTUPC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-498",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1229-1234",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1334",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1624-1662",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:151-154",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:164-165"
+   ],
+   "input": [
+    {
+     "field": "Delete database result",
+     "value": "Other records still depend on the type (SQLCODE -532)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Please delete associated child records first:SQLCODE :' with code and message; type kept",
+    "literals": [
+     "Please delete associated child records first:SQLCODE :"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C11-GD-06",
+   "capability": "TTRDM-C11",
+   "rule": "TTRDM-BR-139",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "COTRTUPC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-498",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1229-1234",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1334",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1624-1662",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:151-154",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:164-165"
+   ],
+   "input": [
+    {
+     "field": "Delete database result",
+     "value": "Any other database error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "State '6', 'Delete failed with message:SQLCODE :' with code and message, 'Changes unsuccessful', type code in red",
+    "literals": [
+     "6",
+     "Delete failed with message:SQLCODE :",
+     "Changes unsuccessful"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Delete database result",
+     "value": "Other records still depend on the type (SQLCODE -532)",
+     "kind": "status"
+    }
+   ],
+   "note": "The rules give no resulting state for a delete refused because of dependent records."
+  }
+ ],
+ "counts": {
+  "cases": 6,
+  "edge": 1,
+  "from_examples": 3,
+  "from_tables": 3,
+  "uncovered": 1
+ }
+}

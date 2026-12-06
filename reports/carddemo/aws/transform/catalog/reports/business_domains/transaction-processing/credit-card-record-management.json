@@ -1,0 +1,471 @@
+{
+  "schema_version": "3",
+  "run_id": "237bb54339f9",
+  "business_functions": [
+    {
+      "bf_id": "BF-credit-card-record-management-412856ed",
+      "name": "Credit Card Record Management",
+      "description": "Allows staff to browse the full list of credit cards, view individual card details, and update card information such as embossed name, active status, and expiration date online.",
+      "business_domain_id": "BD-transaction-processing-f1e515dd",
+      "business_domain_placement": "vote",
+      "quality_summary": {
+        "proven": 0,
+        "structural": 6,
+        "incomplete": 0,
+        "paths_with_notes": 6
+      },
+      "data_paths": [
+        {
+          "path_id": "DP-COCRDLIC-8b5301bd",
+          "display_name": "Credit Card List and Selection",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CCLI",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CCLI"
+          },
+          "terminal_datastore": "SCREEN:CCRDLIA",
+          "terminal_type": "bms",
+          "exits": [
+            {
+              "id": "SCREEN:CCRDLIA",
+              "display": "CCRDLIA",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 790,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.8125,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COCRDLIC.cbl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "SCREEN:CCRDLIA"
+          ],
+          "writes": [],
+          "evidence": {
+            "guard_catalog": {
+              "19d327cd8e347bc9": {
+                "expression": "CCARD-AID-PFK07 && CA-FIRST-PAGE || CCARD-AID-PFK07 && CA-FIRST-PAGE",
+                "variables": [
+                  "CA-FIRST-PAGE",
+                  "CCARD-AID-PFK07"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_84d813ff3035_c23d52026cb4",
+                "sinks": [
+                  {
+                    "datastore": "SCREEN:CCRDLIA",
+                    "type": "bms",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "19d327cd8e347bc9"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COCRDSLC-4b2fbb2e",
+          "display_name": "Credit Card Selection Unexpected Condition Alert",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CCDL",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CCDL"
+          },
+          "terminal_datastore": "SCREEN@B637F72D",
+          "terminal_type": "bms",
+          "exits": [
+            {
+              "id": "SCREEN@B637F72D",
+              "display": "SCREEN",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "unresolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 105,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COCRDSLC.cbl"
+          ],
+          "reads": [],
+          "writes": [],
+          "evidence": {
+            "guard_catalog": {
+              "62a6cd8f60eb91f1": {
+                "expression": "NOT (CDEMO-PGM-REENTER)",
+                "variables": [
+                  "CDEMO-PGM-REENTER"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_4b5ec43c105b_08e622477ab1",
+                "sinks": [
+                  {
+                    "datastore": "SCREEN@B637F72D",
+                    "type": "bms",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "62a6cd8f60eb91f1"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COCRDSLC-ab2545bd",
+          "display_name": "Credit Card Detail Lookup",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CCDL",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CCDL"
+          },
+          "terminal_datastore": "SCREEN:CCRDSLA",
+          "terminal_type": "bms",
+          "exits": [
+            {
+              "id": "SCREEN:CCRDSLA",
+              "display": "CCRDSLA",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 385,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.7692307692307693,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COCRDSLC.cbl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "SCREEN:CCRDSLA"
+          ],
+          "writes": [],
+          "evidence": {
+            "guard_catalog": {
+              "160dd93c5aee5584": {
+                "expression": "CDEMO-PGM-ENTER",
+                "variables": [
+                  "CDEMO-PGM-ENTER"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_4b5ec43c105b_d3453dfff0e9",
+                "sinks": [
+                  {
+                    "datastore": "SCREEN:CCRDSLA",
+                    "type": "bms",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "160dd93c5aee5584"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COCRDSLC-b17c8ae3",
+          "display_name": "Credit Card List Abend Error Display",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CCDL",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CCDL"
+          },
+          "terminal_datastore": "SCREEN@2BE8CEAF",
+          "terminal_type": "bms",
+          "exits": [
+            {
+              "id": "SCREEN@2BE8CEAF",
+              "display": "SCREEN",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "unresolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 14,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COCRDSLC.cbl"
+          ],
+          "reads": [],
+          "writes": [],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_4b5ec43c105b_fcf3964837ff",
+                "sinks": [
+                  {
+                    "datastore": "SCREEN@2BE8CEAF",
+                    "type": "bms",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COCRDUPC-21413cb8",
+          "display_name": "Credit Card Details Update",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CCUP",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CCUP"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+          "terminal_type": "cics",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "VSAM",
+              "resolution": "resolved"
+            },
+            {
+              "id": "SCREEN:CCRDUPA",
+              "display": "CCRDUPA",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 2,
+          "program_count": 1,
+          "loc": 825,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.76,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COCRDUPC.cbl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "SCREEN:CCRDUPA"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "67c4d10f2e106842": {
+                "expression": "NOT (DATA-WAS-CHANGED-BEFORE-UPDATE)",
+                "variables": [
+                  "DATA-WAS-CHANGED-BEFORE-UPDATE"
+                ]
+              },
+              "bf0aeb776372115e": {
+                "expression": "CCUP-DETAILS-NOT-FETCHED && CDEMO-PGM-ENTER || CDEMO-FROM-PROGRAM == LIT-MENUPGM && !(CDEMO-PGM-REENTER)",
+                "variables": [
+                  "CCUP-DETAILS-NOT-FETCHED",
+                  "CDEMO-FROM-PROGRAM",
+                  "CDEMO-PGM-ENTER",
+                  "CDEMO-PGM-REENTER",
+                  "LIT-MENUPGM"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_7f1a0501d082_b3945ef62ef7",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+                    "type": "cics",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "67c4d10f2e106842"
+                      ]
+                    ]
+                  },
+                  {
+                    "datastore": "SCREEN:CCRDUPA",
+                    "type": "bms",
+                    "guard_sets": [
+                      [
+                        "bf0aeb776372115e"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COCRDUPC-8d8a76fb",
+          "display_name": "Credit Card Update Error Notification",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CCUP",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CCUP"
+          },
+          "terminal_datastore": "SCREEN@54FAE4A6",
+          "terminal_type": "bms",
+          "exits": [
+            {
+              "id": "SCREEN@54FAE4A6",
+              "display": "SCREEN",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "unresolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 268,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COCRDUPC.cbl"
+          ],
+          "reads": [],
+          "writes": [],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_7f1a0501d082_861cc7fef9e3",
+                "sinks": [
+                  {
+                    "datastore": "SCREEN@54FAE4A6",
+                    "type": "bms",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "readiness": {
+        "missing_programs": 0,
+        "missing_entry_points": 0,
+        "missing_other": 0,
+        "missing_file_names": [],
+        "unsupported_file_count": 0,
+        "unsupported_file_names": [],
+        "total_files": 4,
+        "sources": {
+          "evidence_deps": true,
+          "missing_manifest": true,
+          "classification_errors": true,
+          "file_catalog": true,
+          "bi_graph": true
+        }
+      }
+    }
+  ]
+}

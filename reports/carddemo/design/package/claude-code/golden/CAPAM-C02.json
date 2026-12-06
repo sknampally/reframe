@@ -1,0 +1,209 @@
+{
+ "dataset": "CAPAM-C02-GD",
+ "capability": "CAPAM-C02",
+ "title": "Record pending authorizations and account totals",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CAPAM-C02-GD-01",
+   "capability": "CAPAM-C02",
+   "rule": "CAPAM-BR-013",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-013",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798,801-803,805-806,808,810-811,813-815,817-822",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-834"
+   ],
+   "input": [
+    {
+     "field": "Pending authorization summary for the account",
+     "value": "none",
+     "kind": "id"
+    },
+    {
+     "field": "Account credit limit",
+     "value": "5000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Response code",
+     "value": "'00' (approved)",
+     "kind": "status"
+    },
+    {
+     "field": "Approved amount",
+     "value": "120.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "A new summary is inserted with credit limit 5000.00, approved count 1, approved amount 120.00, credit balance 120.00 and cash balance 0",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C02"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C02-GD-02",
+   "capability": "CAPAM-C02",
+   "rule": "CAPAM-BR-013",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CAPAM-BR-013",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798,801-803,805-806,808,810-811,813-815,817-822",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-834"
+   ],
+   "input": [
+    {
+     "field": "Existing summary declined count",
+     "value": "2",
+     "kind": "count"
+    },
+    {
+     "field": "Response code",
+     "value": "'05' (declined)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Declined count becomes 3 and the declined amount adds the value held in PA-TRANSACTION-AMT (which this program fills only later, in 8500-INSERT-AUTH, so it holds the previous request's amount)",
+    "literals": [],
+    "values": [
+     {
+      "field": "Declined count",
+      "value": "3",
+      "kind": "count"
+     }
+    ]
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C02"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C02-GD-03",
+   "capability": "CAPAM-C02",
+   "rule": "CAPAM-BR-013",
+   "rule_class": "business rule",
+   "from": "worked example 3 of CAPAM-BR-013",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798,801-803,805-806,808,810-811,813-815,817-822",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-834"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "not in the card cross-reference",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No summary is created or updated",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C02"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C02-GD-04",
+   "capability": "CAPAM-C02",
+   "rule": "CAPAM-BR-015",
+   "rule_class": "error handling",
+   "from": "worked example 1 of CAPAM-BR-015",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:824-847",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:790-791",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:1008-1010"
+   ],
+   "input": [
+    {
+     "field": "summary save status",
+     "value": "'II'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Error 'I003' 'IMS UPDATE SUMRY FAILED' is logged and the run ends; no detail is inserted",
+    "literals": [
+     "I003",
+     "IMS UPDATE SUMRY FAILED"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C02"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C02-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 4,
+  "edge": 2,
+  "from_examples": 4,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

@@ -1,0 +1,46 @@
+# Account Data Extraction and Reporting - Batch Job Discovery
+# Generated: 2026-12-05T22:05:05Z
+# Source: TransformKG (Python discovery)
+
+function: AccountDataExtractionandReporting
+jobs:
+  migrate:
+  - id: BAT-001
+    name: PRTCATBL
+    description: ''
+    programs:
+    - IEFBR14
+    - SORT
+    data_stores_read:
+    - AWS.M2.CARDDEMO.TCATBALF.BKUP
+    - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.TCATBALF.BKUP
+    - AWS.M2.CARDDEMO.TCATBALF.REPT
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-002
+    name: READACCT
+    description: ''
+    programs:
+    - CBACT01C
+    - IEFBR14
+    data_stores_read:
+    - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.ACCTDATA.ARRYPS
+    - AWS.M2.CARDDEMO.ACCTDATA.PSCOMP
+    - AWS.M2.CARDDEMO.ACCTDATA.VBPS
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  interface: []
+  setup: []
+  skip: []
+  unresolved_data_sources:
+  - dataset: AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    consumed_by: PRTCATBL
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    consumed_by: READACCT
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'

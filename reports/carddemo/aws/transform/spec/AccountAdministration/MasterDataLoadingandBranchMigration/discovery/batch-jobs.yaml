@@ -1,0 +1,133 @@
+# Master Data Loading and Branch Migration - Batch Job Discovery
+# Generated: 2026-12-05T22:06:10Z
+# Source: TransformKG (Python discovery)
+
+function: MasterDataLoadingandBranchMigration
+jobs:
+  migrate:
+  - id: BAT-001
+    name: ACCTFILE
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read:
+    - AWS.M2.CARDDEMO.ACCTDATA.PS
+    - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-002
+    name: CARDFILE
+    description: ''
+    programs:
+    - IDCAMS
+    - SDSF
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CARDDATA.PS
+    - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-003
+    name: CBEXPORT
+    description: ''
+    programs:
+    - CBEXPORT
+    - CEE3ABD
+    - IDCAMS
+    data_stores_read:
+    - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+    - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+    - AWS.M2.CARDDEMO.EXPORT.DATA
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.EXPORT.DATA
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-004
+    name: CBIMPORT
+    description: ''
+    programs:
+    - CBIMPORT
+    - CEE3ABD
+    data_stores_read:
+    - AWS.M2.CARDDEMO.EXPORT.DATA
+    data_stores_write:
+    - AWS.M2.CARDDEMO.ACCTDATA.IMPORT
+    - AWS.M2.CARDDEMO.CARDXREF.IMPORT
+    - AWS.M2.CARDDEMO.CUSTDATA.IMPORT
+    - AWS.M2.CARDDEMO.IMPORT.ERRORS
+    - AWS.M2.CARDDEMO.TRANSACT.IMPORT
+    - CARD-OUTPUT
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-005
+    name: CUSTFILE
+    description: ''
+    programs:
+    - IDCAMS
+    - SDSF
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CUSTDATA.PS
+    - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-006
+    name: XREFFILE
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CARDXREF.PS
+    - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  interface: []
+  setup: []
+  skip: []
+  inferred_dependencies:
+  - predecessor: ACCTFILE
+    successor: CBEXPORT
+    shared_dataset: AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    evidence: '[INFERRED] ACCTFILE writes, CBEXPORT reads'
+  - predecessor: CARDFILE
+    successor: CBEXPORT
+    shared_dataset: AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+    evidence: '[INFERRED] CARDFILE writes, CBEXPORT reads'
+  - predecessor: CBEXPORT
+    successor: CBIMPORT
+    shared_dataset: AWS.M2.CARDDEMO.EXPORT.DATA
+    evidence: '[INFERRED] CBEXPORT writes, CBIMPORT reads'
+  - predecessor: CUSTFILE
+    successor: CBEXPORT
+    shared_dataset: AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+    evidence: '[INFERRED] CUSTFILE writes, CBEXPORT reads'
+  - predecessor: XREFFILE
+    successor: CBEXPORT
+    shared_dataset: AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    evidence: '[INFERRED] XREFFILE writes, CBEXPORT reads'
+  unresolved_data_sources:
+  - dataset: AWS.M2.CARDDEMO.ACCTDATA.PS
+    consumed_by: ACCTFILE
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CARDDATA.PS
+    consumed_by: CARDFILE
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    consumed_by: CBEXPORT
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CUSTDATA.PS
+    consumed_by: CUSTFILE
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CARDXREF.PS
+    consumed_by: XREFFILE
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'

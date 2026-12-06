@@ -1,0 +1,728 @@
+{
+ "dataset": "APPA-C28-GD",
+ "capability": "APPA-C28",
+ "title": "Validate dates against a format mask",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C28-GD-01",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-208",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-208",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:42-57",
+    "app/cbl/CSUTLDTC.cbl:88-100",
+    "app/cbl/CSUTLDTC.cbl:103-149",
+    "app/cbl/COTRN02C.cbl:389-406",
+    "app/cbl/CORPT00C.cbl:387-404",
+    "app/cpy/CSUTLDPY.cpy:284-315"
+   ],
+   "input": [
+    {
+     "field": "Date",
+     "value": "2023-02-28",
+     "kind": "date"
+    },
+    {
+     "field": "Format mask",
+     "value": "YYYY-MM-DD",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Severity '0000', result 'Date is valid'.",
+    "literals": [
+     "0000",
+     "Date is valid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C28-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-02",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-208",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-208",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:42-57",
+    "app/cbl/CSUTLDTC.cbl:88-100",
+    "app/cbl/CSUTLDTC.cbl:103-149",
+    "app/cbl/COTRN02C.cbl:389-406",
+    "app/cbl/CORPT00C.cbl:387-404",
+    "app/cpy/CSUTLDPY.cpy:284-315"
+   ],
+   "input": [
+    {
+     "field": "Date",
+     "value": "2024-02-29",
+     "kind": "date"
+    },
+    {
+     "field": "Format mask",
+     "value": "YYYY-MM-DD",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Severity '0000', result 'Date is valid' (leap year).",
+    "literals": [
+     "0000",
+     "Date is valid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C28-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-03",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-211",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-211",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:69",
+    "app/cbl/CSUTLDTC.cbl:143-144"
+   ],
+   "input": [
+    {
+     "field": "Date",
+     "value": "2023-AB-15",
+     "kind": "date"
+    },
+    {
+     "field": "Format mask",
+     "value": "YYYY-MM-DD",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Non-zero severity, message number 2520, result 'Nonnumeric data'; the calling screen reports the date as not valid.",
+    "literals": [
+     "Nonnumeric data"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C28-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-04",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-217",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-217",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:42-57",
+    "app/cbl/CSUTLDTC.cbl:88-100",
+    "app/cbl/CSUTLDTC.cbl:103-149",
+    "app/cbl/COTRN02C.cbl:389-406",
+    "app/cbl/CORPT00C.cbl:387-404",
+    "app/cpy/CSUTLDPY.cpy:284-315"
+   ],
+   "input": [
+    {
+     "field": "Date",
+     "value": "2023-13-01",
+     "kind": "date"
+    },
+    {
+     "field": "Format mask",
+     "value": "YYYY-MM-DD",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Non-zero severity and a result text such as 'Invalid month  ' or 'Date is invalid', depending on the code the date service returns.",
+    "literals": [
+     "Invalid month  ",
+     "Date is invalid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C28-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-05",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-219",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-219",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:42-57",
+    "app/cbl/CSUTLDTC.cbl:88-100",
+    "app/cbl/CSUTLDTC.cbl:103-149",
+    "app/cbl/COTRN02C.cbl:389-406",
+    "app/cbl/CORPT00C.cbl:387-404",
+    "app/cpy/CSUTLDPY.cpy:284-315"
+   ],
+   "input": [
+    {
+     "field": "Origination date on transaction add",
+     "value": "2023-02-30",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen shows 'Orig Date - Not a valid date...' and the cursor goes to the origination date.",
+    "literals": [
+     "Orig Date - Not a valid date..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C28-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-06",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-219",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-219",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:42-57",
+    "app/cbl/CSUTLDTC.cbl:88-100",
+    "app/cbl/CSUTLDTC.cbl:103-149",
+    "app/cbl/COTRN02C.cbl:389-406",
+    "app/cbl/CORPT00C.cbl:387-404",
+    "app/cpy/CSUTLDPY.cpy:284-315"
+   ],
+   "input": [
+    {
+     "field": "Start date on transaction report",
+     "value": "a date outside the supported range (message '2513')",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "No error is shown and processing continues.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C28-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-07",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-208",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:42-57",
+    "app/cbl/CSUTLDTC.cbl:88-100",
+    "app/cbl/CSUTLDTC.cbl:103-149",
+    "app/cbl/COTRN02C.cbl:389-406",
+    "app/cbl/CORPT00C.cbl:387-404",
+    "app/cpy/CSUTLDPY.cpy:284-315"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "valid calendar date matching the mask",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Severity '0000', 'Date is valid'",
+    "literals": [
+     "0000",
+     "Date is valid"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-08",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-209",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:42-57",
+    "app/cbl/CSUTLDTC.cbl:88-100",
+    "app/cbl/CSUTLDTC.cbl:103-149",
+    "app/cbl/COTRN02C.cbl:389-406",
+    "app/cbl/CORPT00C.cbl:387-404",
+    "app/cpy/CSUTLDPY.cpy:284-315"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "bad date value",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Non-zero severity, message number 2508, 'Datevalue error'",
+    "literals": [
+     "Datevalue error"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-09",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-210",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:68",
+    "app/cbl/CSUTLDTC.cbl:141-142"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "bad picture string (mask rejected)",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Non-zero severity, 'Bad Pic String '",
+    "literals": [
+     "Bad Pic String "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-10",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-211",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:69",
+    "app/cbl/CSUTLDTC.cbl:143-144"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "non-numeric data",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Non-zero severity, 'Nonnumeric data'",
+    "literals": [
+     "Nonnumeric data"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-11",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-212",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:63",
+    "app/cbl/CSUTLDTC.cbl:131-132",
+    "app/cbl/CORPT00C.cbl:396-399"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "insufficient data",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "'Insufficient'",
+    "literals": [
+     "Insufficient"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-12",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-213",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 6",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:65",
+    "app/cbl/CSUTLDTC.cbl:135-136",
+    "app/cbl/CORPT00C.cbl:396-399"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "invalid era",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid Era    '",
+    "literals": [
+     "Invalid Era    "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-13",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-214",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 7",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:66",
+    "app/cbl/CSUTLDTC.cbl:137-138",
+    "app/cbl/CORPT00C.cbl:136",
+    "app/cbl/CORPT00C.cbl:396-399",
+    "app/cbl/COTRN02C.cbl:397-400"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "unsupported range (message 2513)",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unsupp. Range  '",
+    "literals": [
+     "Unsupp. Range  "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-14",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-215",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 8",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:67",
+    "app/cbl/CSUTLDTC.cbl:139-140",
+    "app/cbl/CORPT00C.cbl:396-399"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "invalid month",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid month  '",
+    "literals": [
+     "Invalid month  "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-15",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-216",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 9",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:70",
+    "app/cbl/CSUTLDTC.cbl:145-146",
+    "app/cbl/CORPT00C.cbl:396-399"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "year-in-era zero",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "'YearInEra is 0 '",
+    "literals": [
+     "YearInEra is 0 "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C28-GD-16",
+   "capability": "APPA-C28",
+   "rule": "APPA-BR-218",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 10",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:62-70",
+    "app/cbl/CSUTLDTC.cbl:128-149"
+   ],
+   "input": [
+    {
+     "field": "Date-conversion outcome",
+     "value": "any other outcome",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "'Date is invalid'",
+    "literals": [
+     "Date is invalid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 16,
+  "edge": 10,
+  "from_examples": 6,
+  "from_tables": 10,
+  "uncovered": 0
+ }
+}

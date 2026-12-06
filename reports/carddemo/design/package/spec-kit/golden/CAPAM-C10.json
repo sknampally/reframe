@@ -1,0 +1,363 @@
+{
+ "dataset": "CAPAM-C10-GD",
+ "capability": "CAPAM-C10",
+ "title": "Look up an account's pending authorization summary",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CAPAM-C10-GD-01",
+   "capability": "CAPAM-C10",
+   "rule": "CAPAM-BR-075",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-075",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:224-234",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:261-284",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337-357"
+   ],
+   "input": [
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Account ID",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No lookup; message 'Please enter Acct Id...' and cursor on Account ID",
+    "literals": [
+     "Please enter Acct Id..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C10-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C10-GD-02",
+   "capability": "CAPAM-C10",
+   "rule": "CAPAM-BR-076",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-076",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:224-234",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:261-284",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337-357"
+   ],
+   "input": [
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Account ID",
+     "value": "12A45678901",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No lookup; message 'Acct Id must be Numeric ...'",
+    "literals": [
+     "Acct Id must be Numeric ..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C10-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C10-GD-03",
+   "capability": "CAPAM-C10",
+   "rule": "CAPAM-BR-077",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-077",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:224-234",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:261-284",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337-357"
+   ],
+   "input": [
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account 00000000001 becomes the current account and its pending authorizations are shown",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C10-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C10-GD-04",
+   "capability": "CAPAM-C10",
+   "rule": "CAPAM-BR-083",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CAPAM-BR-083",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-357",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:608-662",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:176-183"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Pending summary exists",
+     "value": "yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Customer and account details shown and first page of authorizations listed",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C10-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C10-GD-05",
+   "capability": "CAPAM-C10",
+   "rule": "CAPAM-BR-083",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CAPAM-BR-083",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-357",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:608-662",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:176-183"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000002",
+     "kind": "id"
+    },
+    {
+     "field": "Pending summary exists",
+     "value": "no",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Details shown, totals shown as zero, list rows empty",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C10-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C10-GD-06",
+   "capability": "CAPAM-C10",
+   "rule": "CAPAM-BR-087",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CAPAM-BR-087",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-783",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:785-807",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:55-58",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:25-30"
+   ],
+   "input": [
+    {
+     "field": "Approved authorizations",
+     "value": "3 totalling 250.00",
+     "kind": "text"
+    },
+    {
+     "field": "Declined authorizations",
+     "value": "1 totalling 80.00",
+     "kind": "text"
+    },
+    {
+     "field": "Credit balance",
+     "value": "1200.00",
+     "kind": "money"
+    },
+    {
+     "field": "Cash balance",
+     "value": "100.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The header shows approved count 003, declined count 001, approved amount 250.00, declined amount 80.00, credit balance 1200.00 and cash balance 100.00",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C10-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C10-GD-07",
+   "capability": "CAPAM-C10",
+   "rule": "CAPAM-BR-088",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CAPAM-BR-088",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-783",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:785-807",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:55-58",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:25-30"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000005",
+     "kind": "id"
+    },
+    {
+     "field": "Pending authorization summary",
+     "value": "none",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "All six totals in the header show zeros and no authorizations are listed",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C10-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 7,
+  "edge": 4,
+  "from_examples": 7,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

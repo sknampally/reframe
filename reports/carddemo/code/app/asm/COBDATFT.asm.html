@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COBDATFT.asm · source</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1d1d1b;--muted:#5f5f5a;--line:#e1e0da;--accent:#2f5d8a;--accent-soft:#e7eef6;--code:#f0efea;
+  --mark:#e3ecf6;--mark-edge:#2f5d8a;--hl:#fff1c2;--gap:#fbe9e6;--gap-edge:#c0584a;--agree:#2f7a4b}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--panel:#1e1e1c;--ink:#ecebe6;--muted:#a5a49e;--line:#33332f;--accent:#8db6df;--accent-soft:#223040;--code:#2a2a27;
+  --mark:#1f2b39;--mark-edge:#8db6df;--hl:#3d3517;--gap:#3a2220;--gap-edge:#e8897b;--agree:#7cc79a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}button{font:inherit;cursor:pointer}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1500px;margin:0 auto;padding:12px 20px}
+.crumbs{font-size:13px;color:var(--muted)}.crumbs a{text-decoration:none}.crumbs span{margin:0 6px}
+h1{font-size:20px;margin:2px 0 4px;word-break:break-all}
+.meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:12px}
+.tag.grey{background:var(--code);color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 10px;border-radius:8px;font-size:13px}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:1500px;margin:0 auto;padding:14px 20px 80px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr) 340px;gap:14px;align-items:start}
+.side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.side h2{font-size:14px;margin:4px 0 8px}
+.outline a{display:block;text-decoration:none;color:var(--ink);padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.outline a.l1{padding-left:10px}.outline a.l2{padding-left:20px;color:var(--muted)}.outline a:hover{color:var(--accent)}
+.src{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.l{display:flex;min-width:max-content;border-left:3px solid transparent}
+.l .n{flex:0 0 52px;text-align:right;padding-right:10px;color:var(--muted);text-decoration:none;user-select:none}
+.l .c{flex:0 0 92px;display:flex;gap:2px;align-items:center;overflow:hidden}
+.l .c button{border:0;background:var(--accent);color:#fff;border-radius:6px;font-size:10px;line-height:1.4;padding:0 4px}
+.l code{white-space:pre;padding-right:16px;font:inherit}
+.l.m{background:var(--mark);border-left-color:var(--mark-edge)}
+.gaps .l.g{background:var(--gap);border-left-color:var(--gap-edge)}.awsgaps .l.a{background:var(--gap);border-left-color:var(--gap-edge)}.awsbox{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:10px}.awsbox b{color:var(--ink)}.tag.warn{background:#fbf0e1;color:#a8620c}.t-task{stroke:#b5476b}.t-dataset,.t-fd{stroke:#1f7a7a}.t-source,.t-dynamic{stroke:#8a8a84}
+.l.hl{background:var(--hl)!important}
+.rule{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.rule.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.rule .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:3px}
+.rule b{font-size:13px}.rule p{margin:3px 0;color:var(--ink)}.rule .links{font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted)}.small{font-size:13px}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.meter{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-right:6px;overflow:hidden}.meter b{display:block;height:100%;background:var(--agree)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tools input,.tools select{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.tools input{flex:1;min-width:200px}
+details.mobile{display:none;position:static;max-height:none}
+.connbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}.connbox summary{cursor:pointer;font-weight:600}
+.conn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:8px}.conn svg{width:100%;height:auto;display:block}.conn svg a{cursor:pointer}
+.conn svg text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--ink)}.conn svg text.k{font-size:10px;fill:var(--muted)}
+.conn svg rect{fill:var(--panel);stroke-width:1.5}.conn svg path{fill:none;stroke:var(--line);stroke-width:1.5}.conn svg rect.me{fill:var(--accent-soft)}
+.groups{font-size:13px}.groups h3{font-size:13px;margin:8px 0 3px;color:var(--muted);font-weight:600}.groups ul{margin:0;padding:0;list-style:none}
+.groups li{padding:2px 0}.groups .cites{color:var(--muted);font-size:12px}.groups .ds{color:var(--muted);font-size:12px;word-break:break-all}
+.t-program{stroke:var(--accent)}.t-transaction{stroke:#7a3fa8}.t-job{stroke:#2f7a4b}.t-mapset{stroke:#a8620c}.t-file,.t-dd{stroke:#1f7a7a}.t-table{stroke:#8a5a2b}.t-copybook{stroke:#8a8a84}.t-page{stroke:#3d6fb5}
+@media (max-width:900px){.conn{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1150px){.layout{grid-template-columns:minmax(0,1fr) 300px}.layout>.outline{display:none}details.mobile{display:block;margin-bottom:10px}}
+@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}main,.bar{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body><nav class="rf-crumbs" aria-label="Where you are" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding:7px 16px;border-bottom:1px solid rgba(128,128,128,.35)"><span><a href="../../../index.html">Overview</a> › <a href="../../../code/index.html">Source code</a> › <b aria-current="page">COBDATFT.asm · source</b></span><span><a href="../../../aws/index.html">AWS Transform&#x27;s review</a> · <a href="../../../aws/transform/catalog/index.html">AWS Transform&#x27;s catalog</a> · <a href="../../../aws/transform/spec/coverage-summary/coverage-report.html">AWS Transform&#x27;s coverage report</a> · <a href="../../../claude/index.html">Claude&#x27;s review</a> · <a href="../../../claude/plugin/REPORT.html">The plugin&#x27;s report</a> · <a href="../../../comparison/index.html">Compared</a> · <a href="../../../reconciled/index.html">Reconciled review</a> · <a href="../../../design/index.html">The design</a> · <a href="../../../design/prototype/index.html">Prototype</a> · <b>Source code</b></span></nav>
+<header><div class="bar" id="head"></div></header>
+<main id="main"></main>
+<script>
+const D = {"path": "app/asm/COBDATFT.asm", "kind": "Assembler", "cobol": false, "lines": ["******************************************************************", "* Copyright Amazon.com, Inc. or its affiliates.", "* All Rights Reserved.", "*", "* Licensed under the Apache License, Version 2.0 (the \"License\").", "* You may not use this file except in compliance with the License.", "* You may obtain a copy of the License at", "*", "*    http://www.apache.org/licenses/LICENSE-2.0", "*", "* Unless required by applicable law or agreed to in writing,", "* software distributed under the License is distributed on an", "* \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,", "* either express or implied. See the License for the specific", "* language governing permissions and limitations under the License", "******************************************************************", "COBDATFT CSECT", "         USING COBDATFT,R15", "         STM   R14,R12,12(R13)      * STANDARD ENTRY", "         LA    R12,SAVE             * LOAD 'SAVE' ADDRESS IN R12", "         ST    R13,SAVE+4           * STORE R13 DATA IN SAVE+4", "         ST    R12,8(,R13)          * STORE R12 (SAVE ADD) IN SAVE+8", "         DROP  R15", "         LR    R13,R12              * LOAD R13(STACK POINTER) WITH R12", "         LR    R12,R15              * LOAD REGISTER 12 WITH R15", "         USING COBDATFT,R12", "         L     R2,0(R1)", "*", "         USING COREC,R2", "         CLI   COINTYPE,C'1'", "         BE    VALIDIN1", "         CLI   COINTYPE,C'2'", "         BE    VALIDIN2", "         B     GOTOERR", "VALIDIN1 EQU *", "         CLC   COINPDT+4,=C'-'", "         BE    GOTOERR", "         CLI   COOUTYPE,C'2'", "         BE    GOTOERR", "         MVC   COOUTDT(4),COINPDT", "         MVI   COOUTDT+4,C'-'", "         MVC   COOUTDT+5(2),COINPDT+4", "         MVI   COOUTDT+7,C'-'", "         MVC   COOUTDT+8(2),COINPDT+6", "         B     EXITL", "VALIDIN2 EQU *", "*        CLC   COINPDT+4,C'-'", "*        BNE   GOTOERR", "         CLI   COOUTYPE,C'1'", "         BE    GOTOERR", "         MVC   COOUTDT(4),COINPDT", "         MVC   COOUTDT+4(2),COINPDT+5", "         MVC   COOUTDT+6(2),COINPDT+8", "         B     EXITL", "GOTOERR  EQU *", "         MVC   COERMSG,=C'INVALID INPUT'", "EXITL    EQU *", "*", "         L     R13,SAVE+4", "         LM    R14,R12,12(R13)", "         SR    R15,R15", "         BR    R14", "*", "SAVE     DS 18F", "*", "         COPY COCDATFT", "*", "R0     EQU 0", "R1     EQU 1", "R2     EQU 2", "R3     EQU 3", "R4     EQU 4", "R5     EQU 5", "R6     EQU 6", "R7     EQU 7", "R8     EQU 8", "R9     EQU 9", "R10    EQU 10", "R11    EQU 11", "R12    EQU 12", "R13    EQU 13", "R14    EQU 14", "R15    EQU 15", "         END"], "outline": [], "copies": [], "rules": [{"key": "rec/group:claude/RULE-071/1", "id": "group:claude/RULE-071 #1", "name": "Route request by input date format", "text": "WHEN the input date type is anything other than '1' (YYYYMMDD) or '2' (YYYY-MM-DD), THE date conversion routine SHALL reject the request with the error message 'INVALID INPUT', leave the output date unchanged and return to the caller normally (return code 0).", "program": "COBDATFT", "requirements": ["REQ-F-035"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-071/1", "decision": "Merged from both tools", "confidence": "high", "ranges": [[30, 39], [46, 50], [55, 62]]}, {"key": "rec/group:claude/RULE-071/2", "id": "group:claude/RULE-071 #2", "name": "Validate compact date conversion request", "text": "WHEN the input date type is '1' (YYYYMMDD) and the output type is '2', THE date conversion routine SHALL reject the request with 'INVALID INPUT' and not write the output date; any other output type is accepted.", "program": "COBDATFT", "requirements": ["REQ-F-036"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-071/2", "decision": "Merged from both tools", "confidence": "high", "ranges": [[30, 39], [46, 50], [55, 62]]}, {"key": "rec/group:claude/RULE-071/4", "id": "group:claude/RULE-071 #4", "name": "Validate compact date conversion request", "text": "WHEN the input date type is '1' and the input date has a dash in position 5, THE date conversion routine SHALL still convert it rather than reject it, because its dash check compares 20 characters against a one-character '-' and never matches, giving a malformed output date.", "program": "COBDATFT", "requirements": ["REQ-F-038"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-071/4", "decision": "Merged from both tools", "confidence": "high", "ranges": [[30, 39], [46, 50], [55, 62]]}, {"key": "rec/group:claude/RULE-071/3", "id": "group:claude/RULE-071 #3", "name": "Validate dashed date conversion request", "text": "WHEN the input date type is '2' (YYYY-MM-DD) and the output type is '1', THE date conversion routine SHALL reject the request with 'INVALID INPUT' and not write the output date; any other output type is accepted.", "program": "COBDATFT", "requirements": ["REQ-F-037"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-071/3", "decision": "Merged from both tools", "confidence": "high", "ranges": [[30, 39], [46, 50], [55, 62]]}, {"key": "rec/group:claude/RULE-071/5", "id": "group:claude/RULE-071 #5", "name": "Validate dashed date conversion request", "text": "WHEN the input date type is '2', THE date conversion routine SHALL NOT check that the input date has dashes in positions 5 and 8 (that check is commented out), and converts whatever characters are there.", "program": "COBDATFT", "requirements": ["REQ-F-039"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-071/5", "decision": "Merged from both tools", "confidence": "high", "ranges": [[30, 39], [46, 50], [55, 62]]}, {"key": "rec/group:claude/RULE-017/1", "id": "group:claude/RULE-017 #1", "name": "Convert compact date to dashed format", "text": "WHEN the input date type is '1' and the request passes validation, THE date conversion routine SHALL write the YYYYMMDD input date as YYYY-MM-DD in the first 10 characters of the output date (input characters 1-4, '-', 5-6, '-', 7-8) and return to the caller.", "program": "COBDATFT", "requirements": ["REQ-F-032"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-017/1", "decision": "Merged from both tools", "confidence": "high", "ranges": [[40, 45], [51, 54]]}, {"key": "rec/group:claude/RULE-017/2", "id": "group:claude/RULE-017 #2", "name": "Convert dashed date to compact format", "text": "WHEN the input date type is '2' and the request passes validation, THE date conversion routine SHALL write the YYYY-MM-DD input date as YYYYMMDD in the first 8 characters of the output date (input characters 1-4, 6-7, 9-10, dropping the separators) and return to the caller.", "program": "COBDATFT", "requirements": ["REQ-F-033"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-017/2", "decision": "Merged from both tools", "confidence": "high", "ranges": [[40, 45], [51, 54]]}, {"key": "rec/group:claude/RULE-017/3", "id": "group:claude/RULE-017 #3", "name": "Date format conversion between YYYYMMDD and YYYY-MM-DD", "text": "THE date conversion routine SHALL leave the rest of the 20-character output date beyond the converted 10 (type '1') or 8 (type '2') characters as the caller set it.", "program": "COBDATFT", "requirements": ["REQ-F-034"], "review": "reconciled", "hash": "#/c/147/rec/group:claude/RULE-017/3", "decision": "Merged from both tools", "confidence": "high", "ranges": [[40, 45], [51, 54]]}, {"key": "rec/group:claude/RULE-018/4", "id": "group:claude/RULE-018 #4", "name": "Account extract is a field-for-field copy of the account master with the reissue date reformatted", "text": "WHEN the account's current-cycle debit is zero, THE account extract batch SHALL set the extract's current-cycle debit to 2525.00; otherwise it SHALL NOT copy the account's cycle debit into the extract.", "program": "CBACT01C", "requirements": ["REQ-F-008", "REQ-F-009"], "review": "reconciled", "hash": "#/c/0/rec/group:claude/RULE-018/4", "decision": "Merged from both tools", "confidence": "high", "ranges": [[46, 54]]}, {"key": "rec/group:claude/RULE-018/1", "id": "group:claude/RULE-018 #1", "name": "Copy account attributes to output record", "text": "WHEN an account is read from the account master, THE account extract batch SHALL write one extract record carrying the account's ID, active status, current balance, credit limit, cash credit limit, open date, expiration date, current-cycle credit and group ID unchanged.", "program": "CBACT01C", "requirements": ["REQ-F-006"], "review": "reconciled", "hash": "#/c/0/rec/group:claude/RULE-018/1", "decision": "Merged from both tools", "confidence": "high", "ranges": [[46, 54]]}, {"key": "rec/group:claude/RULE-018/2", "id": "group:claude/RULE-018 #2", "name": "Reformat account reissue date", "text": "WHEN an account is extracted, THE account extract batch SHALL convert the reissue date from YYYY-MM-DD to YYYYMMDD by passing it to the date-formatting routine (COBDATFT, input type '2', output type '2') and place the 8-character result at the start of the 10-character extract reissue date.", "program": "CBACT01C", "requirements": ["REQ-F-007"], "review": "reconciled", "hash": "#/c/0/rec/group:claude/RULE-018/2", "decision": "Merged from both tools", "confidence": "high", "ranges": [[46, 54]]}, {"key": "rec/group:claude/RULE-018/3", "id": "group:claude/RULE-018 #3", "name": "Stage account reissue date", "text": "WHEN an account is extracted, THE account extract batch SHALL also keep the original reissue date (WS-REISSUE-DATE) so that its 4-digit year can be used in the variable-length balance record.", "program": "CBACT01C", "requirements": ["REQ-F-012", "REQ-F-014"], "review": "reconciled", "hash": "#/c/2/rec/group:claude/RULE-018/3", "decision": "Merged from both tools", "confidence": "high", "ranges": [[46, 54]]}], "named": [], "which": "reconciled", "coverage": {"code": 84, "cited": 33}, "context": {"out": [{"cls": "copy", "verbs": ["copies"], "cites": ["app/asm/COBDATFT.asm:66"], "by": ["aws"], "details": [], "type": "copybook", "name": "COCDATFT", "path": "app/maclib/COCDATFT.mac"}], "in": [{"cls": "transfer", "verbs": ["call"], "cites": ["app/cbl/CBACT01C.cbl:231"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "CBACT01C", "path": "app/cbl/CBACT01C.cbl"}], "sources": ["aws", "reframe"]}, "skipped": [], "linkable": ["app/asm/COBDATFT.asm", "app/cbl/CBACT01C.cbl"], "aws": {"metrics": {"type": "ASM", "complexity": 6, "total": 85, "effective": 82, "comment": 2, "empty": 1}, "catalog": {"loc": null, "functions": [], "paths": []}}, "up": "../../", "reviews": {"reconciled": "../reconciled/index.html", "claude": "../claude/index.html", "aws": "../aws/index.html"}, "project": "aws-carddemo", "commit": "59cc6c2fd7eb"};
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const pageOf = path => D.up + path.split('/').map(encodeURIComponent).join('/') + '.html';
+const REVIEW = {reconciled: 'the reconciled review', claude: "Claude's review", aws: "AWS Transform's review"};
+const reviewLink = r => r.hash && D.reviews[r.review] ? D.up + D.reviews[r.review] + r.hash : '';
+function crumbs(here){
+  return '<div class="crumbs">' + (D.reviews[D.which] ? '<a href="' + esc(D.up + D.reviews[D.which]) + '">' + esc(REVIEW[D.which].replace(/^the /, '').replace(/^./, c => c.toUpperCase())) + '</a><span>›</span>' : '') +
+    (here ? '<a href="' + esc(D.up + 'index.html') + '">Source code</a><span>›</span><b>' + esc(here) + '</b>' : '<b>Source code</b>') + '</div>';
+}
+function pct(cited, code){ return code ? Math.round(100 * cited / code) : 0; }
+
+if (D.index) {
+  // ---- the list of files ----------------------------------------------------------------------------
+  $('head').innerHTML = crumbs('') + '<h1>Source code' + (D.source ? ': ' + esc(D.source) : '') + '</h1><div class="meta">' +
+    (D.commit ? '<span>Commit ' + esc(D.commit) + '</span>' : '') + '<span>' + D.files.length + ' files</span>' +
+    (D.which ? '<span>Rules from ' + esc(REVIEW[D.which]) + '</span>' : '') + '</div>';
+  const kinds = [...new Set(D.files.map(f => f.kind))].sort();
+  // RV-03: what the code names but the snapshot does not hold, as AWS Transform lists it
+  function missingHtml(){
+    const xs = (D.missing || []).filter(m => !/PDS/.test(m.type));
+    if (!xs.length) return '';
+    return '<details style="margin-top:16px"><summary><b>' + xs.length + ' things the code names that the snapshot does not hold</b> <span class="muted small">(AWS Transform\'s list)</span></summary>' +
+      '<table style="margin-top:8px"><thead><tr><th>Name</th><th>What</th><th>Named by</th><th>How</th></tr></thead><tbody>' +
+      xs.map(m => '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.type.replace(/^Missing /, '')) + '</td><td class="small">' + m.parents.map(esc).join(', ') + '</td><td class="small muted">' + esc(m.links) + '</td></tr>').join('') +
+      '</tbody></table></details>';
+  }
+  $('main').innerHTML = '<p class="muted small">Every source file, in full, with the rules that cite it marked on the lines they cite. For a COBOL program, ' +
+    '<b>Cited</b> is how many of its PROCEDURE DIVISION\'s lines of code a rule cites: the rest is logic no rule describes yet.</p>' +
+    '<div class="tools"><input id="q" type="search" placeholder="Filter by path"><select id="k"><option value="">Every kind</option>' +
+    kinds.map(k => '<option>' + esc(k) + '</option>').join('') + '</select><select id="s"><option value="path">By path</option><option value="rules">Most rules first</option>' +
+    '<option value="gap">Least cited first</option><option value="lines">Longest first</option>' + (D.aws ? '<option value="complex">Most complex first</option>' : '') +
+    '</select></div><div id="list"></div>' + missingHtml();
+  const draw = () => {
+    const q = $('q').value.toLowerCase(), k = $('k').value, s = $('s').value;
+    const rows = D.files.filter(f => (!q || f.path.toLowerCase().includes(q)) && (!k || f.kind === k)).sort((a, b) =>
+      s === 'rules' ? b.rules - a.rules || a.path.localeCompare(b.path) : s === 'lines' ? b.lines - a.lines : s === 'complex' ? (b.complexity || 0) - (a.complexity || 0) :
+      s === 'gap' ? (a.cobol ? pct(a.cited, a.code) : 101) - (b.cobol ? pct(b.cited, b.code) : 101) || b.code - a.code : a.path.localeCompare(b.path));
+    $('list').innerHTML = '<table><thead><tr><th>File</th><th>Kind</th><th class="num">Lines</th><th class="num">Rules</th><th class="num">Cited</th>' +
+      (D.aws ? '<th class="num" title="Cyclomatic complexity, as AWS Transform measured it">Complexity</th><th class="num" title="How much of the program AWS Transform\'s rules cover">AWS covered</th>' : '') + '</tr></thead><tbody>' +
+      rows.map(f => '<tr><td><a href="' + esc(pageOf(f.path)) + '">' + esc(f.path) + '</a></td><td>' + esc(f.kind) + '</td><td class="num">' + f.lines +
+        '</td><td class="num">' + (f.rules || '<span class="muted">0</span>') + '</td><td class="num">' + (f.cobol && f.code ? '<span class="meter"><b style="width:' +
+        pct(f.cited, f.code) + '%"></b></span>' + pct(f.cited, f.code) + '%' : f.cited ? f.cited + ' lines' : '<span class="muted">–</span>') + '</td>' +
+        (D.aws ? '<td class="num">' + (f.complexity != null ? f.complexity : '<span class="muted">–</span>') + '</td><td class="num">' + (f.aws_pct != null ? f.aws_pct + '%' : '<span class="muted">–</span>') + '</td>' : '') +
+        '</tr>').join('') + '</tbody></table>';
+  };
+  ['q', 'k', 's'].forEach(id => $(id).addEventListener('input', draw));
+  draw();
+} else {
+  // ---- one file -------------------------------------------------------------------------------------
+  const at = {};  // line -> rule numbers that cite it
+  D.rules.forEach((r, i) => r.ranges.forEach(([s, e]) => { for (let n = s; n <= e; n++) (at[n] = at[n] || []).push(i); }));
+  const starts = {};
+  D.rules.forEach((r, i) => r.ranges.forEach(([s]) => (starts[s] = starts[s] || []).push(i)));
+  const copyAt = {};
+  D.copies.forEach(c => (copyAt[c.line] = copyAt[c.line] || []).push(c));
+  const cov = D.coverage;
+  $('head').innerHTML = crumbs(D.path) + '<h1>' + esc(D.path) + '</h1><div class="meta"><span class="tag grey">' + esc(D.kind) + '</span><span>' + D.lines.length + ' lines</span>' +
+    '<span>' + (D.rules.length ? D.rules.length + (D.rules.length > 1 ? ' rules cite' : ' rule cites') + ' this file' : 'No rule cites a line of this file') + '</span>' +
+    (D.cobol && cov.code ? '<span title="Lines of code in the PROCEDURE DIVISION, without comments or blank lines">' + pct(cov.cited, cov.code) + '% of the PROCEDURE DIVISION\'s ' +
+      cov.code + ' lines of code cited</span><button class="btn" id="gaps" title="Tint the lines of code no rule cites">Show lines no rule cites</button>' : '') +
+    (D.commit ? '<span>Commit ' + esc(D.commit) + '</span>' : '') + '</div>';
+  const lineHtml = (text, n) => {
+    let t = esc(text);
+    for (const c of copyAt[n] || []) t = t.replace(new RegExp('\\b' + c.name.replace(/[$#@-]/g, '\\$&') + '\\b', 'i'), m => '<a href="' + esc(pageOf(c.path)) + '" title="' + esc(c.path) + '">' + m + '</a>');
+    return t;
+  };
+  const gapLines = new Set();
+  if (D.cobol) {  // the PROCEDURE DIVISION's lines of code, as the coverage counts them
+    let proc = false;
+    D.lines.forEach((l, i) => { const t = l.slice(7, 72), c = '*/'.includes(l.charAt(6)) && l.charAt(6) !== '';
+      if (c || !t.trim()) return; const m = /^\s*([A-Za-z][A-Za-z0-9-]*)\s+DIVISION\b/i.exec(t);
+      if (m) { proc = m[1].toUpperCase() === 'PROCEDURE'; return; } if (proc && !at[i + 1]) gapLines.add(i + 1); });
+  }
+  // at most three marks on a line, then one that opens the next rule and says how many more start there
+  const chips = ks => ks.slice(0, 3).map(k => '<button data-r="' + k + '" title="' + esc(D.rules[k].name) + '">R' + (k + 1) + '</button>').join('') +
+    (ks.length > 3 ? '<button data-r="' + ks[3] + '" title="' + (ks.length - 3) + ' more rules start on this line">+' + (ks.length - 3) + '</button>' : '');
+  const src = D.lines.map((text, i) => { const n = i + 1;
+    return '<div class="l' + (at[n] ? ' m' : '') + (gapLines.has(n) ? ' g' : '') + '" id="L' + n + '"><a class="n" href="#L' + n + '">' + n + '</a><span class="c">' +
+      chips(starts[n] || []) + '</span><code>' + lineHtml(text, n) + '</code></div>'; }).join('');
+  const outlineHtml = D.outline.length ? '<h2>Outline</h2>' + D.outline.map(o => '<a class="l' + o.level + '" href="#L' + o.line + '" title="Line ' + o.line + '">' + esc(o.name) + '</a>').join('') :
+    '<h2>Outline</h2><p class="muted">Nothing to outline in this file.</p>';
+  const ruleHtml = (r, i) => '<div class="rule"' + (i >= 0 ? ' id="R' + (i + 1) + '"' : '') + '><div class="h">' + (i >= 0 ? '<b style="color:var(--accent)">R' + (i + 1) + '</b>' : '') +
+    (r.ranges ? r.ranges.map(([s, e]) => '<a href="#L' + s + (e > s ? '-L' + e : '') + '">' + (e > s ? 'lines ' + s + '–' + e : 'line ' + s) + '</a>').join(', ') : '') +
+    (r.decision ? '<span class="tag">' + esc(r.decision) + '</span>' : '') + (r.id ? '<code>' + esc(r.id) + '</code>' : '') + '</div><b>' + esc(r.name) + '</b><p>' + esc(r.text) + '</p>' +
+    '<div class="links">' + (r.requirements.length ? '<span class="muted">Backs ' + r.requirements.map(esc).join(', ') + '</span>' : '') +
+    (reviewLink(r) ? '<a href="' + esc(reviewLink(r)) + '" target="_blank" rel="noopener">Open in ' + esc(REVIEW[r.review]) + ' ↗</a>' : '') + '</div></div>';
+  const rulesHtml = '<h2>' + (D.rules.length ? 'Rules that cite this file, in source order' : 'Rules') + '</h2>' +
+    (D.rules.length ? D.rules.map(ruleHtml).join('') : '<p class="muted">No rule cites a line of this file.</p>') +
+    (D.named.length ? '<h2 style="margin-top:14px">' + D.named.length + ' more ' + (D.named.length > 1 ? 'rules name' : 'rule names') + ' this program</h2><p class="muted">' +
+      esc(REVIEW[D.named[0].review].replace(/^./, c => c.toUpperCase())) + ' gives no lines for these.</p>' + D.named.map(r => ruleHtml(r, -1)).join('') : '');
+  // ---- RV-02 and RV-03: what the file connects to, one step out each way, each link with its lines and who found it --
+  const TYPE = {program: 'program', transaction: 'transaction', job: 'job', mapset: 'mapset', file: 'CICS file', dd: 'DD', fd: 'file', dataset: 'dataset',
+    table: 'Db2 table', copybook: 'copybook', page: 'web page', task: 'scheduled task', source: 'file', dynamic: 'dynamic name'};
+  const OUT = {transfer: 'Calls and transfers', start: 'Runs or starts', screen: 'Screens', file: 'Files and datasets', table: 'Db2 tables', copy: 'Copybooks',
+    control: 'Control cards and IMS', schedule: 'Schedule', define: 'Defines', other: 'Other'};
+  const IN = {start: 'Started by', transfer: 'Comes from', screen: 'Sent by', file: 'Read or written by', table: 'Used by', copy: 'Copied by',
+    control: 'Used by', schedule: 'Scheduled by', define: 'Defined in', other: 'Other'};
+  const cx = D.context || {out: [], in: [], sources: []};
+  const both = (cx.sources || []).length > 1;  // Reframe's readers and AWS Transform's dependencies both ran
+  const BY = {aws: 'AWS Transform only', reframe: 'Reframe only'};
+  const byTag = e => !both ? '' : e.by.length > 1 ? '<span class="tag grey" title="Found by Reframe\'s readers and by AWS Transform">both</span>' :
+    '<span class="tag' + (e.by[0] === 'aws' ? '' : ' grey') + '" title="Only ' + (e.by[0] === 'aws' ? 'AWS Transform' : 'Reframe\'s readers') + ' found this link">' + BY[e.by[0]] + '</span>';
+  const label = e => e.type === 'job' ? e.name.split('/').pop() : e.name;
+  const cut = cite => { const m = /^(.*):(\d+)$/.exec(cite || ''); return m ? [m[1], +m[2]] : [cite, 0]; };
+  const hrefOf = e => { if (!e.path) return ''; const d = e.defined && e.defined[0] ? cut(e.defined[0]) : null;
+    return pageOf(e.path) + (d && d[0] === e.path && d[1] ? '#L' + d[1] : ''); };
+  const LINKABLE = new Set(D.linkable || []);  // the other files these links cite that have a page of their own
+  const citeHref = c => { const [p, n] = cut(c); if (p !== D.path && !LINKABLE.has(p)) return ''; return (p === D.path ? '' : pageOf(p)) + (n ? '#L' + n : ''); };
+  const citeText = c => { const [p, n] = cut(c); return (p === D.path ? 'line ' : p.split('/').pop() + ':') + n; };
+  const notHere = e => !!e.missing || (e.outside || []).includes('the snapshot');
+  const where = e => notHere(e) ? ' <span class="tag warn">not in the snapshot</span>' : (e.outside || []).length ? ' <span class="muted small">outside ' + esc(e.outside.join(', ')) + '</span>' : '';
+  const groupsHtml = (titles, list) => Object.keys(titles).map(cls => { const xs = list.filter(e => e.cls === cls); if (!xs.length) return '';
+    return '<h3>' + esc(titles[cls]) + '</h3><ul>' + xs.map(e => '<li>' + e.verbs.map(v => '<span class="tag grey">' + esc(v) + '</span>').join(' ') + ' ' +
+      (hrefOf(e) ? '<a href="' + esc(hrefOf(e)) + '">' + esc(label(e)) + '</a>' : '<b>' + esc(label(e)) + '</b>') + ' <span class="muted small">' + esc(TYPE[e.type] || e.type) + '</span>' +
+      where(e) + ' ' + byTag(e) + (e.details.length ? '<div class="ds">' + e.details.map(esc).join('; ') + '</div>' : '') +
+      (e.dataset ? '<div class="ds">' + e.dataset.map(esc).join(', ') + '</div>' : '') +
+      '<div class="cites">' + (e.cites.length ? e.cites.slice(0, 4).map(c => citeHref(c) ? '<a href="' + esc(citeHref(c)) + '">' + esc(citeText(c)) + '</a>' : esc(citeText(c))).join(', ') +
+        (e.cites.length > 4 ? ' and ' + (e.cites.length - 4) + ' more' : '') : 'no line given') + '</div></li>').join('') + '</ul>'; }).join('');
+  function graph(){
+    const drawn = ['start', 'transfer', 'screen', 'file', 'table', 'schedule', 'control'].concat(D.kind === 'Copybook' ? ['copy'] : []);
+    const uniq = xs => { const seen = new Map(); xs.filter(e => drawn.includes(e.cls)).forEach(e => { const k = e.type + ':' + e.name;
+      if (!seen.has(k)) seen.set(k, {...e, verbs: e.verbs.slice()}); else e.verbs.forEach(v => { if (!seen.get(k).verbs.includes(v)) seen.get(k).verbs.push(v); }); }); return [...seen.values()]; };
+    const order = ['task', 'transaction', 'job', 'page', 'program', 'mapset', 'file', 'dd', 'fd', 'dataset', 'table', 'copybook', 'source'];
+    const sort = xs => xs.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || a.name.localeCompare(b.name));
+    const cap = xs => xs.length > 12 ? xs.slice(0, 11).concat([{more: xs.length - 11}]) : xs;
+    const left = cap(sort(uniq(cx.in))), right = cap(sort(uniq(cx.out)));
+    if (!left.length && !right.length) return '';
+    const W = 760, bw = 200, bh = 34, gap = 8, rows = Math.max(left.length, right.length, 1), H = rows * (bh + gap) + 16, mid = H / 2;
+    const y = (i, n) => mid - (n * (bh + gap) - gap) / 2 + i * (bh + gap);
+    const box = (e, x, yy) => e.more ? '<text x="' + (x + 8) + '" y="' + (yy + 21) + '" class="k">and ' + e.more + ' more, listed beside</text>' :
+      (hrefOf(e) ? '<a href="' + esc(hrefOf(e)) + '">' : '<g>') + '<title>' + esc(e.verbs.join(', ') + ' · ' + (TYPE[e.type] || e.type) + ' ' + label(e)) + '</title>' +
+      '<rect class="t-' + esc(e.type) + '" x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + bh + '" rx="7"' + (notHere(e) ? ' stroke-dasharray="4 3"' : '') + '/>' +
+      '<text x="' + (x + 9) + '" y="' + (yy + 14) + '">' + esc(label(e).length > 26 ? label(e).slice(0, 25) + '…' : label(e)) + '</text>' +
+      '<text class="k" x="' + (x + 9) + '" y="' + (yy + 27) + '">' + esc((e.verbs.join(', ') + ' · ' + (TYPE[e.type] || e.type)).slice(0, 40)) + '</text>' + (hrefOf(e) ? '</a>' : '</g>');
+    const cxm = W / 2 - 80, me = '<rect class="me t-program" x="' + cxm + '" y="' + (mid - 20) + '" width="160" height="40" rx="9"/><text x="' + (W / 2) + '" y="' + (mid + 5) +
+      '" text-anchor="middle" style="font-weight:600">' + esc(D.path.split('/').pop()) + '</text>';
+    const edge = (x1, y1, x2, y2) => '<path d="M' + x1 + ',' + y1 + ' C' + (x1 + x2) / 2 + ',' + y1 + ' ' + (x1 + x2) / 2 + ',' + y2 + ' ' + x2 + ',' + y2 + '"/>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="What ' + esc(D.path) + ' connects to">' +
+      left.map((e, i) => e.more ? '' : edge(bw, y(i, left.length) + bh / 2, cxm, mid)).join('') + right.map((e, i) => e.more ? '' : edge(cxm + 160, mid, W - bw, y(i, right.length) + bh / 2)).join('') +
+      left.map((e, i) => box(e, 0, y(i, left.length))).join('') + right.map((e, i) => box(e, W - bw, y(i, right.length))).join('') + me + '</svg>';
+  }
+  const lists = groupsHtml(IN, cx.in) + groupsHtml(OUT, cx.out);
+  const connHtml = lists ? '<details class="connbox" open><summary>What this file connects to</summary><div class="conn"><div>' + graph() +
+    '<p class="muted small">' + (both ? 'From Reframe\'s own readers and AWS Transform\'s dependency analysis, each link marked by who found it. ' : 'Read from the source with no model. ') +
+    'Each link names the lines that show it; who comes in is on the left, what this file uses on the right. A dashed box is not in the snapshot.' +
+    ((D.skipped || []).length ? ' Some readers did not run on this codebase: ' + D.skipped.map(esc).join('; ') + '.' : '') + '</p></div><div class="groups">' + lists + '</div></div></details>' : '';
+  // ---- RV-03: AWS Transform's own figures for this file --------------------------------------------------------------
+  const A = D.aws || {};
+  const awsHtml = (A.metrics || A.coverage || A.catalog) ? '<div class="awsbox"><b>AWS Transform</b>' +
+    (A.metrics ? '<span>' + A.metrics.effective + ' lines of code, ' + A.metrics.comment + ' of comments, ' + A.metrics.empty + ' blank</span>' +
+      (A.metrics.complexity ? '<span title="Cyclomatic complexity, as AWS Transform measured it">complexity ' + A.metrics.complexity + '</span>' : '') : '') +
+    (A.coverage ? '<span title="How much of the program AWS Transform\'s business-logic extraction covered">its rules cover ' + A.coverage.pct + '%</span>' +
+      (A.coverage.uncovered.length ? '<button class="btn" id="awsgaps" title="Tint the lines AWS Transform\'s rules do not cover">Show lines AWS\'s rules do not cover</button>' : '') : '') +
+    (A.catalog && A.catalog.functions.length ? '<span>in its business function' + (A.catalog.functions.length > 1 ? 's ' : ' ') + A.catalog.functions.map(f => '<i>' + esc(f) + '</i>').join(', ') + '</span>' : '') +
+    (A.catalog && A.catalog.paths.length ? '<span>data path' + (A.catalog.paths.length > 1 ? 's ' : ' ') + A.catalog.paths.map(x => esc(x.name) + (x.position ? ' (' + esc(x.position) + ')' : '')).join(', ') + '</span>' : '') +
+    '</div>' : '';
+  $('main').innerHTML = awsHtml + connHtml + '<details class="mobile side"><summary>Outline</summary><div class="outline">' + outlineHtml + '</div></details>' +
+    '<div class="layout"><nav class="side outline">' + outlineHtml + '</nav><div class="src" id="src">' + src + '</div><aside class="side" id="rules">' + rulesHtml + '</aside></div>';
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-r]'); if (!b) return;
+    const card = $('R' + (+b.dataset.r + 1));
+    document.querySelectorAll('.rule.on').forEach(x => x.classList.remove('on'));
+    card.classList.add('on'); card.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+  if ($('gaps')) $('gaps').addEventListener('click', () => { $('gaps').classList.toggle('on'); $('src').classList.toggle('gaps'); });
+  if (A.coverage && A.coverage.uncovered.length && $('awsgaps')) {
+    A.coverage.uncovered.forEach(n => { const el = $('L' + n); if (el) el.classList.add('a'); });
+    $('awsgaps').addEventListener('click', () => { $('awsgaps').classList.toggle('on'); $('src').classList.toggle('awsgaps'); });
+  }
+  const jump = () => {
+    document.querySelectorAll('.l.hl').forEach(x => x.classList.remove('hl'));
+    const m = /^#L(\d+)(?:-L?(\d+))?$/.exec(location.hash); if (!m) return;
+    const s = +m[1], e = Math.max(s, +(m[2] || m[1]));
+    for (let n = s; n <= e; n++) { const el = $('L' + n); if (el) el.classList.add('hl'); }
+    const first = $('L' + s); if (first) first.scrollIntoView({block: 'center'});
+  };
+  window.addEventListener('hashchange', jump);
+  jump();
+}
+</script>
+</body>
+</html>

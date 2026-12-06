@@ -1,0 +1,161 @@
+{
+ "dataset": "MDLBM-C08-GD",
+ "capability": "MDLBM-C08",
+ "title": "Carry sensitive customer and card data through migration in clear",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "MDLBM-C08-GD-01",
+   "capability": "MDLBM-C08",
+   "rule": "MDLBM-BR-026",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-026",
+   "program": "CBEXPORT",
+   "source": [
+    "app/cbl/CBEXPORT.cbl:294-299",
+    "app/cbl/CBEXPORT.cbl:537",
+    "app/cpy/CVEXPORT.cpy:36-41",
+    "app/cpy/CVEXPORT.cpy:96"
+   ],
+   "input": [
+    {
+     "field": "Customer SSN",
+     "value": "123456789",
+     "kind": "id"
+    },
+    {
+     "field": "Date of birth",
+     "value": "1980-04-15",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "The type 'C' export record holds SSN 123456789 and DOB 1980-04-15 in readable form.",
+    "literals": [
+     "C"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBEXPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C08-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C08-GD-02",
+   "capability": "MDLBM-C08",
+   "rule": "MDLBM-BR-027",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-027",
+   "program": "CBEXPORT",
+   "source": [
+    "app/cbl/CBEXPORT.cbl:294-299",
+    "app/cbl/CBEXPORT.cbl:537",
+    "app/cpy/CVEXPORT.cpy:36-41",
+    "app/cpy/CVEXPORT.cpy:96"
+   ],
+   "input": [
+    {
+     "field": "Card CVV",
+     "value": "123",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The type 'D' export record holds the value 123 in binary form, recoverable by anyone reading the file.",
+    "literals": [
+     "D"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBEXPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C08-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C08-GD-03",
+   "capability": "MDLBM-C08",
+   "rule": "MDLBM-BR-028",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-028",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:288-320",
+    "app/cbl/CBIMPORT.cbl:323-349",
+    "app/cbl/CBIMPORT.cbl:352-369",
+    "app/cbl/CBIMPORT.cbl:372-399",
+    "app/cbl/CBIMPORT.cbl:402-422",
+    "app/cbl/CBIMPORT.cbl:481-484"
+   ],
+   "input": [
+    {
+     "field": "SSN",
+     "value": "123456789",
+     "kind": "id"
+    },
+    {
+     "field": "CVV code",
+     "value": "123",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The customer import file holds SSN 123456789 and the card import file holds CVV 123 in clear.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C08-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 3,
+  "edge": 0,
+  "from_examples": 3,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

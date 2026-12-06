@@ -1,0 +1,156 @@
+# Master Data Loading and Branch Migration - Program Discovery
+# Generated: 2026-12-05T22:06:10Z
+# Source: TransformKG (Python discovery)
+
+function: MasterDataLoadingandBranchMigration
+programs:
+- name: ACCTFILE
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.PS
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: CARDFILE
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDDATA.PS
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX
+  calls:
+  - IDCAMS
+  - SDSF
+  invokes: IDCAMS, SDSF
+- name: CBEXPORT
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.EXPORT.DATA
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.EXPORT.DATA
+  data_stores_accessed:
+  - ACCOUNT-FILE
+  - ACCOUNT-INPUT
+  - ACCT-FILE
+  - ACCTFILE-FILE
+  - CARD-FILE
+  - CARD-INPUT
+  - CARDFILE-FILE
+  - CUST-FILE
+  - CUSTFILE-FILE
+  - CUSTOMER-FILE
+  - CUSTOMER-INPUT
+  - EXPFILE
+  - EXPORT-INPUT
+  - EXPORT-OUTPUT
+  - TRANSACT
+  - TRANSACT-FILE
+  - TRANSACTION-INPUT
+  - XREF-FILE
+  - XREF-INPUT
+  - XREFFILE-FILE
+  calls:
+  - CBEXPORT
+  - CEE3ABD
+  - IDCAMS
+  includes:
+  - CVACT01Y
+  - CVACT02Y
+  - CVACT03Y
+  - CVCUS01Y
+  - CVEXPORT
+  - CVTRA05Y
+  invokes: CBEXPORT, CEE3ABD, IDCAMS
+- name: CBIMPORT
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.EXPORT.DATA
+  data_stores_write:
+  - AWS.M2.CARDDEMO.ACCTDATA.IMPORT
+  - AWS.M2.CARDDEMO.CARDXREF.IMPORT
+  - AWS.M2.CARDDEMO.CUSTDATA.IMPORT
+  - AWS.M2.CARDDEMO.IMPORT.ERRORS
+  - AWS.M2.CARDDEMO.TRANSACT.IMPORT
+  - CARD-OUTPUT
+  data_stores_accessed:
+  - ACCOUNT-INPUT
+  - ACCOUNT-OUTPUT
+  - ACCTOUT
+  - CARD-INPUT
+  - CARDOUT
+  - CUSTOMER-INPUT
+  - CUSTOMER-OUTPUT
+  - CUSTOUT
+  - ERROR-OUTPUT
+  - ERROUT
+  - EXPFILE
+  - EXPORT-INPUT
+  - EXPORT-OUTPUT
+  - TRANSACTION-INPUT
+  - TRANSACTION-OUTPUT
+  - TRNXOUT
+  - XREF-INPUT
+  - XREF-OUTPUT
+  - XREFOUT
+  calls:
+  - CBIMPORT
+  - CEE3ABD
+  includes:
+  - CVACT01Y
+  - CVACT02Y
+  - CVACT03Y
+  - CVCUS01Y
+  - CVEXPORT
+  - CVTRA05Y
+  invokes: CBIMPORT, CEE3ABD
+- name: CUSTFILE
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CUSTDATA.PS
+  - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+  calls:
+  - IDCAMS
+  - SDSF
+  invokes: IDCAMS, SDSF
+- name: XREFFILE
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDXREF.PS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX
+  calls:
+  - IDCAMS
+  invokes: IDCAMS

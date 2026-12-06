@@ -6,11 +6,11 @@ inclusion: always
 
 ## Target stack
 
-- Front end: [FILL IN: front end, for example React with TypeScript]
-- Back end: [FILL IN: back end, for example Java 21 with Spring Boot]
-- Data: [FILL IN: data store, for example PostgreSQL]
+- Front end: Blazor (.NET)
+- Back end: .NET serverless APIs on AWS (API Gateway and Lambda)
+- Data: Amazon Aurora PostgreSQL
 
-**Not given yet.** Give it with `reframe design --stack "<front end>; <back end>; <data>"` and write the package again, so the data contracts get the stack's types; Reframe never chooses a stack. Until then, build nothing that depends on it.
+Given by the engineer (--stack) on 2026-12-06.
 
 ### Target architecture
 

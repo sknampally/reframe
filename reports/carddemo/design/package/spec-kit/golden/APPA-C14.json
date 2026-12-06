@@ -1,0 +1,676 @@
+{
+ "dataset": "APPA-C14-GD",
+ "capability": "APPA-C14",
+ "title": "Validate phone numbers",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C14-GD-01",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-103",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-103",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone Number 2 area code",
+     "value": "(blank)",
+     "kind": "status"
+    },
+    {
+     "field": "Phone Number 2 prefix",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Phone Number 2 line number",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No phone error; Phone Number 2 is accepted as not supplied",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C14-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-02",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-104",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-104",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone Number 1 area code",
+     "value": "201",
+     "kind": "status"
+    },
+    {
+     "field": "Phone Number 1 prefix",
+     "value": "555",
+     "kind": "id"
+    },
+    {
+     "field": "Phone Number 1 line number",
+     "value": "1234",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "All three parts are marked valid",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C14-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-03",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-108",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-108",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone Number 1 area code",
+     "value": "201",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Area code accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C14-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-04",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-103",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "all three parts",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "all blank or '*'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Not supplied; accept without error",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-05",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-105",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "area code",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "blank while another part entered",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Area code must be supplied.'",
+    "literals": [
+     "Area code must be supplied."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-06",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-106",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "area code",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "not a 3-digit number",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Area code must be A 3 digit number.'",
+    "literals": [
+     "Area code must be A 3 digit number."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-07",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-107",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "area code",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "'000'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Area code cannot be zero'",
+    "literals": [
+     "Area code cannot be zero"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-08",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-108",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "area code",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "numeric, non-zero, not in general-purpose list",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Not valid North America general purpose area code'",
+    "literals": [
+     "Not valid North America general purpose area code"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-09",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-109",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "prefix",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "blank while another part entered",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Prefix code must be supplied.'",
+    "literals": [
+     "Prefix code must be supplied."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-10",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-110",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "prefix",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "not a 3-digit number",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Prefix code must be A 3 digit number.'",
+    "literals": [
+     "Prefix code must be A 3 digit number."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-11",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-111",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 8",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "prefix",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "'000'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Prefix code cannot be zero'",
+    "literals": [
+     "Prefix code cannot be zero"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-12",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-112",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 9",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "line number",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "not a 4-digit number",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Line number code must be A 4 digit number.'",
+    "literals": [
+     "Line number code must be A 4 digit number."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C14-GD-13",
+   "capability": "APPA-C14",
+   "rule": "APPA-BR-113",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 10",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2225-2429",
+    "app/cbl/COACTUPC.cbl:82-103",
+    "app/cbl/COACTUPC.cbl:1357-1378",
+    "app/cbl/COACTUPC.cbl:1632-1646",
+    "app/cpy/CSLKPCDY.cpy:521-930",
+    "app/cbl/COACTUPC.cbl:4027-4041"
+   ],
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "line number",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "'0000'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Line number code cannot be zero'",
+    "literals": [
+     "Line number code cannot be zero"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Phone part",
+     "value": "line number",
+     "kind": "id"
+    },
+    {
+     "field": "Entry",
+     "value": "blank while another part entered",
+     "kind": "text"
+    }
+   ],
+   "note": "Area code and prefix have a 'must be supplied' rule, but no rule says what happens when only the line number is left blank; confirm the expected message."
+  }
+ ],
+ "counts": {
+  "cases": 13,
+  "edge": 13,
+  "from_examples": 3,
+  "from_tables": 10,
+  "uncovered": 1
+ }
+}

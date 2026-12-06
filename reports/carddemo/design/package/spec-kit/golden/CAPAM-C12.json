@@ -1,0 +1,571 @@
+{
+ "dataset": "CAPAM-C12-GD",
+ "capability": "CAPAM-C12",
+ "title": "Navigate and select from the pending authorization list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CAPAM-C12-GD-01",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-110",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-110",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:282-309",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:310-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:554"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Row 2 selection",
+     "value": "X",
+     "kind": "text"
+    },
+    {
+     "field": "Row 4 selection",
+     "value": "S",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Only row 2 is used (code 'X', row 2's key); row 4 is ignored",
+    "literals": [
+     "X"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C12-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-02",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-110",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CAPAM-BR-110",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:282-309",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:310-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:554"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "All row selections",
+     "value": "(blank)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "No authorization is selected and the list for account 00000000001 is shown again",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C12-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-03",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-113",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-113",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:282-309",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:310-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:554"
+   ],
+   "input": [
+    {
+     "field": "Row 2 selection",
+     "value": "X",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid selection. Valid value is S' is shown and the list is displayed again",
+    "literals": [
+     "Invalid selection. Valid value is S"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C12-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-04",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-106",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 1",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:221-250",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:285-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:665-677",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Transfer to main menu",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-05",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-107",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 2",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:221-250",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:285-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:665-677",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Validate account and selection, redisplay",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-06",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-107",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 3",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:221-250",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:285-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:665-677",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Show previous page",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-07",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-107",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 4",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:221-250",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:285-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:665-677",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Show next page",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-08",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-108",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:245-250",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Any other key",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid key pressed. Please see below...'",
+    "literals": [
+     "Invalid key pressed. Please see below..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-09",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-109",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 6",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:221-250",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:285-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:665-677",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Any other key",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid key pressed. Please see below...'",
+    "literals": [
+     "Invalid key pressed. Please see below..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-10",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-111",
+   "rule_class": "legacy interaction",
+   "from": "decision table 2, row 1",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:282-309",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:310-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:554"
+   ],
+   "input": [
+    {
+     "field": "Selection code",
+     "value": "'S' or 's'",
+     "kind": "status"
+    },
+    {
+     "field": "Selected row has authorization key",
+     "value": "Yes",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Open authorization detail screen",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-11",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-112",
+   "rule_class": "legacy interaction",
+   "from": "decision table 2, row 2",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:221-250",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:285-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:665-677",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Selection code",
+     "value": "'S' or 's'",
+     "kind": "status"
+    },
+    {
+     "field": "Selected row has authorization key",
+     "value": "Yes",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Open authorization detail screen",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C12-GD-12",
+   "capability": "CAPAM-C12",
+   "rule": "CAPAM-BR-113",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 3",
+   "program": "COPAUS0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:282-309",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:310-332",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:337",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:33-36",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:554"
+   ],
+   "input": [
+    {
+     "field": "Selection code",
+     "value": "Other value",
+     "kind": "status"
+    },
+    {
+     "field": "Selected row has authorization key",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid selection. Valid value is S' and list redisplayed",
+    "literals": [
+     "Invalid selection. Valid value is S"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-PENDING-AUTHS"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 2,
+   "input": [
+    {
+     "field": "Selection code",
+     "value": "'S' or 's'",
+     "kind": "status"
+    },
+    {
+     "field": "Selected row has authorization key",
+     "value": "No",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when 'S' is entered but the selected row holds no authorization key."
+  }
+ ],
+ "counts": {
+  "cases": 12,
+  "edge": 4,
+  "from_examples": 3,
+  "from_tables": 9,
+  "uncovered": 1
+ }
+}

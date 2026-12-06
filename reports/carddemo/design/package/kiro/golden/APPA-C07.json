@@ -1,0 +1,189 @@
+{
+ "dataset": "APPA-C07-GD",
+ "capability": "APPA-C07",
+ "title": "Edit account and customer details",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C07-GD-01",
+   "capability": "APPA-C07",
+   "rule": "APPA-BR-068",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-068",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2986-3006",
+    "app/cbl/COACTUPC.cbl:3500-3561"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'S'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The credit limit, address and phone fields accept typing.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C07-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C07-GD-02",
+   "capability": "APPA-C07",
+   "rule": "APPA-BR-068",
+   "rule_class": "formatting",
+   "from": "worked example 2 of APPA-BR-068",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2986-3006",
+    "app/cbl/COACTUPC.cbl:3500-3561"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'E'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The same fields stay editable so the operator can correct them.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C07-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C07-GD-03",
+   "capability": "APPA-C07",
+   "rule": "APPA-BR-069",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-069",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2986-3006",
+    "app/cbl/COACTUPC.cbl:3500-3561"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'S'",
+     "kind": "status"
+    },
+    {
+     "field": "Field",
+     "value": "Country",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The country field cannot be typed into.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C07-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C07-GD-04",
+   "capability": "APPA-C07",
+   "rule": "APPA-BR-069",
+   "rule_class": "formatting",
+   "from": "worked example 2 of APPA-BR-069",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:2986-3006",
+    "app/cbl/COACTUPC.cbl:3500-3561"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "'E'",
+     "kind": "status"
+    },
+    {
+     "field": "Field",
+     "value": "Account number",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The account number cannot be changed.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C07-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 4,
+  "edge": 2,
+  "from_examples": 4,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

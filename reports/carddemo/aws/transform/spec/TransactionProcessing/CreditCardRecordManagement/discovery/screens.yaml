@@ -1,0 +1,256 @@
+screens:
+- id: SCR-001
+  name: COCRDLI.bms
+  program: COCRDLIC
+  description: '[INFERRED: Screen for program COCRDLIC]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: PAGENO
+    type: input
+    length: 3
+  - name: ACCTSID
+    type: input
+    length: 11
+  - name: CARDSID
+    type: input
+    length: 16
+  - name: CRDSEL1
+    type: input
+    length: 1
+  - name: ACCTNO1
+    type: input
+    length: 11
+  - name: CRDNUM1
+    type: input
+    length: 16
+  - name: CRDSTS1
+    type: input
+    length: 1
+  - name: CRDSEL2
+    type: input
+    length: 1
+  - name: CRDSTP2
+    type: input
+    length: 1
+  - name: ACCTNO2
+    type: input
+    length: 11
+  - name: CRDNUM2
+    type: input
+    length: 16
+  - name: CRDSTS2
+    type: input
+    length: 1
+  - name: CRDSEL3
+    type: input
+    length: 1
+  - name: CRDSTP3
+    type: input
+    length: 1
+  - name: ACCTNO3
+    type: input
+    length: 11
+  - name: CRDNUM3
+    type: input
+    length: 16
+  - name: CRDSTS3
+    type: input
+    length: 1
+  - name: CRDSEL4
+    type: input
+    length: 1
+  - name: CRDSTP4
+    type: input
+    length: 1
+  - name: ACCTNO4
+    type: input
+    length: 11
+  - name: CRDNUM4
+    type: input
+    length: 16
+  - name: CRDSTS4
+    type: input
+    length: 1
+  - name: CRDSEL5
+    type: input
+    length: 1
+  - name: CRDSTP5
+    type: input
+    length: 1
+  - name: ACCTNO5
+    type: input
+    length: 11
+  - name: CRDNUM5
+    type: input
+    length: 16
+  - name: CRDSTS5
+    type: input
+    length: 1
+  - name: CRDSEL6
+    type: input
+    length: 1
+  - name: CRDSTP6
+    type: input
+    length: 1
+  - name: ACCTNO6
+    type: input
+    length: 11
+  - name: CRDNUM6
+    type: input
+    length: 16
+  - name: CRDSTS6
+    type: input
+    length: 1
+  - name: CRDSEL7
+    type: input
+    length: 1
+  - name: CRDSTP7
+    type: input
+    length: 1
+  - name: ACCTNO7
+    type: input
+    length: 11
+  - name: CRDNUM7
+    type: input
+    length: 16
+  - name: CRDSTS7
+    type: input
+    length: 1
+  - name: INFOMSG
+    type: input
+    length: 45
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-002
+  name: COCRDSL.bms
+  program: COCRDSLC
+  description: '[INFERRED: Screen for program COCRDSLC]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: ACCTSID
+    type: input
+    length: 11
+  - name: CARDSID
+    type: input
+    length: 16
+  - name: CRDNAME
+    type: input
+    length: 50
+  - name: CRDSTCD
+    type: input
+    length: 1
+  - name: EXPMON
+    type: input
+    length: 2
+  - name: EXPYEAR
+    type: input
+    length: 4
+  - name: INFOMSG
+    type: input
+    length: 40
+  - name: ERRMSG
+    type: input
+    length: 80
+  - name: FKEYS
+    type: input
+    length: 75
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-003
+  name: COCRDUP.bms
+  program: COCRDUPC
+  description: '[INFERRED: Screen for program COCRDUPC]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: ACCTSID
+    type: input
+    length: 11
+  - name: CARDSID
+    type: input
+    length: 16
+  - name: CRDNAME
+    type: input
+    length: 50
+  - name: CRDSTCD
+    type: input
+    length: 1
+  - name: EXPMON
+    type: input
+    length: 2
+  - name: EXPYEAR
+    type: input
+    length: 4
+  - name: EXPDAY
+    type: input
+    length: 2
+  - name: INFOMSG
+    type: input
+    length: 40
+  - name: ERRMSG
+    type: input
+    length: 80
+  - name: FKEYS
+    type: input
+    length: 21
+  - name: FKEYSC
+    type: input
+    length: 18
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation

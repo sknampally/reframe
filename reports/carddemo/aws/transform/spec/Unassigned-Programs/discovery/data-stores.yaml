@@ -45,7 +45,7 @@ data_stores:
       length: 11
       storage: DISPLAY
       native_type: 9(11)
-      description: Account identifier associated with the payment card
+      description: Account identifier linked to the payment card
     - name: FD-CARD-DATA
       type: ALPHANUMERIC
       offset: 17
@@ -66,21 +66,22 @@ data_stores:
       length: 50
       storage: DISPLAY
       native_type: X(50)
-      description: Cardholder name as it appears embossed on the card
+      description: Cardholder name as printed on the payment card
     - name: CARD-EXPIRAION-DATE
       type: ALPHANUMERIC
       offset: 81
       length: 10
       storage: DISPLAY
       native_type: X(10)
-      description: Card expiration date in 10-character format
+      description: Date when the payment card expires and becomes invalid
     - name: CARD-ACTIVE-STATUS
       type: ALPHANUMERIC
       offset: 91
       length: 1
       storage: DISPLAY
       native_type: X(01)
-      description: Single character indicator of whether the card is active or inactive
+      description: Flag indicating whether the payment card is currently active or
+        inactive
     - name: FILLER-1
       type: ALPHANUMERIC
       offset: 92

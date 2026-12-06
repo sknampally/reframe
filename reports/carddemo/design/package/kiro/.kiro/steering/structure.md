@@ -6,14 +6,10 @@ inclusion: always
 
 One module per business domain, each with its services, screens and tests; shared parts (the application shell, authentication, data access) in a common module.
 
-- `account-statement-generation/`: Account Statement Generation
-- `card-authorization-control/`: Card Authorization Control
-- `credit-card-record-management/`: Credit Card Record Management
+- `account-administration/`: Account Administration
 - `programs-not-in-a-business-function/`: Programs not in a business function
-- `system-configuration-migration/`: System Configuration Migration
 - `technical/`: Technical
-- `transaction-type-reference-maintenance/`: Transaction Type Reference Maintenance
-- `user-security-profile-management/`: User Security Profile Management
+- `transaction-processing/`: Transaction Processing
 
 Tests mirror the acceptance criteria: one test per criterion, named by its ID.
 

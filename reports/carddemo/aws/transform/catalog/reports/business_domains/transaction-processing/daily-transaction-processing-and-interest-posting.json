@@ -1,0 +1,582 @@
+{
+  "schema_version": "3",
+  "run_id": "237bb54339f9",
+  "business_functions": [
+    {
+      "bf_id": "BF-daily-transaction-processing-and-interes-43903796",
+      "name": "Daily Transaction Processing and Interest Posting",
+      "description": "Validates and posts daily transactions against account limits, routes rejections with reason codes, calculates interest charges using category balances and disclosure rates, and updates account balances and transaction records for the current cycle.",
+      "business_domain_id": "BD-transaction-processing-f1e515dd",
+      "business_domain_placement": "core",
+      "quality_summary": {
+        "proven": 0,
+        "structural": 6,
+        "incomplete": 0,
+        "paths_with_notes": 6
+      },
+      "data_paths": [
+        {
+          "path_id": "DP-CBACT04C-5ab2d372",
+          "display_name": "Account Interest Calculation and Posting",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/INTCALC.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/INTCALC.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.SYSTRAN",
+          "terminal_type": "file",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.SYSTRAN",
+              "display": "AWS.M2.CARDDEMO.SYSTRAN",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 2,
+          "program_count": 1,
+          "loc": 189,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.6666666666666666,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 2,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/CBACT04C.cbl",
+            "app/jcl/INTCALC.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.SYSTRAN"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "5dfccdcfd00923da": {
+                "expression": "WS-FIRST-TIME != \"Y\"",
+                "variables": [
+                  "WS-FIRST-TIME"
+                ]
+              },
+              "f0c3244ce47d65a9": {
+                "expression": "DIS-INT-RATE != \"0\"",
+                "variables": [
+                  "DIS-INT-RATE"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_2d0dc6cdb02a_2a9121602cd0",
+                "sinks": []
+              },
+              {
+                "key": "EPID_f966744c7135_188c6e241986",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "5dfccdcfd00923da"
+                      ]
+                    ]
+                  },
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.SYSTRAN",
+                    "type": "file",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "f0c3244ce47d65a9"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-CBTRN02C-690cc3f2",
+          "display_name": "Daily Transaction Validation and Posting",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/POSTTRAN.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/POSTTRAN.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+          "terminal_type": "file",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.DALYREJS",
+              "display": "AWS.M2.CARDDEMO.DALYREJS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 4,
+          "program_count": 1,
+          "loc": 281,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.5714285714285714,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 2,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/CBTRN02C.cbl",
+            "app/jcl/POSTTRAN.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.DALYTRAN.PS",
+            "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.DALYREJS",
+            "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "78c20e11099939ec": {
+                "expression": "WS-VALIDATION-FAIL-REASON == \"0\"",
+                "variables": [
+                  "WS-VALIDATION-FAIL-REASON"
+                ]
+              },
+              "7ff708cf86f5aeaf": {
+                "expression": "NOT (WS-CREATE-TRANCAT-REC == \"Y\")",
+                "variables": [
+                  "WS-CREATE-TRANCAT-REC"
+                ]
+              },
+              "cba93ab25a9ad38a": {
+                "expression": "WS-CREATE-TRANCAT-REC == \"Y\"",
+                "variables": [
+                  "WS-CREATE-TRANCAT-REC"
+                ]
+              },
+              "e09da3e3032a516d": {
+                "expression": "NOT (WS-VALIDATION-FAIL-REASON == \"0\")",
+                "variables": [
+                  "WS-VALIDATION-FAIL-REASON"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_1c0041b84a20_fbf7fafd406e",
+                "sinks": []
+              },
+              {
+                "key": "EPID_2fe17320f9cf_097d0ef8823e",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "78c20e11099939ec"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_2fe17320f9cf_a513647c07f3",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+                    "type": "file",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "7ff708cf86f5aeaf"
+                      ],
+                      [
+                        "cba93ab25a9ad38a"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_2fe17320f9cf_cc8af1d8bd15",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.DALYREJS",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "e09da3e3032a516d"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_2fe17320f9cf_fd6ece93c4d4",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "78c20e11099939ec"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COMBTRAN-02e500f8",
+          "display_name": "Combined Transaction Master Loading",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/COMBTRAN.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/COMBTRAN.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+          "terminal_type": "DD:TRANVSAM",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 2,
+          "program_count": 1,
+          "loc": 26,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/COMBTRAN.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.SYSTRAN",
+            "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+            "AWS.M2.CARDDEMO.TRANSACT.COMBINED"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+            "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_f05974a3f1c6_508cd308b04c",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+                    "type": "DD:SORTOUT",
+                    "guard_sets": [
+                      []
+                    ]
+                  },
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+                    "type": "DD:TRANVSAM",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-DISCGRP-03c36a76",
+          "display_name": "Disclosure Group Reference Data Load",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/DISCGRP.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/DISCGRP.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+          "terminal_type": "DD:DISCVSAM",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 9,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/DISCGRP.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.DISCGRP.PS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_c0f0c123b981_915231dfbf9a",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+                    "type": "DD:DISCVSAM",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-TCATBALF-d37af411",
+          "display_name": "Transaction Category Balance File Loading",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/TCATBALF.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/TCATBALF.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+          "terminal_type": "DD:TCATBALV",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 9,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/TCATBALF.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.TCATBALF.PS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_2b6b8ce3577c_915231dfbf9a",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+                    "type": "DD:TCATBALV",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-TRANFILE-5ad55552",
+          "display_name": "Daily Transaction Master File Loading",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/TRANFILE.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/TRANFILE.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+          "terminal_type": "DD:TRANVSAM",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 16,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/TRANFILE.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_a111b2f95d76_b127e3dc43a9",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+                    "type": "DD:TRANVSAM",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "readiness": {
+        "missing_programs": 0,
+        "missing_entry_points": 0,
+        "missing_other": 0,
+        "missing_file_names": [],
+        "unsupported_file_count": 0,
+        "unsupported_file_names": [],
+        "total_files": 9,
+        "sources": {
+          "evidence_deps": true,
+          "missing_manifest": true,
+          "classification_errors": true,
+          "file_catalog": true,
+          "bi_graph": true
+        }
+      }
+    }
+  ]
+}

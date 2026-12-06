@@ -1,0 +1,285 @@
+{
+ "dataset": "DTPIP-C05-GD",
+ "capability": "DTPIP-C05",
+ "title": "Update account balances for posted transactions",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "DTPIP-C05-GD-01",
+   "capability": "DTPIP-C05",
+   "rule": "DTPIP-BR-029",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-029",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:545-560",
+    "app/cbl/CBTRN02C.cbl:393-400",
+    "app/cbl/CBTRN02C.cbl:202-216",
+    "app/cbl/CBTRN02C.cbl:440-442",
+    "app/cpy/CVACT01Y.cpy:7",
+    "app/cpy/CVACT01Y.cpy:13-14"
+   ],
+   "input": [
+    {
+     "field": "Current balance",
+     "value": "1000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "150.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Current balance becomes 1150.00.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Current balance",
+      "value": "1150.00",
+      "kind": "money"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C05-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C05-GD-02",
+   "capability": "DTPIP-C05",
+   "rule": "DTPIP-BR-029",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-029",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:545-560",
+    "app/cbl/CBTRN02C.cbl:393-400",
+    "app/cbl/CBTRN02C.cbl:202-216",
+    "app/cbl/CBTRN02C.cbl:440-442",
+    "app/cpy/CVACT01Y.cpy:7",
+    "app/cpy/CVACT01Y.cpy:13-14"
+   ],
+   "input": [
+    {
+     "field": "Current balance",
+     "value": "1150.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "-200.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Current balance becomes 950.00.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Current balance",
+      "value": "950.00",
+      "kind": "money"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C05-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C05-GD-03",
+   "capability": "DTPIP-C05",
+   "rule": "DTPIP-BR-030",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-030",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:545-560",
+    "app/cbl/CBTRN02C.cbl:393-400",
+    "app/cbl/CBTRN02C.cbl:202-216",
+    "app/cbl/CBTRN02C.cbl:440-442",
+    "app/cpy/CVACT01Y.cpy:7",
+    "app/cpy/CVACT01Y.cpy:13-14"
+   ],
+   "input": [
+    {
+     "field": "Cycle credit",
+     "value": "300.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "150.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Cycle credit becomes 450.00; cycle debit unchanged.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Cycle credit",
+      "value": "450.00",
+      "kind": "money"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C05-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C05-GD-04",
+   "capability": "DTPIP-C05",
+   "rule": "DTPIP-BR-030",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-030",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:545-560",
+    "app/cbl/CBTRN02C.cbl:393-400",
+    "app/cbl/CBTRN02C.cbl:202-216",
+    "app/cbl/CBTRN02C.cbl:440-442",
+    "app/cpy/CVACT01Y.cpy:7",
+    "app/cpy/CVACT01Y.cpy:13-14"
+   ],
+   "input": [
+    {
+     "field": "Cycle debit",
+     "value": "0.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "-200.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Cycle debit becomes -200.00; cycle credit unchanged.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Cycle debit",
+      "value": "-200.00",
+      "kind": "money"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C05-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C05-GD-05",
+   "capability": "DTPIP-C05",
+   "rule": "DTPIP-BR-032",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of DTPIP-BR-032",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:545-560",
+    "app/cbl/CBTRN02C.cbl:393-400",
+    "app/cbl/CBTRN02C.cbl:202-216",
+    "app/cbl/CBTRN02C.cbl:440-442",
+    "app/cpy/CVACT01Y.cpy:7",
+    "app/cpy/CVACT01Y.cpy:13-14"
+   ],
+   "input": [
+    {
+     "field": "Account rewrite result",
+     "value": "record not found",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reason 109 'ACCOUNT RECORD NOT FOUND' is set internally; the transaction is still written to the transaction master and no reject record is written.",
+    "literals": [
+     "ACCOUNT RECORD NOT FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C05-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 5,
+  "edge": 1,
+  "from_examples": 5,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

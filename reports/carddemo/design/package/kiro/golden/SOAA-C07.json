@@ -1,0 +1,63 @@
+{
+ "dataset": "SOAA-C07-GD",
+ "capability": "SOAA-C07",
+ "title": "Secure online transaction CT02 under the CARD profile",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "SOAA-C07-GD-01",
+   "capability": "SOAA-C07",
+   "rule": "SOAA-BR-063",
+   "rule_class": "business rule",
+   "from": "worked example 1 of SOAA-BR-063",
+   "program": "RACFCMDS",
+   "source": [
+    "samples/jcl/RACFCMDS.jcl:19-25"
+   ],
+   "input": [
+    {
+     "field": "profile",
+     "value": "CARD in class GCICSTRN",
+     "kind": "text"
+    },
+    {
+     "field": "transaction",
+     "value": "CT02",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "CT02 becomes protected by the CARD profile; the RALT command result appears in the job output.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "RACFCMDS"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "SOAA-C07-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 1,
+  "edge": 0,
+  "from_examples": 1,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

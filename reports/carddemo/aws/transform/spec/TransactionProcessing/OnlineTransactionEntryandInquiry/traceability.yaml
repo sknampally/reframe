@@ -1,0 +1,2685 @@
+function: OnlineTransactionEntryandInquiry
+generated_at: '2026-12-05T22:07:04Z'
+summary:
+  total_rules: 126
+  captured: 85
+  not_applicable: 41
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 126
+    written: 126
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 126
+      staged: 126
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 102
+    backed: 102
+    ungrounded: 0
+rules:
+- rule_id: id-efcaabe01b
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture add screen input
+  rule_text: THE Transaction Add Screen Input SHALL capture the operator's entries
+    from the add-transaction screen and record the capture outcome
+  traceability_lines:
+  - 539
+  - 541
+  - 542
+  - 543
+  - 544
+  - 545
+  - 546
+  - 547
+- rule_id: id-0752b39041
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Reject unsupported key
+  rule_text: IF the operator presses a key other than Enter, PF3, PF4 or PF5, THEN
+    THE Transaction Entry Controller SHALL redisplay the screen with the invalid-key
+    message
+  traceability_lines:
+  - 148
+  - 150
+  - 151
+- rule_id: id-0330994197
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear data fields after prior error
+  rule_text: WHEN data validation begins while an error is flagged (`WS-ERR-FLG` =
+    'Y'), THE Transaction Data Validation SHALL blank all transaction data entry fields
+  traceability_lines:
+  - 235
+  - 237
+  - 238
+  - 239
+  - 240
+  - 241
+  - 242
+  - 243
+  - 244
+  - 245
+  - 246
+  - 247
+  - 248
+  - 249
+- rule_id: id-7a94a4b1a4
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display add-transaction screen with header
+  rule_text: THE Transaction Entry Screen SHALL display the add-transaction screen
+    with titles, current date and time, and the current message
+  traceability_lines:
+  - 516
+  - 518
+  - 520
+  - 522
+  - 523
+  - 524
+  - 525
+  - 526
+  - 527
+  - 528
+  - 552
+  - 554
+  - 556
+  - 557
+  - 558
+  - 559
+  - 561
+  - 562
+  - 563
+  - 565
+  - 567
+  - 568
+  - 569
+  - 571
+- rule_id: id-6cd6a89778
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Position transaction store browse
+  rule_text: 'IF the transaction store browse cannot be positioned, THEN THE Transaction
+    Store Access SHALL report ''Transaction ID NOT found...'' when not found, or ''Unable
+    to lookup Transaction...'' on failure (physical store: `TRANSACT`)'
+  traceability_lines:
+  - 642
+  - 644
+  - 645
+  - 646
+  - 647
+  - 648
+  - 649
+  - 650
+  - 652
+  - 653
+  - 654
+  - 655
+  - 657
+  - 658
+  - 659
+  - 660
+  - 661
+  - 664
+  - 665
+  - 666
+  - 667
+  - 668
+- rule_id: id-77c0108197
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read last transaction from store
+  rule_text: WHEN the most recent transaction is needed, THE Transaction Store Access
+    SHALL retrieve the latest transaction, use a zero ID when the store (`TRANSACT`)
+    has none, and report 'Unable to lookup Transaction...' on failure
+  traceability_lines:
+  - 673
+  - 675
+  - 676
+  - 677
+  - 678
+  - 679
+  - 680
+  - 681
+  - 682
+  - 683
+  - 685
+  - 686
+  - 687
+  - 688
+  - 689
+  - 690
+  - 693
+  - 694
+  - 695
+  - 696
+  - 697
+  - 702
+  - 704
+  - 705
+  - 706
+- rule_id: id-441d4ab29e
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Report transaction store write failure
+  rule_text: IF storing the transaction fails for a reason other than a duplicate
+    ID, THEN THE Transaction Creation SHALL report 'Unable to Add Transaction...'
+  traceability_lines:
+  - 742
+  - 745
+  - 746
+  - 747
+  - 748
+  - 749
+- rule_id: id-af27120aa6
+  program: COTRN02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Reset all entry fields
+  rule_text: THE Transaction Entry Screen SHALL blank all entry fields and the message,
+    and position the cursor on the account ID
+  traceability_lines:
+  - 762
+  - 764
+  - 765
+  - 766
+  - 767
+  - 768
+  - 769
+  - 770
+  - 771
+  - 772
+  - 773
+  - 774
+  - 775
+  - 776
+  - 777
+  - 778
+  - 779
+- rule_id: id-6c9f0bd0cf
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Return date validation message to caller
+  rule_text: THE Date Validation Service SHALL reset the validation message (`WS-MESSAGE`),
+    perform the date validation, and return the completed validation message to the
+    caller's result area (`LS-RESULT`)
+  traceability_lines:
+  - 88
+  - 90
+  - 91
+  - 93
+  - 94
+  - 97
+  req_id: REQ-F-082
+- rule_id: id-ae3fac4087
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Submit date and mask for conversion
+  rule_text: THE Date Validation Service SHALL delegate to the date conversion service
+    (`CEEDAYS`) with the caller's date and format mask, then record the returned severity
+    (`SEVERITY`) and message number (`MSG-NO`) in the validation message
+  traceability_lines:
+  - 103
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 122
+  - 123
+  - 124
+  req_ids:
+  - REQ-F-083
+  - REQ-F-084
+- rule_id: id-c4325fbc6b
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report date as valid
+  rule_text: 'WHEN the conversion feedback token is all zeros (`FC-INVALID-DATE`:
+    `X''0000000000000000''`), THE Date Validation Service SHALL set the validation
+    verdict (`WS-RESULT`) to ''Date is valid'''
+  traceability_lines:
+  - 128
+  - 129
+  - 130
+  req_id: REQ-F-085
+- rule_id: id-de0e383a10
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report insufficient date data
+  rule_text: 'IF the date conversion feedback is the insufficient-data condition (`FC-INSUFFICIENT-DATA`:
+    X''000309CB59C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Insufficient'''
+  traceability_lines:
+  - 131
+  - 132
+  req_id: REQ-F-086
+- rule_id: id-9f2e5aec49
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report bad date value
+  rule_text: 'IF the date conversion feedback is the bad-date-value condition (`FC-BAD-DATE-VALUE`:
+    X''000309CC59C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Datevalue error'''
+  traceability_lines:
+  - 133
+  - 134
+  req_id: REQ-F-087
+- rule_id: id-d780e17b2e
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report invalid era
+  rule_text: 'IF the date conversion feedback is the invalid-era condition (`FC-INVALID-ERA`:
+    X''000309CD59C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Invalid Era    '''
+  traceability_lines:
+  - 135
+  - 136
+  req_id: REQ-F-088
+- rule_id: id-2161010cce
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report unsupported date range
+  rule_text: 'IF the date conversion feedback is the unsupported-range condition (`FC-UNSUPP-RANGE`:
+    X''000309D159C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Unsupp. Range  '''
+  traceability_lines:
+  - 137
+  - 138
+  req_id: REQ-F-089
+- rule_id: id-e5242b1dba
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report invalid month
+  rule_text: 'IF the date conversion feedback is the invalid-month condition (`FC-INVALID-MONTH`:
+    X''000309D559C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Invalid month  '''
+  traceability_lines:
+  - 139
+  - 140
+  req_id: REQ-F-090
+- rule_id: id-059f8cf734
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report bad format mask
+  rule_text: 'IF the date conversion feedback is the bad-picture-string condition
+    (`FC-BAD-PIC-STRING`: X''000309D659C3C5C5''), THEN THE Date Validation Result
+    Classification SHALL set the validation result text (`WS-RESULT`) to ''Bad Pic
+    String '''
+  traceability_lines:
+  - 141
+  - 142
+  req_id: REQ-F-091
+- rule_id: id-e41df764b9
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report non-numeric date data
+  rule_text: 'IF the date conversion feedback is the non-numeric-data condition (`FC-NON-NUMERIC-DATA`:
+    X''000309D859C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''Nonnumeric data'''
+  traceability_lines:
+  - 143
+  - 144
+  req_id: REQ-F-092
+- rule_id: id-174aeec1fe
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report zero year in era
+  rule_text: 'IF the date conversion feedback is the year-in-era-zero condition (`FC-YEAR-IN-ERA-ZERO`:
+    X''000309D959C3C5C5''), THEN THE Date Validation Result Classification SHALL set
+    the validation result text (`WS-RESULT`) to ''YearInEra is 0 '''
+  traceability_lines:
+  - 145
+  - 146
+  req_id: REQ-F-093
+- rule_id: id-617ce3a07c
+  program: CSUTLDTC
+  disposition: captured
+  rule_name: Report date as generally invalid
+  rule_text: IF the conversion feedback matches none of the valid or recognised error
+    conditions, THEN THE Date Validation Service SHALL set the validation verdict
+    (`WS-RESULT`) to 'Date is invalid'
+  traceability_lines:
+  - 147
+  - 148
+  - 149
+  req_id: REQ-F-094
+- rule_id: id-de41923eb5
+  program: COTRN02C
+  disposition: captured
+  rule_name: Start transaction entry on first display
+  rule_text: WHEN the add-transaction function is entered for the first time with
+    caller data present, THE Transaction Entry Controller SHALL prefill the card number
+    from the caller's selected value (`CDEMO-CT02-TRN-SELECTED`) and start add-transaction
+    processing when that value is not blank; otherwise display the empty add-transaction
+    screen
+  traceability_lines:
+  - 107
+  - 109
+  - 112
+  - 113
+  - 115
+  - 118
+  - 119
+  - 120
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  - 130
+  req_ids:
+  - REQ-F-045
+  - REQ-F-046
+  - REQ-F-047
+- rule_id: id-31e2f9dd23
+  program: COTRN02C
+  disposition: captured
+  rule_name: Process entry on Enter key
+  rule_text: WHILE the add-transaction screen is being re-entered, WHEN the operator
+    presses Enter, THE Transaction Entry Controller SHALL validate the entered transaction
+    and process it according to the confirmation value
+  traceability_lines:
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 152
+  - 153
+  - 154
+  req_id: REQ-F-048
+- rule_id: id-60867c8681
+  program: COTRN02C
+  disposition: captured
+  rule_name: Clear the add-transaction screen
+  rule_text: WHEN the operator presses PF4 on the add-transaction screen, THE Transaction
+    Entry Controller SHALL clear all entered transaction data and redisplay the empty
+    screen
+  traceability_lines:
+  - 144
+  - 145
+  - 754
+  - 756
+  - 757
+  req_id: REQ-F-049
+- rule_id: id-d6e5d48ea7
+  program: COTRN02C
+  disposition: captured
+  rule_name: Copy last transaction data onto screen
+  rule_text: WHEN the operator presses PF5 on the add-transaction screen, THE Transaction
+    Entry Controller SHALL validate the account or card, copy the most recent transaction's
+    details into the entry fields when no error is flagged, then process the entry
+  traceability_lines:
+  - 146
+  - 147
+  - 471
+  - 473
+  - 475
+  - 476
+  - 477
+  - 478
+  - 480
+  - 481
+  - 482
+  - 483
+  - 484
+  - 485
+  - 486
+  - 487
+  - 488
+  - 489
+  - 490
+  - 491
+  - 492
+  - 493
+  - 495
+  req_ids:
+  - REQ-F-050
+  - REQ-F-051
+- rule_id: id-5ef1b0333b
+  program: COTRN02C
+  disposition: captured
+  rule_name: Add transaction when confirmed
+  rule_text: WHEN the entry passes validation and the confirmation field (`CONFIRMI`)
+    is 'Y' or 'y', THE Transaction Entry Processing SHALL add the new transaction
+  traceability_lines:
+  - 164
+  - 166
+  - 167
+  - 169
+  - 170
+  - 171
+  - 172
+  req_id: REQ-F-095
+- rule_id: id-6c9ea7fbbb
+  program: COTRN02C
+  disposition: captured
+  rule_name: Prompt for confirmation
+  rule_text: WHEN the confirmation field (`CONFIRMI`) is 'N', 'n', blank or low-values,
+    THE Transaction Entry Processing SHALL redisplay the screen asking the operator
+    to confirm the addition
+  traceability_lines:
+  - 173
+  - 174
+  - 175
+  - 176
+  - 178
+  - 179
+  - 180
+  - 181
+  req_id: REQ-F-096
+- rule_id: id-8266319203
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject invalid confirmation value
+  rule_text: IF the confirmation field (`CONFIRMI`) is not Y, y, N, n, blank or low-values,
+    THEN THE Transaction Entry Processing SHALL reject the entry with an invalid-confirmation
+    message
+  traceability_lines:
+  - 182
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  req_id: REQ-F-097
+- rule_id: id-bc3d7146f6
+  program: COTRN02C
+  disposition: captured
+  rule_name: Validate account ID and derive card
+  rule_text: WHEN the operator enters an account ID (`ACTIDINI`), THE Transaction
+    Key Validation SHALL reject a non-numeric account ID; otherwise look up the account
+    in the card cross-reference and fill in the associated card number
+  traceability_lines:
+  - 193
+  - 195
+  - 196
+  - 197
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  req_id: REQ-F-053
+- rule_id: id-b2a40aa822
+  program: COTRN02C
+  disposition: captured
+  rule_name: Validate card number and derive account
+  rule_text: WHEN the account ID is blank and the operator enters a card number (`CARDNINI`),
+    THE Transaction Key Validation SHALL reject a non-numeric card number; otherwise
+    look up the card in the cross-reference and fill in the associated account ID
+  traceability_lines:
+  - 210
+  - 211
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  req_id: REQ-F-057
+- rule_id: id-3a7e2c0139
+  program: COTRN02C
+  disposition: captured
+  rule_name: Require account or card number
+  rule_text: IF neither an account ID nor a card number is entered, THEN THE Transaction
+    Key Validation SHALL reject the entry and ask for an account or card number
+  traceability_lines:
+  - 224
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  req_id: REQ-F-052
+- rule_id: id-833f97d661
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing transaction type code
+  rule_text: IF the transaction type code (`TTYPCDI`) is blank or unset, THEN THE
+    Transaction Entry Validation SHALL reject the entry, show the message 'Type CD
+    can NOT be empty...' with the cursor on the type code field, and redisplay the
+    add-transaction screen
+  traceability_lines:
+  - 251
+  - 252
+  - 254
+  - 255
+  - 256
+  - 257
+  req_id: REQ-F-061
+- rule_id: id-ef2a4a1f67
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing transaction category code
+  rule_text: IF the type code is supplied but the transaction category code (`TCATCDI`)
+    is blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Category CD can NOT be empty...' with the cursor on the category
+    field, and redisplay the screen
+  traceability_lines:
+  - 258
+  - 260
+  - 261
+  - 262
+  - 263
+  req_id: REQ-F-062
+- rule_id: id-121291418f
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing transaction source
+  rule_text: IF the type and category codes are supplied but the transaction source
+    (`TRNSRCI`) is blank or unset, THEN THE Transaction Entry Validation SHALL reject
+    the entry, show the message 'Source can NOT be empty...' with the cursor on the
+    source field, and redisplay the screen
+  traceability_lines:
+  - 264
+  - 266
+  - 267
+  - 268
+  - 269
+  req_id: REQ-F-063
+- rule_id: id-6a8baefef1
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing transaction description
+  rule_text: IF the earlier fields are supplied but the transaction description (`TDESCI`)
+    is blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Description can NOT be empty...' with the cursor on the description
+    field, and redisplay the screen
+  traceability_lines:
+  - 270
+  - 272
+  - 273
+  - 274
+  - 275
+  req_id: REQ-F-064
+- rule_id: id-32dd873a15
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing transaction amount
+  rule_text: IF the earlier fields are supplied but the transaction amount (`TRNAMTI`)
+    is blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Amount can NOT be empty...' with the cursor on the amount field,
+    and redisplay the screen
+  traceability_lines:
+  - 276
+  - 278
+  - 279
+  - 280
+  - 281
+  req_id: REQ-F-065
+- rule_id: id-ef29deb0b5
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing origination date
+  rule_text: IF the earlier fields are supplied but the origination date (`TORIGDTI`)
+    is blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Orig Date can NOT be empty...' with the cursor on the origination
+    date field, and redisplay the screen
+  traceability_lines:
+  - 282
+  - 284
+  - 285
+  - 286
+  - 287
+  req_id: REQ-F-066
+- rule_id: id-5b1e2c5800
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing processing date
+  rule_text: IF the earlier fields are supplied but the processing date (`TPROCDTI`)
+    is blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Proc Date can NOT be empty...' with the cursor on the processing
+    date field, and redisplay the screen
+  traceability_lines:
+  - 288
+  - 290
+  - 291
+  - 292
+  - 293
+  req_id: REQ-F-067
+- rule_id: id-0cefc12284
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing merchant ID
+  rule_text: IF the earlier fields are supplied but the merchant ID (`MIDI`) is blank
+    or unset, THEN THE Transaction Entry Validation SHALL reject the entry, show the
+    message 'Merchant ID can NOT be empty...' with the cursor on the merchant ID field,
+    and redisplay the screen
+  traceability_lines:
+  - 294
+  - 296
+  - 297
+  - 298
+  - 299
+  req_id: REQ-F-068
+- rule_id: id-6ad4d00650
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing merchant name
+  rule_text: IF the earlier fields are supplied but the merchant name (`MNAMEI`) is
+    blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Merchant Name can NOT be empty...' with the cursor on the merchant
+    name field, and redisplay the screen
+  traceability_lines:
+  - 300
+  - 302
+  - 303
+  - 304
+  - 305
+  req_id: REQ-F-069
+- rule_id: id-358974c720
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing merchant city
+  rule_text: IF the earlier fields are supplied but the merchant city (`MCITYI`) is
+    blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Merchant City can NOT be empty...' with the cursor on the merchant
+    city field, and redisplay the screen
+  traceability_lines:
+  - 306
+  - 308
+  - 309
+  - 310
+  - 311
+  req_id: REQ-F-070
+- rule_id: id-9c4da05554
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject missing merchant zip
+  rule_text: IF the earlier fields are supplied but the merchant zip code (`MZIPI`)
+    is blank or unset, THEN THE Transaction Entry Validation SHALL reject the entry,
+    show the message 'Merchant Zip can NOT be empty...' with the cursor on the merchant
+    zip field, and redisplay the screen
+  traceability_lines:
+  - 312
+  - 314
+  - 315
+  - 316
+  - 317
+  req_id: REQ-F-071
+- rule_id: id-9f9f56e1ff
+  program: COTRN02C
+  disposition: captured
+  rule_name: Require numeric type and category
+  rule_text: IF the transaction type or category code is not numeric, THEN THE Transaction
+    Data Validation SHALL reject the entry with the type- or category-specific numeric
+    message
+  traceability_lines:
+  - 322
+  - 323
+  - 325
+  - 326
+  - 327
+  - 328
+  - 329
+  - 331
+  - 332
+  - 333
+  - 334
+  - 335
+  - 336
+  - 337
+  req_ids:
+  - REQ-F-073
+  - REQ-F-074
+- rule_id: id-155a7aaffd
+  program: COTRN02C
+  disposition: captured
+  rule_name: Validate amount format
+  rule_text: IF the amount's first character is not '-' or '+', positions 2-9 are
+    not numeric, position 10 is not '.', or positions 11-12 are not numeric, THEN
+    THE Transaction Data Validation SHALL reject the entry with the amount format
+    message
+  traceability_lines:
+  - 339
+  - 340
+  - 341
+  - 342
+  - 343
+  - 345
+  - 346
+  - 347
+  - 348
+  - 349
+  - 350
+  - 351
+  req_id: REQ-F-075
+- rule_id: id-ee00e1d757
+  program: COTRN02C
+  disposition: captured
+  rule_name: Validate origination date format
+  rule_text: IF the origination date is not in the YYYY-MM-DD layout with '-' separators,
+    THEN THE Transaction Data Validation SHALL reject the entry with the origination
+    date format message
+  traceability_lines:
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  - 358
+  - 360
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  req_id: REQ-F-077
+- rule_id: id-199631fc3c
+  program: COTRN02C
+  disposition: captured
+  rule_name: Validate processing date format
+  rule_text: IF the processing date is not in the YYYY-MM-DD layout with '-' separators,
+    THEN THE Transaction Data Validation SHALL reject the entry with the processing
+    date format message
+  traceability_lines:
+  - 368
+  - 369
+  - 370
+  - 371
+  - 372
+  - 373
+  - 375
+  - 376
+  - 377
+  - 378
+  - 379
+  - 380
+  - 381
+  req_id: REQ-F-078
+- rule_id: id-699406ba68
+  program: COTRN02C
+  disposition: captured
+  rule_name: Check origination date is a real date
+  rule_text: IF the date service returns a severity other than '0000' and a message
+    number other than '2513' for the origination date, THEN THE Transaction Date Validation
+    SHALL delegate the origination date to the date validation service (`CSUTLDTC`)
+    with format 'YYYY-MM-DD' and reject the entry with 'Orig Date - Not a valid date...'
+  traceability_lines:
+  - 389
+  - 390
+  - 391
+  - 393
+  - 394
+  - 395
+  - 397
+  - 398
+  - 399
+  - 400
+  - 401
+  - 402
+  - 404
+  - 405
+  - 406
+  - 407
+  req_id: REQ-F-079
+- rule_id: id-323c09aefc
+  program: COTRN02C
+  disposition: captured
+  rule_name: Check processing date is a real date
+  rule_text: IF the date service returns a severity other than '0000' and a message
+    number other than '2513' for the processing date, THEN THE Transaction Date Validation
+    SHALL delegate the processing date to the date validation service (`CSUTLDTC`)
+    with format 'YYYY-MM-DD' and reject the entry with 'Proc Date - Not a valid date...'
+  traceability_lines:
+  - 409
+  - 410
+  - 411
+  - 413
+  - 414
+  - 415
+  - 417
+  - 418
+  - 419
+  - 420
+  - 421
+  - 422
+  - 424
+  - 425
+  - 426
+  - 427
+  req_id: REQ-F-080
+- rule_id: id-a97e0f6835
+  program: COTRN02C
+  disposition: captured
+  rule_name: Require numeric merchant ID
+  rule_text: IF the merchant ID is not numeric, THEN THE Transaction Data Validation
+    SHALL reject the entry with the merchant ID numeric message
+  traceability_lines:
+  - 430
+  - 432
+  - 433
+  - 434
+  - 435
+  - 436
+  req_id: REQ-F-081
+- rule_id: id-aa7fa119e0
+  program: COTRN02C
+  disposition: captured
+  rule_name: Look up card by account ID
+  rule_text: WHEN a numeric account ID must be resolved, THE Card Cross-Reference
+    Lookup SHALL retrieve the card linked to the account; reject with 'Account ID
+    NOT found...' when absent, or 'Unable to lookup Acct in XREF AIX file (`CXACAIX`)...'
+    on failure
+  traceability_lines:
+  - 576
+  - 578
+  - 579
+  - 580
+  - 581
+  - 582
+  - 583
+  - 584
+  - 585
+  - 586
+  - 588
+  - 589
+  - 590
+  - 591
+  - 593
+  - 594
+  - 595
+  - 596
+  - 597
+  - 600
+  - 601
+  - 602
+  - 603
+  - 604
+  req_ids:
+  - REQ-F-054
+  - REQ-F-055
+  - REQ-F-056
+- rule_id: id-351c4ac80b
+  program: COTRN02C
+  disposition: captured
+  rule_name: Look up account by card number
+  rule_text: 'WHEN a numeric card number must be resolved, THE Card Cross-Reference
+    Lookup SHALL retrieve the account linked to the card; reject with ''Card Number
+    NOT found...'' when absent, or ''Unable to lookup Card # in XREF file (`CCXREF`)...''
+    on failure'
+  traceability_lines:
+  - 609
+  - 611
+  - 612
+  - 613
+  - 614
+  - 615
+  - 616
+  - 617
+  - 618
+  - 619
+  - 621
+  - 622
+  - 623
+  - 624
+  - 626
+  - 627
+  - 628
+  - 629
+  - 630
+  - 633
+  - 634
+  - 635
+  - 636
+  - 637
+  req_ids:
+  - REQ-F-058
+  - REQ-F-059
+  - REQ-F-060
+- rule_id: id-0c3fe7a1df
+  program: COTRN02C
+  disposition: captured
+  rule_name: Confirm successful transaction addition
+  rule_text: 'WHEN the new transaction is stored successfully, THE Transaction Creation
+    SHALL clear the entry fields and display a green success message containing the
+    new transaction ID (physical store: `TRANSACT`)'
+  traceability_lines:
+  - 711
+  - 713
+  - 714
+  - 715
+  - 716
+  - 717
+  - 718
+  - 719
+  - 720
+  - 721
+  - 723
+  - 724
+  - 725
+  - 726
+  - 727
+  - 728
+  - 729
+  - 730
+  - 731
+  - 732
+  - 733
+  - 734
+  req_id: REQ-F-100
+- rule_id: id-89a549803f
+  program: COTRN02C
+  disposition: captured
+  rule_name: Reject duplicate transaction ID
+  rule_text: IF the new transaction ID already exists in the transaction store, THEN
+    THE Transaction Creation SHALL reject the addition with 'Tran ID already exist...'
+  traceability_lines:
+  - 735
+  - 736
+  - 738
+  - 739
+  - 740
+  - 741
+  req_ids:
+  - REQ-F-101
+  - REQ-N-001
+- rule_id: id-4b8f4cc023
+  program: COTRN02C
+  disposition: captured
+  rule_name: Proceed when all mandatory fields supplied
+  rule_text: WHEN every required transaction data field is supplied, THE Transaction
+    Entry Validation SHALL accept the entry at this step and continue to the numeric
+    and format checks
+  traceability_lines:
+  - 318
+  - 319
+  - 320
+  req_id: REQ-F-072
+- rule_id: id-b338a663f0
+  program: COTRN02C
+  disposition: captured
+  rule_name: Normalise entered amount
+  rule_text: THE Transaction Data Validation SHALL convert the entered amount to a
+    numeric value and redisplay it in standard signed edited form
+  traceability_lines:
+  - 383
+  - 384
+  - 385
+  - 386
+  req_id: REQ-F-076
+- rule_id: id-8dba28e9b5
+  program: COTRN02C
+  disposition: captured
+  rule_name: Assign next ID and build transaction
+  rule_text: WHEN a validated transaction entry is confirmed, THE Transaction Creation
+    SHALL assign the new transaction ID as the highest existing ID plus one, build
+    the transaction record from the entered data and store it
+  traceability_lines:
+  - 442
+  - 444
+  - 445
+  - 446
+  - 447
+  - 448
+  - 449
+  - 450
+  - 451
+  - 452
+  - 453
+  - 454
+  - 455
+  - 456
+  - 457
+  - 458
+  - 459
+  - 460
+  - 461
+  - 462
+  - 463
+  - 464
+  - 465
+  - 466
+  req_ids:
+  - REQ-F-098
+  - REQ-F-099
+- rule_id: id-8abe755bcc
+  program: COTRN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Collect transaction view screen input
+  rule_text: WHEN the program is re-entered and needs the user's input, THE Transaction
+    View Screen Input SHALL capture the user's screen entries and record the capture
+    outcome
+  traceability_lines:
+  - 230
+  - 232
+  - 233
+  - 234
+  - 235
+  - 236
+  - 237
+  - 238
+- rule_id: id-3b16454f9c
+  program: COTRN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Send view screen with header
+  rule_text: THE Transaction View Display SHALL show the view screen with titles,
+    transaction code, program name, current date and time, and the pending message
+  traceability_lines:
+  - 213
+  - 215
+  - 217
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 243
+  - 245
+  - 247
+  - 248
+  - 249
+  - 250
+  - 252
+  - 253
+  - 254
+  - 256
+  - 258
+  - 259
+  - 260
+  - 262
+- rule_id: id-8b63b42b79
+  program: COTRN01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear view screen fields
+  rule_text: WHEN the operator requests the screen to be cleared, THE Transaction
+    View Display SHALL blank all entry and detail fields and the message, and redisplay
+    the empty screen
+  traceability_lines:
+  - 301
+  - 303
+  - 304
+  - 309
+  - 311
+  - 312
+  - 313
+  - 314
+  - 315
+  - 316
+  - 317
+  - 318
+  - 319
+  - 320
+  - 321
+  - 322
+  - 323
+  - 324
+  - 325
+  - 326
+- rule_id: id-15914b037b
+  program: COTRN01C
+  disposition: captured
+  rule_name: Show preselected transaction on first display
+  rule_text: WHILE caller data is present and the view is being entered for the first
+    time (not a re-entry, `CDEMO-PGM-REENTER`), WHEN a transaction was preselected
+    on a prior screen (`CDEMO-CT01-TRN-SELECTED` is not spaces or low-values), THE
+    Transaction View SHALL load the preselected transaction ID into the entry field,
+    look up and show that transaction, and then display the view screen
+  traceability_lines:
+  - 86
+  - 88
+  - 91
+  - 92
+  - 94
+  - 97
+  - 98
+  - 99
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  req_ids:
+  - REQ-F-034
+  - REQ-F-035
+- rule_id: id-92634357cb
+  program: COTRN01C
+  disposition: captured
+  rule_name: Route operator key on re-entry
+  rule_text: WHILE the transaction view is being re-entered (`CDEMO-PGM-REENTER`),
+    WHEN the operator presses Enter (`DFHENTER`) or PF4 (`DFHPF4`), THE Transaction
+    View SHALL look up and display the entered transaction on Enter, and clear the
+    screen on PF4
+  traceability_lines:
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 123
+  - 124
+  - 132
+  - 133
+  - 134
+  req_ids:
+  - REQ-F-036
+  - REQ-F-037
+- rule_id: id-48ddf0fb53
+  program: COTRN01C
+  disposition: captured
+  rule_name: Reject unsupported key
+  rule_text: IF the operator presses a key other than Enter, PF3, PF4 or PF5 on re-entry,
+    THEN THE Transaction View SHALL redisplay the screen with the message 'Invalid
+    key pressed. Please see below...'
+  traceability_lines:
+  - 128
+  - 130
+  - 131
+  req_id: REQ-F-038
+- rule_id: id-3af2afe73d
+  program: COTRN01C
+  disposition: captured
+  rule_name: Require transaction ID entry
+  rule_text: IF the transaction ID entry (`TRNIDINI`) is spaces or low-values, THEN
+    THE Transaction Lookup Validation SHALL flag an error, redisplay the screen with
+    the message 'Tran ID can NOT be empty...', and skip the lookup
+  traceability_lines:
+  - 144
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+  - 156
+  req_id: REQ-F-039
+- rule_id: id-811fa5d10c
+  program: COTRN01C
+  disposition: captured
+  rule_name: Retrieve transaction record by ID
+  rule_text: WHEN a non-blank transaction ID is submitted for lookup, THE Transaction
+    Lookup SHALL read the transaction from the transaction store (`TRANSACT`) by the
+    entered ID; on an unexpected failure, flag an error and redisplay the screen with
+    'Unable to lookup Transaction...'
+  traceability_lines:
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+  - 267
+  - 269
+  - 270
+  - 271
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 280
+  - 281
+  - 282
+  - 289
+  - 291
+  - 292
+  - 293
+  - 294
+  - 295
+  - 296
+  req_ids:
+  - REQ-F-040
+  - REQ-F-042
+- rule_id: id-89f78b79e8
+  program: COTRN01C
+  disposition: captured
+  rule_name: Report transaction not found
+  rule_text: IF no transaction exists for the entered ID, THEN THE Transaction Lookup
+    SHALL flag an error and redisplay the screen with the message 'Transaction ID
+    NOT found...'
+  traceability_lines:
+  - 283
+  - 284
+  - 285
+  - 286
+  - 287
+  - 288
+  req_id: REQ-F-041
+- rule_id: id-4486b4c8a7
+  program: COTRN01C
+  disposition: captured
+  rule_name: Display retrieved transaction details
+  rule_text: WHEN the transaction is retrieved with no error flagged, THE Transaction
+    View SHALL show the transaction, card, amount, date and merchant details on the
+    screen
+  traceability_lines:
+  - 176
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  req_ids:
+  - REQ-F-043
+  - REQ-F-044
+- rule_id: id-d4afe5090a
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture transaction list screen input
+  rule_text: WHEN the user submits the transaction list screen, THE Transaction List
+    Screen SHALL capture the user's entries from the transaction list screen
+  traceability_lines:
+  - 554
+  - 556
+  - 557
+  - 558
+  - 559
+  - 560
+  - 561
+  - 562
+- rule_id: id-08101b866b
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear ten transaction rows before refill
+  rule_text: WHEN more transaction records remain and no error has been recorded,
+    THE Transaction List Paging SHALL blank all ten transaction display rows before
+    the new page is filled
+  traceability_lines:
+  - 289
+  - 290
+  - 291
+  - 292
+  - 293
+- rule_id: id-5dd28ff4b5
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display forward page with page number
+  rule_text: WHEN a forward page of transactions has been built without a browse start
+    error, THE Transaction List Display SHALL show the page number, clear the transaction
+    ID search field, and display the transaction list screen
+  traceability_lines:
+  - 324
+  - 325
+  - 326
+  - 328
+- rule_id: id-83210214cc
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Position transaction read before current page
+  rule_text: WHEN the user requests the previous page of transactions, THE Transaction
+    List Backward Paging SHALL position the read in the transaction store (`WS-TRANSACT-FILE`)
+    at the first transaction of the current page (`TRAN-ID`). If no positioning error
+    occurred (`WS-ERR-FLG` not `'Y'`) and the key pressed (`EIBAID`) is neither Enter
+    (`DFHENTER`) nor page-forward (`DFHPF8`), skip one record backward so the anchor
+    transaction is not repeated.
+  traceability_lines:
+  - 333
+  - 335
+  - 337
+  - 339
+  - 340
+  - 341
+- rule_id: id-0dd4ca4a70
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear ten list rows before backward fill
+  rule_text: WHILE transactions remain to be read (`TRANSACT-NOT-EOF`) and no error
+    has been detected (`ERR-FLG-OFF`), THE Transaction List Backward Paging SHALL
+    blank all ten transaction rows of the list screen, row positions (`WS-IDX`) 1
+    through 10.
+  traceability_lines:
+  - 343
+  - 344
+  - 345
+  - 346
+  - 347
+- rule_id: id-075433e94a
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display previous page with page number
+  rule_text: THE Transaction List Backward Paging SHALL show the page number (`CDEMO-CT00-PAGE-NUM`)
+    in the page number field (`PAGENUMI`) and display the transaction list screen
+    with the previous page of transactions.
+  traceability_lines:
+  - 373
+  - 374
+  - 376
+- rule_id: id-43721040ea
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row two
+  rule_text: WHEN the row position (`WS-IDX`) is 2, THE Transaction List Row Formatting
+    SHALL fill row 2 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 397
+  - 398
+  - 399
+  - 400
+  - 401
+- rule_id: id-b4cf128974
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row three
+  rule_text: WHEN the row position (`WS-IDX`) is 3, THE Transaction List Row Formatting
+    SHALL fill row 3 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 402
+  - 403
+  - 404
+  - 405
+  - 406
+- rule_id: id-8ce8a3fd6f
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row four
+  rule_text: WHEN the row position (`WS-IDX`) is 4, THE Transaction List Row Formatting
+    SHALL fill row 4 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 407
+  - 408
+  - 409
+  - 410
+  - 411
+- rule_id: id-bd6c7ac0a6
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row five
+  rule_text: WHEN the row position (`WS-IDX`) is 5, THE Transaction List Row Formatting
+    SHALL fill row 5 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 412
+  - 413
+  - 414
+  - 415
+  - 416
+- rule_id: id-dd6c6e1c95
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row six
+  rule_text: WHEN the row position (`WS-IDX`) is 6, THE Transaction List Row Formatting
+    SHALL fill row 6 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 417
+  - 418
+  - 419
+  - 420
+  - 421
+- rule_id: id-3778758bac
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row seven
+  rule_text: WHEN the row position (`WS-IDX`) is 7, THE Transaction List Row Formatting
+    SHALL fill row 7 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 422
+  - 423
+  - 424
+  - 425
+  - 426
+- rule_id: id-1cf6dcc339
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row eight
+  rule_text: WHEN the row position (`WS-IDX`) is 8, THE Transaction List Row Formatting
+    SHALL fill row 8 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 427
+  - 428
+  - 429
+  - 430
+  - 431
+- rule_id: id-18a4727267
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list row nine
+  rule_text: WHEN the row position (`WS-IDX`) is 9, THE Transaction List Row Formatting
+    SHALL fill row 9 with the transaction ID, date, description and amount
+  traceability_lines:
+  - 432
+  - 433
+  - 434
+  - 435
+  - 436
+- rule_id: id-88b44505a9
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Ignore out-of-range row position
+  rule_text: IF the row position (`WS-IDX`) is outside 1 through 10, THEN THE Transaction
+    List Row Formatting SHALL skip placing the transaction into any list row
+  traceability_lines:
+  - 443
+  - 444
+  - 445
+- rule_id: id-f2469061a8
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear first transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 1, THE Transaction List Display SHALL
+    blank the first row's transaction ID (`TRNID01I`), date (`TDATE01I`), description
+    (`TDESC01I`) and amount (`TAMT001I`)
+  traceability_lines:
+  - 450
+  - 452
+  - 453
+  - 454
+  - 455
+  - 456
+  - 457
+- rule_id: id-7c54f31b8d
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear second transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 2, THE Transaction List Display SHALL
+    blank the second row's transaction ID (`TRNID02I`), date (`TDATE02I`), description
+    (`TDESC02I`) and amount (`TAMT002I`)
+  traceability_lines:
+  - 458
+  - 459
+  - 460
+  - 461
+  - 462
+- rule_id: id-589e97b57a
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear third transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 3, THE Transaction List Display SHALL
+    blank the third row's transaction ID (`TRNID03I`), date (`TDATE03I`), description
+    (`TDESC03I`) and amount (`TAMT003I`)
+  traceability_lines:
+  - 463
+  - 464
+  - 465
+  - 466
+  - 467
+- rule_id: id-246d123ca3
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear fourth transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 4, THE Transaction List Display SHALL
+    blank the fourth row's transaction ID (`TRNID04I`), date (`TDATE04I`), description
+    (`TDESC04I`) and amount (`TAMT004I`)
+  traceability_lines:
+  - 468
+  - 469
+  - 470
+  - 471
+  - 472
+- rule_id: id-d748cb6c43
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear fifth transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 5, THE Transaction List Display SHALL
+    blank the fifth row's transaction ID (`TRNID05I`), date (`TDATE05I`), description
+    (`TDESC05I`) and amount (`TAMT005I`)
+  traceability_lines:
+  - 473
+  - 474
+  - 475
+  - 476
+  - 477
+- rule_id: id-15540daee4
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear sixth transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 6, THE Transaction List Display SHALL
+    blank the sixth row's transaction ID (`TRNID06I`), date (`TDATE06I`), description
+    (`TDESC06I`) and amount (`TAMT006I`)
+  traceability_lines:
+  - 478
+  - 479
+  - 480
+  - 481
+  - 482
+- rule_id: id-00d4b96f4a
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear seventh transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 7, THE Transaction List Display SHALL
+    blank the seventh row's transaction ID (`TRNID07I`), date (`TDATE07I`), description
+    (`TDESC07I`) and amount (`TAMT007I`)
+  traceability_lines:
+  - 483
+  - 484
+  - 485
+  - 486
+  - 487
+- rule_id: id-be3b89f04f
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear eighth transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 8, THE Transaction List Display SHALL
+    blank the eighth row's transaction ID (`TRNID08I`), date (`TDATE08I`), description
+    (`TDESC08I`) and amount (`TAMT008I`)
+  traceability_lines:
+  - 488
+  - 489
+  - 490
+  - 491
+  - 492
+- rule_id: id-29b63ffb46
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear ninth transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 9, THE Transaction List Display SHALL
+    blank the ninth row's transaction ID (`TRNID09I`), date (`TDATE09I`), description
+    (`TDESC09I`) and amount (`TAMT009I`)
+  traceability_lines:
+  - 493
+  - 494
+  - 495
+  - 496
+  - 497
+- rule_id: id-06db4c043a
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear tenth transaction list row
+  rule_text: WHEN the row position (`WS-IDX`) is 10, THE Transaction List Display
+    SHALL blank the tenth row's transaction ID (`TRNID10I`), date (`TDATE10I`), description
+    (`TDESC10I`) and amount (`TAMT010I`)
+  traceability_lines:
+  - 498
+  - 499
+  - 500
+  - 501
+  - 502
+- rule_id: id-24cc0bae36
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Ignore out-of-range row position when clearing
+  rule_text: IF the row position (`WS-IDX`) is outside 1 to 10, THEN THE Transaction
+    List Display SHALL leave all transaction list rows unchanged
+  traceability_lines:
+  - 503
+  - 504
+  - 505
+- rule_id: id-132465878a
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display transaction list screen with header
+  rule_text: WHEN the transaction list screen is to be shown, THE Transaction List
+    Display SHALL fill the header with titles, transaction code, program name, current
+    date and time, show the message, and display the screen with a full refresh when
+    requested or in place otherwise
+  traceability_lines:
+  - 527
+  - 529
+  - 531
+  - 533
+  - 534
+  - 535
+  - 536
+  - 537
+  - 538
+  - 539
+  - 540
+  - 541
+  - 542
+  - 543
+  - 544
+  - 545
+  - 547
+  - 548
+  - 549
+  - 567
+  - 569
+  - 571
+  - 572
+  - 573
+  - 574
+  - 576
+  - 577
+  - 578
+  - 580
+  - 582
+  - 583
+  - 584
+  - 586
+- rule_id: id-ab7d91ee9d
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Start browse of transaction store
+  rule_text: WHEN a page of transactions is to be built from the browse key, THE Transaction
+    Store Browse SHALL position on the transaction store (`TRANSACT`) at the key,
+    show 'You are at the top of the page...' and mark end of list when not found,
+    or show 'Unable to lookup transaction...' and flag an error on failure
+  traceability_lines:
+  - 591
+  - 593
+  - 594
+  - 595
+  - 596
+  - 598
+  - 599
+  - 600
+  - 602
+  - 603
+  - 604
+  - 605
+  - 607
+  - 608
+  - 609
+  - 610
+  - 611
+  - 612
+  - 614
+  - 615
+  - 616
+  - 617
+  - 618
+  - 619
+- rule_id: id-01f10deac8
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next transaction forward
+  rule_text: WHEN the next transaction is needed for a forward page, THE Transaction
+    Store Browse SHALL retrieve the next transaction, show 'You have reached the bottom
+    of the page...' and mark end of list at the end of the store (`TRANSACT`), or
+    show 'Unable to lookup transaction...' and flag an error on failure
+  traceability_lines:
+  - 624
+  - 626
+  - 627
+  - 628
+  - 629
+  - 630
+  - 631
+  - 632
+  - 633
+  - 634
+  - 636
+  - 637
+  - 638
+  - 639
+  - 641
+  - 642
+  - 643
+  - 644
+  - 645
+  - 646
+  - 648
+  - 649
+  - 650
+  - 651
+  - 652
+  - 653
+- rule_id: id-209678a7aa
+  program: COTRN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read previous transaction backward
+  rule_text: WHEN the previous transaction is needed for a backward page, THE Transaction
+    Store Browse SHALL retrieve the previous transaction, show 'You have reached the
+    top of the page...' and mark end of list at the start of the store (`TRANSACT`),
+    or show 'Unable to lookup transaction...' and flag an error on failure
+  traceability_lines:
+  - 658
+  - 660
+  - 661
+  - 662
+  - 663
+  - 664
+  - 665
+  - 666
+  - 667
+  - 668
+  - 670
+  - 671
+  - 672
+  - 673
+  - 675
+  - 676
+  - 677
+  - 678
+  - 679
+  - 680
+  - 682
+  - 683
+  - 684
+  - 685
+  - 686
+  - 687
+- rule_id: id-e1bb3afab0
+  program: COTRN00C
+  disposition: captured
+  rule_name: Show initial transaction list on first entry
+  rule_text: WHEN the transaction list is opened with caller context and the program
+    is not yet in re-entry mode (`CDEMO-PGM-REENTER` not set), THE Transaction List
+    Entry SHALL reset the error, end-of-list and screen refresh indicators, clear
+    the message, mark the program as re-entered, build the first page of transactions
+    as for the Enter key, and display the transaction list screen
+  traceability_lines:
+  - 95
+  - 97
+  - 98
+  - 100
+  - 102
+  - 103
+  - 107
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  req_id: REQ-F-001
+- rule_id: id-787f428c68
+  program: COTRN00C
+  disposition: captured
+  rule_name: Route operator key to list operation
+  rule_text: WHILE the program is being re-entered (`CDEMO-PGM-REENTER` set), WHEN
+    the operator presses Enter, PF7 or PF8, THE Transaction List Navigation SHALL
+    capture the screen input and run the selection and list refresh for Enter, the
+    previous-page display for PF7, or the next-page display for PF8
+  traceability_lines:
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 125
+  - 126
+  - 127
+  - 128
+  req_ids:
+  - REQ-F-002
+  - REQ-F-003
+  - REQ-F-004
+- rule_id: id-ca13b2f286
+  program: COTRN00C
+  disposition: captured
+  rule_name: Reject unsupported key press
+  rule_text: IF the operator presses a key other than Enter, PF3, PF7 or PF8, THEN
+    THE Transaction List Navigation SHALL redisplay the list screen with the message
+    'Invalid key pressed. Please see below...' and the cursor on the transaction ID
+    field
+  traceability_lines:
+  - 129
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  req_id: REQ-F-005
+- rule_id: id-19c7d65f2a
+  program: COTRN00C
+  disposition: captured
+  rule_name: Reject invalid selection code
+  rule_text: IF a transaction is selected with an action code other than 'S' or 's',
+    THEN THE Transaction Selection SHALL set the message 'Invalid selection. Valid
+    value is S' and position the cursor on the transaction ID field
+  traceability_lines:
+  - 196
+  - 198
+  - 199
+  - 200
+  - 201
+  - 203
+  - 204
+  req_id: REQ-F-009
+- rule_id: id-e5022e6aae
+  program: COTRN00C
+  disposition: captured
+  rule_name: Reject non-numeric transaction ID
+  rule_text: IF the entered transaction ID is not blank and not numeric, THEN THE
+    Transaction List Filter SHALL flag the error, display the list screen with the
+    message 'Tran ID must be Numeric ...' and position the cursor on the transaction
+    ID field
+  traceability_lines:
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  req_id: REQ-F-012
+- rule_id: id-143c889e8f
+  program: COTRN00C
+  disposition: captured
+  rule_name: Rebuild list from first page
+  rule_text: WHEN Enter processing completes its selection and starting-point checks,
+    THE Transaction List Paging SHALL reset the page number to 0, build and display
+    the page of transactions from the starting point, and clear the transaction ID
+    entry field when no error occurred
+  traceability_lines:
+  - 221
+  - 224
+  - 225
+  - 227
+  - 228
+  - 229
+  req_ids:
+  - REQ-F-013
+  - REQ-F-014
+- rule_id: id-c86ed416c1
+  program: COTRN00C
+  disposition: captured
+  rule_name: Request previous page of transactions
+  rule_text: WHEN the operator presses PF7 and the current page number is greater
+    than 1, THE Transaction List Paging SHALL position the browse at the first transaction
+    of the current page, mark that a next page exists, and build and display the previous
+    page
+  traceability_lines:
+  - 234
+  - 236
+  - 237
+  - 238
+  - 239
+  - 240
+  - 242
+  - 243
+  - 245
+  - 246
+  req_ids:
+  - REQ-F-015
+  - REQ-F-016
+- rule_id: id-4e1a8f8123
+  program: COTRN00C
+  disposition: captured
+  rule_name: Warn already at first page
+  rule_text: IF the operator presses PF7 while the page number is 1 or less, THEN
+    THE Transaction List Paging SHALL redisplay the current list without refreshing
+    it and show 'You are already at the top of the page...'
+  traceability_lines:
+  - 247
+  - 248
+  - 249
+  - 250
+  - 251
+  - 252
+  req_id: REQ-F-017
+- rule_id: id-fe1317bff0
+  program: COTRN00C
+  disposition: captured
+  rule_name: Request next page of transactions
+  rule_text: WHEN the operator presses PF8 and a next page is indicated (`CDEMO-CT00-NEXT-PAGE-FLG`
+    = 'Y'), THE Transaction List Paging SHALL position the browse at the last transaction
+    of the current page and build and display the next page
+  traceability_lines:
+  - 257
+  - 259
+  - 260
+  - 261
+  - 262
+  - 263
+  - 265
+  - 267
+  - 268
+  req_ids:
+  - REQ-F-018
+  - REQ-F-019
+- rule_id: id-9f266e510a
+  program: COTRN00C
+  disposition: captured
+  rule_name: Warn already at last page
+  rule_text: IF the operator presses PF8 while no next page is indicated, THEN THE
+    Transaction List Paging SHALL redisplay the current list without refreshing it
+    and show 'You are already at the bottom of the page...'
+  traceability_lines:
+  - 269
+  - 270
+  - 271
+  - 272
+  - 273
+  - 274
+  req_id: REQ-F-020
+- rule_id: id-171e5741cb
+  program: COTRN00C
+  disposition: captured
+  rule_name: Position forward browse and skip anchor
+  rule_text: WHEN a forward page of transactions is requested and starting the browse
+    at the transaction ID key raises no error, THE Transaction List Paging SHALL start
+    browsing the transaction store at the requested transaction ID and, when the key
+    pressed is not Enter, PF7 or PF3, skip one record so the previous page's last
+    transaction is not shown again
+  traceability_lines:
+  - 279
+  - 281
+  - 283
+  - 285
+  - 286
+  - 287
+  req_ids:
+  - REQ-F-021
+  - REQ-F-022
+- rule_id: id-d1dbd76d1e
+  program: COTRN00C
+  disposition: captured
+  rule_name: Fill page with up to ten transactions
+  rule_text: WHILE fewer than ten rows are filled, more transaction records remain,
+    and no error has been recorded, THE Transaction List Paging SHALL read the next
+    transaction and place it in the next display row, advancing the row number by
+    one per transaction placed
+  traceability_lines:
+  - 295
+  - 297
+  - 298
+  - 299
+  - 300
+  - 301
+  - 302
+  - 303
+  req_id: REQ-F-023
+- rule_id: id-77fc879792
+  program: COTRN00C
+  disposition: captured
+  rule_name: Advance page number after forward fill
+  rule_text: WHEN the row filling for a forward page has finished, THE Transaction
+    List Paging SHALL add one to the page number and read one transaction ahead when
+    more records remain without error; otherwise add one to the page number only when
+    at least one row was filled
+  traceability_lines:
+  - 305
+  - 306
+  - 307
+  - 308
+  - 314
+  - 316
+  - 317
+  - 318
+  - 319
+  - 320
+  req_ids:
+  - REQ-F-024
+  - REQ-F-025
+- rule_id: id-e718f21ae9
+  program: COTRN00C
+  disposition: captured
+  rule_name: Fill previous ten transactions bottom-up
+  rule_text: WHILE the row position (`WS-IDX`) is above 0, the start of the transactions
+    has not been reached (`TRANSACT-EOF` not set), and no error has been detected
+    (`ERR-FLG-ON` not set), THE Transaction List Backward Paging SHALL read the previous
+    transaction, place it in the current row, and move up one row, starting from row
+    10.
+  traceability_lines:
+  - 349
+  - 351
+  - 352
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  req_id: REQ-F-026
+- rule_id: id-a6f991cdd0
+  program: COTRN00C
+  disposition: captured
+  rule_name: Recalculate page number after backward paging
+  rule_text: WHEN the ten rows were filled with transactions still remaining and no
+    error, THE Transaction List Backward Paging SHALL read one more previous transaction.
+    Then, when a further page is flagged (`NEXT-PAGE-YES` = `'Y'`), reduce the page
+    number (`CDEMO-CT00-PAGE-NUM`) by 1 if that read succeeded and the page number
+    is above 1, otherwise set the page number to 1.
+  traceability_lines:
+  - 359
+  - 360
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  - 367
+  - 368
+  - 369
+  req_ids:
+  - REQ-F-027
+  - REQ-F-028
+  - REQ-F-029
+- rule_id: id-35d9cf8d02
+  program: COTRN00C
+  disposition: captured
+  rule_name: Derive display amount and date
+  rule_text: WHEN a transaction record is retrieved for display on the list page,
+    THE Transaction List Row Formatting SHALL convert the transaction amount (`TRAN-AMT`)
+    to the signed display amount and derive the list date in MM/DD/YY form from the
+    origination timestamp (`TRAN-ORIG-TS`) month, day and two-digit year
+  traceability_lines:
+  - 381
+  - 383
+  - 384
+  - 385
+  - 386
+  - 387
+  - 388
+  req_ids:
+  - REQ-F-030
+  - REQ-F-031
+- rule_id: id-7d6864d6a5
+  program: COTRN00C
+  disposition: captured
+  rule_name: Fill first row and record page start
+  rule_text: WHEN the row position (`WS-IDX`) is 1, THE Transaction List Row Formatting
+    SHALL fill row 1 with the transaction ID, date, description and amount, and record
+    the transaction ID as the page's first transaction ID (`CDEMO-CT00-TRNID-FIRST`)
+  traceability_lines:
+  - 390
+  - 391
+  - 392
+  - 393
+  - 394
+  - 395
+  - 396
+  req_id: REQ-F-032
+- rule_id: id-efdfc2c3e2
+  program: COTRN00C
+  disposition: captured
+  rule_name: Fill last row and record page end
+  rule_text: WHEN the row position (`WS-IDX`) is 10, THE Transaction List Row Formatting
+    SHALL fill row 10 with the transaction ID, date, description and amount, and record
+    the transaction ID as the page's last transaction ID (`CDEMO-CT00-TRNID-LAST`)
+  traceability_lines:
+  - 437
+  - 438
+  - 439
+  - 440
+  - 441
+  - 442
+  req_id: REQ-F-033
+- rule_id: id-4512ce4e3f
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from first list row
+  rule_text: WHEN the operator submits the transaction list and the first row's selection
+    code (`SEL0001I`) is neither blank nor low-values, THE Transaction List Selection
+    SHALL record the first row's selection code as the transaction selection code
+    (`CDEMO-CT00-TRN-SEL-FLG`) and the first row's transaction identifier (`TRNID01I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`), ignoring any marks on
+    later rows
+  traceability_lines:
+  - 146
+  - 148
+  - 149
+  - 150
+  - 151
+  req_id: REQ-F-006
+- rule_id: id-580983be2b
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from second list row
+  rule_text: WHEN the operator submits the list, the first row is unmarked, and the
+    second row's selection code (`SEL0002I`) is neither blank nor low-values, THE
+    Transaction List Selection SHALL record the second row's selection code as the
+    transaction selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier
+    (`TRNID02I`) as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 152
+  - 153
+  - 154
+  req_id: REQ-F-006
+- rule_id: id-8eaea70ce0
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from third list row
+  rule_text: WHEN the operator submits the list, rows 1-2 are unmarked, and the third
+    row's selection code (`SEL0003I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the third row's selection code as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID03I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 155
+  - 156
+  - 157
+  req_id: REQ-F-006
+- rule_id: id-7c5badd4a3
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from fourth list row
+  rule_text: WHEN the operator submits the list, rows 1-3 are unmarked, and the fourth
+    row's selection code (`SEL0004I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the fourth row's selection code as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID04I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 158
+  - 159
+  - 160
+  req_id: REQ-F-006
+- rule_id: id-6a3656f17c
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from fifth list row
+  rule_text: WHEN the operator submits the list, rows 1-4 are unmarked, and the fifth
+    row's selection code (`SEL0005I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the fifth row's selection code as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID05I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 161
+  - 162
+  - 163
+  req_id: REQ-F-006
+- rule_id: id-fe51c33b38
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from sixth list row
+  rule_text: WHEN the operator submits the list, rows 1-5 are unmarked, and the sixth
+    row's selection indicator (`SEL0006I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the sixth row's selection indicator as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID06I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 164
+  - 165
+  - 166
+  req_id: REQ-F-006
+- rule_id: id-82eaa83bb0
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from seventh list row
+  rule_text: WHEN the operator submits the list, rows 1-6 are unmarked, and the seventh
+    row's selection indicator (`SEL0007I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the seventh row's selection indicator as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID07I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 167
+  - 168
+  - 169
+  req_id: REQ-F-006
+- rule_id: id-01eafd4968
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from eighth list row
+  rule_text: WHEN the operator submits the list, rows 1-7 are unmarked, and the eighth
+    row's selection indicator (`SEL0008I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the eighth row's selection indicator as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID08I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 170
+  - 171
+  - 172
+  req_id: REQ-F-006
+- rule_id: id-5b3e69efa2
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from ninth list row
+  rule_text: WHEN the operator submits the list, rows 1-8 are unmarked, and the ninth
+    row's selection indicator (`SEL0009I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the ninth row's selection indicator as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID09I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 173
+  - 174
+  - 175
+  req_id: REQ-F-006
+- rule_id: id-896fbedc0f
+  program: COTRN00C
+  disposition: captured
+  rule_name: Capture selection from tenth list row
+  rule_text: WHEN the operator submits the list, rows 1-9 are unmarked, and the tenth
+    row's selection indicator (`SEL0010I`) is neither blank nor low-values, THE Transaction
+    List Selection SHALL record the tenth row's selection indicator as the transaction
+    selection code (`CDEMO-CT00-TRN-SEL-FLG`) and its transaction identifier (`TRNID10I`)
+    as the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+  traceability_lines:
+  - 176
+  - 177
+  - 178
+  req_id: REQ-F-006
+- rule_id: id-2b29588a85
+  program: COTRN00C
+  disposition: captured
+  rule_name: Clear selection when no row marked
+  rule_text: WHEN the operator submits the list and none of the ten rows carries a
+    selection code, THE Transaction List Selection SHALL clear the transaction selection
+    code (`CDEMO-CT00-TRN-SEL-FLG`) and the selected transaction (`CDEMO-CT00-TRN-SELECTED`)
+    so that no transaction is treated as selected
+  traceability_lines:
+  - 179
+  - 180
+  - 181
+  - 182
+  req_id: REQ-F-007
+- rule_id: id-e7cce98d2a
+  program: COTRN00C
+  disposition: captured
+  rule_name: Open details for selected transaction
+  rule_text: WHEN a transaction row is selected with code `'S'` or `'s'`, THE Transaction
+    Selection SHALL transfer the user and the current context to the destination program
+    (`CDEMO-TO-PROGRAM`) to view the selected transaction
+  traceability_lines:
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 192
+  - 193
+  - 194
+  - 195
+  req_id: REQ-F-008
+- rule_id: id-bacd6003a7
+  program: COTRN00C
+  disposition: captured
+  rule_name: Set list start from search key
+  rule_text: WHEN the Enter request is processed with a blank or numeric search transaction
+    id, THE Transaction List Search SHALL start the list from the first transaction
+    when the search field is blank, or from the entered transaction id when it is
+    numeric
+  traceability_lines:
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  req_ids:
+  - REQ-F-010
+  - REQ-F-011
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-e1bb3afab0
+- req_id: REQ-F-002
+  rule_ids:
+  - id-787f428c68
+- req_id: REQ-F-003
+  rule_ids:
+  - id-787f428c68
+- req_id: REQ-F-004
+  rule_ids:
+  - id-787f428c68
+- req_id: REQ-F-005
+  rule_ids:
+  - id-ca13b2f286
+- req_id: REQ-F-006
+  rule_ids:
+  - id-4512ce4e3f
+  - id-580983be2b
+  - id-8eaea70ce0
+  - id-7c5badd4a3
+  - id-6a3656f17c
+  - id-fe51c33b38
+  - id-82eaa83bb0
+  - id-01eafd4968
+  - id-5b3e69efa2
+  - id-896fbedc0f
+- req_id: REQ-F-007
+  rule_ids:
+  - id-2b29588a85
+- req_id: REQ-F-008
+  rule_ids:
+  - id-e7cce98d2a
+- req_id: REQ-F-009
+  rule_ids:
+  - id-19c7d65f2a
+- req_id: REQ-F-010
+  rule_ids:
+  - id-bacd6003a7
+- req_id: REQ-F-011
+  rule_ids:
+  - id-bacd6003a7
+- req_id: REQ-F-012
+  rule_ids:
+  - id-e5022e6aae
+- req_id: REQ-F-013
+  rule_ids:
+  - id-143c889e8f
+- req_id: REQ-F-014
+  rule_ids:
+  - id-143c889e8f
+- req_id: REQ-F-015
+  rule_ids:
+  - id-c86ed416c1
+- req_id: REQ-F-016
+  rule_ids:
+  - id-c86ed416c1
+- req_id: REQ-F-017
+  rule_ids:
+  - id-4e1a8f8123
+- req_id: REQ-F-018
+  rule_ids:
+  - id-fe1317bff0
+- req_id: REQ-F-019
+  rule_ids:
+  - id-fe1317bff0
+- req_id: REQ-F-020
+  rule_ids:
+  - id-9f266e510a
+- req_id: REQ-F-021
+  rule_ids:
+  - id-171e5741cb
+- req_id: REQ-F-022
+  rule_ids:
+  - id-171e5741cb
+- req_id: REQ-F-023
+  rule_ids:
+  - id-d1dbd76d1e
+- req_id: REQ-F-024
+  rule_ids:
+  - id-77fc879792
+- req_id: REQ-F-025
+  rule_ids:
+  - id-77fc879792
+- req_id: REQ-F-026
+  rule_ids:
+  - id-e718f21ae9
+- req_id: REQ-F-027
+  rule_ids:
+  - id-a6f991cdd0
+- req_id: REQ-F-028
+  rule_ids:
+  - id-a6f991cdd0
+- req_id: REQ-F-029
+  rule_ids:
+  - id-a6f991cdd0
+- req_id: REQ-F-030
+  rule_ids:
+  - id-35d9cf8d02
+- req_id: REQ-F-031
+  rule_ids:
+  - id-35d9cf8d02
+- req_id: REQ-F-032
+  rule_ids:
+  - id-7d6864d6a5
+- req_id: REQ-F-033
+  rule_ids:
+  - id-efdfc2c3e2
+- req_id: REQ-F-034
+  rule_ids:
+  - id-15914b037b
+- req_id: REQ-F-035
+  rule_ids:
+  - id-15914b037b
+- req_id: REQ-F-036
+  rule_ids:
+  - id-92634357cb
+- req_id: REQ-F-037
+  rule_ids:
+  - id-92634357cb
+- req_id: REQ-F-038
+  rule_ids:
+  - id-48ddf0fb53
+- req_id: REQ-F-039
+  rule_ids:
+  - id-3af2afe73d
+- req_id: REQ-F-040
+  rule_ids:
+  - id-811fa5d10c
+- req_id: REQ-F-041
+  rule_ids:
+  - id-89f78b79e8
+- req_id: REQ-F-042
+  rule_ids:
+  - id-811fa5d10c
+- req_id: REQ-F-043
+  rule_ids:
+  - id-4486b4c8a7
+- req_id: REQ-F-044
+  rule_ids:
+  - id-4486b4c8a7
+- req_id: REQ-F-045
+  rule_ids:
+  - id-de41923eb5
+- req_id: REQ-F-046
+  rule_ids:
+  - id-de41923eb5
+- req_id: REQ-F-047
+  rule_ids:
+  - id-de41923eb5
+- req_id: REQ-F-048
+  rule_ids:
+  - id-31e2f9dd23
+- req_id: REQ-F-049
+  rule_ids:
+  - id-60867c8681
+- req_id: REQ-F-050
+  rule_ids:
+  - id-d6e5d48ea7
+- req_id: REQ-F-051
+  rule_ids:
+  - id-d6e5d48ea7
+- req_id: REQ-F-052
+  rule_ids:
+  - id-3a7e2c0139
+- req_id: REQ-F-053
+  rule_ids:
+  - id-bc3d7146f6
+- req_id: REQ-F-054
+  rule_ids:
+  - id-aa7fa119e0
+- req_id: REQ-F-055
+  rule_ids:
+  - id-aa7fa119e0
+- req_id: REQ-F-056
+  rule_ids:
+  - id-aa7fa119e0
+- req_id: REQ-F-057
+  rule_ids:
+  - id-b2a40aa822
+- req_id: REQ-F-058
+  rule_ids:
+  - id-351c4ac80b
+- req_id: REQ-F-059
+  rule_ids:
+  - id-351c4ac80b
+- req_id: REQ-F-060
+  rule_ids:
+  - id-351c4ac80b
+- req_id: REQ-F-061
+  rule_ids:
+  - id-833f97d661
+- req_id: REQ-F-062
+  rule_ids:
+  - id-ef2a4a1f67
+- req_id: REQ-F-063
+  rule_ids:
+  - id-121291418f
+- req_id: REQ-F-064
+  rule_ids:
+  - id-6a8baefef1
+- req_id: REQ-F-065
+  rule_ids:
+  - id-32dd873a15
+- req_id: REQ-F-066
+  rule_ids:
+  - id-ef29deb0b5
+- req_id: REQ-F-067
+  rule_ids:
+  - id-5b1e2c5800
+- req_id: REQ-F-068
+  rule_ids:
+  - id-0cefc12284
+- req_id: REQ-F-069
+  rule_ids:
+  - id-6ad4d00650
+- req_id: REQ-F-070
+  rule_ids:
+  - id-358974c720
+- req_id: REQ-F-071
+  rule_ids:
+  - id-9c4da05554
+- req_id: REQ-F-072
+  rule_ids:
+  - id-4b8f4cc023
+- req_id: REQ-F-073
+  rule_ids:
+  - id-9f9f56e1ff
+- req_id: REQ-F-074
+  rule_ids:
+  - id-9f9f56e1ff
+- req_id: REQ-F-075
+  rule_ids:
+  - id-155a7aaffd
+- req_id: REQ-F-076
+  rule_ids:
+  - id-b338a663f0
+- req_id: REQ-F-077
+  rule_ids:
+  - id-ee00e1d757
+- req_id: REQ-F-078
+  rule_ids:
+  - id-199631fc3c
+- req_id: REQ-F-079
+  rule_ids:
+  - id-699406ba68
+- req_id: REQ-F-080
+  rule_ids:
+  - id-323c09aefc
+- req_id: REQ-F-081
+  rule_ids:
+  - id-a97e0f6835
+- req_id: REQ-F-082
+  rule_ids:
+  - id-6c9f0bd0cf
+- req_id: REQ-F-083
+  rule_ids:
+  - id-ae3fac4087
+- req_id: REQ-F-084
+  rule_ids:
+  - id-ae3fac4087
+- req_id: REQ-F-085
+  rule_ids:
+  - id-c4325fbc6b
+- req_id: REQ-F-086
+  rule_ids:
+  - id-de0e383a10
+- req_id: REQ-F-087
+  rule_ids:
+  - id-9f2e5aec49
+- req_id: REQ-F-088
+  rule_ids:
+  - id-d780e17b2e
+- req_id: REQ-F-089
+  rule_ids:
+  - id-2161010cce
+- req_id: REQ-F-090
+  rule_ids:
+  - id-e5242b1dba
+- req_id: REQ-F-091
+  rule_ids:
+  - id-059f8cf734
+- req_id: REQ-F-092
+  rule_ids:
+  - id-e41df764b9
+- req_id: REQ-F-093
+  rule_ids:
+  - id-174aeec1fe
+- req_id: REQ-F-094
+  rule_ids:
+  - id-617ce3a07c
+- req_id: REQ-F-095
+  rule_ids:
+  - id-5ef1b0333b
+- req_id: REQ-F-096
+  rule_ids:
+  - id-6c9ea7fbbb
+- req_id: REQ-F-097
+  rule_ids:
+  - id-8266319203
+- req_id: REQ-F-098
+  rule_ids:
+  - id-8dba28e9b5
+- req_id: REQ-F-099
+  rule_ids:
+  - id-8dba28e9b5
+- req_id: REQ-F-100
+  rule_ids:
+  - id-0c3fe7a1df
+- req_id: REQ-F-101
+  rule_ids:
+  - id-89a549803f
+- req_id: REQ-N-001
+  rule_ids:
+  - id-89a549803f

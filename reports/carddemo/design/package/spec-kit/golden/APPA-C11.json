@@ -1,0 +1,63 @@
+{
+ "dataset": "APPA-C11-GD",
+ "capability": "APPA-C11",
+ "title": "Validate yes/no indicators",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C11-GD-01",
+   "capability": "APPA-C11",
+   "rule": "APPA-BR-092",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-092",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:1856-1896",
+    "app/cbl/COACTUPC.cbl:76-80",
+    "app/cbl/COACTUPC.cbl:1064-1070",
+    "app/cbl/COACTUPC.cbl:1418-1424",
+    "app/cbl/COACTUPC.cbl:1460-1476",
+    "app/cbl/COACTUPC.cbl:1657-1662"
+   ],
+   "input": [
+    {
+     "field": "Primary Card Holder",
+     "value": "N",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted; no error for this field.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C11-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 1,
+  "edge": 1,
+  "from_examples": 1,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

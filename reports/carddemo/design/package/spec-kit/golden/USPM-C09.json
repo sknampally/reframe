@@ -1,7 +1,7 @@
 {
  "dataset": "USPM-C09-GD",
  "capability": "USPM-C09",
- "title": "Navigate the Delete User screen",
+ "title": "Look up a user for deletion",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,30 +10,22 @@
   {
    "id": "USPM-C09-GD-01",
    "capability": "USPM-C09",
-   "rule": "USPM-BR-074",
+   "rule": "USPM-BR-086",
    "rule_class": "formatting",
-   "from": "worked example 1 of USPM-BR-074",
+   "from": "worked example 1 of USPM-BR-086",
    "program": "COUSR03C",
    "source": [
-    "app/cbl/COUSR03C.cbl:106-131",
-    "app/cbl/COUSR03C.cbl:197-208",
-    "app/cbl/COUSR03C.cbl:341-356",
-    "app/cpy/CSMSG01Y.cpy:20-21"
+    "app/cbl/COUSR03C.cbl:84-105"
    ],
    "input": [
     {
-     "field": "Key",
-     "value": "PF4",
-     "kind": "status"
-    },
-    {
-     "field": "User ID",
-     "value": "USER0001",
+     "field": "Selected user",
+     "value": "none (menu option 4)",
      "kind": "id"
     }
    ],
    "expected": {
-    "outcome": "The screen is shown again with every field empty",
+    "outcome": "Blank Delete User screen, cursor on User ID",
     "literals": [],
     "values": []
    },
@@ -41,7 +33,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-LIST"
     ],
     "runs_as": "online"
    },
@@ -57,33 +49,43 @@
   {
    "id": "USPM-C09-GD-02",
    "capability": "USPM-C09",
-   "rule": "rec/group:claude/RULE-243/1",
+   "rule": "USPM-BR-087",
    "rule_class": "business rule",
-   "from": "decision table 1, row 1",
-   "program": "",
-   "source": [],
+   "from": "worked example 1 of USPM-BR-087",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:142-162"
+   ],
    "input": [
     {
-     "field": "Key pressed",
+     "field": "User ID",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
      "value": "Enter",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Look up the entered User ID",
-    "literals": [],
+    "outcome": "'User ID can NOT be empty...'",
+    "literals": [
+     "User ID can NOT be empty..."
+    ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL",
-     "S-APP-SHELL"
+     "S-USER-LIST"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "USPM-C09-AC-02"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -93,37 +95,45 @@
   {
    "id": "USPM-C09-GD-03",
    "capability": "USPM-C09",
-   "rule": "USPM-BR-073",
-   "rule_class": "legacy interaction",
-   "from": "decision table 1, row 2",
+   "rule": "USPM-BR-089",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-089",
    "program": "COUSR03C",
    "source": [
-    "app/cbl/COUSR03C.cbl:106-131",
-    "app/cbl/COUSR03C.cbl:197-208",
-    "app/cbl/COUSR03C.cbl:341-356",
-    "app/cpy/CSMSG01Y.cpy:20-21"
+    "app/cbl/COUSR03C.cbl:142-169",
+    "app/cbl/COUSR03C.cbl:267-300",
+    "app/cbl/COUSR03C.cbl:134-137"
    ],
    "input": [
     {
-     "field": "Key pressed",
-     "value": "PF3",
+     "field": "User ID",
+     "value": "NOUSER01 (not on file)",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Return to the program that opened it, or the admin menu (COADM01C) if none recorded",
-    "literals": [],
+    "outcome": "'User ID NOT found...' is shown; name and type stay blank",
+    "literals": [
+     "User ID NOT found..."
+    ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-LIST"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "USPM-C09-AC-03"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -133,143 +143,31 @@
   {
    "id": "USPM-C09-GD-04",
    "capability": "USPM-C09",
-   "rule": "USPM-BR-074",
-   "rule_class": "formatting",
-   "from": "decision table 1, row 3",
+   "rule": "USPM-BR-090",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-090",
    "program": "COUSR03C",
    "source": [
-    "app/cbl/COUSR03C.cbl:106-131",
-    "app/cbl/COUSR03C.cbl:197-208",
-    "app/cbl/COUSR03C.cbl:341-356",
-    "app/cpy/CSMSG01Y.cpy:20-21"
+    "app/cbl/COUSR03C.cbl:142-169",
+    "app/cbl/COUSR03C.cbl:267-300",
+    "app/cbl/COUSR03C.cbl:134-137"
    ],
    "input": [
     {
-     "field": "Key pressed",
-     "value": "PF4",
+     "field": "User ID",
+     "value": "JDOE0001",
+     "kind": "id"
+    },
+    {
+     "field": "File state",
+     "value": "USRSEC file closed or unavailable",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Clear User ID, first name, last name, user type and message; cursor on User ID",
-    "literals": [],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-USER-DETAIL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "USPM-C09-GD-05",
-   "capability": "USPM-C09",
-   "rule": "rec/group:claude/RULE-243/4",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 4",
-   "program": "",
-   "source": [],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "PF5",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Delete the user whose ID is entered",
-    "literals": [],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-USER-DETAIL",
-     "S-APP-SHELL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "USPM-C09-GD-06",
-   "capability": "USPM-C09",
-   "rule": "USPM-BR-075",
-   "rule_class": "legacy interaction",
-   "from": "decision table 1, row 5",
-   "program": "COUSR03C",
-   "source": [
-    "app/cbl/COUSR03C.cbl:106-131",
-    "app/cbl/COUSR03C.cbl:197-208",
-    "app/cbl/COUSR03C.cbl:341-356",
-    "app/cpy/CSMSG01Y.cpy:20-21"
-   ],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "PF12",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Go to the admin menu (COADM01C)",
-    "literals": [],
-    "values": []
-   },
-   "edge": false,
-   "target": {
-    "kind": "screen",
-    "names": [
-     "S-APP-SHELL"
-    ],
-    "runs_as": "online"
-   },
-   "criteria": [],
-   "compare": {
-    "literals": "word for word; case or spacing alone is formatting",
-    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
-    "tolerance": "none"
-   }
-  },
-  {
-   "id": "USPM-C09-GD-07",
-   "capability": "USPM-C09",
-   "rule": "USPM-BR-076",
-   "rule_class": "legacy interaction",
-   "from": "decision table 1, row 6",
-   "program": "COUSR03C",
-   "source": [
-    "app/cbl/COUSR03C.cbl:106-131",
-    "app/cbl/COUSR03C.cbl:197-208",
-    "app/cbl/COUSR03C.cbl:341-356",
-    "app/cpy/CSMSG01Y.cpy:20-21"
-   ],
-   "input": [
-    {
-     "field": "Key pressed",
-     "value": "Any other key",
-     "kind": "status"
-    }
-   ],
-   "expected": {
-    "outcome": "Flag error and show 'Invalid key pressed. Please see below...'",
+    "outcome": "'Unable to lookup User...' is shown",
     "literals": [
-     "Invalid key pressed. Please see below..."
+     "Unable to lookup User..."
     ],
     "values": []
    },
@@ -277,11 +175,13 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-LIST"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "USPM-C09-AC-04"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -291,10 +191,10 @@
  ],
  "uncovered": [],
  "counts": {
-  "cases": 7,
-  "edge": 2,
-  "from_examples": 1,
-  "from_tables": 6,
+  "cases": 4,
+  "edge": 4,
+  "from_examples": 4,
+  "from_tables": 0,
   "uncovered": 0
  }
 }

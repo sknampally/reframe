@@ -1,0 +1,224 @@
+{
+ "dataset": "DTPIP-C07-GD",
+ "capability": "DTPIP-C07",
+ "title": "Post accumulated interest to accounts",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "DTPIP-C07-GD-01",
+   "capability": "DTPIP-C07",
+   "rule": "DTPIP-BR-044",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-044",
+   "program": "CBACT04C",
+   "source": [
+    "app/cbl/CBACT04C.cbl:137",
+    "app/cbl/CBACT04C.cbl:188-222",
+    "app/cbl/CBACT04C.cbl:350-370",
+    "app/cbl/CBACT04C.cbl:628-632"
+   ],
+   "input": [
+    {
+     "field": "Previous account",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "$2,000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Cycle credit / cycle debit",
+     "value": "$150.00 / $900.00",
+     "kind": "money"
+    },
+    {
+     "field": "Interest on its two categories",
+     "value": "$20.82 and $5.00",
+     "kind": "money"
+    },
+    {
+     "field": "Next record read",
+     "value": "category balance of account 00000000002",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Account 00000000001 is rewritten with current balance $2,025.82 and cycle credit and debit both 0.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT04C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C07-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C07-GD-02",
+   "capability": "DTPIP-C07",
+   "rule": "DTPIP-BR-044",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-044",
+   "program": "CBACT04C",
+   "source": [
+    "app/cbl/CBACT04C.cbl:137",
+    "app/cbl/CBACT04C.cbl:188-222",
+    "app/cbl/CBACT04C.cbl:350-370",
+    "app/cbl/CBACT04C.cbl:628-632"
+   ],
+   "input": [
+    {
+     "field": "Previous account",
+     "value": "00000000003",
+     "kind": "id"
+    },
+    {
+     "field": "Interest rate of all its categories",
+     "value": "0",
+     "kind": "money"
+    },
+    {
+     "field": "Cycle credit / cycle debit",
+     "value": "$40.00 / $75.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The balance is unchanged, but cycle credit and debit are still set to 0 and the account is rewritten.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT04C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C07-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C07-GD-03",
+   "capability": "DTPIP-C07",
+   "rule": "DTPIP-BR-047",
+   "rule_class": "error handling",
+   "from": "worked example 1 of DTPIP-BR-047",
+   "program": "CBACT04C",
+   "source": [
+    "app/cbl/CBACT04C.cbl:137",
+    "app/cbl/CBACT04C.cbl:188-222",
+    "app/cbl/CBACT04C.cbl:350-370",
+    "app/cbl/CBACT04C.cbl:628-632"
+   ],
+   "input": [
+    {
+     "field": "Account rewrite file status",
+     "value": "not '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'ERROR RE-WRITING ACCOUNT FILE' is displayed and the job abends with code 999.",
+    "literals": [
+     "ERROR RE-WRITING ACCOUNT FILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT04C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C07-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C07-GD-04",
+   "capability": "DTPIP-C07",
+   "rule": "DTPIP-BR-048",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-048",
+   "program": "CBACT04C",
+   "source": [
+    "app/cbl/CBACT04C.cbl:137",
+    "app/cbl/CBACT04C.cbl:188-222",
+    "app/cbl/CBACT04C.cbl:350-370",
+    "app/cbl/CBACT04C.cbl:628-632"
+   ],
+   "input": [
+    {
+     "field": "Last account in the category balance file",
+     "value": "00000000050",
+     "kind": "money"
+    },
+    {
+     "field": "Its computed interest",
+     "value": "$12.40",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The $12.40 interest transaction is written, but account 00000000050's current balance and cycle totals are left unchanged.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT04C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C07-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 4,
+  "edge": 1,
+  "from_examples": 4,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

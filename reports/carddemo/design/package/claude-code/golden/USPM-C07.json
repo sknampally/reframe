@@ -1,7 +1,7 @@
 {
  "dataset": "USPM-C07-GD",
  "capability": "USPM-C07",
- "title": "Look up a user before deletion",
+ "title": "Update a user's security profile",
  "status": "draft",
  "runs_as": "online",
  "expected_from": "the rules",
@@ -10,37 +10,43 @@
   {
    "id": "USPM-C07-GD-01",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-065",
+   "rule": "USPM-BR-069",
    "rule_class": "business rule",
-   "from": "worked example 1 of USPM-BR-065",
-   "program": "COUSR03C",
+   "from": "worked example 1 of USPM-BR-069",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:142-169",
-    "app/cbl/COUSR03C.cbl:267-286",
-    "app/cbl/COUSR03C.cbl:95-105"
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
    ],
    "input": [
     {
+     "field": "Key pressed",
+     "value": "PF5",
+     "kind": "status"
+    },
+    {
      "field": "User ID",
-     "value": "USER0001",
+     "value": "(blank)",
      "kind": "id"
     },
     {
-     "field": "Key",
-     "value": "Enter",
-     "kind": "status"
+     "field": "First Name",
+     "value": "Ann",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "The user security file is searched for USER0001",
-    "literals": [],
+    "outcome": "Save rejected with 'User ID can NOT be empty...'; cursor on User ID; no record written",
+    "literals": [
+     "User ID can NOT be empty..."
+    ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -56,38 +62,43 @@
   {
    "id": "USPM-C07-GD-02",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-066",
+   "rule": "USPM-BR-070",
    "rule_class": "business rule",
-   "from": "worked example 1 of USPM-BR-066",
-   "program": "COUSR03C",
+   "from": "worked example 1 of USPM-BR-070",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:106-131",
-    "app/cbl/COUSR03C.cbl:197-208",
-    "app/cbl/COUSR03C.cbl:341-356",
-    "app/cpy/CSMSG01Y.cpy:20-21"
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
    ],
    "input": [
     {
-     "field": "Key",
-     "value": "Enter",
+     "field": "Key pressed",
+     "value": "PF5",
      "kind": "status"
     },
     {
      "field": "User ID",
      "value": "USER0001",
      "kind": "id"
+    },
+    {
+     "field": "First Name",
+     "value": "(blank)",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "The user is looked up and their details are shown",
-    "literals": [],
+    "outcome": "Save rejected with 'First Name can NOT be empty...'; cursor on First Name",
+    "literals": [
+     "First Name can NOT be empty..."
+    ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -103,30 +114,50 @@
   {
    "id": "USPM-C07-GD-03",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-067",
+   "rule": "USPM-BR-071",
    "rule_class": "business rule",
-   "from": "worked example 1 of USPM-BR-067",
-   "program": "COUSR03C",
+   "from": "worked example 1 of USPM-BR-071",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:142,144-152,154,174,176-184,186",
-    "app/cbl/COUSR03C.cbl:142-154"
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
    ],
    "input": [
     {
+     "field": "Key pressed",
+     "value": "PF5",
+     "kind": "status"
+    },
+    {
      "field": "User ID",
-     "value": "blank",
+     "value": "USER0001",
      "kind": "id"
     },
     {
-     "field": "key pressed",
-     "value": "Enter",
+     "field": "First Name",
+     "value": "Ann",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name",
+     "value": "(blank)",
+     "kind": "text"
+    },
+    {
+     "field": "Password",
+     "value": "PASSWORD",
+     "kind": "text"
+    },
+    {
+     "field": "User Type",
+     "value": "U",
      "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "'User ID can NOT be empty...' is shown with the cursor on User ID; no lookup is done.",
+    "outcome": "Save rejected with 'Last Name can NOT be empty...'; cursor on Last Name; USRSEC record not rewritten",
     "literals": [
-     "User ID can NOT be empty..."
+     "Last Name can NOT be empty..."
     ],
     "values": []
    },
@@ -134,7 +165,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -150,30 +181,45 @@
   {
    "id": "USPM-C07-GD-04",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-067",
+   "rule": "USPM-BR-072",
    "rule_class": "business rule",
-   "from": "worked example 2 of USPM-BR-067",
-   "program": "COUSR03C",
+   "from": "worked example 1 of USPM-BR-072",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:142,144-152,154,174,176-184,186",
-    "app/cbl/COUSR03C.cbl:142-154"
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
    ],
    "input": [
     {
+     "field": "Key pressed",
+     "value": "PF5",
+     "kind": "status"
+    },
+    {
      "field": "User ID",
-     "value": "blank",
+     "value": "USER0001",
      "kind": "id"
     },
     {
-     "field": "key pressed",
-     "value": "PF5",
-     "kind": "status"
+     "field": "First Name",
+     "value": "Ann",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name",
+     "value": "Lee",
+     "kind": "text"
+    },
+    {
+     "field": "Password",
+     "value": "(blank)",
+     "kind": "text"
     }
    ],
    "expected": {
-    "outcome": "'User ID can NOT be empty...' is shown and nothing is deleted.",
+    "outcome": "Save rejected with 'Password can NOT be empty...'; cursor on Password",
     "literals": [
-     "User ID can NOT be empty..."
+     "Password can NOT be empty..."
     ],
     "values": []
    },
@@ -181,7 +227,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -197,30 +243,50 @@
   {
    "id": "USPM-C07-GD-05",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-068",
+   "rule": "USPM-BR-073",
    "rule_class": "business rule",
-   "from": "worked example 1 of USPM-BR-068",
-   "program": "COUSR03C",
+   "from": "worked example 1 of USPM-BR-073",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:287-292",
-    "app/cbl/COUSR03C.cbl:156-169"
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
    ],
    "input": [
     {
-     "field": "Key",
-     "value": "Enter",
+     "field": "Key pressed",
+     "value": "PF5",
      "kind": "status"
     },
     {
      "field": "User ID",
-     "value": "NOUSER01 (not on file)",
+     "value": "USER0001",
      "kind": "id"
+    },
+    {
+     "field": "First Name",
+     "value": "Ann",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name",
+     "value": "Lee",
+     "kind": "text"
+    },
+    {
+     "field": "Password",
+     "value": "PASSWORD",
+     "kind": "text"
+    },
+    {
+     "field": "User Type",
+     "value": "(blank)",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "The screen shows 'User ID NOT found...' with no name or type",
+    "outcome": "Save rejected with 'User Type can NOT be empty...'; cursor on User Type",
     "literals": [
-     "User ID NOT found..."
+     "User Type can NOT be empty..."
     ],
     "values": []
    },
@@ -228,7 +294,7 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -244,14 +310,16 @@
   {
    "id": "USPM-C07-GD-06",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-069",
-   "rule_class": "formatting",
-   "from": "worked example 1 of USPM-BR-069",
-   "program": "COUSR03C",
+   "rule": "USPM-BR-074",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-074",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:142-169",
-    "app/cbl/COUSR03C.cbl:267-286",
-    "app/cbl/COUSR03C.cbl:95-105"
+    "app/cbl/COUSR02C.cbl:204-209",
+    "app/cbl/COUSR02C.cbl:231-237",
+    "app/cbl/COUSR02C.cbl:368-376",
+    "app/bms/COUSR02.bms:145-148",
+    "app/cbl/COSGN00C.cbl:227-240"
    ],
    "input": [
     {
@@ -260,23 +328,28 @@
      "kind": "id"
     },
     {
-     "field": "Stored first name / last name / type",
-     "value": "JOHN / DOE / U",
-     "kind": "text"
+     "field": "Entered User Type",
+     "value": "(blank)",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "PF5",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "The screen shows JOHN, DOE, U and 'Press PF5 key to delete this user ...' in neutral colour",
+    "outcome": "Not saved; message 'User Type can NOT be empty...'",
     "literals": [
-     "Press PF5 key to delete this user ..."
+     "User Type can NOT be empty..."
     ],
     "values": []
    },
-   "edge": false,
+   "edge": true,
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -292,30 +365,36 @@
   {
    "id": "USPM-C07-GD-07",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-067",
+   "rule": "USPM-BR-077",
    "rule_class": "business rule",
-   "from": "decision table 1, row 1",
-   "program": "COUSR03C",
+   "from": "worked example 1 of USPM-BR-077",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:142,144-152,154,174,176-184,186",
-    "app/cbl/COUSR03C.cbl:142-154"
+    "app/cbl/COUSR02C.cbl:215-245",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/cbl/COUSR02C.cbl:358-390"
    ],
    "input": [
     {
-     "field": "User ID entered",
-     "value": "Blank or low-values",
+     "field": "User ID",
+     "value": "USER0001",
      "kind": "id"
     },
     {
-     "field": "User ID in user security file",
-     "value": "-",
-     "kind": "id"
+     "field": "Entered fields",
+     "value": "identical to stored",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "PF5",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Flag error, show 'User ID can NOT be empty...', cursor on User ID, stop processing",
+    "outcome": "No write; red message 'Please modify to update ...'",
     "literals": [
-     "User ID can NOT be empty..."
+     "Please modify to update ..."
     ],
     "values": []
    },
@@ -323,11 +402,13 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
-   "criteria": [],
+   "criteria": [
+    "USPM-C07-AC-07"
+   ],
    "compare": {
     "literals": "word for word; case or spacing alone is formatting",
     "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
@@ -337,28 +418,24 @@
   {
    "id": "USPM-C07-GD-08",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-068",
-   "rule_class": "business rule",
-   "from": "decision table 1, row 2",
-   "program": "COUSR03C",
+   "rule": "USPM-BR-078",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-078",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:287-292",
-    "app/cbl/COUSR03C.cbl:156-169"
+    "app/cbl/COUSR02C.cbl:215-245",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/cbl/COUSR02C.cbl:358-390"
    ],
    "input": [
     {
-     "field": "User ID entered",
-     "value": "Filled in",
-     "kind": "id"
-    },
-    {
-     "field": "User ID in user security file",
-     "value": "No",
-     "kind": "id"
+     "field": "Rewrite result",
+     "value": "record not found",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Flag error, show 'User ID NOT found...', cursor on User ID, name and type blank",
+    "outcome": "Message 'User ID NOT found...'",
     "literals": [
      "User ID NOT found..."
     ],
@@ -368,7 +445,122 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C07-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-09",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-078",
+   "rule_class": "error handling",
+   "from": "worked example 2 of USPM-BR-078",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:215-245",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/cbl/COUSR02C.cbl:358-390"
+   ],
+   "input": [
+    {
+     "field": "Rewrite result",
+     "value": "any other error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'Unable to Update User...'",
+    "literals": [
+     "Unable to Update User..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C07-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-10",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-069",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected: 'User ID can NOT be empty...', cursor on User ID",
+    "literals": [
+     "User ID can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -380,33 +572,338 @@
    }
   },
   {
-   "id": "USPM-C07-GD-09",
+   "id": "USPM-C07-GD-11",
    "capability": "USPM-C07",
-   "rule": "USPM-BR-069",
-   "rule_class": "formatting",
-   "from": "decision table 1, row 3",
-   "program": "COUSR03C",
+   "rule": "USPM-BR-070",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COUSR02C",
    "source": [
-    "app/cbl/COUSR03C.cbl:142-169",
-    "app/cbl/COUSR03C.cbl:267-286",
-    "app/cbl/COUSR03C.cbl:95-105"
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
    ],
    "input": [
     {
      "field": "User ID entered",
-     "value": "Filled in",
+     "value": "Yes",
      "kind": "id"
     },
     {
-     "field": "User ID in user security file",
-     "value": "Yes",
+     "field": "First Name entered",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "-",
      "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "-",
+     "kind": "status"
     }
    ],
    "expected": {
-    "outcome": "Show first name, last name, user type and 'Press PF5 key to delete this user ...' in neutral colour, cursor on User ID",
+    "outcome": "Rejected: 'First Name can NOT be empty...', cursor on First Name",
     "literals": [
-     "Press PF5 key to delete this user ..."
+     "First Name can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-12",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-071",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected: 'Last Name can NOT be empty...', cursor on Last Name",
+    "literals": [
+     "Last Name can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-13",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-072",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected: 'Password can NOT be empty...', cursor on Password",
+    "literals": [
+     "Password can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-14",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-073",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:177-213",
+    "app/cbl/COUSR02C.cbl:108-123"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected: 'User Type can NOT be empty...', cursor on User Type",
+    "literals": [
+     "User Type can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-15",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-077",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:215-245",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/cbl/COUSR02C.cbl:358-390"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Not written: 'Please modify to update ...' in red",
+    "literals": [
+     "Please modify to update ..."
     ],
     "values": []
    },
@@ -414,7 +911,220 @@
    "target": {
     "kind": "screen",
     "names": [
-     "S-USER-DETAIL"
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-16",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-076",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:215-245",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/cbl/COUSR02C.cbl:358-390"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "Succeeds",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Record rewritten: 'User <id> has been updated ...' in green",
+    "literals": [
+     "User <id> has been updated ..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-17",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-078",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 8",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:215-245",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/cbl/COUSR02C.cbl:358-390"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "User no longer exists",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'User ID NOT found...', cursor on User ID",
+    "literals": [
+     "User ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C07-GD-18",
+   "capability": "USPM-C07",
+   "rule": "USPM-BR-078",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 9",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:215-245",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/cbl/COUSR02C.cbl:358-390"
+   ],
+   "input": [
+    {
+     "field": "User ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "First Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last Name entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Password entered",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User Type entered",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Any of the four fields differs from stored user",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Rewrite result",
+     "value": "Other failure",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to Update User...'",
+    "literals": [
+     "Unable to Update User..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
     ],
     "runs_as": "online"
    },
@@ -428,10 +1138,10 @@
  ],
  "uncovered": [],
  "counts": {
-  "cases": 9,
-  "edge": 5,
-  "from_examples": 6,
-  "from_tables": 3,
+  "cases": 18,
+  "edge": 15,
+  "from_examples": 9,
+  "from_tables": 9,
   "uncovered": 0
  }
 }

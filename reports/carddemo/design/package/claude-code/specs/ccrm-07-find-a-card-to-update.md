@@ -2,222 +2,284 @@
 
 **Status: DRAFT**: the function is not signed off yet. Confirm with the owner before building to it.
 
-Credit Card Record Management · Credit Card Record Management · runs as online · risk medium
+Transaction Processing · Credit Card Record Management · runs as online · risk medium
 
 ## Introduction
 
-Card operations users find the card they want to change, either by account and card number or by opening it from the card list, and get its current details ready for editing. The lookup must reject missing or malformed numbers with a clear message, and must report a card that is not on file or a card store that cannot be read. It must capture the card's details exactly as found, so a later save can detect changes made by someone else.
+Lets staff fetch the card they want to change, by entering an account and card number or by arriving from the card list, before any edits are allowed. Both numbers are checked (11 and 16 digits) and the card is read by card number only. It must never read a card on invalid keys, and must say clearly when nothing was entered, nothing was found or the read failed.
 
-**User story:** As a card operations user, I want to find the card I want to change by its account and card number, or open one selected from the card list, so that its current details are ready for editing.
+**User story:** As a staff user, I want to enter an account and card number, or arrive from the card list, and have the card fetched for update, so that I can change the right card.
 
 ## Business needs
 
 What the business needs from this capability, in the reimagined application. Each restates the requirements it names; their legacy wording follows, as built today.
 
-- **CCRM-C07-N-01**: When the card update screen is opened fresh, or after a save has completed or failed, the system shall show an empty search with the message 'Please enter Account and Card Number' and blank card details. (restates CCRM-REQ-F-066, CCRM-REQ-F-067, CCRM-REQ-F-068)
-- **CCRM-C07-N-02**: When the user opens a card for update from the card list, the system shall look up that card at once and show its details for editing. (restates CCRM-REQ-F-069)
-- **CCRM-C07-N-03**: Until a card has been found, the system shall act only on the account and card number entered, ignoring any name, status or expiry typed. It shall treat '*' or blank as not supplied, and show 'No input received' when both are blank. (restates CCRM-REQ-F-070, CCRM-REQ-F-071, CCRM-REQ-F-072)
-- **CCRM-C07-N-04**: The system shall reject the search without looking up the card when the account number is blank, '*' or all zeros ('Account number not provided'), or not 11 digits ('ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'), and shall highlight the account field. (restates CCRM-REQ-F-073, CCRM-REQ-F-074)
-- **CCRM-C07-N-05**: The system shall reject the search when the card number is blank, '*' or all zeros, showing 'Card number not provided' if no earlier message was set, and shall highlight the card number field. (restates CCRM-REQ-F-075)
-- **CCRM-C07-N-06**: When the search keys are valid, the system shall find the card by card number and show its details, name in upper case, with the message 'Details of selected card shown above'. It shall remember the name, expiry date, active status and CVV as found, so later changes by others can be detected. (restates CCRM-REQ-F-076, CCRM-REQ-F-077)
-- **CCRM-C07-N-07**: If the card is not on file, the system shall mark both numbers as invalid, show 'Did not find cards for this search condition' and keep asking for search keys. (restates CCRM-REQ-F-078)
-- **CCRM-C07-N-08**: If the card store cannot be read for any other reason, the system shall reject the search and report 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>' with the codes returned. (restates CCRM-REQ-F-079)
+- **CCRM-C07-N-01**: The system shall start a card update with an empty search, prompting 'Please enter Account and Card Number', with only the account and card number open for entry and the card's details empty, and show the searched numbers back (empty when zero). (restates CCRM-REQ-F-069, CCRM-REQ-F-070, CCRM-REQ-F-073, CCRM-REQ-F-074, CCRM-REQ-F-075)
+- **CCRM-C07-N-02**: The system shall show the current details of a card chosen on the card list for editing straight away, and read them again when the user asks to reload. (restates CCRM-REQ-F-071)
+- **CCRM-C07-N-03**: The system shall check what the user entered on each submit and show the resulting step of the update. (restates CCRM-REQ-F-072)
+- **CCRM-C07-N-04**: The system shall, before a card is fetched, check only the account and then the card number, treating blank or '*' as not supplied and ignoring any card details typed. (restates CCRM-REQ-F-076, CCRM-REQ-F-077)
+- **CCRM-C07-N-05**: The system shall accept the account number only as a non-zero 11-digit number, otherwise showing 'Account number not provided' or 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'. (restates CCRM-REQ-F-078, CCRM-REQ-F-079, CCRM-REQ-F-080)
+- **CCRM-C07-N-06**: The system shall accept the card number only as a non-zero 16-digit number and keep it for the rest of the update, otherwise showing 'Card number not provided' or 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is shown, and 'No input received' when neither number is given. (restates CCRM-REQ-F-081, CCRM-REQ-F-082, CCRM-REQ-F-083, CCRM-REQ-F-084)
+- **CCRM-C07-N-07**: The system shall read the card, by card number alone and without checking the account against it, only when both numbers are valid, showing 'Did not find cards for this search condition' when it does not exist and reporting the failure with its codes when the read cannot be done. (restates CCRM-REQ-F-085, CCRM-REQ-F-086, CCRM-REQ-F-087, CCRM-REQ-F-088)
 
 ## Requirements
 
-### Requirement 1: CCRM-REQ-F-066 (formatting)
+### Requirement 1: CCRM-REQ-F-069 (formatting)
 
-**Business need (CCRM-C07-N-01):** When the card update screen is opened fresh, or after a save has completed or failed, the system shall show an empty search with the message 'Please enter Account and Card Number' and blank card details.
+**Business need (CCRM-C07-N-01):** The system shall start a card update with an empty search, prompting 'Please enter Account and Card Number', with only the account and card number open for entry and the card's details empty, and show the searched numbers back (empty when zero).
 
-**As built today:** When the card update screen is started fresh (directly by transaction 'CCUP' or from the main menu 'COMEN01C' and not on a return), the system shall clear its working state and show an empty search screen with the message 'Please enter Account and Card Number', then wait for input.
-
-#### Acceptance criteria
-
-1. When the card update screen is started fresh (directly by transaction 'CCUP' or from the main menu 'COMEN01C' and not on a return), the system shall clear its working state and show an empty search screen with the message 'Please enter Account and Card Number', then wait for input. (rules CCRM-BR-073)
-2. GIVEN coming from: 'COMEN01C'; returning to this screen: no WHEN the Card Update function processes these inputs THEN Empty screen with account and card number open for entry and 'Please enter Account and Card Number' (CCRM-C07-AC-01; CCRM-BR-073) *Legacy interaction: clear, enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
-
-### Requirement 2: CCRM-REQ-F-067 (formatting)
-
-**Business need (CCRM-C07-N-01):** When the card update screen is opened fresh, or after a save has completed or failed, the system shall show an empty search with the message 'Please enter Account and Card Number' and blank card details.
-
-**As built today:** When the card update screen is shown on a fresh entry (from the menu, or after a completed or failed save resets the search), the system shall show the information message 'Please enter Account and Card Number'.
+**As built today:** When the card update screen is entered fresh (no card details fetched yet on a first entry, or arriving from the main menu for the first time) and no exit or card-list case applies, the system shall clear its update work area, show the empty search screen with the prompt 'Please enter Account and Card Number', and wait for the user's search keys.
 
 #### Acceptance criteria
 
-1. When the card update screen is shown on a fresh entry (from the menu, or after a completed or failed save resets the search), the system shall show the information message 'Please enter Account and Card Number'. (rules CCRM-BR-074)
-2. GIVEN Arrived from: Main menu option 5 'Credit Card Update' WHEN the Card Update screen processes these inputs THEN Screen shows 'Please enter Account and Card Number' (CCRM-C07-AC-02; CCRM-BR-074) *Legacy interaction: enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
-3. GIVEN Previous result: 'Changes committed to database'; Key pressed: Enter WHEN the Card Update screen processes these inputs THEN Search fields cleared and 'Please enter Account and Card Number' shown (CCRM-C07-AC-03; CCRM-BR-074) *Legacy interaction: enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
+1. When the card update screen is entered fresh (no card details fetched yet on a first entry, or arriving from the main menu for the first time) and no exit or card-list case applies, the system shall clear its update work area, show the empty search screen with the prompt 'Please enter Account and Card Number', and wait for the user's search keys. (rules CCRM-BR-072)
+2. GIVEN Arrived from: main menu option 5 'Credit Card Update' (COMEN01C); Key pressed: ENTER WHEN the card update program processes these inputs THEN The empty card update screen is shown with 'Please enter Account and Card Number'; no card data is read. (CCRM-C07-AC-01; CCRM-BR-072) *Legacy interaction: clear, enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
+3. GIVEN Started by: transaction CCUP with no prior data WHEN the card update program processes these inputs THEN The empty search screen is shown and the program waits for account and card number. (CCRM-C07-AC-02; CCRM-BR-072) *Legacy interaction: clear, enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
 
-### Requirement 3: CCRM-REQ-F-068 (legacy interaction)
+### Requirement 2: CCRM-REQ-F-070 (formatting)
 
-**Business need (CCRM-C07-N-01):** When the card update screen is opened fresh, or after a save has completed or failed, the system shall show an empty search with the message 'Please enter Account and Card Number' and blank card details.
+**Business need (CCRM-C07-N-01):** The system shall start a card update with an empty search, prompting 'Please enter Account and Card Number', with only the account and card number open for entry and the card's details empty, and show the searched numbers back (empty when zero).
 
-**As built today:** While no card has been fetched yet, when the card update screen is redisplayed on re-entry, the system shall show the information message 'Please enter Account and Card Number' and show the cardholder name, active status and expiry day, month and year as blank.
-
-#### Acceptance criteria
-
-1. While no card has been fetched yet, when the card update screen is redisplayed on re-entry, the system shall show the information message 'Please enter Account and Card Number' and show the cardholder name, active status and expiry day, month and year as blank. (rules CCRM-BR-075, CCRM-BR-076)
-
-### Requirement 4: CCRM-REQ-F-069 (business rule)
-
-**Business need (CCRM-C07-N-02):** When the user opens a card for update from the card list, the system shall look up that card at once and show its details for editing.
-
-**As built today:** When the card update screen is first entered from the card list ('COCRDLIC'), or PF12 is pressed after arriving from the card list, the system shall look up the selected card by its card number, show its details for editing and wait for the user's next input.
+**As built today:** When the card update screen is shown on a first entry (including the fresh search screen after an update has finished or failed), or no card details have been fetched yet, the system shall show the information message 'Please enter Account and Card Number'.
 
 #### Acceptance criteria
 
-1. When the card update screen is first entered from the card list ('COCRDLIC'), or PF12 is pressed after arriving from the card list, the system shall look up the selected card by its card number, show its details for editing and wait for the user's next input. (rules CCRM-BR-077)
-2. GIVEN coming from: 'COCRDLIC'; selected card number: 4111111111111111; first entry: yes WHEN the Card Update function processes these inputs THEN The card 4111111111111111 is read from the card file and its name, status and expiry are shown with 'Details of selected card shown above' (CCRM-C07-AC-04; CCRM-BR-077) *Legacy interaction: PF12. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
-3. GIVEN coming from: 'COCRDLIC'; key pressed: PF12; card details already shown: yes WHEN the Card Update function processes these inputs THEN Any edits are dropped and the card is read again and redisplayed (CCRM-C07-AC-05; CCRM-BR-077) *Legacy interaction: PF12. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
+1. When the card update screen is shown on a first entry (including the fresh search screen after an update has finished or failed), or no card details have been fetched yet, the system shall show the information message 'Please enter Account and Card Number'. (rules CCRM-BR-073, CCRM-BR-074)
+2. GIVEN Arrived from: main menu; Entry: first entry WHEN the card update screen processes these inputs THEN The message 'Please enter Account and Card Number' is shown. (CCRM-C07-AC-03; CCRM-BR-073) *Legacy interaction: enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
+3. GIVEN Previous update result: 'Changes committed to database'; Key pressed: ENTER WHEN the card update screen processes these inputs THEN The search keys are cleared and 'Please enter Account and Card Number' is shown. (CCRM-C07-AC-04; CCRM-BR-073) *Legacy interaction: enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
+4. GIVEN entry: from main menu WHEN the card update screen processes these inputs THEN Screen shows 'Please enter Account and Card Number' (CCRM-C07-AC-05; CCRM-BR-074) *Legacy interaction: enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
+5. GIVEN account: blank; key pressed: Enter WHEN the card update screen processes these inputs THEN Screen shows 'Please enter Account and Card Number' with the error for the missing account (CCRM-C07-AC-06; CCRM-BR-074) *Legacy interaction: enter. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
 
-### Requirement 5: CCRM-REQ-F-070 (design note)
+### Requirement 3: CCRM-REQ-F-071 (legacy interaction)
 
-**Business need (CCRM-C07-N-03):** Until a card has been found, the system shall act only on the account and card number entered, ignoring any name, status or expiry typed. It shall treat '*' or blank as not supplied, and show 'No input received' when both are blank.
+**Business need (CCRM-C07-N-02):** The system shall show the current details of a card chosen on the card list for editing straight away, and read them again when the user asks to reload.
 
-**As built today:** When the user submits the card update screen, the system shall treat an account number or card number entered as '*' or left blank as not supplied, and otherwise use the entered account number as both the search account and the account for the update and the entered card number as both the search card number and the new card number.
-
-#### Acceptance criteria
-
-1. When the user submits the card update screen, the system shall treat an account number or card number entered as '*' or left blank as not supplied, and otherwise use the entered account number as both the search account and the account for the update and the entered card number as both the search card number and the new card number. (rules CCRM-BR-078, CCRM-BR-079, CCRM-BR-080)
-2. GIVEN Card number entered: * WHEN the card update processes these inputs THEN Card number treated as not supplied ('Card number not provided' if searching) (CCRM-C07-AC-06; CCRM-BR-078)
-3. GIVEN Card number entered: 4000000000000002 WHEN the card update processes these inputs THEN 4000000000000002 used as the search and new card number (CCRM-C07-AC-07; CCRM-BR-078)
-4. GIVEN Account number entered: * WHEN the Card Update program processes these inputs THEN Account number treated as not supplied (later 'Account number not provided') (CCRM-C07-AC-08; CCRM-BR-079)
-
-### Requirement 6: CCRM-REQ-F-071 (business rule)
-
-**Business need (CCRM-C07-N-03):** Until a card has been found, the system shall act only on the account and card number entered, ignoring any name, status or expiry typed. It shall treat '*' or blank as not supplied, and show 'No input received' when both are blank.
-
-**As built today:** While card details have not yet been fetched, the system shall validate only the account number and card number, discard any card name, status or expiry values entered, and skip the card detail edits.
+**As built today:** When the user first arrives from the card list, or presses F12 when the card list was the caller, the system shall read the card for the passed card number and display its current details for editing.
 
 #### Acceptance criteria
 
-1. While card details have not yet been fetched, the system shall validate only the account number and card number, discard any card name, status or expiry values entered, and skip the card detail edits. (rules CCRM-BR-081, CCRM-BR-082)
-2. GIVEN Account number: 00000000001; Card number: 4111111111111111; Card name entered: ANY WHEN the Card Update input check processes these inputs THEN Only account and card number checked; name ignored (CCRM-C07-AC-09; CCRM-BR-081)
-3. GIVEN details fetched: no; account / card number: 00000000001 / 4111111111111111 WHEN the card update screen processes these inputs THEN Only the search keys are checked; card data fields are cleared (CCRM-C07-AC-10; CCRM-BR-082)
+1. When the user first arrives from the card list, or presses F12 when the card list was the caller, the system shall read the card for the passed card number and display its current details for editing. (rules CCRM-BR-075)
+2. GIVEN On the card list the user marked card 4111111111111111 with 'U' WHEN The Edit card screen opens THEN Card 4111111111111111 is read and its current details are shown for editing (CCRM-C07-AC-32; CCRM-BR-075)
+3. GIVEN The Edit card screen was opened from the card list and shows unsaved edits WHEN The user chooses Reload THEN The card is read again for the passed card number and its current stored details are shown for editing (CCRM-C07-AC-33; CCRM-BR-075)
 
-### Requirement 7: CCRM-REQ-F-072 (business rule)
+### Requirement 4: CCRM-REQ-F-072 (design note)
 
-**Business need (CCRM-C07-N-03):** Until a card has been found, the system shall act only on the account and card number entered, ignoring any name, status or expiry typed. It shall treat '*' or blank as not supplied, and show 'No input received' when both are blank.
+**Business need (CCRM-C07-N-03):** The system shall check what the user entered on each submit and show the resulting step of the update.
 
-**As built today:** While card details have not yet been fetched, when both the account number and card number are blank, the system shall show the message 'No input received'.
-
-#### Acceptance criteria
-
-1. While card details have not yet been fetched, when both the account number and card number are blank, the system shall show the message 'No input received'. (rules CCRM-BR-083)
-2. GIVEN Account number: (blank); Card number: (blank) WHEN the Card Update input check processes these inputs THEN Message 'No input received' (CCRM-C07-AC-11; CCRM-BR-083)
-
-### Requirement 8: CCRM-REQ-F-073 (business rule)
-
-**Business need (CCRM-C07-N-04):** The system shall reject the search without looking up the card when the account number is blank, '*' or all zeros ('Account number not provided'), or not 11 digits ('ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'), and shall highlight the account field.
-
-**As built today:** If the user searches for a card to update and the account number is blank, '*' or all zeros, then the system shall reject the search with 'Account number not provided', show '*' in the account field in red and not read the card.
+**As built today:** When the user submits the card update screen and it is not F3/exit, a completed or failed update, a first entry from the card list or menu, F12 from the card list, or a fresh entry with no card fetched, the system shall read and check the entered values, decide the next step of the update and show the resulting screen.
 
 #### Acceptance criteria
 
-1. If the user searches for a card to update and the account number is blank, '*' or all zeros, then the system shall reject the search with 'Account number not provided', show '*' in the account field in red and not read the card. (rules CCRM-BR-084)
-2. GIVEN account number: 00000000000; card number: 4111111111111111 WHEN the card update screen processes these inputs THEN Rejected with 'Account number not provided' (CCRM-C07-AC-12; CCRM-BR-084)
+1. When the user submits the card update screen and it is not F3/exit, a completed or failed update, a first entry from the card list or menu, F12 from the card list, or a fresh entry with no card fetched, the system shall read and check the entered values, decide the next step of the update and show the resulting screen. (rules CCRM-BR-076, CCRM-BR-077)
+2. GIVEN update state: details shown ('S'); key: Enter WHEN the card update processes these inputs THEN The input is read and validated, and the screen is shown again with the outcome. (CCRM-C07-AC-07; CCRM-BR-076) *Legacy interaction: F3, F12. The modern screen replaces it; build and test the equivalent its screen specification gives, not the key or the typed answer.*
+3. GIVEN Card details: shown; Entered name: JOHN Q SMITH; Key pressed: ENTER WHEN the card update program processes these inputs THEN The input is checked, and with no errors the screen shows 'Changes validated.Press F5 to save'. (CCRM-C07-AC-08; CCRM-BR-077)
 
-### Requirement 9: CCRM-REQ-F-074 (business rule)
+### Requirement 5: CCRM-REQ-F-073 (formatting)
 
-**Business need (CCRM-C07-N-04):** The system shall reject the search without looking up the card when the account number is blank, '*' or all zeros ('Account number not provided'), or not 11 digits ('ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'), and shall highlight the account field.
+**Business need (CCRM-C07-N-01):** The system shall start a card update with an empty search, prompting 'Please enter Account and Card Number', with only the account and card number open for entry and the card's details empty, and show the searched numbers back (empty when zero).
 
-**As built today:** If the user searches for a card to update and the account number is supplied but is not 11 digits, then the system shall reject the search with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER', highlight the account field in red and not read the card.
-
-#### Acceptance criteria
-
-1. If the user searches for a card to update and the account number is supplied but is not 11 digits, then the system shall reject the search with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER', highlight the account field in red and not read the card. (rules CCRM-BR-085)
-2. GIVEN account number: 1234567890A; card number: 4111111111111111 WHEN the card update screen processes these inputs THEN Rejected with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'; account field red; no card read (CCRM-C07-AC-13; CCRM-BR-085)
-
-### Requirement 10: CCRM-REQ-F-075 (business rule)
-
-**Business need (CCRM-C07-N-05):** The system shall reject the search when the card number is blank, '*' or all zeros, showing 'Card number not provided' if no earlier message was set, and shall highlight the card number field.
-
-**As built today:** If the user searches for a card to update and the card number is blank, '*' or all zeros, then the system shall reject the search, showing 'Card number not provided' if no earlier message was set, with '*' in the card number field in red.
+**As built today:** When the card update screen is redisplayed and no card has been fetched yet, the system shall show the card name, active status and expiry day, month and year as empty.
 
 #### Acceptance criteria
 
-1. If the user searches for a card to update and the card number is blank, '*' or all zeros, then the system shall reject the search, showing 'Card number not provided' if no earlier message was set, with '*' in the card number field in red. (rules CCRM-BR-086)
-2. GIVEN account number: 00000000001; card number: (blank) WHEN the card update screen processes these inputs THEN Rejected with 'Card number not provided' (CCRM-C07-AC-14; CCRM-BR-086)
+1. When the card update screen is redisplayed and no card has been fetched yet, the system shall show the card name, active status and expiry day, month and year as empty. (rules CCRM-BR-078)
+2. GIVEN update state: no card fetched; account entered: abc (invalid) WHEN the card update processes these inputs THEN The screen comes back with the name, status and expiry fields empty. (CCRM-C07-AC-09; CCRM-BR-078)
 
-### Requirement 11: CCRM-REQ-F-076 (business rule)
+### Requirement 6: CCRM-REQ-F-074 (formatting)
 
-**Business need (CCRM-C07-N-06):** When the search keys are valid, the system shall find the card by card number and show its details, name in upper case, with the message 'Details of selected card shown above'. It shall remember the name, expiry date, active status and CVV as found, so later changes by others can be detected.
+**Business need (CCRM-C07-N-01):** The system shall start a card update with an empty search, prompting 'Please enter Account and Card Number', with only the account and card number open for entry and the card's details empty, and show the searched numbers back (empty when zero).
 
-**As built today:** When valid search keys are given, the system shall look up the card on the card master (CARDDAT) by card number only and, if the card is found, show its details with the name in upper case and the message 'Details of selected card shown above'.
-
-#### Acceptance criteria
-
-1. When valid search keys are given, the system shall look up the card on the card master (CARDDAT) by card number only and, if the card is found, show its details with the name in upper case and the message 'Details of selected card shown above'. (rules CCRM-BR-087)
-2. GIVEN Account: 00000012345; Card number: 4000000000000002 (on file) WHEN the card update processes these inputs THEN Card details shown; info line 'Details of selected card shown above' (CCRM-C07-AC-15; CCRM-BR-087)
-
-### Requirement 12: CCRM-REQ-F-077 (design note)
-
-**Business need (CCRM-C07-N-06):** When the search keys are valid, the system shall find the card by card number and show its details, name in upper case, with the message 'Details of selected card shown above'. It shall remember the name, expiry date, active status and CVV as found, so later changes by others can be detected.
-
-**As built today:** When the card is found on the card file, the system shall keep as the original details the embossed name converted to upper case, the expiry year (characters 1-4), month (6-7) and day (9-10) of the expiry date, the active status and the CVV code.
+**As built today:** When the card update screen is redisplayed after the first entry, the system shall show the account number and card number searched for, leaving each empty when it is zero.
 
 #### Acceptance criteria
 
-1. When the card is found on the card file, the system shall keep as the original details the embossed name converted to upper case, the expiry year (characters 1-4), month (6-7) and day (9-10) of the expiry date, the active status and the CVV code. (rules CCRM-BR-088)
-2. GIVEN Card 4111111111111111 is stored with embossed name 'john smith', expiry date '2027-09-30', active status 'Y' and CVV '123' WHEN The user searches with a valid account number and card number 4111111111111111 and the card is found THEN The original details kept for the card are name 'JOHN SMITH', expiry year '2027', expiry month '09', expiry day '30', active status 'Y' and CVV '123' (CCRM-C07-AC-17; CCRM-BR-088)
+1. When the card update screen is redisplayed after the first entry, the system shall show the account number and card number searched for, leaving each empty when it is zero. (rules CCRM-BR-079)
+2. GIVEN account: 00000000011; card number: 0 WHEN the card update processes these inputs THEN The account shows 00000000011 and the card number field is empty. (CCRM-C07-AC-10; CCRM-BR-079)
 
-### Requirement 13: CCRM-REQ-F-078 (business rule)
+### Requirement 7: CCRM-REQ-F-075 (formatting)
 
-**Business need (CCRM-C07-N-07):** If the card is not on file, the system shall mark both numbers as invalid, show 'Did not find cards for this search condition' and keep asking for search keys.
+**Business need (CCRM-C07-N-01):** The system shall start a card update with an empty search, prompting 'Please enter Account and Card Number', with only the account and card number open for entry and the card's details empty, and show the searched numbers back (empty when zero).
 
-**As built today:** If the card number is not on file, then the system shall flag an input error, mark both the account and card number fields as invalid, show 'Did not find cards for this search condition' and keep asking for search keys.
-
-#### Acceptance criteria
-
-1. If the card number is not on file, then the system shall flag an input error, mark both the account and card number fields as invalid, show 'Did not find cards for this search condition' and keep asking for search keys. (rules CCRM-BR-089)
-2. GIVEN Account: 00000012345; Card number: 4000000000000002 (not on file) WHEN the card update processes these inputs THEN 'Did not find cards for this search condition'; both key fields shown in red; no details shown (CCRM-C07-AC-16; CCRM-BR-089)
-
-### Requirement 14: CCRM-REQ-F-079 (error handling)
-
-**Business need (CCRM-C07-N-08):** If the card store cannot be read for any other reason, the system shall reject the search and report 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>' with the codes returned.
-
-**As built today:** If reading the card file fails for any reason other than not found, then the system shall flag an input error and show 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>'.
+**As built today:** When no card details have been fetched yet, the system shall let the user type the account and card number and shall protect the name, status, expiry month and expiry year fields.
 
 #### Acceptance criteria
 
-1. If reading the card file fails for any reason other than not found, then the system shall flag an input error and show 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>'. (rules CCRM-BR-090)
-2. GIVEN The card update search has a valid account number and card number 4111111111111111, and reading the card store fails with a response other than not found WHEN The user submits the search THEN The search is flagged as an input error, no card details are shown for editing, and the message 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>' shows the response codes returned by the read (CCRM-C07-AC-18; CCRM-BR-090)
+1. When no card details have been fetched yet, the system shall let the user type the account and card number and shall protect the name, status, expiry month and expiry year fields. (rules CCRM-BR-080)
+2. GIVEN entry: from main menu WHEN the card update screen processes these inputs THEN Account and card number are editable; card fields are protected (CCRM-C07-AC-11; CCRM-BR-080)
+
+### Requirement 8: CCRM-REQ-F-076 (design note)
+
+**Business need (CCRM-C07-N-04):** The system shall, before a card is fetched, check only the account and then the card number, treating blank or '*' as not supplied and ignoring any card details typed.
+
+**As built today:** When the account number or card number entered on the card update screen is '*' or blank, the system shall treat it as not supplied, and otherwise shall take the entered value as the account or card number to search for.
+
+#### Acceptance criteria
+
+1. When the account number or card number entered on the card update screen is '*' or blank, the system shall treat it as not supplied, and otherwise shall take the entered value as the account or card number to search for. (rules CCRM-BR-081, CCRM-BR-082)
+2. GIVEN Card number: * WHEN the card update program processes these inputs THEN The card number is treated as not supplied, and the later card number check reports 'Card number not provided'. (CCRM-C07-AC-12; CCRM-BR-081)
+3. GIVEN Card number: 4111111111111111 WHEN the card update program processes these inputs THEN 4111111111111111 is used as the card number. (CCRM-C07-AC-13; CCRM-BR-081)
+4. GIVEN Account number: * WHEN the card update program processes these inputs THEN The account is treated as not supplied, and the later check reports 'Account number not provided'. (CCRM-C07-AC-14; CCRM-BR-082)
+5. GIVEN Account number: 00000000001 WHEN the card update program processes these inputs THEN 00000000001 is used as the account number. (CCRM-C07-AC-15; CCRM-BR-082)
+
+### Requirement 9: CCRM-REQ-F-077 (business rule)
+
+**Business need (CCRM-C07-N-04):** The system shall, before a card is fetched, check only the account and then the card number, treating blank or '*' as not supplied and ignoring any card details typed.
+
+**As built today:** When the user submits the screen before any card details have been fetched, the system shall check the account number and then the card number, discard any card name, status or expiry entered, and skip the checks on those card fields.
+
+#### Acceptance criteria
+
+1. When the user submits the screen before any card details have been fetched, the system shall check the account number and then the card number, discard any card name, status or expiry entered, and skip the checks on those card fields. (rules CCRM-BR-083, CCRM-BR-084)
+2. GIVEN Card details fetched: no; Account number: 00000000001; Card number: 4111111111111111; Card name: J0HN WHEN the card update program processes these inputs THEN Only the account and card numbers are checked; the card name is ignored and not checked. (CCRM-C07-AC-16; CCRM-BR-083)
+3. GIVEN Account number: 00000012345; Card number: 4111111111111111; Card name typed: JANE DOE WHEN the Card Update screen processes these inputs THEN Only the two search keys are checked; the typed name is discarded. (CCRM-C07-AC-17; CCRM-BR-084)
+
+### Requirement 10: CCRM-REQ-F-078 (business rule)
+
+**Business need (CCRM-C07-N-05):** The system shall accept the account number only as a non-zero 11-digit number, otherwise showing 'Account number not provided' or 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'.
+
+**As built today:** When no card details have been fetched yet and the account number entered is blank, '*' or all zeros, the system shall treat the input as in error and show 'Account number not provided'.
+
+#### Acceptance criteria
+
+1. When no card details have been fetched yet and the account number entered is blank, '*' or all zeros, the system shall treat the input as in error and show 'Account number not provided'. (rules CCRM-BR-085)
+2. GIVEN Account number: 00000000000; Card number: 4111111111111111 WHEN the card update program processes these inputs THEN Input error; message 'Account number not provided'. (CCRM-C07-AC-18; CCRM-BR-085)
+3. GIVEN Account number: (blank); Card number: 4111111111111111 WHEN the card update program processes these inputs THEN Input error; message 'Account number not provided'. (CCRM-C07-AC-19; CCRM-BR-085)
+
+### Requirement 11: CCRM-REQ-F-079 (business rule)
+
+**Business need (CCRM-C07-N-05):** The system shall accept the account number only as a non-zero 11-digit number, otherwise showing 'Account number not provided' or 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'.
+
+**As built today:** When no card details have been fetched yet and the account number entered is not all digits, the system shall treat the input as in error and show 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'.
+
+#### Acceptance criteria
+
+1. When no card details have been fetched yet and the account number entered is not all digits, the system shall treat the input as in error and show 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'. (rules CCRM-BR-086)
+2. GIVEN Account number: 1234ABC8901 WHEN the card update program processes these inputs THEN Input error; message 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'. (CCRM-C07-AC-20; CCRM-BR-086)
+
+### Requirement 12: CCRM-REQ-F-080 (business rule)
+
+**Business need (CCRM-C07-N-05):** The system shall accept the account number only as a non-zero 11-digit number, otherwise showing 'Account number not provided' or 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'.
+
+**As built today:** When the account number entered is an 11-digit non-zero number, the system shall accept it as the account to search for.
+
+#### Acceptance criteria
+
+1. When the account number entered is an 11-digit non-zero number, the system shall accept it as the account to search for. (rules CCRM-BR-087)
+2. GIVEN Account number: 00000000001 WHEN the card update program processes these inputs THEN The account number is accepted and used for the card lookup. (CCRM-C07-AC-21; CCRM-BR-087)
+
+### Requirement 13: CCRM-REQ-F-081 (business rule)
+
+**Business need (CCRM-C07-N-06):** The system shall accept the card number only as a non-zero 16-digit number and keep it for the rest of the update, otherwise showing 'Card number not provided' or 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is shown, and 'No input received' when neither number is given.
+
+**As built today:** When the card number is blank, '*' or all zeros, the system shall raise an input error and show 'Card number not provided' unless an earlier message (such as for the account number) is already set.
+
+#### Acceptance criteria
+
+1. When the card number is blank, '*' or all zeros, the system shall raise an input error and show 'Card number not provided' unless an earlier message (such as for the account number) is already set. (rules CCRM-BR-088)
+2. GIVEN Account number: 00000012345; Card number: 0000000000000000 WHEN the Card Update screen processes these inputs THEN Input error; message 'Card number not provided'. (CCRM-C07-AC-22; CCRM-BR-088)
+3. GIVEN Account number: (blank); Card number: * WHEN the Card Update screen processes these inputs THEN Input error; the card message is not shown because the account message was set first. (CCRM-C07-AC-23; CCRM-BR-088)
+
+### Requirement 14: CCRM-REQ-F-082 (business rule)
+
+**Business need (CCRM-C07-N-06):** The system shall accept the card number only as a non-zero 16-digit number and keep it for the rest of the update, otherwise showing 'Card number not provided' or 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is shown, and 'No input received' when neither number is given.
+
+**As built today:** When the card number is not made up of exactly 16 digits, the system shall raise an input error and show 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is already set.
+
+#### Acceptance criteria
+
+1. When the card number is not made up of exactly 16 digits, the system shall raise an input error and show 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is already set. (rules CCRM-BR-089)
+2. GIVEN Account number: 00000012345; Card number: 41111111111111X1 WHEN the Card Update screen processes these inputs THEN Input error; message 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'. (CCRM-C07-AC-24; CCRM-BR-089)
+3. GIVEN Account number: 00000012345; Card number: 4111 WHEN the Card Update screen processes these inputs THEN Input error; same message, because the short entry is padded with spaces and is not numeric. (CCRM-C07-AC-25; CCRM-BR-089)
+
+### Requirement 15: CCRM-REQ-F-083 (design note)
+
+**Business need (CCRM-C07-N-06):** The system shall accept the card number only as a non-zero 16-digit number and keep it for the rest of the update, otherwise showing 'Card number not provided' or 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is shown, and 'No input received' when neither number is given.
+
+**As built today:** When the card number is 16 digits and not all zeros, the system shall mark it valid and carry it in the session for later screens.
+
+#### Acceptance criteria
+
+1. When the card number is 16 digits and not all zeros, the system shall mark it valid and carry it in the session for later screens. (rules CCRM-BR-090)
+2. GIVEN Card number: 4111111111111111 WHEN the Card Update screen processes these inputs THEN Card number accepted and kept for the session. (CCRM-C07-AC-26; CCRM-BR-090)
+
+### Requirement 16: CCRM-REQ-F-084 (business rule)
+
+**Business need (CCRM-C07-N-06):** The system shall accept the card number only as a non-zero 16-digit number and keep it for the rest of the update, otherwise showing 'Card number not provided' or 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is shown, and 'No input received' when neither number is given.
+
+**As built today:** When the user submits the screen before any card details have been fetched and both the account number and the card number are left blank, the system shall show 'No input received' in place of any other message.
+
+#### Acceptance criteria
+
+1. When the user submits the screen before any card details have been fetched and both the account number and the card number are left blank, the system shall show 'No input received' in place of any other message. (rules CCRM-BR-091, CCRM-BR-092)
+2. GIVEN Account number: (blank); Card number: (blank) WHEN the card update program processes these inputs THEN Input error; message 'No input received'. (CCRM-C07-AC-27; CCRM-BR-091)
+3. GIVEN Account number: (blank); Card number: (blank) WHEN the Card Update screen processes these inputs THEN Message 'No input received'. (CCRM-C07-AC-28; CCRM-BR-092)
+
+### Requirement 17: CCRM-REQ-F-085 (business rule)
+
+**Business need (CCRM-C07-N-07):** The system shall read the card, by card number alone and without checking the account against it, only when both numbers are valid, showing 'Did not find cards for this search condition' when it does not exist and reporting the failure with its codes when the read cannot be done.
+
+**As built today:** When the search keys are checked, the system shall read the card only if both the account number and the card number passed their checks.
+
+#### Acceptance criteria
+
+1. When the search keys are checked, the system shall read the card only if both the account number and the card number passed their checks. (rules CCRM-BR-093)
+2. GIVEN Account number: 00000012345; Card number: 41111111111111X1 WHEN the Card Update screen processes these inputs THEN No card file read; the error message is shown. (CCRM-C07-AC-29; CCRM-BR-093)
+
+### Requirement 18: CCRM-REQ-F-086 (business rule)
+
+**Business need (CCRM-C07-N-07):** The system shall read the card, by card number alone and without checking the account against it, only when both numbers are valid, showing 'Did not find cards for this search condition' when it does not exist and reporting the failure with its codes when the read cannot be done.
+
+**As built today:** When both search keys are valid and the card details have not yet been fetched (or the user arrives from the card list), the system shall read the card file (CARDDAT) by the 16-digit card number alone, without using the account number in the read or checking it against the card.
+
+#### Acceptance criteria
+
+1. When both search keys are valid and the card details have not yet been fetched (or the user arrives from the card list), the system shall read the card file (CARDDAT) by the 16-digit card number alone, without using the account number in the read or checking it against the card. (rules CCRM-BR-094)
+2. GIVEN Account number: 00000099999; Card number: 4111111111111111 (belongs to account 00000012345) WHEN the Card Update screen processes these inputs THEN The card is found and its details are shown for update; the mismatched account is not reported. (CCRM-C07-AC-30; CCRM-BR-094)
+
+### Requirement 19: CCRM-REQ-F-087 (business rule)
+
+**Business need (CCRM-C07-N-07):** The system shall read the card, by card number alone and without checking the account against it, only when both numbers are valid, showing 'Did not find cards for this search condition' when it does not exist and reporting the failure with its codes when the read cannot be done.
+
+**As built today:** If no card exists for the searched card number, then the system shall treat it as an input error, mark both the account and card search keys invalid, and show 'Did not find cards for this search condition' unless an earlier message is already set.
+
+#### Acceptance criteria
+
+1. If no card exists for the searched card number, then the system shall treat it as an input error, mark both the account and card search keys invalid, and show 'Did not find cards for this search condition' unless an earlier message is already set. (rules CCRM-BR-095)
+2. GIVEN Account number: 00000012345; Card number: 4999999999999999 (not on file) WHEN the Card Update screen processes these inputs THEN Input error; both search fields flagged; message 'Did not find cards for this search condition'. (CCRM-C07-AC-31; CCRM-BR-095)
+
+### Requirement 20: CCRM-REQ-F-088 (error handling)
+
+**Business need (CCRM-C07-N-07):** The system shall read the card, by card number alone and without checking the account against it, only when both numbers are valid, showing 'Did not find cards for this search condition' when it does not exist and reporting the failure with its codes when the read cannot be done.
+
+**As built today:** If reading the card file fails for any reason other than not found, then the system shall treat it as an input error and show 'File Error: READ on CARDDAT returned RESP n,RESP2 m' with the file's response codes.
+
+#### Acceptance criteria
+
+1. If reading the card file fails for any reason other than not found, then the system shall treat it as an input error and show 'File Error: READ on CARDDAT returned RESP n,RESP2 m' with the file's response codes. (rules CCRM-BR-096)
+2. GIVEN Valid account and card numbers are entered and reading the card fails for a reason other than not found WHEN The card read runs THEN The input is treated as in error and 'File Error: READ on CARDDAT returned RESP n,RESP2 m' is shown with the response codes filled in (CCRM-C07-AC-34; CCRM-BR-096)
 
 ## Screens and components
 
-### Update card (S-CARD-UPDATE)
+### Edit card (S-CARD-EDIT)
 
-Change a card's name on card, status or expiry month/year and save it safely: find the card (or arrive with it from the list or details), edit, review the checked changes, then save; a change by someone else since loading is caught. Tab order: account number, card number, Find card, name, status, expiry month, expiry year, Review changes, Save changes, Discard changes.
+Change a card's name, active status and expiry; the card comes from the card list or is found here by account and card number.
 
-Prototype: `ui-reference/index.html#/S-CARD-UPDATE`. Replaces the legacy screens CCRDUPA.
-
-| Component | Type | Shows | Checks | Goes to | Requirements |
-|---|---|---|---|---|---|
-| Update card | page | Opened from the card list or card details it loads that card at once; opened from the navigation it shows an empty search and the prompt 'Please enter Account and Card Number' |  |  | CCRM-REQ-F-066, CCRM-REQ-F-067, CCRM-REQ-F-068, CCRM-REQ-F-069 |
-| Find a card | form | Account number and card number submitted together; once the card is loaded both show read-only with a Change card action. Before a card is loaded only these two numbers are checked and any card values typed are ignored. |  |  | CCRM-REQ-F-070, CCRM-REQ-F-071 |
-| Account number | text | Account number, 11 digits; focused when the screen opens empty | Required. Blank, '*' or all zeros: 'Account number not provided'. Not an 11-digit number: 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'. The field is marked invalid and focused; enter the 11-digit account number. |  | CCRM-REQ-F-073, CCRM-REQ-F-074 |
-| Card number | text | Card number, 16 digits | Required. Blank, '*' or all zeros: 'Card number not provided'. Not a 16-digit number: 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'. The field is marked invalid; the summary shows the first failing message, account first; enter the 16-digit card number. |  | CCRM-REQ-F-075 |
-| Find card | button | Looks the card up by card number and shows its details for editing, the name in upper case, with 'Details of selected card shown above' | Both blank: 'No input received'; enter the account number and card number. Card not on file: 'Did not find cards for this search condition', both fields marked invalid; check both numbers. Read failure: 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>'. |  | CCRM-REQ-F-072, CCRM-REQ-F-076, CCRM-REQ-F-077, CCRM-REQ-F-078, CCRM-REQ-F-079 |
-| Card details | form | Editable once a card is loaded. Shows the stored values after a fetch and the user's entered values after a review or save attempt; the expiry day is kept unchanged and not shown. |  |  |  |
-| Discard changes | button | Throws away unsaved edits and reloads the card as stored (legacy F12 Cancel) |  |  | CCRM-REQ-F-069 |
-| Status message | message | One message region (status / alert) replacing the information and error lines: the message for the current step ('Please enter Account and Card Number', 'Details of selected card shown above', 'Update card details presented above.', 'Changes validated', 'Changes committed to database', 'Changes unsuccessful. Please try again') and any error; an unexpected state shows 'UNEXPECTED DATA SCENARIO' and offers to start again instead of ending the session. |  |  | CCRM-REQ-F-067, CCRM-REQ-F-068 |
-
-### Application header and navigation (S-APP-SHELL)
-
-New shared frame shown once around every screen: the application title, today's date and time, the signed-on user and the main navigation. Replaces the transaction, program, title, date and time fields every legacy screen repeated and the F3 return to the main menu.
-
-Prototype: `ui-reference/index.html#/S-APP-SHELL`.
+Prototype: `ui-reference/index.html#/S-CARD-EDIT`. Replaces the legacy screens CCRDUPA.
 
 | Component | Type | Shows | Checks | Goes to | Requirements |
 |---|---|---|---|---|---|
-| Update a card | link |  |  | S-CARD-UPDATE | CCRM-REQ-F-066 |
+| Edit card | page |  |  |  | CCRM-REQ-F-069, CCRM-REQ-F-071 |
+| Find the card | form | Shown only when the page opens without a card; entered card details are ignored until a card is loaded |  |  | CCRM-REQ-F-077, CCRM-REQ-F-084 |
+| Account number | text | 11 digits; read-only once the card is loaded | Required: 'Account number not provided' ('No input received' when both are blank). Digits only: 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'. |  | CCRM-REQ-F-078, CCRM-REQ-F-079, CCRM-REQ-F-080 |
+| Card number | text | 16 digits; read-only once the card is loaded | Required: 'Card number not provided'. Exactly 16 digits: 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'. |  | CCRM-REQ-F-081, CCRM-REQ-F-082 |
+| Find card | button |  |  |  | CCRM-REQ-F-086 |
+| No card found | message |  | 'Did not find cards for this search condition' — check both numbers. |  | CCRM-REQ-F-087 |
 
-Also in its journeys, with nothing of this capability: Credit cards (S-CARD-LIST).
+Also in its journeys, with nothing of this capability: Cards (S-CARD-LIST).
 
 **Legacy interaction to replace** (the old screen's mechanics; build the modern equivalent above, not the key):
 
-- CCRM-BR-075 Blank card details before fetch: session plumbing.
-- CCRM-BR-076 Prompt for search keys before details retrieved: session plumbing.
+- CCRM-BR-075 Show selected card from card list: session plumbing.
 
 ## Data models
 
@@ -229,10 +291,10 @@ Record `ABEND-DATA`:
 
 | Field | In | PIC | Type | Code type | Column type | Values |
 |---|---|---|---|---|---|---|
-| ABEND-CODE |  | X(4) | text, 4 characters |  |  |  |
-| ABEND-CULPRIT |  | X(8) | text, 8 characters |  |  |  |
-| ABEND-REASON |  | X(50) | text, 50 characters |  |  |  |
-| ABEND-MSG |  | X(72) | text, 72 characters |  |  |  |
+| ABEND-CODE |  | X(4) | text, 4 characters | string | VARCHAR(4) |  |
+| ABEND-CULPRIT |  | X(8) | text, 8 characters | string | VARCHAR(8) |  |
+| ABEND-REASON |  | X(50) | text, 50 characters | string | VARCHAR(50) |  |
+| ABEND-MSG |  | X(72) | text, 72 characters | string | VARCHAR(72) |  |
 
 #### CVACT02Y
 
@@ -242,13 +304,13 @@ Record `CARD-RECORD`:
 
 | Field | In | PIC | Type | Code type | Column type | Values |
 |---|---|---|---|---|---|---|
-| CARD-NUM |  | X(16) | text, 16 characters |  |  |  |
-| CARD-ACCT-ID |  | 9(11) | unsigned integer, 11 digits (zoned decimal) |  |  |  |
-| CARD-CVV-CD |  | 9(03) | unsigned integer, 3 digits (zoned decimal) |  |  |  |
-| CARD-EMBOSSED-NAME |  | X(50) | text, 50 characters |  |  |  |
-| CARD-EXPIRAION-DATE |  | X(10) | text, 10 characters |  |  |  |
-| CARD-ACTIVE-STATUS |  | X(01) | text, 1 character |  |  |  |
-| FILLER |  | X(59) | text, 59 characters |  |  |  |
+| CARD-NUM |  | X(16) | text, 16 characters | string | VARCHAR(16) |  |
+| CARD-ACCT-ID |  | 9(11) | unsigned integer, 11 digits (zoned decimal) | long | BIGINT |  |
+| CARD-CVV-CD |  | 9(03) | unsigned integer, 3 digits (zoned decimal) | int | INTEGER |  |
+| CARD-EMBOSSED-NAME |  | X(50) | text, 50 characters | string | VARCHAR(50) |  |
+| CARD-EXPIRAION-DATE |  | X(10) | text, 10 characters | string | VARCHAR(10) |  |
+| CARD-ACTIVE-STATUS |  | X(01) | text, 1 character | string | VARCHAR(1) |  |
+| FILLER |  | X(59) | text, 59 characters | string | VARCHAR(59) |  |
 
 - COCOM01Y (working storage of COCRDUPC): see data-contracts.md.
 - COTTL01Y (working storage of COCRDUPC): see data-contracts.md.
@@ -265,84 +327,111 @@ Classes: a *business rule* is kept exactly; *formatting* may be restyled; *error
 
 | ID | Name | Class | Rule | Confidence | Evidence |
 |---|---|---|---|---|---|
-| CCRM-BR-073 | Show empty search screen on fresh entry | formatting | WHEN the card update screen is started fresh (directly by transaction 'CCUP' or from the main menu 'COMEN01C' and not on a return), THE Card Update function SHALL clear its working state and show an empty search screen with the message 'Please enter Account and Card Number', then wait for input. | medium | app/cbl/COCRDUPC.cbl:388-394, app/cbl/COCRDUPC.cbl:502-511, app/cbl/COCRDUPC.cbl:1141-1142, app/cbl/COCRDUPC.cbl:162-163 |
-| CCRM-BR-074 | Prompt for search keys on first entry | formatting | WHEN the card update screen is shown on a fresh entry (from the menu, or after a completed or failed save resets the search), THE Card Update screen SHALL show the information message 'Please enter Account and Card Number'. | medium | app/cbl/COCRDUPC.cbl:1140-1142, app/cbl/COCRDUPC.cbl:162-163, app/cbl/COCRDUPC.cbl:388-394, app/cbl/COCRDUPC.cbl:502-511 |
-| CCRM-BR-075 | Blank card details before fetch | legacy interaction | WHEN the screen is redisplayed on re-entry and no card has been fetched yet, THE Card Update screen SHALL show the cardholder name, active status and expiry day, month and year as blank. | medium | app/cbl/COCRDUPC.cbl:1082-1106, app/cbl/COCRDUPC.cbl:278-280 |
-| CCRM-BR-076 | Prompt for search keys before details retrieved | legacy interaction | WHEN the screen is redisplayed on re-entry and no card has been fetched yet, THE Card Update screen SHALL show the information message 'Please enter Account and Card Number'. | medium | app/cbl/COCRDUPC.cbl:1140-1144, app/cbl/COCRDUPC.cbl:162-163 |
-| CCRM-BR-077 | Show card details when coming from card list | business rule | WHEN the card update screen is first entered from the card list ('COCRDLIC'), or PF12 is pressed after arriving from the card list, THE Card Update function SHALL look up the selected card by its card number, show its details for editing and wait for the user's next input. | medium | app/cbl/COCRDUPC.cbl:482-497, app/cbl/COCRDUPC.cbl:413-424, app/cbl/COCRDUPC.cbl:1343-1394, app/cbl/COCRDUPC.cbl:1376-1390 |
-| CCRM-BR-078 | Interpret entered card number | design note | WHEN the user submits the card update screen, THE card update SHALL treat a card number entered as '*' or left blank as not supplied, and otherwise take the entered card number as both the search card number and the new card number. | medium | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:768-779 |
-| CCRM-BR-079 | Interpret entered account number | design note | WHEN the operator submits the card update screen with the account number entered as '*' or left blank, THE Card Update program SHALL treat the account number as not supplied. | medium | app/cbl/COCRDUPC.cbl:589-596, app/cbl/COCRDUPC.cbl:721-735 |
-| CCRM-BR-080 | Interpret entered account number | design note | WHEN the operator submits the card update screen with any other account number, THE Card Update program SHALL use the entered value as both the search account and the account for the update. | medium | app/cbl/COCRDUPC.cbl:589-596, app/cbl/COCRDUPC.cbl:721-735 |
-| CCRM-BR-081 | Validate search keys before fetch | business rule | WHEN card details have not yet been fetched, THE Card Update input check SHALL validate only the account number and card number, discard any card detail values entered, and skip the card detail edits. | medium | app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:185-186 |
-| CCRM-BR-082 | Skip editing when nothing changed | design note | WHEN the card details have not yet been fetched, THE card update screen SHALL check only the account and card number search keys and ignore any card name, status or expiry entered. | high | app/cbl/COCRDUPC.cbl:187-188, app/cbl/COCRDUPC.cbl:641-693, app/cbl/COCRDUPC.cbl:971-977, app/cbl/COCRDUPC.cbl:1170-1197 |
-| CCRM-BR-083 | Validate search keys before fetch | business rule | WHEN card details have not yet been fetched and both the account number and card number are blank, THE Card Update input check SHALL show the message 'No input received'. | medium | app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:185-186 |
-| CCRM-BR-084 | Validate account number search key | business rule | WHEN the user searches for a card to update and the account number is blank, '*' or all zeros, THE card update screen SHALL reject the search with 'Account number not provided', show '*' in the account field in red and not read the card. | high | app/cbl/COCRDUPC.cbl:177-186, app/cbl/COCRDUPC.cbl:589-605, app/cbl/COCRDUPC.cbl:645-661, app/cbl/COCRDUPC.cbl:721-800 |
-| CCRM-BR-085 | Validate account number search key | business rule | WHEN the user searches for a card to update and the account number is supplied but is not 11 digits, THE card update screen SHALL reject the search with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER', highlight the account field in red and not read the card. | high | app/cbl/COCRDUPC.cbl:177-186, app/cbl/COCRDUPC.cbl:589-605, app/cbl/COCRDUPC.cbl:645-661, app/cbl/COCRDUPC.cbl:721-800 |
-| CCRM-BR-086 | Validate card number search key | business rule | WHEN the user searches for a card to update and the card number is blank, '*' or all zeros, THE card update screen SHALL reject the search, showing 'Card number not provided' if no earlier message was set, with '*' in the card number field in red. | high | app/cbl/COCRDUPC.cbl:177-186, app/cbl/COCRDUPC.cbl:589-605, app/cbl/COCRDUPC.cbl:645-661, app/cbl/COCRDUPC.cbl:721-800 |
-| CCRM-BR-087 | Look up card by card number | business rule | WHEN valid search keys are given, THE card update SHALL look up the card on the card master (CARDDAT) by card number only and, if the card is found, show its details with the name in upper case and the message 'Details of selected card shown above'. | high | app/cbl/COCRDUPC.cbl:1376-1412, app/cbl/COCRDUPC.cbl:1342-1366, app/cbl/COCRDUPC.cbl:133-150, app/cbl/COCRDUPC.cbl:953-965 |
-| CCRM-BR-088 | Capture original card details | design note | WHEN the card is found on the card file, THE Card Update program SHALL keep as the original details the embossed name converted to upper case, the expiry year (characters 1-4), month (6-7) and day (9-10) of the expiry date, the active status and the CVV code. | medium | app/cbl/COCRDUPC.cbl:1343-1369 |
-| CCRM-BR-089 | Look up card by card number | business rule | WHEN the card number is not on file, THE card update SHALL flag an input error, mark both the account and card number fields as invalid, show 'Did not find cards for this search condition' and keep asking for search keys. | high | app/cbl/COCRDUPC.cbl:1376-1412, app/cbl/COCRDUPC.cbl:1342-1366, app/cbl/COCRDUPC.cbl:133-150, app/cbl/COCRDUPC.cbl:953-965 |
-| CCRM-BR-090 | Look up card by card number | error handling | WHEN reading the card file fails for any other reason, THE card update SHALL flag an input error and show 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>'. | high | app/cbl/COCRDUPC.cbl:1376-1412, app/cbl/COCRDUPC.cbl:1342-1366, app/cbl/COCRDUPC.cbl:133-150, app/cbl/COCRDUPC.cbl:953-965 |
+| CCRM-BR-072 | Present empty search screen on fresh entry | formatting | WHEN the card update screen is entered fresh (no card details fetched yet on a first entry, or arriving from the main menu for the first time) and no exit or card-list case applies, THE card update program SHALL clear its update work area, show the empty search screen with the prompt 'Please enter Account and Card Number', and wait for the user's search keys. | medium | app/cbl/COCRDUPC.cbl:388-394, app/cbl/COCRDUPC.cbl:502-511, app/cbl/COCRDUPC.cbl:1084-1085, app/cbl/COCRDUPC.cbl:1140-1142 |
+| CCRM-BR-073 | Prompt for search keys on first entry | formatting | WHEN the card update screen is shown on a first entry (including the fresh search screen after an update has finished or failed), THE card update screen SHALL show the message 'Please enter Account and Card Number'. | medium | app/cbl/COCRDUPC.cbl:1138-1142, app/cbl/COCRDUPC.cbl:162-163, app/cbl/COCRDUPC.cbl:517-525 |
+| CCRM-BR-074 | Prompt for search keys when details not fetched | formatting | WHEN the card update screen is shown on first entry, or no card details have been fetched yet, THE card update screen SHALL show the information message 'Please enter Account and Card Number'. | medium | app/cbl/COCRDUPC.cbl:1139-1144, app/cbl/COCRDUPC.cbl:162-163, app/cbl/COCRDUPC.cbl:278-280, app/cbl/COCRDUPC.cbl:502-527 |
+| CCRM-BR-075 | Show selected card from card list | legacy interaction | WHEN the user first arrives from the card list, or presses F12 when the card list was the caller, THE card update SHALL read the card for the passed card number and display its current details for editing. | medium | app/cbl/COCRDUPC.cbl:482-497, app/cbl/COCRDUPC.cbl:1343-1370, app/cbl/COCRDUPC.cbl:1376-1390, app/cbl/COCRDLIC.cbl:559-569 |
+| CCRM-BR-076 | Route update request to input processing | design note | WHEN none of these applies: F3, a completed or failed update, a first entry from the card list or menu, F12 from the card list, or a first entry with no card fetched, THE card update SHALL read and check the screen input, decide the next step of the update and redisplay the screen. | medium | app/cbl/COCRDUPC.cbl:429-543 |
+| CCRM-BR-077 | Process operator input and respond | design note | WHEN the user submits the card update screen and it is not an exit, an arrival from the card list, a fresh entry, or the screen after a finished or failed update, THE card update program SHALL read and check the entered values, decide the next step of the update, and show the resulting screen. | medium | app/cbl/COCRDUPC.cbl:535-542, app/cbl/COCRDUPC.cbl:564-573 |
+| CCRM-BR-078 | Blank card details before fetch | formatting | WHEN the screen is redisplayed and no card has been fetched yet, THE card update SHALL show the card name, active status and expiry day, month and year as empty. | medium | app/cbl/COCRDUPC.cbl:1084-1086, app/cbl/COCRDUPC.cbl:1099-1106 |
+| CCRM-BR-079 | Show search keys on screen redisplay | formatting | WHEN the screen is redisplayed after the first entry, THE card update SHALL show the account number and card number searched for, leaving each empty when it is zero. | medium | app/cbl/COCRDUPC.cbl:1084-1097 |
+| CCRM-BR-080 | Field editability by update stage | formatting | WHEN no card details have been fetched yet, THE card update screen SHALL let the user type the account and card number and SHALL protect the name, status, expiry month and expiry year fields. | medium | app/cbl/COCRDUPC.cbl:1168-1208, app/cbl/COCRDUPC.cbl:276-290, app/cbl/COCRDUPC.cbl:988-1001 |
+| CCRM-BR-081 | Interpret entered card number | design note | WHEN the card number entered on the card update screen is '*' or blank, THE card update program SHALL treat the card number as not supplied; otherwise it SHALL take the entered value as the card number to search for and update. | medium | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:768-779 |
+| CCRM-BR-082 | Interpret entered account number | design note | WHEN the account number entered on the card update screen is '*' or blank, THE card update program SHALL treat the account number as not supplied; otherwise it SHALL take the entered value as the account to search for. | medium | app/cbl/COCRDUPC.cbl:589-596, app/cbl/COCRDUPC.cbl:725-735 |
+| CCRM-BR-083 | Skip edits when details not fetched | business rule | WHEN the user submits the screen before any card details have been fetched, THE card update program SHALL check only the account and card numbers, discard any card name, status or expiry entered, and skip the checks on those card fields. | medium | app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:185-186 |
+| CCRM-BR-084 | Validate search keys before fetch | business rule | WHEN the user submits the search screen before card details have been fetched, THE Card Update screen SHALL check the account number and then the card number, discard any card detail fields entered, and skip the card detail checks. | high | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:762-800, app/cbl/COCRDUPC.cbl:178-186 |
+| CCRM-BR-085 | Validate account number search key | business rule | WHEN no card details have been fetched yet and the account number entered is blank, '*' or all zeros, THE card update program SHALL treat the input as in error and show 'Account number not provided'. | medium | app/cbl/COCRDUPC.cbl:645-651, app/cbl/COCRDUPC.cbl:721-756, app/cbl/COCRDUPC.cbl:177-178, app/cbl/COCRDUPC.cbl:589-596 |
+| CCRM-BR-086 | Validate account number search key | business rule | WHEN no card details have been fetched yet and the account number entered is not all digits, THE card update program SHALL treat the input as in error and show 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'. | medium | app/cbl/COCRDUPC.cbl:645-651, app/cbl/COCRDUPC.cbl:721-756, app/cbl/COCRDUPC.cbl:177-178, app/cbl/COCRDUPC.cbl:589-596 |
+| CCRM-BR-087 | Validate account number search key | business rule | WHEN the account number entered is an 11-digit non-zero number, THE card update program SHALL accept it as the account to search for. | medium | app/cbl/COCRDUPC.cbl:645-651, app/cbl/COCRDUPC.cbl:721-756, app/cbl/COCRDUPC.cbl:177-178, app/cbl/COCRDUPC.cbl:589-596 |
+| CCRM-BR-088 | Validate card number search key | business rule | WHEN the card number is blank, '*' or all zeros, THE Card Update screen SHALL raise an input error and show 'Card number not provided' unless an earlier message (such as for the account number) is already set. | high | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:762-800, app/cbl/COCRDUPC.cbl:178-186 |
+| CCRM-BR-089 | Validate card number search key | business rule | WHEN the card number is not made up of exactly 16 digits, THE Card Update screen SHALL raise an input error and show 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' unless an earlier message is already set. | high | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:762-800, app/cbl/COCRDUPC.cbl:178-186 |
+| CCRM-BR-090 | Validate card number search key | design note | WHEN the card number is 16 digits and not all zeros, THE Card Update screen SHALL mark it valid and carry it in the session for later screens. | high | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:762-800, app/cbl/COCRDUPC.cbl:178-186 |
+| CCRM-BR-091 | Skip edits when details not fetched | business rule | WHEN the user submits the screen before any card details have been fetched and both the account number and the card number are blank, THE card update program SHALL show 'No input received'. | medium | app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:185-186 |
+| CCRM-BR-092 | Validate search keys before fetch | business rule | WHEN both the account number and card number are left blank, THE Card Update screen SHALL show 'No input received' in place of any other message. | high | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:762-800, app/cbl/COCRDUPC.cbl:178-186 |
+| CCRM-BR-093 | Card number search key must be a non-zero 16-digit number | business rule | WHEN the search keys are checked, THE Card Update screen SHALL read the card only if both the account number and the card number passed their checks. | high | app/cbl/COCRDUPC.cbl:598-605, app/cbl/COCRDUPC.cbl:641-665, app/cbl/COCRDUPC.cbl:762-800, app/cbl/COCRDUPC.cbl:178-186 |
+| CCRM-BR-094 | Retrieve card and capture original details | business rule | WHEN both search keys are valid and the card details have not yet been fetched (or the user arrives from the card list), THE Card Update screen SHALL read the card file (CARDDAT) by the 16-digit card number alone; the account number entered is not used in the read and is not checked against the card. | high | app/cbl/COCRDUPC.cbl:1343-1372, app/cbl/COCRDUPC.cbl:1376-1413, app/cbl/COCRDUPC.cbl:130-149, app/cbl/COCRDUPC.cbl:160-161 |
+| CCRM-BR-095 | Report card not found | business rule | WHEN no card exists for the searched card number, THE Card Update screen SHALL treat it as an input error, mark both the account and card search keys invalid, and show 'Did not find cards for this search condition' unless an earlier message is already set. | high | app/cbl/COCRDUPC.cbl:1343-1372, app/cbl/COCRDUPC.cbl:1376-1413, app/cbl/COCRDUPC.cbl:130-149, app/cbl/COCRDUPC.cbl:160-161 |
+| CCRM-BR-096 | Card lookup is by card number only; account is not verified against the card | error handling | WHEN reading the card file fails for any reason other than not found, THE Card Update screen SHALL treat it as an input error and show 'File Error: READ on CARDDAT returned RESP n,RESP2 m' with the file's response codes. | high | app/cbl/COCRDUPC.cbl:1343-1372, app/cbl/COCRDUPC.cbl:1376-1413, app/cbl/COCRDUPC.cbl:130-149, app/cbl/COCRDUPC.cbl:160-161 |
 
 ### Worked examples
 
-- CCRM-BR-073: coming from = 'COMEN01C'; returning to this screen = no → Empty screen with account and card number open for entry and 'Please enter Account and Card Number'
-- CCRM-BR-074: Arrived from = Main menu option 5 'Credit Card Update' → Screen shows 'Please enter Account and Card Number'
-- CCRM-BR-074: Previous result = 'Changes committed to database'; Key pressed = Enter → Search fields cleared and 'Please enter Account and Card Number' shown
-- CCRM-BR-075: first entry = no; card fetched = no; account entered = 00000000001 → Account number shown, card name, status and expiry fields shown blank
-- CCRM-BR-076: first entry = no; card fetched = no; account entered = abc → Information line reads 'Please enter Account and Card Number' alongside the account error
-- CCRM-BR-077: coming from = 'COCRDLIC'; selected card number = 4111111111111111; first entry = yes → The card 4111111111111111 is read from the card file and its name, status and expiry are shown with 'Details of selected card shown above'
-- CCRM-BR-077: coming from = 'COCRDLIC'; key pressed = PF12; card details already shown = yes → Any edits are dropped and the card is read again and redisplayed
-- CCRM-BR-078: Card number entered = * → Card number treated as not supplied ('Card number not provided' if searching)
-- CCRM-BR-078: Card number entered = 4000000000000002 → 4000000000000002 used as the search and new card number
-- CCRM-BR-079: Account number entered = * → Account number treated as not supplied (later 'Account number not provided')
-- CCRM-BR-081: Account number = 00000000001; Card number = 4111111111111111; Card name entered = ANY → Only account and card number checked; name ignored
-- CCRM-BR-082: details fetched = no; account / card number = 00000000001 / 4111111111111111 → Only the search keys are checked; card data fields are cleared
-- CCRM-BR-083: Account number = (blank); Card number = (blank) → Message 'No input received'
-- CCRM-BR-084: account number = 00000000000; card number = 4111111111111111 → Rejected with 'Account number not provided'
-- CCRM-BR-085: account number = 1234567890A; card number = 4111111111111111 → Rejected with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'; account field red; no card read
-- CCRM-BR-086: account number = 00000000001; card number = (blank) → Rejected with 'Card number not provided'
-- CCRM-BR-087: Account = 00000012345; Card number = 4000000000000002 (on file) → Card details shown; info line 'Details of selected card shown above'
-- CCRM-BR-089: Account = 00000012345; Card number = 4000000000000002 (not on file) → 'Did not find cards for this search condition'; both key fields shown in red; no details shown
+- CCRM-BR-072: Arrived from = main menu option 5 'Credit Card Update' (COMEN01C); Key pressed = ENTER → The empty card update screen is shown with 'Please enter Account and Card Number'; no card data is read.
+- CCRM-BR-072: Started by = transaction CCUP with no prior data → The empty search screen is shown and the program waits for account and card number.
+- CCRM-BR-073: Arrived from = main menu; Entry = first entry → The message 'Please enter Account and Card Number' is shown.
+- CCRM-BR-073: Previous update result = 'Changes committed to database'; Key pressed = ENTER → The search keys are cleared and 'Please enter Account and Card Number' is shown.
+- CCRM-BR-074: entry = from main menu → Screen shows 'Please enter Account and Card Number'
+- CCRM-BR-074: account = blank; key pressed = Enter → Screen shows 'Please enter Account and Card Number' with the error for the missing account
+- CCRM-BR-075: caller = COCRDLIC; key = F12; unsaved edits = name changed → The edits are discarded and the stored details are shown again.
+- CCRM-BR-076: update state = details shown ('S'); key = Enter → The input is read and validated, and the screen is shown again with the outcome.
+- CCRM-BR-077: Card details = shown; Entered name = JOHN Q SMITH; Key pressed = ENTER → The input is checked, and with no errors the screen shows 'Changes validated.Press F5 to save'.
+- CCRM-BR-078: update state = no card fetched; account entered = abc (invalid) → The screen comes back with the name, status and expiry fields empty.
+- CCRM-BR-079: account = 00000000011; card number = 0 → The account shows 00000000011 and the card number field is empty.
+- CCRM-BR-080: entry = from main menu → Account and card number are editable; card fields are protected
+- CCRM-BR-081: Card number = * → The card number is treated as not supplied, and the later card number check reports 'Card number not provided'.
+- CCRM-BR-081: Card number = 4111111111111111 → 4111111111111111 is used as the card number.
+- CCRM-BR-082: Account number = * → The account is treated as not supplied, and the later check reports 'Account number not provided'.
+- CCRM-BR-082: Account number = 00000000001 → 00000000001 is used as the account number.
+- CCRM-BR-083: Card details fetched = no; Account number = 00000000001; Card number = 4111111111111111; Card name = J0HN → Only the account and card numbers are checked; the card name is ignored and not checked.
+- CCRM-BR-084: Account number = 00000012345; Card number = 4111111111111111; Card name typed = JANE DOE → Only the two search keys are checked; the typed name is discarded.
+- CCRM-BR-085: Account number = 00000000000; Card number = 4111111111111111 → Input error; message 'Account number not provided'.
+- CCRM-BR-085: Account number = (blank); Card number = 4111111111111111 → Input error; message 'Account number not provided'.
+- CCRM-BR-086: Account number = 1234ABC8901 → Input error; message 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'.
+- CCRM-BR-087: Account number = 00000000001 → The account number is accepted and used for the card lookup.
+- CCRM-BR-088: Account number = 00000012345; Card number = 0000000000000000 → Input error; message 'Card number not provided'.
+- CCRM-BR-088: Account number = (blank); Card number = * → Input error; the card message is not shown because the account message was set first.
+- CCRM-BR-089: Account number = 00000012345; Card number = 41111111111111X1 → Input error; message 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'.
+- CCRM-BR-089: Account number = 00000012345; Card number = 4111 → Input error; same message, because the short entry is padded with spaces and is not numeric.
+- CCRM-BR-090: Card number = 4111111111111111 → Card number accepted and kept for the session.
+- CCRM-BR-091: Account number = (blank); Card number = (blank) → Input error; message 'No input received'.
+- CCRM-BR-092: Account number = (blank); Card number = (blank) → Message 'No input received'.
+- CCRM-BR-093: Account number = 00000012345; Card number = 41111111111111X1 → No card file read; the error message is shown.
+- CCRM-BR-094: Account number = 00000099999; Card number = 4111111111111111 (belongs to account 00000012345) → The card is found and its details are shown for update; the mismatched account is not reported.
+- CCRM-BR-095: Account number = 00000012345; Card number = 4999999999999999 (not on file) → Input error; both search fields flagged; message 'Did not find cards for this search condition'.
 
 ## Decision tables
 
-#### Card update search: validation and lookup
+#### Search key checks before a card is fetched
 
-| Account number | Card number | Card file read result | Search result | Rule |
-|---|---|---|---|---|
-| blank | blank | not read | 'No input received' | CCRM-BR-083 |
-| blank, '*' or all zeros | any | not read | Reject with 'Account number not provided'; '*' in account field in red | CCRM-BR-084 |
-| supplied, not 11 digits | any | not read | Reject with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'; account field red | CCRM-BR-085 |
-| any | blank, '*' or all zeros | not read | Reject; 'Card number not provided' if no earlier message; '*' in card number field in red | CCRM-BR-086 |
-| valid | valid | card found | Show details with name in upper case and 'Details of selected card shown above' | CCRM-BR-087 |
-| valid | valid | not found | Input error; both fields invalid; 'Did not find cards for this search condition' | CCRM-BR-089 |
-| valid | valid | other read failure | Input error; 'File Error: READ on CARDDAT returned RESP <code>,RESP2 <code>' | CCRM-BR-090 |
-| valid | supplied but not numeric or not the expected length | not read | **Gap:** No rule says how a supplied card number in the wrong format is checked or what message is shown. | |
-| valid | valid | card found under a different account | **Gap:** The lookup is by card number only; no rule says whether a card whose account does not match the entered account number should be rejected. | |
+| Account number entered | Card number entered | Message shown and whether the card is read | Rule |
+|---|---|---|---|
+| blank | blank | Show 'No input received' in place of any other message | CCRM-BR-092 |
+| blank, '*' or all zeros | any | Input error; show 'Account number not provided' | CCRM-BR-085 |
+| not all digits | any | Input error; show 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER' | CCRM-BR-086 |
+| 11-digit non-zero number | blank, '*' or all zeros | Input error; show 'Card number not provided' | CCRM-BR-088 |
+| 11-digit non-zero number | not exactly 16 digits | Input error; show 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER' | CCRM-BR-089 |
+| 11-digit non-zero number | 16 digits, not all zeros | Both keys valid; read the card by card number | CCRM-BR-093 |
+| '*' or all zeros | '*' or all zeros | **Gap:** On the card update screen 'No input received' is given only when both keys are blank; no rule says whether it also applies when both are '*' or zeros (the card detail screen does so, R1). | |
+
+#### Card file read outcome
+
+| Both search keys valid | Card read result | What the screen shows | Rule |
+|---|---|---|---|
+| yes | found | Show 'Details of selected card shown above' and keep the original values |  |
+| yes | not found | Input error; mark both keys invalid; show 'Did not find cards for this search condition' | CCRM-BR-095 |
+| yes | other failure | Input error; show 'File Error: READ on CARDDAT returned RESP n,RESP2 m' | CCRM-BR-096 |
 
 
 ## Design notes
 
-- CCRM-BR-078: Normalise the card number input: '*' or blank becomes 'not supplied'. Otherwise the entered value is both the lookup key and the card number written on save. The card number is not editable as such, so it is effectively the record's key.
-- CCRM-BR-079: Normalise the account number input: '*' or blank becomes 'not supplied' before validation.
-- CCRM-BR-080: Any other account number entered is kept as both the search account and the account number written to the card on save. Hold it in the edit session.
-- CCRM-BR-082: The edit workflow has a 'not yet fetched' state. In that state, validate only the search keys and drop any card field values in the request.
-- CCRM-BR-088: On fetch, keep a snapshot of the card as found in the edit session, for optimistic concurrency at save: name (upper case), expiry year, month and day split from the stored date, active status and CVV. A version column or timestamp can replace the field-by-field comparison as long as it catches the same changes.
+- CCRM-BR-076: Model the card update as an explicit state machine (search, details shown, errors, validated, saved, lock failed, save failed); a submit that is not exit, reload or a fresh entry is routed to input validation, which picks the next state.
+- CCRM-BR-077: Same routing as above: one submit handler that validates the form for the current state and returns the next state and screen; no separate entry point is needed.
+- CCRM-BR-081: Normalise the card number input: blank or '*' becomes 'not supplied' (null) before validation; any other value is passed to the 16-digit check.
+- CCRM-BR-082: Normalise the account number input: blank or '*' becomes 'not supplied' (null) before validation; any other value is passed to the 11-digit check.
+- CCRM-BR-090: Once validated, keep the card number in the update's server-side or form state so the later fetch, edit and save steps use the same card.
 
 ## Open questions
 
-- SME-109: On the card update screen, should the operator be allowed to change the card's expiry day? (Card operations business owner) On CCRM-BR-078, CCRM-BR-074, CCRM-BR-088, CCRM-BR-080, CCRM-BR-083, CCRM-BR-077, CCRM-BR-075, CCRM-BR-073, CCRM-BR-076, CCRM-BR-090, CCRM-BR-085, CCRM-BR-086.
-- SME-110: When the card update process reaches a state it does not recognise, what should the operator see, what diagnostic details should be recorded, and how should the system recover? (Application architecture) On CCRM-BR-078, CCRM-BR-074, CCRM-BR-088, CCRM-BR-080, CCRM-BR-083, CCRM-BR-077, CCRM-BR-075, CCRM-BR-073, CCRM-BR-076, CCRM-BR-090, CCRM-BR-082, CCRM-BR-085, CCRM-BR-086.
-- SME-111: When a card update finds that someone else changed the card in the meantime, should the screen show the newly stored values or the operator's own entries? Which message should take priority? (Card operations business owner) On CCRM-BR-078, CCRM-BR-074, CCRM-BR-088, CCRM-BR-080, CCRM-BR-083, CCRM-BR-077, CCRM-BR-075, CCRM-BR-073, CCRM-BR-076, CCRM-BR-090, CCRM-BR-085, CCRM-BR-086.
-- SME-112: On the card update screen, a cardholder name made up only of zeros is treated as 'not entered'. Should it still be treated that way? (Card operations business analyst) On CCRM-BR-082.
-- SME-113: Should the expiry day entered on the card update screen be validated, or is it meant to be carried through without any checks? (Card operations business analyst) On CCRM-BR-082.
-- SME-114: On the card update screen, exactly which situations count as 'returning from or going to the card list' (which keys or originating screens)? (Application architecture) On CCRM-BR-082.
-- DEF-050: Is this intended? The account number does not take part in the lookup (the line that would add it to the key is commented out), so a card that belongs to a different account is still found and shown for update. (Subject-matter expert) On CCRM-BR-089, CCRM-BR-090.
-- DEF-051: Confirm this is deliberate: Because the comparison ignores case, a change that only alters the case of the embossed name (e.g. 'John Smith' to 'JOHN SMITH') is reported as no change and cannot be saved. (Subject-matter expert) On CCRM-BR-082.
-- DEF-052: Is this intended? An all-zero account number is reported as 'Account number not provided' instead of the defined but never-used message 'Account number must be a non zero 11 digit number', and the defined 'Card number if supplied must be a 16 digit number' message is also never used. (Subject-matter expert) On CCRM-BR-085, CCRM-BR-086.
-- DEF-144: Is this intended? The program sets the 'details shown' state whether or not the card was found, so a card number that is not on file still gets the message 'Details of selected card shown above' along with the not-found error. The account from the list is not used in the lookup. (Subject-matter expert) On CCRM-BR-077.
+- SME-111: On the card update screen, the 'could not lock record' and 'update failed' messages exist in two versions, one plain and one that includes the internal file name. Which exact wording should the new system show? (Business analyst) On CCRM-BR-078, CCRM-BR-079, CCRM-BR-073, CCRM-BR-074.
+- SME-112: After a card update is saved, should the user see the saved card details again, or should a new search start? (Product owner) On CCRM-BR-078, CCRM-BR-079, CCRM-BR-073, CCRM-BR-074.
+- SME-113: Should users be able to edit the card's expiry day on the card update screen, and if so, how should it be validated? Today the day entered is written to the card without any check, but the screen always shows the stored day again and treats it as not editable. (Card operations business owner) On CCRM-BR-078, CCRM-BR-076, CCRM-BR-079, CCRM-BR-091, CCRM-BR-073, CCRM-BR-074.
+- SME-114: When a card is updated, should its existing CVV (verification value) be kept unchanged? Today the update writes a new value that the user does not enter, which appears to be empty. If a new value is intended, where should it come from? (Card operations business owner) On CCRM-BR-078, CCRM-BR-079, CCRM-BR-073, CCRM-BR-074.
+- SME-115: On the card update screen, when the update reaches a state the program does not recognise, it ends with code '0001' and the message 'UNEXPECTED DATA SCENARIO'. Should this be a stated requirement, and how should the user see it in the new system? (Business analyst) On CCRM-BR-076, CCRM-BR-091.
+- SME-116: A failed card update is recorded with two different codes, 'L' and 'F'. Is there any business difference between them? (Business analyst) On CCRM-BR-076, CCRM-BR-091.
+- SME-117: When checking for card changes, the update screen ignores upper and lower case, so changing only the case of the name on the card counts as no change. Should the new system keep this? (Card operations business owner) On CCRM-BR-076, CCRM-BR-091.
+- SME-118: Before a card can be updated, must the card's stored account match the account number the user entered? Should an update ever be allowed to move a card to a different account? (Card operations business owner) On CCRM-BR-096.
+- DEF-042: Confirm this is deliberate: The card is looked up by card number only, so a card can be shown and updated under any valid account number the user types; the account entered is never checked against the card's account, despite the paragraph name and the 'search condition' message implying an account-and-card match. (Subject-matter expert) On CCRM-BR-094, CCRM-BR-095, CCRM-BR-096.
+- DEF-127: Is this intended? This path sets the show-details state even when the card read fails. 2000-DECIDE-ACTION sets that state only when the card was found, so after a failed read the screen offers empty details for editing. (Subject-matter expert) On CCRM-BR-075.
 
 ## Testing
 
-Every acceptance criterion in requirements.md is a test named by its ID (18 in all).
+Every acceptance criterion in requirements.md is a test named by its ID (34 in all).

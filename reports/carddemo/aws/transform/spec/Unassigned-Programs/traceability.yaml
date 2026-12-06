@@ -1,49 +1,52 @@
 function: Unassigned-Programs
-generated_at: '2026-12-02T04:15:06Z'
+generated_at: '2026-12-05T22:07:31Z'
 summary:
-  total_rules: 93
-  captured: 37
-  not_applicable: 56
+  total_rules: 98
+  captured: 33
+  not_applicable: 65
   unreachable: 0
   delegated: 0
   not_accounted_for: 0
   reconciliation:
-    expected: 93
-    written: 93
+    expected: 98
+    written: 98
     shortfall: 0
     no_disposition: 0
     ingest:
-      raw_total: 93
-      staged: 93
+      raw_total: 98
+      staged: 98
       empty_rule_id: 0
       empty_rule_text: 0
       balanced: true
   requirement_reconciliation:
-    rendered: 51
-    backed: 51
+    rendered: 49
+    backed: 49
     ungrounded: 0
+    demoted_to_open_questions:
+    - REQ-F-004
 rules:
-- rule_id: id-5e49928ae8
+- rule_id: id-a5ca2b498e
   program: CICDBCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Invoke the online DB2 program build
-  rule_text: 'THE Online DB2 Program Build SHALL run the build procedure (`BLDCIDB2`)
-    for the program member (`&MEMNAME`), with the high-level qualifier (`&HLQ`), DB2
-    subsystem (`&SSID`) and plan (`&PLAN`) as inputs (physical stores: `DBRMLIB`,
-    `SYSCIN`, `SYSIN`, `SYSLIB`, `SYSLIN`, `SYSLMOD`, `SYSPUNCH`)'
+  rule_name: Invoke the online database build procedure
+  rule_text: 'THE Online Database Program Build SHALL run the build procedure (`BLDCIDB2`)
+    for the source member (`&MEMNAME`), passing the dataset qualifier (`&HLQ`), the
+    database subsystem (`&SSID`) and the application plan (`&PLAN`) (physical stores:
+    `DBRMLIB`, `SYSCIN`, `SYSIN`, `SYSLIB`, `SYSLIN`, `SYSLMOD`, `SYSPUNCH`)'
   traceability_lines:
   - 54
-- rule_id: id-a0262e0f4b
+- rule_id: id-b39d221ca5
   program: CICDBCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Prepare program source for DB2
-  rule_text: THE Online DB2 Program Build SHALL run the DB2 precompiler (`DSNHPC`)
-    with parameter `'HOST(IBMCOB),XREF,SOURCE,FLAG(I),APOST'` on the member source,
-    using the declaration and copybook libraries; write the member's database request
-    module (`&DBRMLIB(&MEMNAME)`) under exclusive use, and pass a temporary prepared
-    source (`&&DSNHOUT`) to the next step
+  rule_name: Precompile the database statements
+  rule_text: THE Online Database Program Build SHALL run the database precompiler
+    (`DSNHPC`) with parameter 'HOST(IBMCOB),XREF,SOURCE,FLAG(I),APOST' on the source
+    member (`&SRCLIB(&MEMNAME)`), using the declarations (`&DCLLIB`), copy (`&COPYLIB`)
+    and copybook (`&CPYBKS`) libraries, writing the request module to `&DBRMLIB(&MEMNAME)`
+    under exclusive use and a new temporary modified source (`&&DSNHOUT`) passed to
+    the next step
   traceability_lines:
   - file: samples/proc/BLDCIDB2.prc
     lines:
@@ -64,15 +67,16 @@ rules:
     - 60
     - 61
     - 62
-- rule_id: id-ef98140699
+- rule_id: id-db7927ab1f
   program: CICDBCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Translate online commands in prepared source
+  rule_name: Translate the online commands
   rule_text: WHEN the precompile step (`PRECMP`) ended with return code 0, THE Online
-    DB2 Program Build SHALL run the command translator (`DFHECP1$`) with parameter
-    `'NOSEQ'` on the prepared source (`&&DSNHOUT`), delete that source afterwards,
-    and pass a temporary translated source (`&&SYSCIN`) to the compile step
+    Database Program Build SHALL run the online command translator (`DFHECP1$`) with
+    parameter 'NOSEQ' on the temporary modified source (`&&DSNHOUT`), delete that
+    source, and pass a new temporary translated source (`&&SYSCIN`) to the compile
+    step
   traceability_lines:
   - file: samples/proc/BLDCIDB2.prc
     lines:
@@ -85,16 +89,16 @@ rules:
     - 74
     - 75
     - 76
-- rule_id: id-7d115d9bc7
+- rule_id: id-a2fa780543
   program: CICDBCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Compile the translated COBOL program
-  rule_text: WHEN every earlier step ended with return code 0, THE Online DB2 Program
-    Build SHALL run the COBOL compiler (`IGYCRCTL`) with parameter `'RENT,NODYNAM,NOSEQ'`
-    on the translated source, using the declaration, copybook and online-region libraries;
-    delete the translated source afterwards, and add the compiled object to the temporary
-    object set (`&&LOADSET`) passed to the link step
+  rule_name: Compile the translated program
+  rule_text: WHEN every earlier step ended with return code 0, THE Online Database
+    Program Build SHALL run the COBOL compiler (`IGYCRCTL`) with parameter 'RENT,NODYNAM,NOSEQ'
+    on the temporary translated source (`&&SYSCIN`) with the declarations, copy, copybook
+    and online libraries, delete the translated source, and add the object to the
+    temporary object set (`&&LOADSET`) passed to the link-edit step
   traceability_lines:
   - file: samples/proc/BLDCIDB2.prc
     lines:
@@ -127,17 +131,17 @@ rules:
     - 106
     - 107
     - 108
-- rule_id: id-c4c885daaf
+- rule_id: id-ab20f346d5
   program: CICDBCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Link the program into the load library
-  rule_text: WHEN every earlier step ended with return code 0, THE Online DB2 Program
-    Build SHALL run the linkage editor (`HEWL`) on the interface member (`DFHEILIC`)
-    and the compiled object set, resolving against the runtime, online-region, DB2,
-    `ISP.SISPLOAD`, `GDDM.SADMMOD` and CardDemo load libraries; write the executable
-    as member `&MEMNAME` of the load library (`&LOADLIB`), and delete the temporary
-    object set
+  rule_name: Link-edit the program into the load library
+  rule_text: WHEN every earlier step ended with return code 0, THE Online Database
+    Program Build SHALL run the linkage editor (`HEWL`) on the online interface stub
+    (`&SDFHCOB(DFHEILIC)`) and the temporary object set (`&&LOADSET`), resolving from
+    the runtime, online, database, `ISP.SISPLOAD`, `GDDM.SADMMOD` and application
+    libraries, store the load module as `&LOADLIB(&MEMNAME)`, and delete the object
+    set
   traceability_lines:
   - file: samples/proc/BLDCIDB2.prc
     lines:
@@ -160,14 +164,78 @@ rules:
     - 129
     - 130
     - 131
-- rule_id: id-bb260d71b7
+- rule_id: id-9a6d6217af
+  program: CICDBCMP
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Bind the program package
+  rule_text: WHEN every earlier step ended with return code 0, THE Online Database
+    Program Build SHALL bind the member's (`&MEMNAME`) request module from `&DBRMLIB`
+    into package collection `CARDDEMO` on subsystem `&SSID` with qualifier `CARDDEMO`,
+    action `REPLACE`, isolation `CS`, current data `YES`, explain `NO` and encoding
+    `EBCDIC`
+  traceability_lines:
+  - file: samples/proc/BLDCIDB2.prc
+    lines:
+    - 135
+    - 136
+    - 137
+    - 138
+    - 139
+    - 140
+    - 141
+    - 142
+    - 143
+    - 144
+    - 145
+    - 146
+    - 147
+    - 148
+    - 149
+    - 150
+    - 151
+    - 152
+    - 153
+- rule_id: id-6b7d2ab4e4
+  program: CICDBCMP
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Bind the application plan
+  rule_text: WHEN the package bind step (`BINDPK`) ended with a return code of 4 or
+    less, THE Online Database Program Build SHALL bind the application plan (`&PLAN`)
+    on subsystem `&SSID` over package list `CARDDEMO.*` with qualifier `CARDDEMO`,
+    action `REPLACE` with `RETAIN`, isolation `CS`, current data `YES` and encoding
+    `EBCDIC`
+  traceability_lines:
+  - file: samples/proc/BLDCIDB2.prc
+    lines:
+    - 158
+    - 159
+    - 160
+    - 161
+    - 162
+    - 163
+    - 164
+    - 165
+    - 166
+    - 167
+    - 168
+    - 169
+    - 170
+    - 171
+    - 172
+    - 173
+    - 174
+    - 175
+    - 176
+- rule_id: id-251bf39ae5
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Open account master or abend
-  rule_text: 'WHEN the account source is opened during startup, THE Account Access
-    SHALL continue processing when the application result (`APPL-RESULT`) indicates
-    success (`APPL-AOK` = `0`), and otherwise abend the program (physical store: `ACCOUNT-FILE`)'
+  rule_name: Abend when account file cannot open
+  rule_text: IF opening the account file does not give the success result (`APPL-AOK`
+    = 0), THEN THE Account File Availability Check SHALL end the run abnormally; continue
+    to the next file (`ACCOUNT-FILE`) when the open succeeds
   traceability_lines:
   - 325
   - 327
@@ -176,15 +244,15 @@ rules:
   - 335
   - 339
   - 340
-- rule_id: id-0663c76a1d
+- rule_id: id-05614e94c3
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Read next daily transaction
+  rule_name: Retrieve next daily transaction
   rule_text: 'WHEN the next daily transaction is requested, THE Daily Transaction
-    Reader SHALL read the next daily transaction; continue on success, mark the end
-    of daily transactions (''Y'') at end of data, and abend on any other read outcome
-    (physical store: `DALYTRAN-FILE`)'
+    Reader SHALL read the next daily transaction; continue on success (result 0),
+    mark end of daily transactions ''Y'' at end of data (result 16), and abend the
+    program on any other read error (result 12) (physical store: `DALYTRAN-FILE`)'
   traceability_lines:
   - 202
   - 203
@@ -206,15 +274,15 @@ rules:
   - 222
   - 223
   - 224
-- rule_id: id-0843020451
+- rule_id: id-980d9cf43e
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Open daily transactions or abend
-  rule_text: 'WHEN the batch run starts and the daily transaction source is opened,
-    THE Daily Transaction Intake SHALL continue processing when the application result
-    (`APPL-RESULT`) indicates success (`APPL-AOK` = `0`), and otherwise abend the
-    program (physical store: `DALYTRAN-FILE`)'
+  rule_name: Abend when daily transactions cannot open
+  rule_text: IF opening the daily transaction file does not give the success result
+    (`APPL-AOK` = 0), THEN THE Daily Transaction File Availability Check SHALL end
+    the run abnormally before any daily transaction is processed; continue to the
+    next file (`DALYTRAN-FILE`) when the open succeeds
   traceability_lines:
   - 252
   - 254
@@ -223,14 +291,14 @@ rules:
   - 262
   - 266
   - 267
-- rule_id: id-fe75395b07
+- rule_id: id-20b4cd9593
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Verify customer source readiness
-  rule_text: WHEN the customer source preparation step runs during startup, THE Customer
-    Source Preparation SHALL continue processing when the application result (`APPL-RESULT`)
-    indicates success (`APPL-AOK` = `0`), and otherwise abend the program
+  rule_name: Abend on customer file step failure
+  rule_text: IF the customer file step does not give the success result (`APPL-AOK`
+    = 0), THEN THE Customer File Availability Check SHALL end the run abnormally;
+    continue to the next file when the result is successful
   traceability_lines:
   - 271
   - 279
@@ -238,15 +306,15 @@ rules:
   - 281
   - 285
   - 286
-- rule_id: id-c8f26f4448
+- rule_id: id-2b0011dc26
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Open card cross-reference or abend
-  rule_text: 'WHEN the card cross-reference source is opened during startup, THE Card
-    Cross-Reference Access SHALL continue processing when the application result (`APPL-RESULT`)
-    indicates success (`APPL-AOK` = `0`), and otherwise abend the program (physical
-    store: `XREF-FILE`)'
+  rule_name: Abend when card cross-reference cannot open
+  rule_text: IF opening the card cross-reference file does not give the success result
+    (`APPL-AOK` = 0), THEN THE Card Cross-Reference File Availability Check SHALL
+    end the run abnormally; continue to the next file (`XREF-FILE`) when the open
+    succeeds
   traceability_lines:
   - 289
   - 291
@@ -255,14 +323,14 @@ rules:
   - 299
   - 303
   - 304
-- rule_id: id-8d44bba04e
+- rule_id: id-4787ed7a3b
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Verify card source readiness
-  rule_text: WHEN the card source preparation step runs during startup, THE Card Source
-    Preparation SHALL continue processing when the application result (`APPL-RESULT`)
-    indicates success (`APPL-AOK` = `0`), and otherwise abend the program
+  rule_name: Abend on card file step failure
+  rule_text: IF the card file step does not give the success result (`APPL-AOK` =
+    0), THEN THE Card File Availability Check SHALL end the run abnormally; continue
+    to the next file when the result is successful
   traceability_lines:
   - 307
   - 315
@@ -270,15 +338,14 @@ rules:
   - 317
   - 321
   - 322
-- rule_id: id-1558375a40
+- rule_id: id-aded6a6348
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Verify transaction output readiness
-  rule_text: WHEN the transaction source preparation step runs during startup, THE
-    Transaction Source Preparation SHALL continue to daily transaction processing
-    when the application result (`APPL-RESULT`) indicates success (`APPL-AOK` = `0`),
-    and otherwise abend the program
+  rule_name: Abend on transaction file step failure
+  rule_text: IF the transaction file step does not give the success result (`APPL-AOK`
+    = 0), THEN THE Transaction File Availability Check SHALL end the run abnormally
+    before the daily transaction loop; proceed to the loop when the result is successful
   traceability_lines:
   - 343
   - 351
@@ -286,14 +353,15 @@ rules:
   - 353
   - 357
   - 358
-- rule_id: id-ea60fcaaa9
+- rule_id: id-c46b8b2c62
   program: CBTRN01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Verify account store preparation result
-  rule_text: IF the account store preparation result code (`APPL-RESULT`) is not successful
-    (`APPL-AOK` = `0`), THEN THE Account Store Preparation SHALL abend the run; when
-    the result is successful, continue to the next preparation step
+  rule_name: Confirm account file readiness or abend
+  rule_text: IF the account file step does not report success (application result
+    not `APPL-AOK` = 0), THEN THE Daily Transaction Startup SHALL continue startup
+    when the application result (`APPL-RESULT`) indicates success, and abend the run
+    otherwise
   traceability_lines:
   - 325
   - 333
@@ -301,26 +369,48 @@ rules:
   - 335
   - 339
   - 340
-- rule_id: id-6dcf19e0ea
+- rule_id: id-f871b1515c
   program: DEFCUST
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Delete the existing customer master store
-  rule_text: THE Customer Master Store Definition SHALL delete the existing customer
-    master data store (`AWS.CCDA.CUSTDATA.CLUSTER`) as a whole cluster so it can be
-    redefined
+  rule_name: Remove the existing customer master store
+  rule_text: THE Customer Master Store Rebuild SHALL delete the customer master data
+    cluster (`AWS.CCDA.CUSTDATA.CLUSTER`) and its data from the catalog, so the customer
+    master can be defined afresh
   traceability_lines:
   - 25
   - 26
-- rule_id: id-7a266cf034
+- rule_id: id-e8c2a44470
+  program: DEFCUST
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Create the keyed customer data store
+  rule_text: THE Customer Data Store Provisioning SHALL create the customer data store
+    (`AWS.CUSTDATA.CLUSTER`) as a keyed file of fixed-length 500-byte records keyed
+    on their first 10 bytes, with a data component (`AWS.CUSTDATA.CLUSTER.DATA`) holding
+    the customer records and an index component (`AWS.CUSTDATA.CLUSTER.INDEX`) providing
+    keyed access
+  traceability_lines:
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+- rule_id: id-308784b3dd
   program: BMSCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Refresh compiled screen program online
+  rule_name: Refresh compiled screen map in online region
   rule_text: THE Online Screen Definition Refresh SHALL instruct the online region
-    to load a new copy of the screen program (`CICSMAP`) so the latest compiled screens
-    become available to online users, and record the command responses in the job's
-    printed output
+    to load a new copy (`NEWCOPY`) of the screen map program (`CICSMAP`), and print
+    the command processing output and responses to the job output
   traceability_lines:
   - 42
   - 43
@@ -328,15 +418,34 @@ rules:
   - 45
   - 46
   - 47
-- rule_id: id-9f2a42dbc3
+- rule_id: id-9b93bbead9
+  program: BMSCMP
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Copy the map source to a work copy
+  rule_text: THE Online Screen Map Build SHALL copy the map source member (`MAPNAME`)
+    from the shared source library (`SRCCODE`) into a new temporary map source work
+    copy (`&&TEMPM`) of fixed-length 80-byte records, and pass it on to the assembly
+    step
+  traceability_lines:
+  - file: samples/proc/BUILDBMS.prc
+    lines:
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+- rule_id: id-024ffa8dfb
   program: BMSCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
   rule_name: Print the screen map build listing
-  rule_text: THE Screen Map Build Listing Review SHALL copy the listing member for
-    the screen map `CICSMAP` (`MAPNAME`), read in shared mode from the listing library
-    (`SYSUT1`), unchanged to the job's printed output, leaving the listing member
-    in place
+  rule_text: THE Screen Definition Build Listing SHALL print the build listing member
+    for the screen map `CICSMAP` from the map build listing (`SYSUT1`) to the job's
+    printed output, reading it with shared access and leaving the stored listing unchanged
   traceability_lines:
   - file: ''
     lines:
@@ -349,16 +458,26 @@ rules:
     - 99
     - 100
     - 101
-- rule_id: id-26e8dfb79b
+- rule_id: id-b5a14ad35f
   program: BMSCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Stage the screen map source for assembly
-  rule_text: 'THE Online Screen Map Build SHALL copy the screen map source member
-    (`&SRCCODE(&MAPNAME)`) for map `CICSMAP` into a newly created temporary work file
-    (`&&TEMPM`) of fixed-length 80-byte records, and pass that file to the assembly
-    step (physical stores: `SYSIN`, `SYSLIB`, `SYSLIN`, `SYSLMOD`, `SYSPUNCH`, `SYSUT1`,
-    `SYSUT2`)'
+  rule_name: Refresh the online copy of the map
+  rule_text: THE Online Screen Map Build SHALL run the system command facility with
+    its output printed; the step is documented as refreshing the online region's copy
+    of the map
+  traceability_lines:
+  - 42
+  - 43
+- rule_id: id-ff09a51513
+  program: BMSCMP
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Stage the map source for the build
+  rule_text: 'THE Screen Map Build SHALL copy the source member of the map `CICSMAP`
+    (`&SRCCODE(&MAPNAME)`), read in shared mode, into a new temporary work copy (`&&TEMPM`)
+    of fixed-length 80-byte records, and pass that copy on to the definition-generation
+    step (physical stores: `SYSIN`, `SYSLIB`, `SYSPRINT`, `SYSPUNCH`, `SYSUT1`, `SYSUT2`)'
   traceability_lines:
   - file: ''
     lines:
@@ -373,26 +492,14 @@ rules:
     - 41
     - 42
     - 43
-- rule_id: id-4151e0184f
-  program: BMSCMP
-  disposition: not_applicable
-  reason: '[Pre-classified] Technical rule'
-  rule_name: Refresh the map in the online region
-  rule_text: THE Online Screen Map Build SHALL run the operator command facility from
-    batch, with its output sent to the job's printed output, to issue the online-region
-    commands documented as making a new copy available
-  traceability_lines:
-  - 42
-  - 43
-- rule_id: id-0d04600592
+- rule_id: id-1c38b828f2
   program: LISTCAT
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Clear the previous catalog listing report
-  rule_text: 'THE CardDemo Catalog Inventory Reporting SHALL delete the previous catalog
-    listing report (`AWS.M2.CARDDEMO.LISTCAT`), a printable file of fixed-length 133-byte
-    records, if it exists, so that the report can be recreated fresh (physical store:
-    `DD1`)'
+  rule_name: Remove the prior catalog listing report
+  rule_text: 'THE Catalog Inventory Reporting SHALL delete any existing catalog listing
+    report (`AWS.M2.CARDDEMO.LISTCAT`) of fixed-length 133-byte print records, so
+    that a fresh report can be created (physical store: `DD1`)'
   traceability_lines:
   - 21
   - 22
@@ -400,37 +507,32 @@ rules:
   - 24
   - 25
   - 26
-- rule_id: id-c832f0a8b7
-  program: LISTCAT
-  disposition: not_applicable
-  reason: '[Pre-classified] Technical rule'
-  rule_name: Produce full CardDemo catalog listing report
-  rule_text: 'WHEN the previous catalog listing report has been cleared and every
-    earlier step ended with return code 0, THE CardDemo Catalog Inventory Reporting
-    SHALL list every catalog entry under the CardDemo qualifier (`AWS.M2.CARDDEMO`)
-    with full detail into a new catalog listing report (`AWS.M2.CARDDEMO.LISTCAT`)
-    of fixed-length 133-byte printable records, catalog the report when the step ends
-    normally, and delete it when the step fails (physical store: `SYSPRINT`)'
-  traceability_lines:
-  - 27
-  - 28
-  - 29
-  - 30
-  - 31
-  - 32
-  - 33
-  - 34
-  - 35
-- rule_id: id-537974f5ec
+- rule_id: id-d545395100
   program: BATCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Provide work areas for the translation step
-  rule_text: THE COBOL Program Build SHALL provide fifteen temporary work areas and
-    one temporary output area for the duration of the step
+  rule_name: Compile the program member source
+  rule_text: 'THE COBOL Program Build SHALL run the COBOL compiler (`IGYCRCTL`) with
+    options `APOST,LIST,MAP,NUMBER,NOSEQ` on the source member (`&SOURCE(&MEM)`),
+    resolving copybooks from `&CPYBKS` and `CEE.SCEESAMP`, writing the listing to
+    `&LISTING(&MEM)` and the object module to the temporary object dataset (`&&LOADSET`),
+    which is passed to the link-edit step (physical stores: `SYSIN`, `SYSLIB`, `SYSLIN`,
+    `SYSLMOD`, `SYSPRINT`)'
   traceability_lines:
+  - file: ''
+    lines:
+    - 42
   - file: samples/proc/BUILDBAT.prc
     lines:
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
     - 44
     - 45
     - 46
@@ -447,16 +549,39 @@ rules:
     - 57
     - 58
     - 59
-- rule_id: id-f1da930a54
+- rule_id: id-ee325a2abd
   program: BATCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Print the member build listing
-  rule_text: THE Batch Build Listing Publication SHALL copy the build listing of the
-    requested member from the listing library (`SYSUT1`, `&LISTING(&MEM)`) unchanged
-    to the job's printed output, reading the library in shared mode for the member
-    name (`MEMNAME`) and the high-level qualifier (`HLQ`) passed to the build procedure
-    (`BUILDBAT`)
+  rule_name: Link-edit the compiled program into load library
+  rule_text: WHEN the compile step (`COMPILE`) has ended with a return code of 8 or
+    lower, THE COBOL Program Build SHALL run the linkage editor (`HEWL`) with options
+    `LIST,XREF` on the temporary object dataset (`&&LOADSET`), resolving references
+    from `SYS1.LINKLIB`, `CSF.SCSFMOD0`, `CEE.SCEELKED`, `CEE.SCEELKEX` and `&LOADLIB`,
+    store the load module as `&LOADLIB(&MEM)`, and delete the object dataset afterwards;
+    skip the step when the compile ended with a return code above 8
+  traceability_lines:
+  - file: samples/proc/BUILDBAT.prc
+    lines:
+    - 74
+    - 75
+    - 76
+    - 77
+    - 78
+    - 79
+    - 80
+    - 81
+    - 82
+    - 83
+- rule_id: id-be8d8481e9
+  program: BATCMP
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Print the compile listing to job output
+  rule_text: THE Batch Build Listing Publication SHALL copy the requested member's
+    (`MEMNAME`) compile listing (`SYSUT1`, `&LISTING(&MEM)`) as is, under shared read
+    access (`SHR`), to the job's default output class (`*`) so the build results can
+    be reviewed
   traceability_lines:
   - file: ''
     lines:
@@ -468,7 +593,7 @@ rules:
     - 66
     - 67
     - 68
-- rule_id: id-c5689242bc
+- rule_id: id-556c9d86d1
   program: CLOSEFIL
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
@@ -476,8 +601,8 @@ rules:
   rule_text: THE Online File Availability Control SHALL close the transaction file
     (`TRANSACT`), the card cross-reference (`CCXREF`), the account data (`ACCTDAT`),
     the account alternate index (`CXACAIX`) and the user security file (`USRSEC`)
-    to the online users of the online region, so batch processing has exclusive access,
-    and record the command responses in the job output
+    to the online users of the online region, giving batch processing exclusive access,
+    and record the command responses in the job's printed output
   traceability_lines:
   - 22
   - 23
@@ -489,17 +614,17 @@ rules:
   - 29
   - 30
   - 31
-- rule_id: id-77af6d3812
+- rule_id: id-f88d5a15e2
   program: TRANIDX
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Define alternate-key index over transactions
-  rule_text: THE Transaction Alternate-Key Access Setup SHALL define the transaction
+  rule_name: Define transaction timestamp alternate index
+  rule_text: THE Transaction Master Secondary Access Setup SHALL define the transactions-by-processed-timestamp
     alternate index (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX`) over the transaction master
-    (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`), with data component (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.DATA`)
-    and index component (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.INDEX`); key it on the
-    26-byte field at offset 304, allow non-unique keys, use fixed 350-byte records,
-    and keep it upgraded automatically as the transaction master changes
+    (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`). It is keyed on the 26 bytes at offset
+    304 with non-unique key values and holds 350-byte records. It is kept in sync
+    with every update to the transaction master. It has a data component (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.DATA`)
+    and an index component (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.INDEX`).
   traceability_lines:
   - 25
   - 26
@@ -511,30 +636,31 @@ rules:
   - 32
   - 33
   - 34
-- rule_id: id-da1c3e72ff
+- rule_id: id-938785fbcb
   program: TRANIDX
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Define alternate-key path to transactions
-  rule_text: THE Transaction Master Alternate Access Setup SHALL define the transactions-by-alternate-index
-    path (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.PATH`) over the transaction alternate
-    index (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX`), making transaction master records
-    retrievable by the alternate key
+  rule_name: Enable transaction retrieval by alternate key
+  rule_text: THE Transaction Alternate-Key Access Setup SHALL define the transactions-by-alternate-index
+    access path (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.PATH`) over the transaction alternate
+    index (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX`), so transaction records can be retrieved
+    by their alternate key
   traceability_lines:
   - 42
   - 43
   - 44
-- rule_id: id-3f23b4725e
+- rule_id: id-58ef7fb1b4
   program: compile_batch.jcl.template
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Translate program source into intermediate object
-  rule_text: 'THE CardDemo Program Build SHALL run `IGYCRCTL` with parameters `APOST,LIST,MAP,NUMBER`
-    for program member `ZZZZZZZZ`. It reads the source member from the source library
-    (`AWS.M2.CARDDEMO.CBL`) and the copybook library (`AWS.M2.CARDDEMO.CPY`). It writes
-    the listing to the listing library member (`AWS.M2.CARDDEMO.LISTING`) and adds
-    its output to the temporary intermediate set (`&&LOADSET`), which is passed on
-    to the link step. (physical stores: `SYSIN`, `SYSLIB`, `SYSLIN`, `SYSLMOD`, `SYSPRINT`)'
+  rule_name: Compile the program source member
+  rule_text: 'THE CardDemo Program Build SHALL run the compiler program (`IGYCRCTL`)
+    with options `APOST,LIST,MAP,NUMBER` on the source member `ZZZZZZZZ` from the
+    source library (`AWS.M2.CARDDEMO.CBL`), using copybooks from the copybook library
+    (`AWS.M2.CARDDEMO.CPY`); write the compile listing to the listing library member
+    (`AWS.M2.CARDDEMO.LISTING`(`ZZZZZZZZ`)); append the object output to the temporary
+    object deck (`&&LOADSET`), which is passed to the following step (physical stores:
+    `SYSIN`, `SYSLIB`, `SYSLIN`, `SYSLMOD`, `SYSPRINT`)'
   traceability_lines:
   - 8
   - 9
@@ -565,18 +691,18 @@ rules:
   - 34
   - 35
   - 64
-- rule_id: id-20bdc6a835
+- rule_id: id-c785021219
   program: compile_batch.jcl.template
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Link program into the load library
-  rule_text: WHEN the intermediate set from the translation step has been passed on,
-    THE CardDemo Program Build SHALL run `HEWL` with parameter `LIST,XREF` on the
-    intermediate set (`&&LOADSET`). It uses the system (`SYS1.LINKLIB`), cryptographic
-    services (`CSF.SCSFMOD0`), runtime (`CEE.SCEELKED`, `CEE.SCEELKEX`) and CardDemo
-    (`AWS.M2.CARDDEMO.LOADLIB`) libraries. It writes program member `ZZZZZZZZ` into
-    the CardDemo load library (`AWS.M2.CARDDEMO.LOADLIB`) and then deletes the intermediate
-    set.
+  rule_name: Link the compiled program into the load library
+  rule_text: THE CardDemo Program Build SHALL run the linkage program (`HEWL`) with
+    parameter `LIST,XREF` on the temporary object deck (`&&LOADSET`); resolve references
+    from the system link library (`SYS1.LINKLIB`), the cryptographic services library
+    (`CSF.SCSFMOD0`), the runtime libraries (`CEE.SCEELKED`, `CEE.SCEELKEX`) and the
+    CardDemo load library (`AWS.M2.CARDDEMO.LOADLIB`); write the executable as member
+    `ZZZZZZZZ` of the CardDemo load library; delete the temporary object deck when
+    the step ends
   traceability_lines:
   - 51
   - 52
@@ -589,15 +715,23 @@ rules:
   - 59
   - 60
   - 61
-- rule_id: id-2628032f8d
+- rule_id: id-2be74be97f
   program: compile_batch.jcl.template
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Print the compile listing for the member
-  rule_text: 'THE Batch Build Listing Publication SHALL run the build procedure (`BLDBAT`)
-    for member `ZZZZZZZZ` and copy that member''s compile listing from the listing
-    library (`AWS.M2.CARDDEMO.LISTING(ZZZZZZZZ)`), read with shared access, unchanged
-    to the job''s printed output, leaving the library unchanged (physical store: `SYSUT1`)'
+  rule_name: Run batch build for the named member
+  rule_text: 'THE Batch Program Build SHALL run the batch build procedure (`BLDBAT`)
+    for member (`MEM`) `ZZZZZZZZ` (physical store: `SYSUT1`)'
+  traceability_lines:
+  - 64
+- rule_id: id-73a0ddf112
+  program: compile_batch.jcl.template
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Print the member's compile listing
+  rule_text: THE Batch Program Build SHALL copy the selected member's (`MEM`) compile
+    listing from the listing library (`AWS.M2.CARDDEMO.LISTING`), read in shared mode,
+    to the job's printed output without changing it
   traceability_lines:
   - 40
   - 41
@@ -605,44 +739,42 @@ rules:
   - 43
   - 44
   - 45
-  - 64
-- rule_id: id-1105073d8f
+- rule_id: id-f0258704eb
   program: DALYREJS
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
   rule_name: Retain five generations of daily rejects
-  rule_text: THE Rejected Transaction History Retention SHALL define the daily rejected
-    transactions generation group (`AWS.M2.CARDDEMO.DALYREJS`), retaining at most
-    five generations (`5`) and scratching each generation that ages out of the group
+  rule_text: THE Daily Rejected Transaction Retention SHALL establish the daily rejected
+    transactions generation group (`AWS.M2.CARDDEMO.DALYREJS`) to keep at most 5 generations
+    (`5`) and to remove the oldest generation from storage when it rolls off the limit
   traceability_lines:
   - 24
   - 25
   - 26
   - 27
   - 28
-- rule_id: id-4342234d10
+- rule_id: id-5bd88298b8
   program: COBSWAIT
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Pause job for requested duration
-  rule_text: THE Job Wait Control SHALL read the requested duration from the parameter
-    value (`PARM-VALUE`) supplied on standard input, set it as the wait time (`MVSWAIT-TIME`),
-    and delegate to the wait routine (`MVSWAIT`) with that wait time to pause the
-    job
+  rule_name: Pause processing for requested duration
+  rule_text: THE Processing Wait Control SHALL read the requested wait value (`PARM-VALUE`)
+    from the control input, set it as the wait duration (`MVSWAIT-TIME`), and delegate
+    to the wait routine (`MVSWAIT`) with that duration
   traceability_lines:
   - 34
   - 36
   - 37
   - 38
-- rule_id: id-705217cd4c
+- rule_id: id-43975d574c
   program: IMSMQCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Translate program source for online, database use
-  rule_text: 'THE Program Build SHALL run the command translator (`DFHECP1$`) with
-    parameter ''CICS,DLI,COBOL3'' against the program source (`AWS.M2.COBOL.SRC(IMSMQPGM)`),
-    writing the translated source to a temporary work file (`&&SYSCIN`) passed to
-    the next stage (physical stores: `SYSIN`, `SYSPUNCH`)'
+  rule_name: Translate the online program source
+  rule_text: 'THE Online Program Build SHALL run the command translator (`DFHECP1$`)
+    with parameter ''CICS,DLI,COBOL3'' against the program source (`AWS.M2.COBOL.SRC(IMSMQPGM)`),
+    producing a temporary translated source (`&&SYSCIN`) that is passed to the next
+    step (physical stores: `SYSIN`, `SYSPUNCH`)'
   traceability_lines:
   - 28
   - 29
@@ -652,17 +784,17 @@ rules:
   - 33
   - 34
   - 35
-- rule_id: id-445f990f13
+- rule_id: id-8691d64202
   program: IMSMQCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
   rule_name: Compile the translated program
-  rule_text: 'IF no earlier stage ended with a return code above 4, THEN THE Program
-    Build SHALL run the compiler (`IGYCRCTL`) with parameters ''NODYNAM,OBJECT,RENT,APOST,MAP,XREF''
-    on the translated source (`&&SYSCIN`), using copy members from `CEE.SCEESAMP`,
-    `CICSTS.CICS.SDFHCOB`, `MQ.SCSQCOBC` and `AWS.M2.COBCOPY`; append the object code
-    to the temporary object file (`&&LOADSET`) for linking and delete the translated
-    source afterwards (physical stores: `SYSIN`, `SYSLIB`, `SYSLIN`)'
+  rule_text: 'WHEN no earlier step that ran ended with a return code above 4, THE
+    Online Program Build SHALL run the compiler (`IGYCRCTL`) with parameter ''NODYNAM,OBJECT,RENT,APOST,MAP,XREF''
+    on the translated source (`&&SYSCIN`), using the copy libraries `CEE.SCEESAMP`,
+    `CICSTS.CICS.SDFHCOB`, `MQ.SCSQCOBC` and `AWS.M2.COBCOPY`; add the object output
+    to the temporary object file (`&&LOADSET`) and pass it on; delete the translated
+    source (physical stores: `SYSIN`, `SYSLIB`, `SYSLIN`)'
   traceability_lines:
   - 37
   - 38
@@ -694,15 +826,15 @@ rules:
   - 64
   - 65
   - 66
-- rule_id: id-f2d479d01c
+- rule_id: id-e735c67801
   program: IMSMQCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Prepare module entry and name statements
-  rule_text: 'IF no earlier stage ended with a return code above 4, THEN THE Program
-    Build SHALL copy the linkage statements ''ENTRY IMSMQPGM'' and ''NAME IMSMQPGM(R)''
-    into a new temporary file (`&&COPYIMS`) of fixed-length 80-byte records, passed
-    to the link stage (physical store: `SYSUT2`)'
+  rule_name: Write module entry and name cards
+  rule_text: 'WHEN no earlier step that ran ended with a return code above 4, THE
+    Online Program Build SHALL copy the control cards ''ENTRY IMSMQPGM'' and ''NAME
+    IMSMQPGM(R)'' into a new temporary file of fixed-length 80-byte records (`&&COPYIMS`)
+    and pass it to the link-edit (physical store: `SYSUT2`)'
   traceability_lines:
   - 71
   - 72
@@ -714,15 +846,15 @@ rules:
   - 78
   - 79
   - 80
-- rule_id: id-ef8c978df5
+- rule_id: id-fdadac8fce
   program: IMSMQCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Prepare online interface include statement
-  rule_text: 'IF no earlier stage ended with a return code above 4, THEN THE Program
-    Build SHALL copy the statement ''INCLUDE SYSLIB(DFHELII)'' into a new temporary
-    file (`&&COPYLINK`) of fixed-length 80-byte records, passed to the link stage
-    (physical store: `SYSUT2`)'
+  rule_name: Write online interface stub include card
+  rule_text: 'WHEN no earlier step that ran ended with a return code above 4, THE
+    Online Program Build SHALL copy the control card ''INCLUDE SYSLIB(DFHELII)'' into
+    a new temporary file of fixed-length 80-byte records (`&&COPYLINK`) and pass it
+    to the link-edit (physical store: `SYSUT2`)'
   traceability_lines:
   - 82
   - 83
@@ -732,15 +864,15 @@ rules:
   - 87
   - 88
   - 89
-- rule_id: id-fd4e32c999
+- rule_id: id-d2c0ddcf6c
   program: IMSMQCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Prepare message-queue stub include statement
-  rule_text: 'IF no earlier stage ended with a return code above 4, THEN THE Program
-    Build SHALL copy the statement ''INCLUDE CSQSTUB(CSQCSTUB)'' into a new temporary
-    file (`&&COPYMQ`) of fixed-length 80-byte records, passed to the link stage (physical
-    store: `SYSUT2`)'
+  rule_name: Write message queue stub include card
+  rule_text: 'WHEN no earlier step that ran ended with a return code above 4, THE
+    Online Program Build SHALL copy the control card ''INCLUDE CSQSTUB(CSQCSTUB)''
+    into a new temporary file of fixed-length 80-byte records (`&&COPYMQ`) and pass
+    it to the link-edit (physical store: `SYSUT2`)'
   traceability_lines:
   - 91
   - 92
@@ -750,18 +882,18 @@ rules:
   - 96
   - 97
   - 98
-- rule_id: id-63e65d7cc7
+- rule_id: id-fa4a7a8c47
   program: IMSMQCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Link the executable module into load library
-  rule_text: 'IF no earlier stage ended with a return code above 4, THEN THE Program
-    Build SHALL run the linker (`IEWL`) with parameter ''LIST,XREF'' over the include
-    files (`&&COPYLINK`, `&&COPYMQ`), the object code (`&&LOADSET`) and the entry/name
-    statements (`&&COPYIMS`), resolving members from `MQ.SCSQLOAD`, `SYS1.LINKLIB`,
-    `CEE.SCEELKED`, `CICSTS.CICS.SDFHLOAD` and `IMS.SDFSRESL`; write the module to
-    the load library (`AWS.M2.CICSLOAD(IMSMQPGM)`) and delete the temporary inputs
-    (physical stores: `CSQSTUB`, `SYSLIB`, `SYSLIN`, `SYSLMOD`)'
+  rule_name: Link-edit program into online load library
+  rule_text: 'WHEN no earlier step that ran ended with a return code above 4, THE
+    Online Program Build SHALL run the linkage editor (`IEWL`) with parameter ''LIST,XREF''
+    over the interface-stub cards (`&&COPYLINK`), message-queue stub cards (`&&COPYMQ`),
+    compiled object (`&&LOADSET`) and entry/name cards (`&&COPYIMS`); resolve modules
+    from `MQ.SCSQLOAD`, `SYS1.LINKLIB`, `CEE.SCEELKED`, `CICSTS.CICS.SDFHLOAD` and
+    `IMS.SDFSRESL`; write the module to the online load library (`AWS.M2.CICSLOAD(IMSMQPGM)`);
+    delete the temporary inputs (physical stores: `CSQSTUB`, `SYSLIB`, `SYSLIN`, `SYSLMOD`)'
   traceability_lines:
   - 100
   - 101
@@ -778,14 +910,14 @@ rules:
   - 112
   - 113
   - 114
-- rule_id: id-eba7ea75ce
+- rule_id: id-050fa32fa6
   program: COBDATFT
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Establish caller linkage and request access
-  rule_text: THE Date Conversion Service SHALL preserve the caller's registers, link
-    its own register save area (`SAVE`) to the caller's, and gain access to the caller's
-    date conversion request (`COREC`) through the first parameter address
+  rule_name: Establish linkage and access request
+  rule_text: THE Date Conversion Service SHALL preserve the caller's context in its
+    own save area (`SAVE`) and address the caller's date conversion request (`COREC`)
+    from the first parameter
   traceability_lines:
   - 17
   - 18
@@ -799,26 +931,26 @@ rules:
   - 26
   - 27
   - 29
-- rule_id: id-dd7e647df7
+- rule_id: id-38587026a0
   program: COBDATFT
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Return to caller with zero completion
-  rule_text: THE Date Conversion Service SHALL restore the caller's registers and
-    return with a completion code of 0 regardless of conversion outcome
+  rule_name: Return to caller with zero code
+  rule_text: THE Date Conversion Service SHALL restore the caller's context and return
+    with completion code 0 regardless of conversion success
   traceability_lines:
   - 57
   - 59
   - 60
   - 61
   - 62
-- rule_id: id-c382dd9699
+- rule_id: id-f0bcfcc046
   program: COBDATFT
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Define save area and register names
-  rule_text: THE Date Conversion Service SHALL provide the register save area, the
-    date conversion request layout and the symbolic register names used by the routine
+  rule_name: Define save area and register equates
+  rule_text: THE Date Conversion Service SHALL provide the save area, the request
+    layout and the register definitions used by the service
   traceability_lines:
   - 64
   - 66
@@ -839,16 +971,16 @@ rules:
   - 82
   - 83
   - 84
-- rule_id: id-7f6fa0b0a5
+- rule_id: id-06db11339d
   program: OPENFIL
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Reopen batch-updated files to online users
-  rule_text: THE Online File Access Restoration SHALL reopen to the online region's
-    users the transaction file (`'TRANSACT'`), card cross-reference (`'CCXREF'`),
-    account data (`'ACCTDAT'`), account cross-reference alternate index (`'CXACAIX'`)
-    and user security file (`'USRSEC'`) by setting each to open (`OPE`), and record
-    the command responses in the job's printed output
+  rule_name: Reopen core files to online users
+  rule_text: THE Online File Availability Control SHALL reopen the transaction file
+    (`TRANSACT`), card cross-reference file (`CCXREF`), account data file (`ACCTDAT`),
+    account alternate-index path (`CXACAIX`) and user security file (`USRSEC`) to
+    the online users by requesting the open status (`OPE`) for each in the online
+    region, and print the command responses for operator review
   traceability_lines:
   - 22
   - 23
@@ -860,14 +992,15 @@ rules:
   - 29
   - 30
   - 31
-- rule_id: id-b95cf094d6
+- rule_id: id-4f5db25d7d
   program: WAITSTEP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Pause batch for configured interval
-  rule_text: THE Batch Schedule Pause SHALL run the wait program (`COBSWAIT`) with
-    the wait duration `00003600` (in centiseconds) as its input value, holding the
-    batch flow for that interval
+  rule_name: Pause batch processing for configured duration
+  rule_text: THE Batch Schedule Timing Control SHALL run the wait program (`COBSWAIT`),
+    loaded from the shared CardDemo load library (`AWS.M2.CARDDEMO.LOADLIB`), with
+    a wait duration of `00003600` centiseconds (documented as 36 seconds) supplied
+    as its input, and write its messages to the job output listing
   traceability_lines:
   - 22
   - 23
@@ -875,15 +1008,15 @@ rules:
   - 25
   - 26
   - 27
-- rule_id: id-8375041326
+- rule_id: id-340d7304cb
   program: CBACT03C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Read next cross-reference record
+  rule_name: Read next cross-reference record and classify outcome
   rule_text: WHEN the next cross-reference record is requested, THE Cross-Reference
-    Record Reader SHALL read the next record from the cross-reference store (`XREFFILE-FILE`);
-    on success, set the application result to `0` and show the record; at end of data,
-    set the result to `16` and set the end-of-file flag to `'Y'`
+    Record Retrieval SHALL read the next record from the cross-reference store (`XREFFILE-FILE`);
+    on success set the result code (`APPL-RESULT`) to `0` and show the record, at
+    end of data set it to `16`, and otherwise set it to `12`
   traceability_lines:
   - 92
   - 93
@@ -893,36 +1026,45 @@ rules:
   - 97
   - 98
   - 99
+  - 100
+  - 101
+  - 102
   - 103
+- rule_id: id-6e38f9d974
+  program: CBACT03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Signal end of cross-reference data
+  rule_text: WHEN the result code is not success (`APPL-AOK`) and indicates end of
+    data (`APPL-EOF`, `16`), THE Cross-Reference Record Retrieval SHALL set the end-of-file
+    flag (`END-OF-FILE`) to `'Y'` so the listing stops; on success (`0`) continue
+    without change
+  traceability_lines:
   - 104
   - 105
   - 106
   - 107
   - 108
-- rule_id: id-fd2efd1e0e
+- rule_id: id-3ed3b10949
   program: CBACT03C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Abend on unexpected read outcome
-  rule_text: IF a cross-reference read returns an outcome other than success or end
-    of data, THEN THE Cross-Reference Record Reader SHALL set the application result
-    to `12` and abend the program
+  rule_name: Abend on unexpected read error
+  rule_text: IF the read result is neither success (`APPL-AOK`) nor end of data (`APPL-EOF`),
+    THEN THE Cross-Reference Record Retrieval SHALL abnormally terminate the program
   traceability_lines:
-  - 100
-  - 101
-  - 102
   - 109
   - 113
   - 114
   - 115
-- rule_id: id-41c7874274
+- rule_id: id-eac4fb4998
   program: CBACT03C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
   rule_name: Open cross-reference store for reading
-  rule_text: WHEN the listing run starts, THE Cross-Reference Store Access SHALL open
-    the cross-reference store (`XREFFILE-FILE`) for reading, continue on success,
-    and abend the program otherwise
+  rule_text: WHEN the cross-reference listing run starts, THE Cross-Reference Store
+    Access SHALL open the cross-reference store (`XREFFILE-FILE`) for input, continue
+    when the result is success (`0`), and abnormally terminate the program otherwise
   traceability_lines:
   - 118
   - 120
@@ -931,15 +1073,15 @@ rules:
   - 128
   - 132
   - 133
-- rule_id: id-ba97551d78
+- rule_id: id-4f1fce5b49
   program: CBACT02C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
   rule_name: Retrieve next card and classify result
-  rule_text: 'WHEN the next card record is requested, THE Card File Reader SHALL read
-    the next card record and set the result code to 0 for success, 16 for end of file,
-    or 12 for any other failure; continue on 0, set the end-of-file flag to ''Y''
-    on 16, and abend the program on 12 (physical store: `CARDFILE-FILE`)'
+  rule_text: WHEN the next card is requested from the card store, THE Card Retrieval
+    SHALL read the next card from the card store (`CARDFILE-FILE`) and set the processing
+    result code (`APPL-RESULT`) to `0` on success, `16` at end of data, or `12` on
+    any other failure
   traceability_lines:
   - 92
   - 93
@@ -952,23 +1094,40 @@ rules:
   - 101
   - 102
   - 103
+- rule_id: id-57ede7fd80
+  program: CBACT02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Mark end of card store reached
+  rule_text: WHEN a card retrieval returns end of file (`APPL-EOF`, `16`), THE Card
+    Retrieval SHALL set the end-of-file flag (`END-OF-FILE`) to `'Y'` so the listing
+    stops; take no action when the result is OK (`APPL-AOK`, `0`)
+  traceability_lines:
   - 104
   - 105
   - 106
   - 107
   - 108
+- rule_id: id-882596d0d9
+  program: CBACT02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on card read failure
+  rule_text: IF a card retrieval result is neither OK nor end of file, THEN THE Card
+    Retrieval SHALL terminate the run abnormally
+  traceability_lines:
   - 109
   - 113
   - 114
   - 115
-- rule_id: id-4c53295857
+- rule_id: id-3315374bea
   program: CBACT02C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Open card file for reading
-  rule_text: WHEN the card listing run starts, THE Card File Reader SHALL open the
-    card file (`CARDFILE-FILE`) for reading, continue when the open succeeds, and
-    abend the program otherwise
+  rule_name: Open card store or abend
+  rule_text: WHEN the card listing starts, THE Card Store Access SHALL open the card
+    store (`CARDFILE-FILE`) for reading, and continue when the result is OK or terminate
+    the run abnormally otherwise
   traceability_lines:
   - 118
   - 120
@@ -977,15 +1136,15 @@ rules:
   - 128
   - 132
   - 133
-- rule_id: id-e70b341d3c
+- rule_id: id-f4fb075f97
   program: CBCUS01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Read next customer and classify outcome
-  rule_text: 'WHEN the next customer record is requested, THE Customer File Reader
-    SHALL read the next customer record from the customer file (`CUSTFILE-FILE`),
-    then: on success set the application result code (`APPL-RESULT`) to `0` and show
-    the record; at end of file set it to `16`; on any other outcome set it to `12`'
+  rule_name: Read next customer and classify result
+  rule_text: 'WHEN the next customer record is requested, THE Customer Record Reader
+    SHALL read the next customer record and set the application result code (`APPL-RESULT`)
+    as follows: `0` and show the record on success; `16` at end of file; `12` for
+    any other outcome (physical store: `CUSTFILE-FILE`)'
   traceability_lines:
   - 92
   - 93
@@ -999,15 +1158,14 @@ rules:
   - 101
   - 102
   - 103
-- rule_id: id-fb3769f2c2
+- rule_id: id-8c7b9be550
   program: CBCUS01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Act on customer read result
-  rule_text: IF the read result is neither success (`APPL-AOK`, `0`) nor end of file
-    (`APPL-EOF`, `16`), THEN THE Customer File Reader SHALL abend the program; for
-    a success result continue processing, and for an end-of-file result set the end-of-file
-    flag (`END-OF-FILE`) to `'Y'`
+  rule_name: Handle read result end or abend
+  rule_text: 'IF the read result is neither OK (`APPL-AOK`: 0) nor end of file (`APPL-EOF`:
+    16), THEN THE Customer Record Reader SHALL abend the program; on end of file instead,
+    set the end-of-file flag to `''Y''`, and on OK, continue'
   traceability_lines:
   - 104
   - 105
@@ -1018,14 +1176,14 @@ rules:
   - 113
   - 114
   - 115
-- rule_id: id-8a1747828a
+- rule_id: id-4e2f509bc2
   program: CBCUS01C
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Open customer file for input
-  rule_text: 'IF opening the customer file does not result in success (`APPL-AOK`),
-    THEN THE Customer File Access SHALL abend the program; when the open succeeds,
-    continue processing (physical store: `CUSTFILE-FILE`)'
+  rule_name: Open customer file for reading
+  rule_text: 'IF the customer file cannot be opened successfully, THEN THE Customer
+    File Access SHALL abend the program; continue when the open result is OK (physical
+    store: `CUSTFILE-FILE`)'
   traceability_lines:
   - 118
   - 120
@@ -1034,17 +1192,17 @@ rules:
   - 128
   - 132
   - 133
-- rule_id: id-d99ebe1505
+- rule_id: id-f1c4bdfb81
   program: CICCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
   rule_name: Compile the online program source
   rule_text: 'THE Online Program Build SHALL run the compiler (`IGYCRCTL`) with options
-    `CICS,NODYNAM,RENT,NOSEQ` against the source member (`&SOURCE(&MEM)`), using the
-    copybook libraries (`&CPYBKS`, `&DFHCOB`, `CEE.SCEESAMP`), writing the listing
-    to `&LISTING(&MEM)` and appending the object deck to the temporary object dataset
-    (`&&LOADSET`), which is passed to later steps (physical stores: `SYSIN`, `SYSLIB`,
-    `SYSLIN`, `SYSLMOD`, `SYSPRINT`, `SYSUT1`, `SYSUT2`)'
+    `CICS,NODYNAM,RENT,NOSEQ` on the program source member (`&SOURCE(&MEM)`), using
+    copybooks from `&CPYBKS`, `&DFHCOB` and `CEE.SCEESAMP`, write the listing to `&LISTING(&MEM)`,
+    and append the compiled object to the temporary object file (`&&LOADSET`) passed
+    to later steps (physical stores: `SYSIN`, `SYSLIB`, `SYSLIN`, `SYSLMOD`, `SYSPRINT`,
+    `SYSUT1`, `SYSUT2`)'
   traceability_lines:
   - file: ''
     lines:
@@ -1078,12 +1236,12 @@ rules:
     - 64
     - 65
     - 66
-- rule_id: id-77da7a98b5
+- rule_id: id-1dc0cf2f34
   program: CICCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Print the compile listing
-  rule_text: THE Online Program Build SHALL copy the compile listing (`&LISTING(&MEM)`)
+  rule_name: Print the compile listing to job output
+  rule_text: THE Online Program Build SHALL copy the member's compile listing (`&LISTING(&MEM)`)
     unchanged to the job's printed output
   traceability_lines:
   - file: samples/proc/BUILDONL.prc
@@ -1094,14 +1252,14 @@ rules:
     - 73
     - 74
     - 75
-- rule_id: id-7717343064
+- rule_id: id-4f9c5e68ca
   program: CICCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Stage the online interface stub
-  rule_text: THE Online Program Build SHALL copy the interface-stub member (`&DFHSAMP(DFHEILID)`)
-    into a new temporary dataset (`&&COPYLINK`) of fixed-length 80-byte records, which
-    is passed to the link step
+  rule_name: Stage the online interface stub for linking
+  rule_text: THE Online Program Build SHALL copy the interface stub (`DFHEILID`) from
+    the online-system sample library (`&DFHSAMP`) into a new temporary link-control
+    file (`&&COPYLINK`) of fixed-length 80-byte records, passed to the link-edit
   traceability_lines:
   - file: samples/proc/BUILDONL.prc
     lines:
@@ -1113,16 +1271,16 @@ rules:
     - 84
     - 85
     - 86
-- rule_id: id-3aaf25072a
+- rule_id: id-3986d7ab7a
   program: CICCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Bind the program into the load library
-  rule_text: THE Online Program Build SHALL run the binder (`HEWL`) with parameter
-    `LIST,XREF,LET,MAP,AMODE(31),RMODE(ANY)` over the object deck (`&&LOADSET`) and
-    the stub input (`&&COPYLINK`), resolving references from `&DFHLOAD`, `SYS1.LINKLIB`,
-    `CSF.SCSFMOD0`, `CEE.SCEELKED`, `CEE.SCEELKEX` and `&LOADLIB`, writing the load
-    module to `&LOADLIB(&MEM)` and deleting both temporary inputs afterwards
+  rule_name: Link-edit the executable into the load library
+  rule_text: THE Online Program Build SHALL run the linkage editor (`HEWL`) with parameters
+    `LIST,XREF,LET,MAP,AMODE(31),RMODE(ANY)` on the compiled object (`&&LOADSET`)
+    and the interface stub (`&&COPYLINK`), resolving references from `&DFHLOAD`, `SYS1.LINKLIB`,
+    `CSF.SCSFMOD0`, `CEE.SCEELKED`, `CEE.SCEELKEX` and `&LOADLIB`, store the module
+    as `&LOADLIB(&MEM)`, and delete both temporary inputs
   traceability_lines:
   - file: samples/proc/BUILDONL.prc
     lines:
@@ -1140,14 +1298,14 @@ rules:
     - 104
     - 107
     - 108
-- rule_id: id-6e4192f5cc
+- rule_id: id-83fb9f7093
   program: CICCMP
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Refresh the program in the online region
-  rule_text: WHEN no earlier step ended with a return code above 4, THE Online Program
-    Activation SHALL instruct the online region to load a fresh copy of the program
-    `CICSPGMN` and record the command output in the job output
+  rule_name: Activate the new program copy online
+  rule_text: WHEN every earlier build step ended with a return code of 4 or less,
+    THE Online Program Deployment SHALL instruct the online region to load a new copy
+    of program `CICSPGMN`, and record the command responses in the job output
   traceability_lines:
   - 45
   - 46
@@ -1155,179 +1313,53 @@ rules:
   - 48
   - 49
   - 50
-- rule_id: id-3a0fee09d4
+- rule_id: id-e3ec8eb770
   program: MVSWAIT
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
   rule_name: Return control with success status
-  rule_text: WHEN the requested delay interval has elapsed, THE Interval Delay Service
-    SHALL restore the caller's environment, mark the caller's save area with `X'FF'`,
-    and return to the caller with a zero completion status
+  rule_text: THE Interval Delay Service SHALL restore the caller's registers, mark
+    the caller's save area at offset 12 with X'FF', and return to the caller with
+    a zero completion code
   traceability_lines:
   - 24
   - 25
   - 26
   - 27
-- rule_id: id-78ff831dad
+- rule_id: id-10a93fee91
   program: MVSWAIT
   disposition: not_applicable
   reason: '[Pre-classified] Technical rule'
-  rule_name: Define timer control storage
+  rule_name: Define timer control area
   rule_text: THE Interval Delay Service SHALL reserve a fullword timer control area
-    (`BINLBL`) to hold the delay value for the interval wait
+    (`BINLBL`) to hold the delay interval
   traceability_lines:
   - 28
   - 29
   - 30
-- rule_id: id-abdd143899
-  program: BATCMP
-  disposition: captured
-  rule_name: Translate the selected source member to object code
-  rule_text: 'THE COBOL Program Build SHALL run the program `IGYCRCTL` with parameters
-    `APOST,LIST,MAP,NUMBER,NOSEQ` against the selected source member (`&SOURCE(&MEM)`),
-    with copy members from `&CPYBKS` and `CEE.SCEESAMP`; write the listing to `&LISTING(&MEM)`
-    and the object output to the temporary object dataset (`&&LOADSET`), which is
-    created or extended and passed to the next step (physical stores: `SYSIN`, `SYSLIB`,
-    `SYSLIN`, `SYSLMOD`, `SYSPRINT`)'
+- rule_id: id-9951eff215
+  program: DEFGDGB
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Retain five transaction backup generations
+  rule_text: THE Transaction Category Balance Backup Retention SHALL define the transaction
+    category balance backup generation group (`AWS.M2.CARDDEMO.TCATBALF.BKUP`) to
+    retain at most 5 generations, scratching (`SCRATCH`) the oldest generation's data
+    when a new generation exceeds the limit
   traceability_lines:
-  - file: ''
-    lines:
-    - 42
-  - file: samples/proc/BUILDBAT.prc
-    lines:
-    - 35
-    - 36
-    - 37
-    - 38
-    - 39
-    - 40
-    - 41
-    - 42
-    - 43
-  req_id: REQ-F-001
-- rule_id: id-0ef6015544
-  program: BATCMP
-  disposition: captured
-  rule_name: Link object code into the load library
-  rule_text: WHEN the first step (`COMPILE`) ended with a return code of 8 or lower,
-    THE COBOL Program Build SHALL run the program `HEWL` with parameters `LIST,XREF`
-    on the temporary object dataset (`&&LOADSET`), using libraries `SYS1.LINKLIB`,
-    `CSF.SCSFMOD0`, `CEE.SCEELKED`, `CEE.SCEELKEX` and `&LOADLIB`; store the module
-    as member `&LOADLIB(&MEM)`, then delete the temporary object dataset; skip the
-    step when `COMPILE` returned above 8
-  traceability_lines:
-  - file: samples/proc/BUILDBAT.prc
-    lines:
-    - 74
-    - 75
-    - 76
-    - 77
-    - 78
-    - 79
-    - 80
-    - 81
-    - 82
-    - 83
-  req_ids:
-  - REQ-F-002
-  - REQ-F-003
-  - REQ-F-004
-- rule_id: id-dd65820301
-  program: COBDATFT
-  disposition: captured
-  rule_name: Route request by input date format
-  rule_text: WHEN a date conversion request arrives with input format type (`COINTYPE`)
-    `'1'`, `'2'`, or any other value, THE Date Conversion Service SHALL route `'1'`
-    (undashed) requests to undashed-input conversion and `'2'` (dashed) requests to
-    dashed-input conversion, and reject every other input format type as invalid input
-  traceability_lines:
-  - 30
-  - 31
-  - 32
-  - 33
-  - 34
-  req_id: REQ-F-005
-- rule_id: id-52ee60a1a6
-  program: COBDATFT
-  disposition: captured
-  rule_name: Validate undashed input request
-  rule_text: WHILE the input format type (`COINTYPE`) is `'1'` (undashed), WHEN the
-    input date (`COINPDT`) has a dash (`'-'`) at offset +4, or the output format type
-    (`COOUTYPE`) is `'2'`, THE Date Conversion Service SHALL reject the request as
-    invalid input; otherwise continue to build the dashed output date
-  traceability_lines:
-  - 35
-  - 36
-  - 37
-  - 38
-  - 39
-  req_ids:
-  - REQ-F-006
-  - REQ-F-007
-- rule_id: id-145c0b8fb6
-  program: COBDATFT
-  disposition: captured
-  rule_name: Build dashed output date
-  rule_text: WHEN an undashed date conversion request has passed validation, THE Date
-    Conversion Service SHALL build the output date (`COOUTDT`) as year, a dash (`'-'`),
-    month, a dash and day, producing YYYY-MM-DD, and return to the caller
-  traceability_lines:
-  - 40
-  - 41
   - 42
   - 43
   - 44
   - 45
-  req_id: REQ-F-008
-- rule_id: id-e2fa4700bb
-  program: COBDATFT
-  disposition: captured
-  rule_name: Validate dashed input request
-  rule_text: WHILE the input format type (`COINTYPE`) is `'2'` (dashed), WHEN the
-    output format type (`COOUTYPE`) is `'1'`, THE Date Conversion Service SHALL reject
-    the request as invalid input; otherwise continue to build the undashed output
-    date without verifying the input date's dash positions, because that check is
-    disabled
-  traceability_lines:
   - 46
-  - 49
-  - 50
-  req_ids:
-  - REQ-F-009
-  - REQ-F-010
-- rule_id: id-61d6c334d5
-  program: COBDATFT
-  disposition: captured
-  rule_name: Build undashed output date
-  rule_text: WHEN a dashed date conversion request has passed validation, THE Date
-    Conversion Service SHALL build the output date (`COOUTDT`) from the year, month
-    (input offset +5) and day (input offset +8) without separators, producing YYYYMMDD,
-    and return to the caller
-  traceability_lines:
-  - 51
-  - 52
-  - 53
-  - 54
-  req_id: REQ-F-011
-- rule_id: id-3d252b5eff
-  program: COBDATFT
-  disposition: captured
-  rule_name: Report invalid conversion input
-  rule_text: IF a date conversion request fails input-type, date-layout or output-type
-    validation, THEN THE Date Conversion Service SHALL set the error message (`COERMSG`)
-    to `'INVALID INPUT'` and return to the caller
-  traceability_lines:
-  - 55
-  - 56
-  req_id: REQ-F-012
-- rule_id: id-b7cfb0b5b7
+- rule_id: id-e35eb8ab13
   program: MVSWAIT
   disposition: captured
-  rule_name: Wait for caller-specified delay interval
-  rule_text: WHEN a calling program requests a delay and passes a delay value, THE
-    Interval Delay Service SHALL take the caller-supplied delay value, place it in
-    the timer control fullword (`BINLBL`), and suspend processing for that interval
-    by starting the interval wait (`ASMWAIT`)
+  rule_name: Start timer for requested delay
+  rule_text: WHEN a calling program requests a processing delay, THE Interval Delay
+    Service SHALL take the fullword delay value referenced by the caller's first parameter
+    (offset 0), place it in the timer control area (`BINLBL`), and start the interval
+    timer (`ASMWAIT`) with that delay
   traceability_lines:
   - 17
   - 18
@@ -1336,15 +1368,18 @@ rules:
   - 21
   - 22
   - 23
-  req_id: REQ-F-013
-- rule_id: id-fc1e5c84c5
+  req_ids:
+  - REQ-F-001
+  - REQ-F-002
+- rule_id: id-4e0e2de70d
   program: CBACT03C
   disposition: captured
-  rule_name: List all card cross-reference records
-  rule_text: WHILE the end-of-file flag (`END-OF-FILE`) is not `'Y'`, meaning cross-reference
-    records remain to be read, THE Card Cross-Reference Listing SHALL retrieve the
-    next card cross-reference record (`CARD-XREF-RECORD`) and, if the end-of-file
-    flag is still `'N'`, show that record
+  rule_name: List cross-reference records until end
+  rule_text: WHILE the end of the cross-reference store has not been reached (end-of-file
+    flag `END-OF-FILE` = `'N'`), THE Card Cross-Reference Listing SHALL open the cross-reference
+    store, then repeatedly retrieve the next card cross-reference record (`CARD-XREF-RECORD`)
+    and show it while the end-of-file flag remains `'N'`, stopping once the flag is
+    `'Y'`
   traceability_lines:
   - 70
   - 72
@@ -1356,33 +1391,15 @@ rules:
   - 79
   - 80
   - 81
-  req_id: REQ-F-014
-- rule_id: id-15152eac52
-  program: READXREF
-  disposition: captured
-  rule_name: Read the card cross-reference master
-  rule_text: THE Card Cross-Reference Inquiry Run SHALL run the program (`CBACT03C`)
-    with shared read access to the card cross-reference master (`AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS`)
-    (`XREFFILE`), directing its messages and printed output to the job's print output
-  traceability_lines:
-  - 22
-  - 23
-  - 24
-  - 25
-  - 26
-  - 27
-  - 28
-  req_ids:
-  - REQ-F-015
-  - REQ-N-001
-- rule_id: id-5cb121b218
+  req_id: REQ-F-003
+- rule_id: id-5a964ec5d9
   program: CBACT02C
   disposition: captured
-  rule_name: List every card record until end
-  rule_text: WHILE the end of the card file has not been reached (end-of-file flag
-    `END-OF-FILE` is 'N', not 'Y'), THE Card Listing SHALL retrieve the next card
-    record and show the card record (`CARD-RECORD`) whenever the retrieval did not
-    reach end of file, stopping when the end-of-file flag becomes 'Y'
+  rule_name: List every card record in sequence
+  rule_text: WHILE the end of the card store has not been reached (end-of-file flag
+    `END-OF-FILE` is not `'Y'`), THE Card Listing SHALL retrieve the next card and
+    show the card record (`CARD-RECORD`) whenever the end-of-file flag is still `'N'`
+    after the retrieval
   traceability_lines:
   - 70
   - 72
@@ -1394,118 +1411,39 @@ rules:
   - 79
   - 80
   - 81
-  req_ids:
-  - REQ-F-016
-  - REQ-F-017
-- rule_id: id-b633c4d8e7
-  program: READCARD
+  req_id: REQ-F-005
+- rule_id: id-e24f5fbfda
+  program: LISTCAT
   disposition: captured
-  rule_name: Read the card master for review
-  rule_text: 'THE Card Master Review Run SHALL run the card master reader program
-    (`CBACT02C`) with shared read access to the card master data store (`AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS`),
-    and send its runtime and print output to the job''s output listing (physical store:
-    `CARDFILE`)'
+  rule_name: Produce the CardDemo catalog listing report
+  rule_text: 'WHEN the prior report cleanup ended with return code 0, THE Catalog
+    Inventory Reporting SHALL list all catalog entries under the CardDemo qualifier
+    (`AWS.M2.CARDDEMO`) with full detail into a new catalog listing report (`AWS.M2.CARDDEMO.LISTCAT`)
+    of fixed-length 133-byte print records, cataloguing it on success and deleting
+    it if the step fails (physical store: `SYSPRINT`)'
   traceability_lines:
-  - 22
-  - 23
-  - 24
-  - 25
-  - 26
   - 27
   - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
   req_ids:
-  - REQ-F-018
-  - REQ-N-002
-- rule_id: id-05fb52cd3e
-  program: CICDBCMP
-  disposition: captured
-  rule_name: Bind the DB2 package for the program
-  rule_text: WHEN every earlier step ended with return code 0, THE DB2 Package and
-    Plan Binding SHALL bind the member's request module as a package in collection
-    `CARDDEMO` on subsystem `&SSID`, with qualifier `CARDDEMO`, action `REPLACE`,
-    isolation `CS`, current data `YES`, explain `NO` and encoding `EBCDIC`
-  traceability_lines:
-  - file: samples/proc/BLDCIDB2.prc
-    lines:
-    - 135
-    - 136
-    - 137
-    - 138
-    - 139
-    - 140
-    - 141
-    - 142
-    - 143
-    - 144
-    - 145
-    - 146
-    - 147
-    - 148
-    - 149
-    - 150
-    - 151
-    - 152
-    - 153
-  req_ids:
-  - REQ-F-019
-  - REQ-F-020
-- rule_id: id-32aad73b4a
-  program: CICDBCMP
-  disposition: captured
-  rule_name: Rebind the application plan over CARDDEMO packages
-  rule_text: WHEN the package bind (`BINDPK`) ended with a return code of 4 or less,
-    or did not run, THE DB2 Package and Plan Binding SHALL bind plan `&PLAN` on subsystem
-    `&SSID` with package list `CARDDEMO.*`, qualifier `CARDDEMO`, action `REPLACE`
-    retaining existing authorizations (`RETAIN`), isolation `CS`, current data `YES`
-    and encoding `EBCDIC`
-  traceability_lines:
-  - file: samples/proc/BLDCIDB2.prc
-    lines:
-    - 158
-    - 159
-    - 160
-    - 161
-    - 162
-    - 163
-    - 164
-    - 165
-    - 166
-    - 167
-    - 168
-    - 169
-    - 170
-    - 171
-    - 172
-    - 173
-    - 174
-    - 175
-    - 176
-  req_ids:
-  - REQ-F-021
-  - REQ-F-022
-- rule_id: id-d64c6c41a2
-  program: DEFGDGB
-  disposition: captured
-  rule_name: Retain five system transaction generations
-  rule_text: THE Transaction Category Balance Backup Retention SHALL define the generation
-    group for the transaction category balance backups (`AWS.M2.CARDDEMO.TCATBALF.BKUP`)
-    so that it keeps at most 5 generations, and scratch each generation that expires
-    beyond that limit
-  traceability_lines:
-  - 42
-  - 43
-  - 44
-  - 45
-  - 46
-  req_id: REQ-F-023
-- rule_id: id-ad8de79017
+  - REQ-F-006
+  - REQ-F-007
+  - REQ-F-008
+  - REQ-N-001
+- rule_id: id-dc5a3a8f36
   program: CBCUS01C
   disposition: captured
-  rule_name: List every customer record until end of file
+  rule_name: List every customer record until end
   rule_text: WHILE the end-of-file flag (`END-OF-FILE`) is not `'Y'`, meaning customer
-    records remain to be read, THE Customer Listing SHALL retrieve the next customer
-    record and, while the end-of-file flag (`END-OF-FILE`) is still `'N'`, show the
-    customer record (`CUSTOMER-RECORD`)
+    records remain to be read, THE Customer File Listing SHALL fetch the next customer
+    record and show the customer record (`CUSTOMER-RECORD`) whenever the end-of-file
+    flag is still `'N'` after the fetch
   traceability_lines:
   - 70
   - 72
@@ -1517,15 +1455,17 @@ rules:
   - 79
   - 80
   - 81
-  req_id: REQ-F-024
-- rule_id: id-d03507f2e4
+  req_ids:
+  - REQ-F-009
+  - REQ-F-010
+- rule_id: id-e57cb944bf
   program: READCUST
   disposition: captured
   rule_name: Run the customer master reader
-  rule_text: 'THE Customer Master Reading SHALL run the customer master reader (`CBCUS01C`)
-    with shared read access to the customer master (`AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS`),
-    sending its messages and printed output to the job''s print output (physical store:
-    `CUSTFILE`)'
+  rule_text: THE Customer Master Reading Run SHALL run the program `CBCUS01C` against
+    the customer master (`CUSTFILE`, `AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS`), opened
+    for shared read-only access, and direct the program's output and messages to the
+    job's output listing
   traceability_lines:
   - 21
   - 22
@@ -1535,17 +1475,18 @@ rules:
   - 26
   - 27
   req_ids:
-  - REQ-F-025
-  - REQ-N-003
-- rule_id: id-f8a460c82d
+  - REQ-F-011
+  - REQ-F-012
+  - REQ-N-002
+- rule_id: id-f3c53cabc4
   program: CBTRN01C
   disposition: captured
   rule_name: Process daily transactions until exhausted
   rule_text: WHILE daily transactions remain to be processed (end-of-daily-transactions
-    indicator `END-OF-DAILY-TRANS-FILE` is not `'Y'`), THE Daily Transaction Processing
-    SHALL open the input sources, then for each daily transaction (while the indicator
-    is `'N'`) obtain the transaction, reset the cross-reference read status to 0,
-    and look up the transaction's card number (`DALYTRAN-CARD-NUM`) in the card cross-reference
+    indicator `END-OF-DAILY-TRANS-FILE` is 'N', not 'Y'), THE Daily Transaction Batch
+    Processing SHALL prepare all input files, then keep retrieving the next daily
+    transaction and processing it until the end-of-daily-transactions indicator is
+    set to 'Y'
   traceability_lines:
   - 155
   - 157
@@ -1557,24 +1498,24 @@ rules:
   - 164
   - 165
   - 166
-  - 170
-  - 171
-  - 172
   - 185
   - 186
   req_ids:
-  - REQ-F-026
-  - REQ-F-027
-- rule_id: id-5d8778784d
+  - REQ-F-013
+  - REQ-F-014
+- rule_id: id-ea202865f2
   program: CBTRN01C
   disposition: captured
-  rule_name: Report account not found for transaction
-  rule_text: WHILE the card cross-reference lookup succeeded (`WS-XREF-READ-STATUS`
-    = 0), WHEN the account lookup for the linked account (`XREF-ACCT-ID`) returns
-    a status other than 0 (`WS-ACCT-READ-STATUS` NOT = 0), THE Transaction Account
-    Verification SHALL report that the account (`ACCT-ID`) was not found, using the
-    message 'ACCOUNT <id> NOT FOUND'
+  rule_name: Report account not found for card
+  rule_text: WHILE the transaction's card number was found in the card cross-reference
+    (cross-reference read status `WS-XREF-READ-STATUS` = 0), WHEN the account master
+    lookup for the linked account returns a status other than 0 (`WS-ACCT-READ-STATUS`
+    NOT = 0), THE Transaction Account Verification SHALL display 'ACCOUNT ' followed
+    by the account identifier (`ACCT-ID`) and ' NOT FOUND'
   traceability_lines:
+  - 170
+  - 171
+  - 172
   - 173
   - 174
   - 175
@@ -1583,33 +1524,15 @@ rules:
   - 178
   - 179
   - 184
-  req_id: REQ-F-032
-- rule_id: id-2b8fc7f49e
+  req_id: REQ-F-017
+- rule_id: id-8f238acde9
   program: CBTRN01C
   disposition: captured
-  rule_name: Look up card cross-reference
-  rule_text: WHEN a transaction's card number must be resolved to an account, THE
-    Card Cross-Reference Lookup SHALL retrieve the cross-reference record (`XREF-FILE`)
-    for the card number (`FD-XREF-CARD-NUM`), and set the cross-reference read status
-    to 4 when the card is not found
-  traceability_lines:
-  - 227
-  - 228
-  - 229
-  - 230
-  - 231
-  - 233
-  - 239
-  req_ids:
-  - REQ-F-028
-  - REQ-F-029
-- rule_id: id-3bd5fa9f21
-  program: CBTRN01C
-  disposition: captured
-  rule_name: Look up linked account
-  rule_text: WHEN the linked account of a transaction's card must be retrieved, THE
-    Account Lookup SHALL retrieve the account record (`ACCOUNT-FILE`) by account identifier
-    (`FD-ACCT-ID`), and set the account read status to 4 when the account is not found
+  rule_name: Look up account in account master
+  rule_text: WHEN the account linked to a transaction's card must be verified, THE
+    Account Master Lookup SHALL retrieve the account record (`ACCOUNT-FILE`) for the
+    account identifier, and mark the account as not found (status 4) when it does
+    not exist
   traceability_lines:
   - 241
   - 242
@@ -1618,17 +1541,33 @@ rules:
   - 245
   - 247
   - 250
-  req_ids:
-  - REQ-F-030
-  - REQ-F-031
-- rule_id: id-5cde0be420
+  req_id: REQ-F-016
+- rule_id: id-0c7b71fcb2
   program: CBTRN01C
   disposition: captured
-  rule_name: Process daily transactions until exhausted
-  rule_text: WHILE daily transactions remain to be processed (the end-of-daily-transactions
-    indicator `END-OF-DAILY-TRANS-FILE` is `'N'`, not `'Y'`), THE Daily Transaction
-    Processing SHALL read the next daily transaction, take its card number (`DALYTRAN-CARD-NUM`)
-    as the cross-reference card number (`XREF-CARD-NUM`), and look up the card cross-reference
+  rule_name: Look up card in cross-reference
+  rule_text: 'WHEN a transaction''s card number must be resolved to an account, THE
+    Card Cross-Reference Lookup SHALL retrieve the cross-reference entry for the card
+    number, and mark the card as not found (status 4) when no entry exists (physical
+    store: `XREF-FILE`)'
+  traceability_lines:
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 233
+  - 239
+  req_id: REQ-F-015
+- rule_id: id-687d494586
+  program: CBTRN01C
+  disposition: captured
+  rule_name: Drive daily transaction processing loop
+  rule_text: WHILE the daily-transaction-processed flag (`END-OF-DAILY-TRANS-FILE`)
+    is not `'Y'`, THE Daily Transaction Processing SHALL read the next daily transaction
+    while the flag is `'N'`, carry its card number (`DALYTRAN-CARD-NUM`) into the
+    cross-reference card number (`XREF-CARD-NUM`), and look up its cross-reference
+    details
   traceability_lines:
   - 155
   - 157
@@ -1644,15 +1583,18 @@ rules:
   - 172
   - 185
   - 186
-  req_id: REQ-F-033
-- rule_id: id-ea1316e135
+  req_ids:
+  - REQ-F-018
+  - REQ-F-019
+- rule_id: id-9fc5fe50d0
   program: CBTRN01C
   disposition: captured
   rule_name: Show card cross-reference details
-  rule_text: WHEN a matching card cross-reference entry is found for the transaction's
-    card number, THE Card Cross-Reference Lookup SHALL show the card number (`XREF-CARD-NUM`),
-    account identifier (`XREF-ACCT-ID`) and customer identifier (`XREF-CUST-ID`) from
-    the cross-reference store (`XREF-FILE`)
+  rule_text: WHEN a daily transaction's card number is found in the card cross-reference,
+    THE Card Cross-Reference Inquiry SHALL retrieve the cross-reference record from
+    the card cross-reference store (`XREF-FILE`) by card number (`FD-XREF-CARD-NUM`)
+    and show the card number (`XREF-CARD-NUM`), account identifier (`XREF-ACCT-ID`)
+    and customer identifier (`XREF-CUST-ID`)
   traceability_lines:
   - 227
   - 228
@@ -1664,15 +1606,16 @@ rules:
   - 237
   - 238
   - 239
-  req_id: REQ-F-034
-- rule_id: id-d15dea252e
+  req_id: REQ-F-020
+- rule_id: id-53903d1549
   program: CBTRN01C
   disposition: captured
-  rule_name: Process and display each daily transaction
-  rule_text: WHILE daily transactions remain to be processed (end-of-file flag `END-OF-DAILY-TRANS-FILE`
-    is not `'Y'`), THE Daily Transaction Processing SHALL fetch the next daily transaction
-    and, when one was found (flag still `'N'`), display the daily transaction record
-    (`DALYTRAN-RECORD`) before verifying its card
+  rule_name: Process and show daily transactions
+  rule_text: WHILE daily transactions remain to be processed (end-of-file indicator
+    `END-OF-DAILY-TRANS-FILE` is `'N'`), THE Daily Transaction Processing SHALL retrieve
+    the next daily transaction and show the daily transaction record (`DALYTRAN-RECORD`)
+    whenever a record was obtained, stopping once the end-of-file indicator becomes
+    `'Y'`
   traceability_lines:
   - 155
   - 157
@@ -1689,15 +1632,17 @@ rules:
   - 169
   - 185
   - 186
-  req_id: REQ-F-035
-- rule_id: id-2485ef7389
+  req_ids:
+  - REQ-F-021
+  - REQ-F-022
+- rule_id: id-dee5bfc9b7
   program: CBTRN01C
   disposition: captured
-  rule_name: Verify transaction card and skip unknown cards
-  rule_text: 'IF the transaction card number is not found in the card cross-reference
-    file (read status `WS-XREF-READ-STATUS` = `4`, not `0`), THEN THE Transaction
-    Card Verification SHALL display ''CARD NUMBER <card> COULD NOT BE VERIFIED. SKIPPING
-    TRANSACTION ID-<transaction id>'' and skip the transaction (physical store: `XREF-FILE`)'
+  rule_name: Skip transactions with unverified cards
+  rule_text: IF the transaction's card number is not found in the card cross-reference
+    (verification status `WS-XREF-READ-STATUS` is not 0), THEN THE Card Verification
+    SHALL show that the card number (`DALYTRAN-CARD-NUM`) could not be verified and
+    that the transaction (`DALYTRAN-ID`) is being skipped
   traceability_lines:
   - 170
   - 171
@@ -1708,22 +1653,17 @@ rules:
   - 182
   - 183
   - 184
-  - 227
-  - 228
-  - 229
-  - 230
-  - 231
-  - 233
-  - 239
-  req_id: REQ-F-036
-- rule_id: id-a5a2b2d765
+  req_ids:
+  - REQ-F-023
+  - REQ-F-024
+- rule_id: id-9f0860c509
   program: DEFGDGB
   disposition: captured
-  rule_name: Retain five system transaction generations
+  rule_name: Retain five transaction backup generations
   rule_text: THE Daily Transaction History Retention SHALL define the daily transaction
-    generation group (`AWS.M2.CARDDEMO.TRANSACT.DALY`) to retain at most 5 generations
-    (`5`), and remove and physically scratch (`SCRATCH`) the oldest generation whenever
-    a new one would exceed that limit
+    generation group (`AWS.M2.CARDDEMO.TRANSACT.DALY`) retaining up to 5 generations
+    (`5`), with each generation that rolls off the limit scratched (`SCRATCH`) so
+    its data is erased
   traceability_lines:
   - 30
   - 31
@@ -1731,15 +1671,114 @@ rules:
   - 33
   - 34
   req_id: REQ-F-037
-- rule_id: id-c6e4a0a3e9
+- rule_id: id-7be13b3f05
+  program: COBDATFT
+  disposition: captured
+  rule_name: Route request by input date format
+  rule_text: WHEN a date conversion request is received with input format type (`COINTYPE`)
+    `'1'`, `'2'`, or any other value, THE Date Conversion Service SHALL validate the
+    date as compact for type `'1'`, validate it as dashed for type `'2'`, and reject
+    the request as invalid input for any other type
+  traceability_lines:
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  req_id: REQ-F-025
+- rule_id: id-0b280365ab
+  program: COBDATFT
+  disposition: captured
+  rule_name: Validate compact date conversion request
+  rule_text: WHILE the input format type (`COINTYPE`) is `'1'`, WHEN the input date
+    (`COINPDT`) has a dash (`'-'`) at position 5, or the output format type (`COOUTYPE`)
+    is `'2'`, THE Date Conversion Service SHALL reject the request as invalid input;
+    otherwise proceed to build the dashed date
+  traceability_lines:
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  req_id: REQ-F-026
+- rule_id: id-d5d6e9ff52
+  program: COBDATFT
+  disposition: captured
+  rule_name: Convert compact date to dashed format
+  rule_text: WHILE the input format type (`COINTYPE`) is `'1'` and the request passed
+    validation, WHEN the compact date conversion is performed, THE Date Conversion
+    Service SHALL build the output date (`COOUTDT`) as YYYY-MM-DD from the YYYYMMDD
+    input date (`COINPDT`), inserting dashes (`'-'`) after the year and the month,
+    and return to the caller
+  traceability_lines:
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  req_id: REQ-F-027
+- rule_id: id-e54d77beca
+  program: COBDATFT
+  disposition: captured
+  rule_name: Validate dashed date conversion request
+  rule_text: WHILE the input format type (`COINTYPE`) is `'2'`, WHEN the output format
+    type (`COOUTYPE`) is `'1'`, THE Date Conversion Service SHALL reject the request
+    as invalid input; otherwise proceed to build the compact date without verifying
+    the dash positions of the input
+  traceability_lines:
+  - 46
+  - 49
+  - 50
+  req_ids:
+  - REQ-F-028
+  - REQ-F-030
+- rule_id: id-cbb9ce30f9
+  program: COBDATFT
+  disposition: captured
+  rule_name: Convert dashed date to compact format
+  rule_text: WHILE the input format type (`COINTYPE`) is `'2'` and the request passed
+    validation, WHEN the dashed date conversion is performed, THE Date Conversion
+    Service SHALL build the output date (`COOUTDT`) as YYYYMMDD by taking the year,
+    month and day from the YYYY-MM-DD input date (`COINPDT`) and dropping the separators,
+    then return to the caller
+  traceability_lines:
+  - 51
+  - 52
+  - 53
+  - 54
+  req_id: REQ-F-029
+- rule_id: id-a6613f0fc9
+  program: COBDATFT
+  disposition: captured
+  rule_name: Report invalid conversion input
+  rule_text: IF the date conversion request fails input-type, date, or output-type
+    validation, THEN THE Date Conversion Service SHALL set the error message (`COERMSG`)
+    to `'INVALID INPUT'` and return without building an output date
+  traceability_lines:
+  - 55
+  - 56
+  req_id: REQ-F-031
+- rule_id: id-ab4d813220
   program: BMSCMP
   disposition: captured
-  rule_name: Assemble the physical screen map
-  rule_text: WHEN the screen map source has been staged in the work file (`&&TEMPM`),
-    THE Online Screen Map Build SHALL run `ASMA90` with parameter 'SYSPARM(MAP),DECK,NOLOAD'
-    against the staged source, using macro libraries `&CICSMAC`, `SYS1.MACLIB` and
-    `CEE.SCEEMAC`, and write the object records to a new temporary file (`&&MAP`)
-    of fixed-length 80-byte records passed to the link-edit step
+  rule_name: Build the CICSMAP screen map
+  rule_text: 'THE Online Screen Map Build SHALL run the map build procedure for the
+    map `CICSMAP` (`MAPNAME`) using the supplied high-level qualifier (`HLQ`), so
+    that its copy, assembly and link-edit steps all act on that map member (physical
+    stores: `SYSIN`, `SYSLIB`, `SYSLIN`, `SYSLMOD`, `SYSPUNCH`, `SYSUT1`, `SYSUT2`)'
+  traceability_lines:
+  - 38
+  req_id: REQ-F-032
+- rule_id: id-a9531652ed
+  program: BMSCMP
+  disposition: captured
+  rule_name: Assemble the physical map object deck
+  rule_text: THE Online Screen Map Build SHALL run the assembler (`ASMA90`) with parameter
+    'SYSPARM(MAP),DECK,NOLOAD' over the map source work copy (`&&TEMPM`), using the
+    macro libraries `CICSMAC`, `SYS1.MACLIB` and `CEE.SCEEMAC`, and write a temporary
+    object deck (`&&MAP`) of fixed-length 80-byte records that is passed to the link-edit
+    step
   traceability_lines:
   - file: samples/proc/BUILDBMS.prc
     lines:
@@ -1756,15 +1795,15 @@ rules:
     - 60
     - 61
     - 62
-  req_id: REQ-F-038
-- rule_id: id-67fb3e70ea
+  req_id: REQ-F-033
+- rule_id: id-b67c1e7861
   program: BMSCMP
   disposition: captured
-  rule_name: Store the map in the load library
-  rule_text: WHEN the assembled object records for the map are available in the temporary
-    file (`&&MAP`), THE Online Screen Map Build SHALL run `HEWL` with parameter 'LIST,LET,XREF'
-    to store the object as load-library member `&LOADLIB(&MAPNAME)` for map `CICSMAP`,
-    then delete the temporary object file
+  rule_name: Link-edit the map into the load library
+  rule_text: THE Online Screen Map Build SHALL run the linkage editor (`HEWL`) with
+    parameter 'LIST,LET,XREF' over the object deck (`&&MAP`), store the result as
+    the map member (`MAPNAME`) in the load library (`LOADLIB`), and delete the object
+    deck afterwards
   traceability_lines:
   - file: samples/proc/BUILDBMS.prc
     lines:
@@ -1773,19 +1812,18 @@ rules:
     - 70
     - 71
     - 72
-  req_ids:
-  - REQ-F-039
-  - REQ-F-040
-- rule_id: id-491f57bc46
+  req_id: REQ-F-034
+- rule_id: id-4e755be36f
   program: BMSCMP
   disposition: captured
-  rule_name: Generate the symbolic map copybook
-  rule_text: THE Screen Map Build SHALL run the assembler (`ASMA90`) with parameter
-    `'SYSPARM(DSECT),DECK,NOLOAD'` against the staged map source (`&&TEMPM`), using
-    the online-system macro library (`&CICSMAC`), `SYS1.MACLIB` and `CEE.SCEEMAC`;
-    write the punched output as fixed-length 80-byte records to the copybook library
-    member (`&CPYBKS(&MAPNAME)`) and the listing to the listing library member (`&LISTING(&MAPNAME)`),
-    and keep no object module
+  rule_name: Generate the map definition copybook
+  rule_text: WHEN the staged map source work copy is available from the previous step,
+    THE Screen Map Build SHALL run `ASMA90` with parameter `'SYSPARM(DSECT),DECK,NOLOAD'`
+    against the staged map source (`&&TEMPM`), using the macro libraries `&CICSMAC`,
+    `SYS1.MACLIB` and `CEE.SCEEMAC`; write the listing to the listing-library member
+    (`&LISTING(&MAPNAME)`) and the punched output, as fixed-length 80-byte records,
+    to the copybook-library member (`&CPYBKS(&MAPNAME)`) held exclusively; produce
+    no load output
   traceability_lines:
   - file: samples/proc/BUILDBMS.prc
     lines:
@@ -1802,14 +1840,17 @@ rules:
     - 90
     - 91
     - 92
-  req_id: REQ-F-041
-- rule_id: id-9edf0df732
+  req_ids:
+  - REQ-F-035
+  - REQ-F-036
+  - REQ-N-003
+- rule_id: id-ebf3cea81e
   program: DEFGDGB
   disposition: captured
-  rule_name: Retain five system transaction generations
-  rule_text: THE System Transaction History Retention SHALL establish the generation
-    base for the system transaction file (`AWS.M2.CARDDEMO.SYSTRAN`) retaining at
-    most 5 (`5`) generations, removing and scratching the oldest generation whenever
+  rule_name: Retain five transaction backup generations
+  rule_text: THE System Transaction History Retention SHALL define the generation
+    group base for the system transaction dataset (`AWS.M2.CARDDEMO.SYSTRAN`) so that
+    it retains at most 5 generations (`5`) and scratches the oldest generation when
     the limit is exceeded
   traceability_lines:
   - 48
@@ -1817,81 +1858,15 @@ rules:
   - 50
   - 51
   - 52
-  req_id: REQ-F-042
-- rule_id: id-db20c0dcc2
-  program: REPTFILE
-  disposition: captured
-  rule_name: Retain ten generations of transaction reports
-  rule_text: THE Transaction Report History Retention SHALL define the transaction
-    report generation group (`AWS.M2.CARDDEMO.TRANREPT`) so that successive transaction
-    reports are kept as generations, retaining at most 10 (`10`) generations
-  traceability_lines:
-  - 25
-  - 26
-  - 27
-  - 28
-  req_id: REQ-F-043
-- rule_id: id-ad91110192
-  program: DEFGDGB
-  disposition: captured
-  rule_name: Retain five system transaction generations
-  rule_text: THE Transaction Report History Retention SHALL define the transaction
-    report generation group (`AWS.M2.CARDDEMO.TRANREPT`) so that it retains at most
-    5 (`5`) report generations and scratches each older generation as it rolls off
-    the limit
-  traceability_lines:
-  - 36
-  - 37
-  - 38
-  - 39
-  - 40
-  req_id: REQ-F-044
-- rule_id: id-d88a6f7db2
-  program: DEFGDGB
-  disposition: captured
-  rule_name: Retain five system transaction generations
-  rule_text: THE Combined Transaction History Retention SHALL define the generation
-    catalog for the combined transaction file (`AWS.M2.CARDDEMO.TRANSACT.COMBINED`),
-    keeping up to 5 generations and erasing the oldest generation's data when it rolls
-    off
-  traceability_lines:
-  - 54
-  - 55
-  - 56
-  - 57
-  - 58
-  req_id: REQ-F-045
-- rule_id: id-1e21a9e9b7
-  program: DEFCUST
-  disposition: captured
-  rule_name: Create the keyed customer master file
-  rule_text: THE Customer Master Provisioning SHALL create the customer master file
-    (`AWS.CUSTDATA.CLUSTER`) as a keyed file of fixed-length 500-byte records, keyed
-    on their first 10 bytes, with its data component (`AWS.CUSTDATA.CLUSTER.DATA`)
-    holding the records and its index component (`AWS.CUSTDATA.CLUSTER.INDEX`) providing
-    keyed access
-  traceability_lines:
-  - 35
-  - 36
-  - 37
-  - 38
-  - 39
-  - 40
-  - 41
-  - 42
-  - 43
-  - 44
-  - 45
-  - 46
-  req_id: REQ-F-046
-- rule_id: id-fe5c319bf2
+  req_id: REQ-F-038
+- rule_id: id-7d298c0cec
   program: TRANIDX
   disposition: captured
   rule_name: Build transaction alternate index
-  rule_text: THE Transaction Alternate Index Maintenance SHALL populate the transactions-by-alternate-key
+  rule_text: THE Transaction Alternate Index Build SHALL build the transaction alternate
     index (`AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX`) from the records of the transaction
     master (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`), so that transactions are accessible
-    by their secondary key
+    by their alternate key, and report the build outcome in the job's printed output
   traceability_lines:
   - 49
   - 50
@@ -1899,173 +1874,249 @@ rules:
   - 52
   - 53
   - 54
-  req_id: REQ-F-047
-- rule_id: id-65f0416fb2
+  req_id: REQ-F-039
+- rule_id: id-86c075384c
+  program: REPTFILE
+  disposition: captured
+  rule_name: Retain ten transaction report generations
+  rule_text: THE Transaction Report History Retention SHALL establish the transaction
+    report file (`AWS.M2.CARDDEMO.TRANREPT`) as a generation group that keeps at most
+    10 (`10`) report generations, so that each report run is retained as its own edition
+    and the oldest edition beyond the limit is no longer kept
+  traceability_lines:
+  - 25
+  - 26
+  - 27
+  - 28
+  req_id: REQ-F-040
+- rule_id: id-5e22c3b34a
   program: DEFGDGB
   disposition: captured
-  rule_name: Retain five system transaction generations
-  rule_text: THE Transaction Backup Retention SHALL establish the transaction backup
-    generation group (`AWS.M2.CARDDEMO.TRANSACT.BKUP`) so that it keeps at most 5
-    (`5`) backup generations, scratching the oldest generation when a newer one is
-    cataloged beyond that limit
+  rule_name: Retain five transaction backup generations
+  rule_text: THE Transaction Report History Retention SHALL define the transaction
+    report generation group (`AWS.M2.CARDDEMO.TRANREPT`) so that it keeps at most
+    5 generations (`5`) and scratches (`SCRATCH`) any generation that rolls off beyond
+    that limit
+  traceability_lines:
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  req_id: REQ-F-041
+- rule_id: id-787fa450dc
+  program: READXREF
+  disposition: captured
+  rule_name: Read the card cross-reference master
+  rule_text: THE Card Cross-Reference Master Reading SHALL run the program `CBACT03C`
+    with the card cross-reference master (`AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS`) (`XREFFILE`)
+    as shared read-only input, and route its messages and printed output to the job
+    output listing
+  traceability_lines:
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  req_ids:
+  - REQ-F-042
+  - REQ-N-004
+- rule_id: id-b76b4e9961
+  program: READCARD
+  disposition: captured
+  rule_name: Read the card master in shared mode
+  rule_text: 'THE Card Master Listing Run SHALL run the card master reading program
+    (`CBACT02C`) with no parameters against the card master (`AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS`),
+    opened read-only and shared with other users, and send the program''s output to
+    the job''s print output (physical store: `CARDFILE`)'
+  traceability_lines:
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  req_ids:
+  - REQ-F-043
+  - REQ-N-005
+- rule_id: id-83704d339d
+  program: DEFGDGB
+  disposition: captured
+  rule_name: Retain five transaction backup generations
+  rule_text: THE Combined Transaction History Retention SHALL define the combined
+    transaction history (`AWS.M2.CARDDEMO.TRANSACT.COMBINED`) as a generation group
+    that retains at most 5 (`5`) generations and scratches each generation that rolls
+    off beyond that limit
+  traceability_lines:
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  req_id: REQ-F-044
+- rule_id: id-fac1668770
+  program: DEFGDGB
+  disposition: captured
+  rule_name: Retain five transaction backup generations
+  rule_text: THE Transaction History Retention SHALL create the transaction backup
+    generation group (`AWS.M2.CARDDEMO.TRANSACT.BKUP`). It retains at most 5 (`5`)
+    backup generations and scratches (`SCRATCH`) each oldest generation when a newer
+    one exceeds the limit.
   traceability_lines:
   - 24
   - 25
   - 26
   - 27
   - 28
-  req_id: REQ-F-048
+  req_id: REQ-F-045
 requirements:
 - req_id: REQ-F-001
   rule_ids:
-  - id-abdd143899
+  - id-e35eb8ab13
 - req_id: REQ-F-002
   rule_ids:
-  - id-0ef6015544
+  - id-e35eb8ab13
 - req_id: REQ-F-003
   rule_ids:
-  - id-0ef6015544
-- req_id: REQ-F-004
-  rule_ids:
-  - id-0ef6015544
+  - id-4e0e2de70d
 - req_id: REQ-F-005
   rule_ids:
-  - id-dd65820301
+  - id-5a964ec5d9
 - req_id: REQ-F-006
   rule_ids:
-  - id-52ee60a1a6
+  - id-e24f5fbfda
 - req_id: REQ-F-007
   rule_ids:
-  - id-52ee60a1a6
+  - id-e24f5fbfda
 - req_id: REQ-F-008
   rule_ids:
-  - id-145c0b8fb6
+  - id-e24f5fbfda
 - req_id: REQ-F-009
   rule_ids:
-  - id-e2fa4700bb
+  - id-dc5a3a8f36
 - req_id: REQ-F-010
   rule_ids:
-  - id-e2fa4700bb
+  - id-dc5a3a8f36
 - req_id: REQ-F-011
   rule_ids:
-  - id-61d6c334d5
+  - id-e57cb944bf
 - req_id: REQ-F-012
   rule_ids:
-  - id-3d252b5eff
+  - id-e57cb944bf
 - req_id: REQ-F-013
   rule_ids:
-  - id-b7cfb0b5b7
+  - id-f3c53cabc4
 - req_id: REQ-F-014
   rule_ids:
-  - id-fc1e5c84c5
+  - id-f3c53cabc4
 - req_id: REQ-F-015
   rule_ids:
-  - id-15152eac52
+  - id-0c7b71fcb2
 - req_id: REQ-F-016
   rule_ids:
-  - id-5cb121b218
+  - id-8f238acde9
 - req_id: REQ-F-017
   rule_ids:
-  - id-5cb121b218
+  - id-ea202865f2
 - req_id: REQ-F-018
   rule_ids:
-  - id-b633c4d8e7
+  - id-687d494586
 - req_id: REQ-F-019
   rule_ids:
-  - id-05fb52cd3e
+  - id-687d494586
 - req_id: REQ-F-020
   rule_ids:
-  - id-05fb52cd3e
+  - id-9fc5fe50d0
 - req_id: REQ-F-021
   rule_ids:
-  - id-32aad73b4a
+  - id-53903d1549
 - req_id: REQ-F-022
   rule_ids:
-  - id-32aad73b4a
+  - id-53903d1549
 - req_id: REQ-F-023
   rule_ids:
-  - id-d64c6c41a2
+  - id-dee5bfc9b7
 - req_id: REQ-F-024
   rule_ids:
-  - id-ad8de79017
+  - id-dee5bfc9b7
 - req_id: REQ-F-025
   rule_ids:
-  - id-d03507f2e4
+  - id-7be13b3f05
 - req_id: REQ-F-026
   rule_ids:
-  - id-f8a460c82d
+  - id-0b280365ab
 - req_id: REQ-F-027
   rule_ids:
-  - id-f8a460c82d
+  - id-d5d6e9ff52
 - req_id: REQ-F-028
   rule_ids:
-  - id-2b8fc7f49e
+  - id-e54d77beca
 - req_id: REQ-F-029
   rule_ids:
-  - id-2b8fc7f49e
+  - id-cbb9ce30f9
 - req_id: REQ-F-030
   rule_ids:
-  - id-3bd5fa9f21
+  - id-e54d77beca
 - req_id: REQ-F-031
   rule_ids:
-  - id-3bd5fa9f21
+  - id-a6613f0fc9
 - req_id: REQ-F-032
   rule_ids:
-  - id-5d8778784d
+  - id-ab4d813220
 - req_id: REQ-F-033
   rule_ids:
-  - id-5cde0be420
+  - id-a9531652ed
 - req_id: REQ-F-034
   rule_ids:
-  - id-ea1316e135
+  - id-b67c1e7861
 - req_id: REQ-F-035
   rule_ids:
-  - id-d15dea252e
+  - id-4e755be36f
 - req_id: REQ-F-036
   rule_ids:
-  - id-2485ef7389
+  - id-4e755be36f
 - req_id: REQ-F-037
   rule_ids:
-  - id-a5a2b2d765
+  - id-9f0860c509
 - req_id: REQ-F-038
   rule_ids:
-  - id-c6e4a0a3e9
+  - id-ebf3cea81e
 - req_id: REQ-F-039
   rule_ids:
-  - id-67fb3e70ea
+  - id-7d298c0cec
 - req_id: REQ-F-040
   rule_ids:
-  - id-67fb3e70ea
+  - id-86c075384c
 - req_id: REQ-F-041
   rule_ids:
-  - id-491f57bc46
+  - id-5e22c3b34a
 - req_id: REQ-F-042
   rule_ids:
-  - id-9edf0df732
+  - id-787fa450dc
 - req_id: REQ-F-043
   rule_ids:
-  - id-db20c0dcc2
+  - id-b76b4e9961
 - req_id: REQ-F-044
   rule_ids:
-  - id-ad91110192
+  - id-83704d339d
 - req_id: REQ-F-045
   rule_ids:
-  - id-d88a6f7db2
-- req_id: REQ-F-046
-  rule_ids:
-  - id-1e21a9e9b7
-- req_id: REQ-F-047
-  rule_ids:
-  - id-fe5c319bf2
-- req_id: REQ-F-048
-  rule_ids:
-  - id-65f0416fb2
+  - id-fac1668770
 - req_id: REQ-N-001
   rule_ids:
-  - id-15152eac52
+  - id-e24f5fbfda
 - req_id: REQ-N-002
   rule_ids:
-  - id-b633c4d8e7
+  - id-e57cb944bf
 - req_id: REQ-N-003
   rule_ids:
-  - id-d03507f2e4
+  - id-4e755be36f
+- req_id: REQ-N-004
+  rule_ids:
+  - id-787fa450dc
+- req_id: REQ-N-005
+  rule_ids:
+  - id-b76b4e9961

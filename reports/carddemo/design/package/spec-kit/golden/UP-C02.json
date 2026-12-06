@@ -1,0 +1,433 @@
+{
+ "dataset": "UP-C02-GD",
+ "capability": "UP-C02",
+ "title": "List the card master",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "UP-C02-GD-01",
+   "capability": "UP-C02",
+   "rule": "UP-BR-006",
+   "rule_class": "formatting",
+   "from": "worked example 1 of UP-BR-006",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:29-33",
+    "app/cbl/CBACT02C.cbl:70-87",
+    "app/cbl/CBACT02C.cbl:92-108",
+    "app/cpy/CVACT02Y.cpy:4-11"
+   ],
+   "input": [
+    {
+     "field": "card file",
+     "value": "opens and closes normally",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The job log starts with 'START OF EXECUTION OF PROGRAM CBACT02C' and ends with 'END OF EXECUTION OF PROGRAM CBACT02C'.",
+    "literals": [
+     "START OF EXECUTION OF PROGRAM CBACT02C",
+     "END OF EXECUTION OF PROGRAM CBACT02C"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-02",
+   "capability": "UP-C02",
+   "rule": "UP-BR-007",
+   "rule_class": "formatting",
+   "from": "worked example 1 of UP-BR-007",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:29-33",
+    "app/cbl/CBACT02C.cbl:70-87",
+    "app/cbl/CBACT02C.cbl:92-108",
+    "app/cpy/CVACT02Y.cpy:4-11"
+   ],
+   "input": [
+    {
+     "field": "card numbers on file",
+     "value": "4000000000000003, 4000000000000001, 4000000000000002",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Three records are printed, for 4000000000000001, 4000000000000002 and 4000000000000003 in that order.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-03",
+   "capability": "UP-C02",
+   "rule": "UP-BR-007",
+   "rule_class": "formatting",
+   "from": "worked example 2 of UP-BR-007",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:29-33",
+    "app/cbl/CBACT02C.cbl:70-87",
+    "app/cbl/CBACT02C.cbl:92-108",
+    "app/cpy/CVACT02Y.cpy:4-11"
+   ],
+   "input": [
+    {
+     "field": "card master file",
+     "value": "empty",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No card records are printed; only the start and end messages appear.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C02-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-04",
+   "capability": "UP-C02",
+   "rule": "UP-BR-008",
+   "rule_class": "business rule",
+   "from": "worked example 1 of UP-BR-008",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:29-33",
+    "app/cbl/CBACT02C.cbl:70-87",
+    "app/cbl/CBACT02C.cbl:92-108",
+    "app/cpy/CVACT02Y.cpy:4-11"
+   ],
+   "input": [
+    {
+     "field": "card number",
+     "value": "4000000000000001",
+     "kind": "id"
+    },
+    {
+     "field": "CVV",
+     "value": "123",
+     "kind": "text"
+    },
+    {
+     "field": "expiry date",
+     "value": "2027-05-31",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "The printed line contains 4000000000000001, 123 and 2027-05-31 in clear.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C02-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-05",
+   "capability": "UP-C02",
+   "rule": "UP-BR-009",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-009",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:92-116",
+    "app/cbl/CBACT02C.cbl:118-152",
+    "app/cbl/CBACT02C.cbl:154-158",
+    "app/cbl/CBACT02C.cbl:161-174"
+   ],
+   "input": [
+    {
+     "field": "card file read status",
+     "value": "10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reading stops, the file is closed and 'END OF EXECUTION OF PROGRAM CBACT02C' is printed.",
+    "literals": [
+     "END OF EXECUTION OF PROGRAM CBACT02C"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C02-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-06",
+   "capability": "UP-C02",
+   "rule": "UP-BR-009",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 1",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:92-116",
+    "app/cbl/CBACT02C.cbl:118-152",
+    "app/cbl/CBACT02C.cbl:154-158",
+    "app/cbl/CBACT02C.cbl:161-174"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Read",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "'10' (end of file)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Stop reading, close the file and end normally",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-07",
+   "capability": "UP-C02",
+   "rule": "UP-BR-010",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 2",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:92-116",
+    "app/cbl/CBACT02C.cbl:118-152",
+    "app/cbl/CBACT02C.cbl:154-158",
+    "app/cbl/CBACT02C.cbl:161-174"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Open",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "Other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Print 'ERROR OPENING CARDFILE', the file status and 'ABENDING PROGRAM'; abend with code 999",
+    "literals": [
+     "ERROR OPENING CARDFILE",
+     "ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-08",
+   "capability": "UP-C02",
+   "rule": "UP-BR-010",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:92-116",
+    "app/cbl/CBACT02C.cbl:118-152",
+    "app/cbl/CBACT02C.cbl:154-158",
+    "app/cbl/CBACT02C.cbl:161-174"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Read",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "Other than '00' or '10'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Print 'ERROR READING CARDFILE', the file status and 'ABENDING PROGRAM'; abend with code 999",
+    "literals": [
+     "ERROR READING CARDFILE",
+     "ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C02-GD-09",
+   "capability": "UP-C02",
+   "rule": "UP-BR-010",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "CBACT02C",
+   "source": [
+    "app/cbl/CBACT02C.cbl:92-116",
+    "app/cbl/CBACT02C.cbl:118-152",
+    "app/cbl/CBACT02C.cbl:154-158",
+    "app/cbl/CBACT02C.cbl:161-174"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Close",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "Other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Print 'ERROR CLOSING CARDFILE', the file status and 'ABENDING PROGRAM'; abend with code 999",
+    "literals": [
+     "ERROR CLOSING CARDFILE",
+     "ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 9,
+  "edge": 4,
+  "from_examples": 5,
+  "from_tables": 4,
+  "uncovered": 0
+ }
+}
