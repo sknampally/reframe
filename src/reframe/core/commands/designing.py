@@ -26,6 +26,8 @@ def design(args) -> int:
         return 0 if found["ready"] else 1
     try:
         folder = commands.find_run(args.run)
+        if getattr(args, "view", False):  # the latest design page, opened as it is: no round, no Claude step
+            return _view(folder)
         if args.package:
             done = package.copy_out(folder, Path(args.package).expanduser().resolve(), args.form)
             if done["left"]:
@@ -75,7 +77,7 @@ def design_work(folder) -> int:
         claude = claude_code(folder, request.get("auth") or "subscription")
         from reframe.claude.limits import until_reset
         value = until_reset(lambda: pipeline.run(folder, claude, Path(request["context"]) if request.get("context") else None, request.get("stack")),
-                            lambda stop: _failed(folder, stop), folder, "the design round")  # P2-19: a stopped round finishes when run again
+                            lambda stop: _waiting(folder, stop), folder, "the design round")  # P2-19: a stopped round finishes when run again
         folder.event("design_done", round=value["round"], version=value["package"]["version"], problems=len(value.get("problems") or []))
         _summary(folder, value, open_page=bool(request.get("open")))
         return 0
@@ -91,6 +93,26 @@ def design_work(folder) -> int:
         return commands._fail(failure)
     finally:
         folder.unlock("design")
+
+
+def _view(folder) -> int:
+    """`reframe design --view`: open the latest design page. A round's pages link the legacy and modern screens, the flow,
+    the journeys and the prototype; `reframe publish --open` opens them together with the reviews."""
+    from reframe.report.store import open_in_browser
+    page = folder.path("outputs/design/index.html")
+    if not page.is_file():
+        raise Stop(Outcome.REFUSED, f"run {folder.root.name} has no design yet; reframe design makes one")
+    running = folder.worker_pid("design")
+    commands.say(f"The design: {page}\n" + (f"A design round is running (process {running}); this page is the last one finished.\n" if running else ""))
+    open_in_browser(page)
+    return 0
+
+
+def _waiting(folder, stop: Stop) -> None:
+    """A round waiting for Claude's usage limit to reset (P2-19): still running, with the wait as its message, so status
+    does not call it failed while the worker sleeps and tries again by itself."""
+    state = folder.state.get("design") or {}
+    folder.update(design={**state, "outcome": stop.outcome.value, "message": stop.message, "waiting_since": iso()})
 
 
 def _failed(folder, stop: Stop) -> None:

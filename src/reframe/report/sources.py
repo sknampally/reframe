@@ -27,7 +27,8 @@ def program_files(folder: RunFolder, snapshot: dict[str, Any], programs: set[str
         return {}
     best: dict[str, list[tuple[int, str]]] = {}
     try:
-        names = zipfile.ZipFile(archive).namelist()
+        with zipfile.ZipFile(archive) as z:
+            names = z.namelist()
     except zipfile.BadZipFile:
         return {}
     for name in names:
