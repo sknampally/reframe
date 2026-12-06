@@ -21,13 +21,15 @@ Every command, its options and examples, as `reframe --help` and `reframe <comma
 | 7 | Open the comparison | `reframe compare --open` |
 | 8 | Reconcile the two assessments | `reframe reconcile` |
 | 9 | Open the reconciliation | `reframe reconcile --open` |
-| 10 | Design the modern application | `reframe design --open` |
-| 11 | Publish a run to AWS (optional) | `reframe publish --to aws` |
-| 12 | Published reports | `reframe reports` |
-| 13 | Event log | `reframe events` |
-| 14 | Tear down a run | `reframe teardown` |
-| 15 | Set up prerequisites and sign-in | `reframe setup` |
-| 16 | Help | `reframe --help` |
+| 10 | Design the modern application (a new round) | `reframe design --open` |
+| 11 | Open the design | `reframe design --view` |
+| 12 | Publish and open the full report | `reframe publish --open` |
+| 13 | Publish a run to AWS (optional) | `reframe publish --to aws` |
+| 14 | Published reports | `reframe reports` |
+| 15 | Event log | `reframe events` |
+| 16 | Tear down a run | `reframe teardown` |
+| 17 | Set up prerequisites and sign-in | `reframe setup` |
+| 18 | Help | `reframe --help` |
 | 0 | Exit | |
 
 ## `reframe --help`
@@ -300,7 +302,8 @@ The design (pipeline 4): legacy and modern screens, journeys, the clickable prot
 | `--package <folder>` | copy the latest package, cleaned, into an empty folder; runs nothing |
 | `--form kiro\|claude-code\|spec-kit\|all` | with `--package`: which form (default: all) |
 | `--check <copy>` | list the placeholders left in a copy of the package; runs nothing |
-| `--open` | open the design page when done |
+| `--open` | open the design page when the round is done |
+| `--view` | open the latest design page in the browser; runs nothing (no Claude step) |
 | `--auth subscription\|api-key\|bedrock` | how Claude signs in: subscription (default), api-key (ANTHROPIC_API_KEY) or bedrock |
 
 ```bash
@@ -334,13 +337,15 @@ Optional: copy a run's reports, cleaned of the AWS account's identifiers, into a
 | Option | What it does |
 |---|---|
 | `--run <run>` | the run to act on (default: the latest run) |
-| `--to <to>` | a folder to write the copy into (for example reports/carddemo); aws to upload the run (source/, results/ and the cleaned reports/) to the private Reframe bucket in your AWS account; or pages to publish the copy to a GitHub Pages site, which is public, after you type yes |
+| `--to <to>` | a folder to write the copy into (default: `~/reframe-reports/<project>`); aws to upload the run (source/, results/ and the cleaned reports/) to the private Reframe bucket in your AWS account; or pages to publish the copy to a GitHub Pages site, which is public, after you type yes |
 | `--repo <repo>` | for --to pages: the GitHub repository, <owner>/<name>; the copy goes on its gh-pages branch |
 | `--profile <profile>` | for --to aws: the AWS profile (default: the one saved by reframe setup) |
 | `--region <region>` | for --to aws: the AWS region (default: the saved one, then us-east-1) |
 | `--with-source` | include a page for every source file, with the rules marked on it (`code/`); this copies the whole source, so leave it out for code you may not share |
+| `--open` | open the copy's `index.html` when it is written to a folder: every review, the design and the prototype, linked by the bar at the top of each page |
 
 ```bash
+reframe publish --open                  # write the copy to ~/reframe-reports/<project> and open it
 reframe publish --to aws                # upload the run's source, results and reports to the private bucket in your AWS account
 reframe publish --to reports/my-system  # write the copy into a folder
 reframe publish --to pages --repo my-org/reports  # publish the copy to a public GitHub Pages site, after you type yes

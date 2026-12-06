@@ -15,16 +15,25 @@ def publish(args) -> int:
     try:
         folder = commands.find_run(args.run)
         source = bool(getattr(args, "with_source", False))
-        if args.to == "pages":
+        to = getattr(args, "to", None) or default_folder(folder)
+        opening = bool(getattr(args, "open", False))
+        if opening and to in ("aws", "pages"):
+            raise Stop(Outcome.REFUSED, "--open opens a copy written to a folder; for the bucket, reframe reports open <project> opens the "
+                                        "latest copy with your AWS sign-in")
+        if to == "pages":
             return _publish_pages(folder, getattr(args, "repo", None), source)
-        if args.to != "aws":
-            manifest = make(folder, Path(args.to).expanduser().resolve(), source)
-            target = Path(args.to).expanduser()
-            commands.say(f"Published {len(manifest['files'])} pages to {target}; open index.html there.\n")
+        if to != "aws":
+            manifest = make(folder, Path(to).expanduser().resolve(), source)
+            target = Path(to).expanduser()
+            index = target.resolve() / "index.html"
+            commands.say(f"Published {len(manifest['files'])} pages to {target}" + ("; opening index.html.\n" if opening else "; open index.html there.\n"))
             from reframe.core import ui
             from reframe.report.publish import protected_warning
             if warning := protected_warning(target):
                 ui.warn(warning)
+            if opening:
+                from reframe.report.store import open_in_browser
+                open_in_browser(index)
             return 0
         import tempfile
         from reframe.report.store import Store, signed_in
@@ -46,6 +55,12 @@ def publish(args) -> int:
         f"  save this one in a folder:         reframe reports download {prefix.rstrip('/')} --to <folder>\n"
         f"  without Reframe:                   download {prefix}reports/report.zip from the bucket in the S3 console\n")
     return 0
+
+
+def default_folder(folder: RunFolder) -> str:
+    """Where a copy goes when --to is not given: ~/reframe-reports/<project>, outside the folders macOS keeps private, so
+    the browser opens every page the index links to."""
+    return str(Path("~/reframe-reports") / str(folder.state.get("project") or folder.root.parent.name))
 
 
 def _publish_pages(folder: RunFolder, repo: str | None, source: bool = False) -> int:

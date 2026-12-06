@@ -163,7 +163,8 @@ def parser() -> argparse.ArgumentParser:
     design.add_argument("--package", metavar="FOLDER", help="copy the latest package, cleaned, into an empty folder; runs nothing")
     design.add_argument("--form", choices=("kiro", "claude-code", "spec-kit", "all"), default="all", help="with --package: which form (default: all)")
     design.add_argument("--check", metavar="COPY", help="list the placeholders left in a copy of the package; runs nothing")
-    design.add_argument("--open", action="store_true", help="open the design page when done")
+    design.add_argument("--open", action="store_true", help="open the design page when the round is done")
+    design.add_argument("--view", action="store_true", help="open the latest design page in the browser; runs nothing (no Claude step)")
     design.add_argument("--foreground", action="store_true", help="run in this terminal instead of a background worker")
     design.add_argument("--auth", choices=AUTHS, default="subscription",
                         help="how Claude signs in: subscription (default), api-key (ANTHROPIC_API_KEY) or bedrock")
@@ -175,9 +176,11 @@ def parser() -> argparse.ArgumentParser:
     publish = command("publish", "Optional: copy a run's reports, cleaned of the AWS account's identifiers, into a folder others can open, upload the run's "
                                  "source, results and reports to your account's private bucket, or publish the copy to a GitHub Pages site")
     _run_option(publish)
-    publish.add_argument("--to", required=True, help="a folder to write the copy into (for example reports/carddemo); aws to upload it to "
+    publish.add_argument("--to", default=None, help="a folder to write the copy into (default: ~/reframe-reports/<project>); aws to upload it to "
                          "the private Reframe bucket in your AWS account, with the run's source and results; or pages to publish it to a GitHub "
                          "Pages site, which is public, after you type yes")
+    publish.add_argument("--open", action="store_true", help="open the copy's index.html in the browser when it is written to a folder: "
+                         "every review, the design and the prototype, linked by the bar at the top of each page")
     publish.add_argument("--repo", help="for --to pages: the GitHub repository, <owner>/<name>; the copy goes on its gh-pages branch")
     publish.add_argument("--with-source", action="store_true", help="include a page for every source file, with the rules marked on it; "
                          "this copies the whole source, so leave it out for code you may not share")

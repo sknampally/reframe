@@ -154,12 +154,23 @@ class WorkersTest(CommandsTest):
             self.assertEqual(self.worker(folder, "reconcile"), 0)
         self.assertEqual(work.call_count, 2)
         value = {"round": 2, "package": {"version": 1}, "problems": []}
-        with mock.patch("reframe.reconcile.pipeline.claude_code"), mock.patch("reframe.design.pipeline.run", side_effect=[LIMIT, value]) as run, \
+        during = []
+
+        def design_round(*a, **k):
+            if not during:
+                during.append(None)
+                raise LIMIT
+            during.append(dict(find_run(folder.root.name).state["design"]))
+            return value
+        with mock.patch("reframe.reconcile.pipeline.claude_code"), mock.patch("reframe.design.pipeline.run", side_effect=design_round), \
                 mock.patch("reframe.core.commands.designing._summary"):
             self.assertEqual(self.call(commands.design_work, folder), 0)
-        self.assertEqual(run.call_count, 2)
+        self.assertEqual(len(during), 2)
         self.assertEqual(self.slept(), 2 * limits.WAIT_MINUTES * 60)
-        self.assertEqual(find_run(folder.root.name).state["design"]["outcome"], Outcome.WAITING_HUMAN.value)  # recorded during the wait
+        self.assertEqual(during[1]["outcome"], Outcome.WAITING_HUMAN.value)  # recorded during the wait
+        self.assertEqual(during[1]["status"], "running")  # waiting, not failed: the worker tries again by itself
+        self.assertIn("tries again by itself", during[1]["message"])
+        self.assertNotIn("design_stopped", [e["event"] for e in folder.events()])
 
     def test_after_the_wait_the_stop_is_recorded_as_before(self):
         folder = self.aws_run()

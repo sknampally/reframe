@@ -45,9 +45,16 @@ def run(args) -> int:
         if problem:
             return commands._fail(problem)
     if getattr(args, "tools", "both") == "claude":
+        profile, region = args.profile if auth == "bedrock" else None, args.region if auth == "bedrock" else None
+        if str(args.source).startswith("s3://"):  # an S3 source is read with the AWS sign-in, whatever signs Claude in
+            from reframe.core import setup
+            saved = setup.load_config()
+            profile, region = args.profile or saved.get("profile"), args.region or saved.get("region") or "us-east-1"
+            problem = commands.aws_signin(profile, region) if profile else None
+            if problem:
+                return commands._fail(problem)
         return commands.start_claude_only(source=args.source, ref=args.ref, mode=args.mode, project=args.project, foreground=args.foreground,
-                                 max_agents=getattr(args, "max_agents", None), auth=auth,
-                                 profile=args.profile if auth == "bedrock" else None, region=args.region if auth == "bedrock" else None,
+                                 max_agents=getattr(args, "max_agents", None), auth=auth, profile=profile, region=region,
                                  legacy=getattr(args, "legacy", None), **asked)
     legacy = getattr(args, "legacy", None)
     if legacy and legacy != "mainframe":  # AWS Transform is offered only for the mainframe (docs/any-legacy.md, section 5.1)

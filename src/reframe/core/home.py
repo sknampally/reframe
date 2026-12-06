@@ -29,7 +29,9 @@ MENU = [  # (title, needs a run, the command line)
     ("Open the comparison", True, ["compare", "--open"]),
     ("Reconcile the two assessments", True, ["reconcile"]),
     ("Open the reconciliation", True, ["reconcile", "--open"]),
-    ("Design the modern application", True, ["design", "--open"]),
+    ("Design the modern application (a new round)", True, ["design", "--open"]),
+    ("Open the design", True, ["design", "--view"]),
+    ("Publish and open the full report", True, ["publish", "--open"]),
     ("Publish a run to AWS (optional)", True, ["publish", "--to", "aws"]),
     ("Published reports", False, ["reports"]),
     ("Event log", True, ["events"]),
@@ -89,6 +91,9 @@ def next_step(latest: Run | None) -> str:
     status = str(latest.state.get("status"))
     if latest.working:
         return f"run {latest.id} is working; choose {number('status')} to see where it is"
+    if (latest.state.get("design") or {}).get("status") == "done":  # the design needs no AWS resources, so a torn-down run has it too
+        return (f"choose {number('design', '--view')} to open the design of run {latest.id}; choose {number('publish', '--open')} to "
+                "publish and open every review with the design together")
     if latest.state.get("torn_down"):
         return f"choose {number('run')} to start another run"
     claude = latest.state.get("claude") or {}
