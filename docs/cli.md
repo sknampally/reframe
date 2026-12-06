@@ -237,7 +237,7 @@ The reconciliation: decide every rule the two assessments do not agree on (with 
 | Option | What it does |
 |---|---|
 | `--run <run>` | the run to act on (default: the latest run) |
-| `--context <context>` | a folder of context: documents (Markdown, text, PDF, Word), review downloads (JSON or CSV, with sign-offs) and answered questions |
+| `--context <context>` | a folder of context: documents (Markdown, text, PDF, Word), review downloads (JSON or CSV, with sign-offs) and answered questions (a copy of the SME list). Kept for later rounds; without it, the run's `inputs/reconcile/` is read |
 | `--auth subscription\|api-key\|bedrock` | how Claude signs in (default: as for the Claude assessment) |
 | `--max-batches <max_batches>` | the limit for the decisions; Reframe stops and asks above it (default: 120) |
 | `--foreground` | run in this terminal instead of a background worker |
@@ -274,7 +274,7 @@ Write a run's results for other tools: the reconciled results as one Excel workb
 | `--run <run>` | the run to act on (default: the latest run) |
 | `--to xlsx\|jira\|azure-devops` | xlsx: an Excel workbook of the reconciled results; jira or azure-devops: that tool's CSV import file of the design's backlog |
 | `--out <out>` | the file or folder to write it to (default: in the run folder's outputs/) |
-| `--context <context>` | xlsx only: a folder of review downloads whose marks to add (default: the reconciliation's context folder) |
+| `--context <context>` | xlsx only: a folder of review downloads whose marks to add (default: the folder given to `reframe reconcile --context`; the run's `inputs/reconcile/` is not read here) |
 | `--open` | open the file when written |
 
 ```bash
@@ -385,7 +385,7 @@ reframe teardown  # list the latest run's AWS resources, then remove them after 
 |---|---|
 | `~/.reframe/config.json` | The saved profile, region and tool paths: the next run's defaults |
 | `<workspace>/.reframe/<project>/<run>/` | A run, in the folder you run Reframe from: its state, event log, change records, Terraform roots, downloads, `inputs/` (the context you add) and `outputs/` (the reports, the reconciliation and the design) |
-| `…/inputs/reconcile/`, `…/inputs/design/` | The context for the reconciliation and the design, read when `--context` is not given |
+| `…/inputs/reconcile/`, `…/inputs/design/` | The context for the reconciliation and the design, read unless `--context` was given: a folder given once is kept for later rounds |
 | `…/outputs/design/index.html` | The design page, with `prototype/` and `package/v<n>/` beside it |
 | `…/outputs/report/index.html` | AWS Transform's business review |
 | `…/outputs/claude/report/index.html` | Claude's business review |
