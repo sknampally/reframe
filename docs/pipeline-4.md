@@ -39,13 +39,13 @@ Model steps write structured results that cite requirements, rules, screens and 
 | `reframe design --package <folder> [--form kiro\|claude-code\|spec-kit\|all]` | Copies the latest package into a folder, cleaned as `reframe publish` cleans its copy (default: all three forms) |
 | `reframe status`, `reframe resume`, `reframe review`, `reframe publish`, `reframe export` | As today, with the design added: its stage and round, resuming after Claude's usage limit, reading prototype review downloads, including the design page and prototype in a published copy, and S-13's backlog files taking the final specifications when they exist |
 
-**The target stack** is the engineer's input. It is never guessed: the guided command asks, offering common stacks as numbered choices and *something else* typed in, and `reframe design` without a terminal stops and names `--stack`. It is recorded in the run with who gave it and when. A run has one target stack: `--stack` on `reframe run` or `reframe claude`, given for the plugin's brief ([pipeline 2](pipeline-2.md), stage C4b), records the same one, and the plugin's own recommendation is never recorded as it. A `target-architecture.md` in the context folder adds the detail (versions, services, integration, non-functional requirements); the stack line still comes from the engineer. Changing the stack starts a new round that redoes only what depends on it: the data contracts' types, the screen specifications' component notes, and the package (section 4, stage D9).
+**The target stack** is the engineer's input. It is never guessed: the guided command asks, offering common stacks as numbered choices and *something else* typed in. `reframe design` without `--stack` still runs, writing the data contracts with neutral types; giving the stack later starts a round that adds its types, with no Claude step. It is recorded in the run with who gave it and when. A run has one target stack: `--stack` on `reframe run` or `reframe claude`, given for the plugin's brief ([pipeline 2](pipeline-2.md), stage C4b), records the same one, and the plugin's own recommendation is never recorded as it. A `target-architecture.md` in the context folder adds the detail (versions, services, integration, non-functional requirements); the stack line still comes from the engineer. Changing the stack starts a new round that redoes only what depends on it: the data contracts' types, the screen specifications' component notes, and the package (section 4, stage D9).
 
 ## 4. Stages
 
 | Stage | What it does | Model |
 |---|---|---|
-| D0 Preflight | The reconciliation is DONE for this snapshot; the snapshot's SHA-256 matches; the target stack is given; Claude is signed in; the context folder exists | No |
+| D0 Preflight | The reconciliation is DONE for this snapshot; the snapshot's SHA-256 matches; Claude is signed in; the context folder exists. The target stack is used when given; without it the data contracts have neutral types | No |
 | D1 Screen inventory | Every BMS mapset, map and field read | No |
 | D2 Screen flow | How screens and programs connect | Only for what the source leaves open |
 | D3 Journeys | Screens grouped into tasks | Yes |
@@ -148,7 +148,7 @@ Reframe draws one static HTML app, with no build step and nothing loaded from ou
 - sample data shaped by the copybooks: each field's type, length and format from its `PIC`, filled from a fixed seed so every round shows the same data, with values from the rules' worked examples where they exist;
 - messages and validations written from the rules, in the code's own words where the rule quotes them;
 - on each screen, *Show the legacy screen* opens the 3270 copies it replaces, with the mapping;
-- marks, as on the review pages: *Agree*, *Needs change* or *Question* with a comment, on each screen and component, and sign-off by journey, downloaded as JSON or CSV in the `reframe-review/1` format with the tool *Reframe's design*.
+- marks, as on the review pages: *Agree*, *Needs change* or *Question* with a comment, on each screen and component, and sign-off by journey, downloaded as JSON or CSV in the `reframe-review/1` format with the tool *Reframe's design*. A *Needs change* or *Question* redoes the domain that designed the screen; a journey sign-off is listed in `changes-<round>.md` and changes nothing else.
 
 **Command:** `python -m reframe.design.prototype [--run <run>]` writes `outputs/design/prototype/index.html`. It's one file: the screens' data is embedded and its script runs offline.
 - **Routes:** each modern screen is a route. The shared screens (header, navigation) frame every screen, and a link to a shared screen goes to Home: the screen with the most links out.
@@ -332,11 +332,12 @@ Read from the context folder, by name:
 | File | What it gives |
 |---|---|
 | `target-architecture.md` | Detail of the target: versions, services, integration, non-functional requirements |
-| `design-system/tokens.json` and `design-system/components.md` | Replace Reframe's own design tokens (colour, type, spacing) and component list. Without them, Reframe's own plain, accessible set is used. `components.md` has one component per line, `- name: what it is`; Markdown around a name (`**Primary button**`) is dropped. With a house list, the modern-screens step also gives each component its kind, which of Reframe's own components it is (a primary button is a `button`, a data grid a `table`), and the prototype and the modern-screens page draw it by that kind under the house's name. A design made before kinds were recorded is drawn from the words in its components' names (P4-14) |
+| `design-system/tokens.json` and `design-system/components.md` | Replace Reframe's own colours and font, and its component list. `tokens.json` is read for the prototype's colours and font only: the keys `bg`, `fg`, `muted`, `line`, `card`, `accent`, `accent-fg`, `warn`, `ok` and `soft` (at the top level or under `colors`), and `font`; other keys, spacing included, are left out. Without them, Reframe's own plain, accessible set is used. `components.md` has one component per line, `- name: what it is`; Markdown around a name (`**Primary button**`) is dropped. With a house list, the modern-screens step also gives each component its kind, which of Reframe's own components it is (a primary button is a `button`, a data grid a `table`), and the prototype and the modern-screens page draw it by that kind under the house's name. A design made before kinds were recorded is drawn from the words in its components' names (P4-14) |
 | `style-reference/` | The house's own examples to follow: screenshots or pages of existing applications, and code samples. The modern screens follow their look and patterns where the design system does not say, and the package's steering and constitution carry the code conventions |
 | `personas.md` | Who uses the system and what they need |
 | `decisions.md` | Decisions to follow, one per heading |
-| Prototype review downloads | Marks and journey sign-offs on the prototype |
+| Prototype review downloads | Marks on the prototype's screens and components (they redo the screen's domain) and journey sign-offs (listed only) |
+| Reconciliation-page downloads | Their sign-offs only: a function signed off there is final. Their marks on rules and requirements are for a `reframe reconcile` round, not the design |
 
 Pipeline 3's context (documents, its review downloads, the answered SME list) stays with `reframe reconcile`. The design reads the reconciliation's results, not its context.
 

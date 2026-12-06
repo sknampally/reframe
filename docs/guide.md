@@ -269,8 +269,8 @@ Claude's usage limit is not on this list: the run waits for it to reset and cont
 
 | Path | What it holds |
 |---|---|
-| `inputs/reconcile/` | What you add for the reconciliation: documents, review downloads, the answered SME list. Read when `--context` is not given. |
-| `inputs/design/` | What you add for the design: `personas.md`, `decisions.md`, `target-architecture.md`, `design-system/`, `style-reference/`, the prototype's and the reconciliation page's review downloads. |
+| `inputs/reconcile/` | What you add for the reconciliation: documents, review downloads, a copy of the SME list with its answers. Read unless `--context` was given: a folder given once with `--context` is kept for every later round, so to come back here pass `--context .reframe/<project>/<run>/inputs/reconcile`. |
+| `inputs/design/` | What you add for the design: `personas.md`, `decisions.md`, `target-architecture.md`, `design-system/`, `style-reference/`, the prototype's review downloads, and the reconciliation page's downloads for their sign-offs. |
 | `outputs/` | Everything Reframe makes for people to read: the reports below, `reconcile/`, and `design/` (the design page, the prototype, the package). |
 | `outputs/report/index.html` | The business review report. Rebuild it with `reframe report`. |
 | `outputs/requirements/` | AWS's requirements per business function, with `traceability.yaml` linking rules to requirements. |
@@ -286,7 +286,7 @@ Claude's usage limit is not on this list: the run waits for it to reset and cont
 `reframe report --open` opens the business review report. It is one HTML file with everything inside it, so you can send it to business users and functional subject-matter experts as it is; they need only a browser.
 
 - **It starts at the top:** what was assessed and the business domains. From a domain they go to its business functions, from a function to its capabilities (AWS's user stories), and from a capability to each requirement in plain words, with the business rules behind it and AWS's open questions for the business. A breadcrumb leads back up, and the search box finds any requirement, rule or question.
-- **They mark what they read:** Agree, Needs change or Question on each requirement, business rule and open question, with a comment. Progress shows on every domain, function and capability. Marks stay in their browser.
+- **They mark what they read:** Agree, Needs change or Question on each requirement, business rule and open question, with a comment. Progress shows on every domain, function and capability. Marks stay in their browser. For the reconciliation, the marks that act are those on **business rules**: a mark on one of AWS's or Claude's requirements or open questions is kept in the download, for the team to read, but changes nothing. Open questions are answered in the reconciliation's SME list.
 - **They send their review back:** under **Your review** they enter their name and download their marks as a CSV file (for a spreadsheet) or a JSON file. Each row names the domain, function, capability, item, mark and comment, and the file names the run and the source's SHA-256, so a review always matches the code that was assessed.
 - **Technical detail** (all requirements and rules in tables, the data model, the assessment, AWS's own pages and Reframe's answers) is in its own section, for engineers.
 
@@ -370,8 +370,8 @@ reframe reconcile --open                         # the reconciliation page
 **Your context folder** is optional and holds three kinds of file, read by kind:
 
 - **Documents:** Markdown, text, PDF or Word, for example a glossary or a process description. They are given to every decision.
-- **Review downloads:** the JSON or CSV files you download from any review page (*Your review*), from as many reviewers as you like. A *Needs change* or *Question* mark sends its rule to an agent with your comment, or, on a requirement or capability, has its function's requirements written again. An *Agree* on a recommended rule keeps it as it is in later rounds. Sign-offs of whole functions are read too. A download of another snapshot is ignored and reported.
-- **Answered questions:** the SME list with its `answer` column filled in, as CSV or JSON.
+- **Review downloads:** the JSON or CSV files you download from any review page (*Your review*), from as many reviewers as you like. A *Needs change* or *Question* mark on a business rule sends it to an agent with your comment. On the reconciliation page, the same marks on a recommended requirement or capability have its function's requirements written again; on AWS's and Claude's reviews, marks on requirements and open questions change nothing. An *Agree* on a recommended rule keeps it as it is in later rounds. Sign-offs of whole functions are read too. A download of another snapshot, a CSV without its `key` column, or a file of another kind is ignored: `reframe review --context <folder>` lists what will be read and what is ignored.
+- **Answered questions:** a copy of the SME list with its `answer` column filled in, as CSV or JSON. Answer a copy in the context folder, never `reconcile/questions.csv` itself: each round writes that file again.
 
 **What it does:**
 
@@ -382,7 +382,7 @@ reframe reconcile --open                         # the reconciliation page
 5. **Recommended requirements** are written from the recommended rules, in AWS Transform's domains and business functions, with **decision tables** where rules share conditions (gaps listed for an SME) and a **risk level** per capability that Reframe sets from what it touches: money, security or audit make it high, card or personal data or record updates medium.
 6. The **reconciliation page** opens with **Review first**: code that never runs, conflicts, rewritten rules, open questions, unintended defects, rules only one tool found and the other medium-confidence rules, high-risk capabilities first. Each recommended rule shows how it was decided, both tools' originals side by side, the cited source lines and how the code is reached. On all three reviews, every requirement names its programs and the source lines behind it, and every rule its program and cited lines, without opening anything; the reconciliation shows each rule's quoted lines too. Each program and citation opens that file's own page, in full, at those lines: Reframe writes a page for every source file of the snapshot, with an outline, its copybooks linked, the rules that cite it marked on their lines and listed beside the code, and for a COBOL program how much of its PROCEDURE DIVISION any rule explains, and what the file connects to: what starts a program, what it calls and what comes to it, its screens, files with their datasets, Db2 tables and copybooks, each citing its line, with a graph. When the run has AWS Transform's results, its own analysis is there too: its dependencies beside Reframe's (each link marked by who found it), lines of code, complexity, how much of the program its rules cover, and its catalog's business functions ([the code behind the review](code-pages.md)). **Source code** in each review's bar lists them all. In a published copy without the source, a citation is plain text, with the quoted lines as the evidence; nothing links to a code host. The other three pages link to it, and `reframe publish` includes it as `reconciled/`.
 
-**Running it again.** Fill in the SME list's `answer` column, put the file in your context folder, and run `reframe reconcile` again. Only the rules an answer or a review mark bears on are decided again; the rest keep their decisions, and the page shows which round decided each rule.
+**Running it again.** Copy `reconcile/questions.csv` from the run folder into your context folder, fill in the copy's `answer` column, and run `reframe reconcile` again. Only the rules an answer or a review mark bears on are decided again; the rest keep their decisions, and the page shows which round decided each rule. Two things reach every rule, so everything is decided again: a new or changed document (Reframe tells a document has changed by its name and size), and an answer whose `rules` column is empty.
 
 **Several reviewers.** Each reviewer marks a review page and downloads their marks (JSON or CSV), and can sign off whole functions. Put every download in the context folder and check them first:
 
@@ -391,9 +391,9 @@ reframe review --context ~/carddemo-context      # each reviewer's coverage and 
 reframe reconcile --context ~/carddemo-context   # the next round combines them: Needs change and Question over Agree
 ```
 
-`reframe status` shows which functions are signed off, by whom and when; pipeline 4 takes signed-off functions as final.
+`reframe status` shows which functions are signed off, by whom and when. Only a sign-off made on the **reconciliation page** makes a function final for `reframe design`; a sign-off on AWS's or Claude's review is shown but does not.
 
-**In a spreadsheet.** `reframe export --to xlsx` writes the reconciliation as one Excel workbook: a sheet each for domains, business functions, capabilities, requirements (with the business rules, programs and source lines behind each), business rules (with decision, confidence, evidence and worked examples), decision tables with their gaps, open questions and the SME list. With a context folder it adds each reviewer's mark and comment, and the sign-offs. Every cell is text, cleaned as `reframe publish` cleans its copy. Reframe does not read the workbook back: answers still go in the SME list CSV and marks in the review downloads.
+**In a spreadsheet.** `reframe export --to xlsx` writes the reconciliation as one Excel workbook: a sheet each for domains, business functions, capabilities, requirements (with the business rules, programs and source lines behind each), business rules (with decision, confidence, evidence and worked examples), decision tables with their gaps, open questions and the SME list. With a context folder (`--context`, or the one given to `reframe reconcile --context`; the run's `inputs/reconcile/` is not read here) it adds each reviewer's mark and comment, and the sign-offs. Every cell is text, cleaned as `reframe publish` cleans its copy. Reframe does not read the workbook back: answers still go in the SME list CSV and marks in the review downloads.
 
 ```bash
 reframe export --to xlsx --context ~/carddemo-context --open
@@ -433,7 +433,9 @@ A round runs every stage in order and keeps what has not changed:
 - `personas.md` reaches the journeys;
 - a decision in `decisions.md` reaches only the parts it names;
 - a prototype download's *Needs change* reaches the domain that designed the screen;
-- a sign-off from the reconciliation page makes its function final, with no Claude step.
+- a sign-off from the reconciliation page makes its function final, with no Claude step;
+- marks on the reconciliation page's rules and requirements are not read by the design: put that download in the reconciliation's context and run `reframe reconcile` first, then `reframe design`;
+- `design-system/components.md` (one component per line, `- name: what it is`) and `design-system/tokens.json` (colours and the font only) style the screens and the prototype.
 
 Each round writes `design/changes-<round>.md`: what was redone and why, and what was kept. The package gets a new version, with its `CHANGES.md`.
 

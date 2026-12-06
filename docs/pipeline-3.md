@@ -114,7 +114,7 @@ What a unit is given is narrowed so that new context redoes only what it bears o
 
 - an answered question that names rules (the SME list's `rules` column) is given only to the units holding those rules; one that names no rule Reframe knows is given to every unit;
 - a review mark is given to the unit holding its rule. A mark made on the reconciliation page is on a recommended rule, so it goes to every input rule that rule covers; a *Needs change* or *Question* mark on a rule agreed by both tools sends its group to an agent;
-- documents are given to every unit, so a new or changed document redoes them all.
+- documents are given to every unit, so a new or changed document redoes them all. A document counts as changed when its name or size changes; an edit that keeps the size is not seen, so rename the file to have it read again.
 
 ### Stage R5: one SME list
 
@@ -364,7 +364,7 @@ Within each group, items from high-risk capabilities come first (a rule takes th
 
 ### 8.11 The review loop (P3-15 to P3-19, P3-25)
 
-**Sign-off by function (P3-15).** Every review page (AWS Transform's, Claude's and the reconciled review) has a *Sign off this function* button on each function, with an optional comment. A sign-off records the reviewer's name and the time. The downloads carry the sign-offs: the JSON has a `signoffs` list, and the CSV has one row of type `sign-off` per function. The reconciliation reads them from the context folder. `reframe status` lists the signed-off functions, by page, with who signed and when. The reconciled review shows a *Signed off by* tag on the function and its card. A sign-off on another snapshot's review is ignored, like its marks. Pipeline 4 takes signed-off functions as final.
+**Sign-off by function (P3-15).** Every review page (AWS Transform's, Claude's and the reconciled review) has a *Sign off this function* button on each function, with an optional comment. A sign-off records the reviewer's name and the time. The downloads carry the sign-offs: the JSON has a `signoffs` list, and the CSV has one row of type `sign-off` per function. The reconciliation reads them from the context folder. `reframe status` lists the signed-off functions, by page, with who signed and when. The reconciled review shows a *Signed off by* tag on the function and its card. A sign-off on another snapshot's review is ignored, like its marks. Pipeline 4 takes a function as final only when it is signed off on the **reconciled review** (its key is `rec/<function>`): a sign-off on AWS Transform's or Claude's review is shown on the reconciled review and in `reframe status`, but does not make the design's capabilities final.
 
 **Marks on requirements and capabilities (P3-16).** The reconciled review's capabilities can be marked too. A *Needs change* or *Question* mark on a requirement or a capability, with its comment, goes to the requirements step of its function in the next round. The step is given the marked item's previous text and the comment, and told to address it where the rules support it. That function's requirements are written again; no unit is decided again for such a mark, and no other function changes.
 

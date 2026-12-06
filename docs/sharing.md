@@ -120,7 +120,7 @@ People who plan the new system work in spreadsheets: they sort, filter, assign a
 |---|---|
 | `reframe export --to xlsx` | Writes `outputs/reconcile/<project>-<run>-requirements.xlsx` from the latest run's reconciliation |
 | `reframe export --to xlsx --out <file or folder>` | Writes it there instead; a folder gets the same file name |
-| `reframe export --to xlsx --context <folder>` | Adds the reviewers' marks from the review downloads in that folder (default: the reconciliation's context folder) |
+| `reframe export --to xlsx --context <folder>` | Adds the reviewers' marks from the review downloads in that folder (default: the folder given to `reframe reconcile --context`; the run's `inputs/reconcile/` is not read here) |
 | `reframe export --to xlsx --open` | Opens it in the computer's spreadsheet app when written |
 
 It needs the reconciliation done. It runs nothing, uses no AWS and no Claude, and reads only the run folder and the context folder.
