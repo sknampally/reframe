@@ -1,0 +1,256 @@
+{
+  "schema_version": "3",
+  "run_id": "237bb54339f9",
+  "business_functions": [
+    {
+      "bf_id": "BF-account-data-extraction-and-reporting-8176eb89",
+      "name": "Account Data Extraction and Reporting",
+      "description": "Reads account master records and produces multiple output formats for downstream reporting and analysis, including compressed, array-structured, and variable-length extracts of account data.",
+      "business_domain_id": "BD-account-administration-8e26c897",
+      "business_domain_placement": "core",
+      "quality_summary": {
+        "proven": 0,
+        "structural": 2,
+        "incomplete": 0,
+        "paths_with_notes": 2
+      },
+      "data_paths": [
+        {
+          "path_id": "DP-CBACT01C-a142dea5",
+          "display_name": "Account Data File Format Conversion",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/READACCT.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/READACCT.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+          "terminal_type": "file",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+              "display": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+              "display": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+              "display": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "COBDATFT",
+              "display": "COBDATFT",
+              "category": "BOUNDARY",
+              "type": "unsupported_program",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 4,
+          "program_count": 1,
+          "loc": 130,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.4,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 2,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/CBACT01C.cbl",
+            "app/jcl/READACCT.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+            "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+            "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+            "COBDATFT"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "14fc99179a8a7a29": {
+                "expression": "ACCTFILE-STATUS == \"00\"",
+                "variables": [
+                  "ACCTFILE-STATUS"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_61ce186a3b8a_e81ab8a263b1",
+                "sinks": []
+              },
+              {
+                "key": "EPID_c8bd92491fae_047a63f2e6e1",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "14fc99179a8a7a29"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_c8bd92491fae_4b76ab0d070f",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "14fc99179a8a7a29"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_c8bd92491fae_7c4257870fc0",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+                    "type": "file",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "14fc99179a8a7a29"
+                      ]
+                    ]
+                  },
+                  {
+                    "datastore": "COBDATFT",
+                    "type": "unsupported_program",
+                    "guard_sets": [
+                      [
+                        "14fc99179a8a7a29"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-PRTCATBL-1bd25d2f",
+          "display_name": "Transaction Category Balance Backup and Report",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/PRTCATBL.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/PRTCATBL.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.TCATBALF.BKUP",
+          "terminal_type": "DD:FILEOUT",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.TCATBALF.BKUP",
+              "display": "AWS.M2.CARDDEMO.TCATBALF.BKUP",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.TCATBALF.REPT",
+              "display": "AWS.M2.CARDDEMO.TCATBALF.REPT",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 2,
+          "program_count": 1,
+          "loc": 43,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/PRTCATBL.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.TCATBALF.BKUP",
+            "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.TCATBALF.BKUP",
+            "AWS.M2.CARDDEMO.TCATBALF.REPT"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_78f519c16b2f_6dad2827ae17",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TCATBALF.BKUP",
+                    "type": "DD:FILEOUT",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  },
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TCATBALF.REPT",
+                    "type": "DD:SORTOUT",
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "readiness": {
+        "missing_programs": 0,
+        "missing_entry_points": 0,
+        "missing_other": 0,
+        "missing_file_names": [],
+        "unsupported_file_count": 0,
+        "unsupported_file_names": [],
+        "total_files": 6,
+        "sources": {
+          "evidence_deps": true,
+          "missing_manifest": true,
+          "classification_errors": true,
+          "file_catalog": true,
+          "bi_graph": true
+        }
+      }
+    }
+  ]
+}

@@ -131,6 +131,17 @@ def general_page(screen: dict[str, Any], project: str) -> str:
                      f"<td>{html.escape(f.get('validation') or '')}</td><td>{f['line']}</td></tr>" for f in screen["fields"])
     actions = "".join(f"<tr><td>{html.escape(k['says'])}</td><td>{html.escape(k.get('kind') or '')}</td><td><code>{html.escape(k.get('target') or '')}</code></td>"
                       f"<td>{k.get('line') or ''}</td></tr>" for k in screen["keys"]["shown"])
+    calls = ""
+    if "calls" in screen:  # a mainframe's web page (MP-09): what its scripts call, and the program each call reaches
+        rows = "".join(f"<tr><td><code>{html.escape(c['call'])}</code>{'' if c['from'] == screen['file'] else '<br><span class=muted>' + html.escape(c['from']) + '</span>'}</td>"
+                       f"<td>{c['method']} <code>{html.escape(c['path'])}</code></td><td><code>{html.escape(c['program'] or '–')}</code>"
+                       f"{' (IMS transaction ' + html.escape(c['transaction']) + ')' if c['transaction'] else ''}</td>"
+                       f"<td class=\"muted\">{html.escape(', '.join(c['lines']))}</td></tr>" for c in screen["calls"])
+        rows += "".join(f"<tr><td><code>{html.escape(c['call'])}</code></td><td>{c['method']} <code>{html.escape(c['url'])}</code></td>"
+                        f"<td class=\"warn\">no operation found</td><td class=\"muted\">{html.escape(', '.join(c['lines']))}</td></tr>" for c in screen.get("open_calls") or [])
+        calls = ("<h2>Calls to the mainframe</h2><p class=\"muted\">Followed with no model: the page's script, the API client's URL, the z/OS Connect "
+                 "operation and its asset.</p><div class=\"wrap\"><table><tr><th>Call</th><th>Request</th><th>Program</th><th>Lines</th></tr>"
+                 + (rows or '<tr><td colspan="4" class="muted">None found.</td></tr>') + "</table></div>")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(screen['map'])} legacy screen</title><style>{STYLE}</style></head><body><main>
 <p class="muted"><a href="index.html">All legacy screens</a> · {html.escape(project)}</p>
@@ -139,6 +150,7 @@ def general_page(screen: dict[str, Any], project: str) -> str:
 <p class="muted">Read by Reframe's general reader: the fields and actions by a Claude step whose every cited line Reframe checked. Model output, for review. The old page is not drawn.</p>
 <h2>Fields</h2><div class="wrap"><table><tr><th>Field</th><th>Label</th><th>Kind</th><th>Validation</th><th>Line</th></tr>{fields or '<tr><td colspan="5" class="muted">None found.</td></tr>'}</table></div>
 <h2>Actions</h2><div class="wrap"><table><tr><th>Action</th><th>Kind</th><th>Goes to, as written</th><th>Line</th></tr>{actions or '<tr><td colspan="4" class="muted">None found.</td></tr>'}</table></div>
+{calls}
 <h2>Checks</h2><ul>{problems}</ul>
 </main></body></html>"""
 
@@ -167,7 +179,8 @@ def page(screen: dict[str, Any], project: str) -> str:
 def index(found: dict[str, Any], project: str) -> str:
     how = (f"{found['maps']} screens, {found['fields']} fields, read from the views by Reframe's general reader (a checked Claude step)."
            if found.get("reader") == "general" else
-           f"{found['maps']} maps in {found['mapsets']} mapsets, {found['fields']} fields, read from the BMS source with no model.")
+           f"{found['maps']} maps in {found['mapsets']} mapsets, {found['fields']} fields, read from the BMS source with no model."
+           + (f" With them, the web front end's {found['web']['pages']} pages, read by the general reader (a checked Claude step)." if found.get("web") else ""))
     rows = []
     for s in found["screens"]:
         keys = s["keys"]

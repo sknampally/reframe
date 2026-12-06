@@ -21,6 +21,40 @@ from reframe.core.shell import Aws
 
 TRANSFORM_ENI = "Elastic network interface managed by AWS AWSTransform service."
 
+# A new Neptune graph needs a VPC of its own, and a region holds a limited number (P1-27: on 30 November 2026 a run started
+# while another's teardown still held its VPC, and Terraform's CreateVpc was refused with VpcLimitExceeded part-way
+# through the apply). Service Quotas names the limit "VPCs per Region"; AWS's default is 5.
+VPC_QUOTA = ("vpc", "L-F678F1CE")
+DEFAULT_VPCS = 5
+
+
+def vpc_room(aws: Aws) -> dict[str, Any] | None:
+    """How many VPCs the region holds and its limit, or None when the region's VPCs cannot be listed (then nothing is said
+    up front; Terraform's own refusal still names the limit)."""
+    try:
+        reply = aws.read("ec2", "describe-vpcs")
+    except NotSent:
+        return None
+    vpcs = reply.get("Vpcs") if isinstance(reply, dict) else None
+    if not isinstance(vpcs, list):
+        return None
+    count = len(vpcs)
+    try:
+        quota = aws.read("service-quotas", "get-service-quota", "--service-code", VPC_QUOTA[0], "--quota-code", VPC_QUOTA[1])
+        return {"count": count, "limit": int(float(quota["Quota"]["Value"])), "from": "the account's quota"}
+    except (NotSent, KeyError, TypeError, ValueError):
+        return {"count": count, "limit": DEFAULT_VPCS, "from": "AWS's default, as the quota could not be read"}
+
+
+def need_a_vpc(aws: Aws, region: str) -> None:
+    """Refuses, before anything is created, a new graph in a region whose VPCs are already at its limit."""
+    room = vpc_room(aws)
+    if room and room["count"] >= room["limit"]:
+        raise Stop(Outcome.REFUSED, f"the region {region} already holds {room['count']} VPCs, and its limit is {room['limit']} ({room['from']}): "
+                                    "a new Neptune graph needs one more, so nothing was created. Wait for another run's teardown to finish, "
+                                    "delete a VPC you no longer use, or ask AWS for a higher limit (Service Quotas, VPCs per Region), then run "
+                                    "reframe resume; or use an existing Neptune cluster with --graph existing")
+
 
 def transform_interfaces(aws: Aws, vpc_id: str) -> list[dict[str, Any]]:
     reply = aws.read("ec2", "describe-network-interfaces", "--filters", f"Name=vpc-id,Values={vpc_id}",
@@ -37,13 +71,14 @@ def delete_interfaces(aws: Aws, changes: Changes, vpc_id: str) -> list[str]:
     return deleted
 
 
-def wait_for_lambda_interfaces(aws: Aws, vpc_id: str, function: str, timeout: float = 2700, poll: float = 30,
+def wait_for_lambda_interfaces(aws: Aws, vpc_id: str | None, function: str, timeout: float = 2700, poll: float = 30,
                                sleep=time.sleep, clock=time.time) -> int:
     """After the graph loader is deleted, AWS keeps its network interfaces for a while (spike P2-02) and the subnets and
     security groups cannot be deleted until they go. Waits until none is left; returns the seconds waited."""
     started = clock()
     while True:
-        reply = aws.read("ec2", "describe-network-interfaces", "--filters", f"Name=vpc-id,Values={vpc_id}",
+        # a loader in another run's network (P1-31) is found by its function's name alone, which is the run's own
+        reply = aws.read("ec2", "describe-network-interfaces", "--filters", *([f"Name=vpc-id,Values={vpc_id}"] if vpc_id else []),
                          "Name=interface-type,Values=lambda", f"Name=description,Values=AWS Lambda VPC ENI-{function}*")
         if not reply.get("NetworkInterfaces"):
             return int(clock() - started)

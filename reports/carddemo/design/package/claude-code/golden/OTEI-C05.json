@@ -1,0 +1,1017 @@
+{
+ "dataset": "OTEI-C05-GD",
+ "capability": "OTEI-C05",
+ "title": "Identify the account and card for a new transaction",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "OTEI-C05-GD-01",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-042",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-042",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:516-534"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing is added; the message 'Account or Card Number must be entered...' is shown.",
+    "literals": [
+     "Account or Card Number must be entered..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-02",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-043",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-043",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "ABC12345678",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Account ID must be Numeric...' is shown and no transaction is added",
+    "literals": [
+     "Account ID must be Numeric..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-03",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-044",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-044",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card linked to account in cross-reference",
+     "value": "4111111111111111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Card Number shows 4111111111111111 and the transaction is recorded against that card",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-04",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-044",
+   "rule_class": "business rule",
+   "from": "worked example 2 of OTEI-BR-044",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "5555555555554444",
+     "kind": "id"
+    },
+    {
+     "field": "Card linked to account in cross-reference",
+     "value": "4111111111111111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The typed card number is replaced by 4111111111111111 without any warning",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-05",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-045",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-045",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "99999999999",
+     "kind": "id"
+    },
+    {
+     "field": "Account in cross-reference",
+     "value": "no",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Account ID NOT found...' is shown and no transaction is added",
+    "literals": [
+     "Account ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-06",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-046",
+   "rule_class": "error handling",
+   "from": "worked example 1 of OTEI-BR-046",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Cross-reference by account file",
+     "value": "closed",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to lookup Acct in XREF AIX file...' is shown and no transaction is added",
+    "literals": [
+     "Unable to lookup Acct in XREF AIX file..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-07",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-047",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-047",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "4111-1111-1111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Card Number must be Numeric...' is shown and no transaction is added",
+    "literals": [
+     "Card Number must be Numeric..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-08",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-048",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-048",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "Account linked to card in cross-reference",
+     "value": "00000000001",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account ID shows 00000000001 and the transaction is recorded against card 4111111111111111",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-09",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-049",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-049",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "9999999999999999",
+     "kind": "id"
+    },
+    {
+     "field": "Card in cross-reference",
+     "value": "no",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Card Number NOT found...' is shown and no transaction is added",
+    "literals": [
+     "Card Number NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-10",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-050",
+   "rule_class": "error handling",
+   "from": "worked example 1 of OTEI-BR-050",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference file",
+     "value": "unavailable",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to lookup Card # in XREF file...' is shown and no transaction is added",
+    "literals": [
+     "Unable to lookup Card # in XREF file..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C05-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-11",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-042",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:516-534"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Account or Card Number must be entered...'",
+    "literals": [
+     "Account or Card Number must be entered..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-12",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-043",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "not numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Account ID must be Numeric...'",
+    "literals": [
+     "Account ID must be Numeric..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-13",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-044",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "found (by account, CXACAIX)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Fill linked card number, replacing any typed; record card on transaction",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-14",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-045",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "not found (by account)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Account ID NOT found...'",
+    "literals": [
+     "Account ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-15",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-046",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "other failure (by account)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Unable to lookup Acct in XREF AIX file...'; log response codes",
+    "literals": [
+     "Unable to lookup Acct in XREF AIX file..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-16",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-047",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "not numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Card Number must be Numeric...'",
+    "literals": [
+     "Card Number must be Numeric..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-17",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-048",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "found (by card, CCXREF)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Fill linked Account ID; record entered card on transaction",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-18",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-049",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 8",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "not found (by card)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject: 'Card Number NOT found...'",
+    "literals": [
+     "Card Number NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C05-GD-19",
+   "capability": "OTEI-C05",
+   "rule": "OTEI-BR-050",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 9",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:193-230",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:609-637",
+    "app/cbl/COTRN02C.cbl:516-534",
+    "app/cbl/COTRN02C.cbl:459",
+    "app/cbl/COTRN02C.cbl:41-42"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card Number",
+     "value": "numeric",
+     "kind": "id"
+    },
+    {
+     "field": "Card cross-reference lookup",
+     "value": "other failure (by card)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Unable to lookup Card # in XREF file...'; log response codes",
+    "literals": [
+     "Unable to lookup Card # in XREF file..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-ADD"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 19,
+  "edge": 12,
+  "from_examples": 10,
+  "from_tables": 9,
+  "uncovered": 0
+ }
+}

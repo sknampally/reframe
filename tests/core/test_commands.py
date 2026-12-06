@@ -97,6 +97,12 @@ class RunAndStartTest(CommandsTest):
 
 
 class ResumeTest(CommandsTest):
+    def setUp(self):
+        super().setUp()
+        aws = mock.patch.object(commands, "aws_signin", return_value=None)  # P2-18: as signed in, whatever this machine is
+        aws.start()
+        self.addCleanup(aws.stop)
+
     def resume(self, foreground=False):
         return self.call(commands.resume, ns(run=None, foreground=foreground))
 
@@ -232,6 +238,13 @@ class ReconcileAndDesignTest(CommandsTest):
         check.assert_not_called()
         self.assertIsNone(run.call_args.args[1])
 
+    def test_the_plan_shows_a_stage_with_nothing_made_yet(self):
+        self.claude_run()
+        value = {"stages": {"journeys": {"redone": [], "kept": [], "not_made": True}}, "note": "This run has no design yet", "round": 1}
+        with mock.patch("reframe.design.pipeline.run", return_value=value):
+            self.assertEqual(self.design(plan=True), 0)
+        self.assertIn("all of it (nothing made yet)", self.out.getvalue())
+
     def test_a_round_needs_claude_to_be_ready(self):
         self.claude_run()
         report = mock.Mock(ok=False, problems=lambda: "Claude Code is not signed in")
@@ -338,6 +351,17 @@ class ReadingCommandsTest(CommandsTest):
         self.aws_run()
         with mock.patch("sys.stdin", new=io.StringIO()):
             self.assertEqual(self.call(commands.teardown, ns(run=None)), REFUSED)
+
+    def test_an_expired_sign_in_is_said_plainly(self):
+        from reframe.core.shell import SigninExpired
+        self.aws_run()
+        stops = []
+        with self.tty(), mock.patch("reframe.core.pipeline.Context.load"), \
+                mock.patch("reframe.core.teardown.ask", side_effect=SigninExpired("the AWS sign-in for profile team-dev has expired")), \
+                mock.patch.object(commands, "_fail", side_effect=lambda stop: stops.append(stop) or 3):
+            self.assertEqual(self.call(commands.teardown, ns(run=None)), 3)  # no traceback
+        self.assertEqual(stops[0].outcome.name, "WAITING_SIGNIN")
+        self.assertIn("aws sso login --profile team-dev", stops[0].message)
 
     def consented(self, folder, items):
         """What reframe.core.teardown.ask records when the person types yes."""

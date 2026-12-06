@@ -25,6 +25,8 @@
 <p align="center">
   <a href="https://sknampally.github.io/reframe/"><b>Example output</b></a>
   &nbsp;·&nbsp;
+  <a href="docs/why-reframe.md">Why Reframe</a>
+  &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a>
   &nbsp;·&nbsp;
   <a href="#how-it-works">How it works</a>
@@ -38,7 +40,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/review-dark.png" />
-  <img src="docs/images/readme/review-light.png" alt="The reconciled review of AWS's CardDemo: rules to check first, each with its confidence, worked examples, the evidence behind it, and Agree, Needs change and Question marks for reviewers" width="100%" />
+  <img src="docs/images/readme/review-light.png" alt="The reconciled review of AWS's CardDemo: rules to check first, each with its confidence, worked examples, how it was decided, and the source lines behind it quoted on the rule, linked to that program's page under Source code" width="100%" />
 </picture>
 
 Reframe reads a legacy codebase and tells you, in plain words a business can review, what it does. It assesses the code with Claude's [code-modernization plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization), and with AWS Transform as well if you have it, then checks every business rule against the source code itself. From that it designs the modern application, down to a package an AI coding tool can build from.
@@ -64,6 +66,20 @@ It is for modernization teams, architects and the business people who have to sa
 - **Measured.** On CardDemo, 51 of 56 sampled rules were judged correct (91%) by two independent model judges, with the disputes settled by a person. A [pack for a mainframe expert](docs/pipeline-3.md#813-a-mainframe-experts-own-check-sc-06) lets someone independent check the same sample.
 - **Built to hand over.** Final specifications with acceptance criteria, data contracts and golden datasets, an AI-DLC package for Kiro, Claude Code or Spec Kit, and a backlog for Jira or Azure DevOps, every ID traced back to the legacy source.
 - **People decide.** Reviewers mark *Agree*, *Needs change* or *Question*, answer the SME list and sign off by function; the next round redoes only what they touched.
+
+### Why not run AWS Transform or Claude's plugin directly?
+
+Reframe drives both tools — and closes the gap between *raw model output* and *something engineering, security, and business owners can sign off and rebuild from*:
+
+| Question | Running either tool alone | With Reframe |
+|---|---|---|
+| **Can you trust one tool?** | CardDemo had **220 AWS-only** and **50 Claude-only** rules; Bank-of-Z had **only 33 of 862** match directly | Reconciles both against one immutable **SHA-256 snapshot** (**26/26** reconciled audit rules accurate) |
+| **Do cited rules actually run?** | Models emit dead code (`TYPRUN=SCAN`, unreachable branches) and rate weak rules "high" | Checks every `file:line`, quoted example, and **execution reachability**; sets `high`/`medium`/`low` from facts |
+| **What about non-mainframes & limits?** | AWS Transform writes rules for **mainframe only**; plugin runs can skip phases on 5-hr limits | Detects stack via `stack-profile.json`; `reframe resume` finishes skipped phases without redoing work |
+| **How do teams review & prove parity?** | Separate exports with no SME loop, prototype, or test datasets | HTML review workbooks, deduplicated SME CSV, clickable prototype, **AI-DLC package**, and `golden/` equivalence tests |
+| **Does code stay inside AWS & Claude?** | Yes — though teams still build ad-hoc glue scripts | **Zero SaaS or external telemetry** (`110` Python files, `3` deps: `mcp`, `PyYAML`, `rich`); calls only your local `aws`, `claude` (or `--auth bedrock`), and `terraform` |
+
+Read the full comparison and security FAQ: **[Why Reframe instead of AWS Transform or Claude alone](docs/why-reframe.md)**.
 
 ## From green screen to a design
 
@@ -101,6 +117,7 @@ Every legacy field, key and message is mapped to what replaces it, and the proto
 
 - **Business reviews:** domains, business functions, capabilities, requirements, business rules and open questions, from overview down to each rule. Reviewers mark *Agree*, *Needs change* or *Question* and send their marks back.
 - **Rules checked against the code:** each recommended rule cites the source lines that back it. Each has a confidence Reframe sets from what it checked, a kind and worked examples. Possible defects are noted.
+- **The code behind the review:** every source file in full, with the rules that cite it marked on their lines, how much of each program the rules explain, and what it connects to (transactions, jobs, programs, screens, files and Db2 tables), with AWS Transform's own analysis of the code beside Reframe's. Every program and citation in the reviews opens it.
 - **One SME list:** every question the code cannot settle, with the rules it holds up, to answer and feed back into the next round.
 - **The design:** legacy screens and how they connect, user journeys, modern screens with every legacy field mapped, and a clickable prototype beside the legacy screens. A final specification for every capability, with acceptance criteria and data contracts.
 - **An AI-DLC package:** the specifications in Kiro, Claude Code and Spec Kit form, with every ID traced back to the legacy source, a golden dataset per capability for equivalence tests, and a `START-HERE.md` for the team that builds it.
@@ -119,6 +136,19 @@ Both tools assess the same snapshot. The comparison shows where they agree and w
 
 </details>
 
+<details>
+<summary><b>The code behind the review</b></summary>
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/code-dark.png" />
+  <img src="docs/images/readme/code-light.png" alt="A program's page: its lines and how many of them the rules cite, AWS Transform's figures for it (lines of code, complexity, how much its rules cover, its business function), and what it connects to, drawn as a graph and listed with the line that shows each link and whether Reframe, AWS Transform or both found it" width="100%" />
+</picture>
+
+Each source file has a page in the report: the file in full, an outline, the rules that cite it marked on their lines, and what no rule explains yet. What a program connects to is read from the source with no model, and AWS Transform's own dependency analysis is merged in, each link marked by who found it. See [the code behind the review](docs/code-pages.md).
+
+</details>
+
 ## How it works
 
 [How Reframe works](docs/how-it-works.md) explains it in two pages: the four pipelines, traceability from a line of legacy code to a test, and where reviewers' marks live and how they come back.
@@ -132,14 +162,14 @@ Both tools assess the same snapshot. The comparison shows where they agree and w
 | Design | `reframe design` | Journeys, modern screens, the prototype, final specifications, golden datasets and the AI-DLC package. A later round redoes only what new context touches. |
 | Share (optional) | `reframe publish`, `reframe export` | A copy cleaned of your account's identifiers, to a folder, your AWS account or GitHub Pages; a workbook; a backlog. |
 
-Every step is recorded before it starts and confirmed after it ends, so a run that stops (an expired sign-in, Claude's usage limit) continues with `reframe resume` without repeating work.
+Every step is recorded before it starts and confirmed after it ends, so a run that stops (an expired sign-in, say) continues with `reframe resume` without repeating work. When Claude's usage limit is reached, the run waits for it to reset and continues by itself.
 
 ## Quick start
 
 You need macOS or Linux (on Windows, WSL2), Python 3.10 or later and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv tool install "git+https://github.com/sknampally/reframe@v1.1.0"
+uv tool install "git+https://github.com/sknampally/reframe@v1.2.0"
 ```
 
 ### With Claude only
@@ -176,7 +206,7 @@ reframe setup
 reframe run
 ```
 
-The guided run asks for the profile, the source (a folder, a ZIP file or a GitHub URL) and a project name, then runs both assessments in the background. `reframe status` says where a run is and what to do next. When both are done:
+The guided run asks for the profile, the source (a folder, a ZIP file, an S3 location or a GitHub URL) and a project name, then runs both assessments in the background. `reframe status` says where a run is and what to do next. When both are done:
 
 ```bash
 reframe compare --open
@@ -216,7 +246,7 @@ Everything Reframe writes is model output for people to review, and the pages sa
 | Step | Time | At API prices, on CardDemo |
 |---|---|---|
 | Claude assessment | about 2 hours | the plugin's agents, on your Claude subscription, within an agent limit you set |
-| AWS Transform assessment | about 1 hour, alongside Claude | AWS charges for the job and the run's resources, until `reframe teardown` |
+| AWS Transform assessment | about 1 hour, alongside Claude | AWS charges for the job and the run's resources, until `reframe teardown`; a later run can reuse them with `--reuse <run>` instead of making its own |
 | Reconciliation | 30 to 90 minutes | about $30 to $70 for a full round; a later round only what changed. With Claude only, every rule is checked: estimated $15 to $40 |
 | Design | about 30 to 60 minutes | about $35 for a first round; a round that redoes every screen about $60 |
 | Publish, package, export | seconds | none |
@@ -227,6 +257,7 @@ The figures are from live runs and are recorded in [docs/acceptance.md](docs/acc
 
 | Read | For |
 |---|---|
+| [Why Reframe](docs/why-reframe.md) | Why use Reframe instead of AWS Transform or Claude's modernization plugin alone (plus Security Audit FAQ) |
 | [How to run Reframe](docs/how-to-run.md) | One page from install to handover |
 | [The guide](docs/guide.md) | Every step in detail: the guided run, Claude only, results, reviews, the reconciliation, the design, sharing and teardown |
 | [Commands](docs/cli.md) | Every command, option and example |
@@ -236,7 +267,7 @@ The figures are from live runs and are recorded in [docs/acceptance.md](docs/acc
 ## Roadmap
 
 - **Beyond the mainframe (1.1):** done: the stack profile, Claude-only runs by family, the reconciliation in the stack's words, and screens, flows, data contracts and "runs as" read for each stack, live on JPetStore 6 and eShopModernizing ([the results](docs/any-legacy.md)).
-- **A second public mainframe codebase (1.1):** done: IBM's Bank-of-Z end to end, with both tools ([the results](docs/bank-of-z.md)). Next from it: the web front end in the design, and DB2 tables defined inside JCL.
+- **A second public mainframe codebase (1.1):** done: IBM's Bank-of-Z end to end, with both tools ([the results](docs/bank-of-z.md)). From it, the design now reads the web front end beside the BMS maps and the DB2 tables defined inside JCL.
 - **Proof at scale:** a codebase several times CardDemo's size, and a mainframe expert's own check of the audit.
 - **Later:** real legacy outputs in the golden datasets (the GnuCOBOL spike is done), and Claude on Amazon Bedrock, live ([docs/plan.md](docs/plan.md)).
 

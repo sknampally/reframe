@@ -6,7 +6,7 @@ Status: draft for the owner's agreement. Stories are built from it; the owner te
 
 From mainframe source code and an AWS sign-in, the Reframe CLI:
 
-1. takes the source as a local folder, a local ZIP file or a GitHub repository, and copies it to S3;
+1. takes the source as a local folder, a local ZIP file, an S3 location or a GitHub repository, and copies it to the run's S3 bucket;
 2. creates every AWS resource the assessment needs with Terraform, using a new Neptune graph or one already in the account, as the person chooses;
 3. creates the AWS Transform workspace, connector and job, and starts the job;
 4. answers every question AWS asks, so the job runs to the end with no visit to the AWS console or web app;
@@ -21,7 +21,7 @@ This flow was proven by hand on CardDemo on 21 November 2026 (spike 1). Section 
 
 In scope:
 
-- one source per run: a local folder, a local ZIP file, or a GitHub repository at a branch, tag or commit;
+- one source per run: a local folder, a local ZIP file, an S3 location (a ZIP object or a prefix, read with the run's AWS sign-in), or a GitHub repository at a branch, tag or commit;
 - the AWS Transform mainframe plan "assess and reimagine", run over the full source: every business domain AWS finds, and the programs it leaves unassigned;
 - a new Neptune graph per run, or an existing cluster in the account;
 - two modes, autonomous and interactive (section 5);
@@ -54,7 +54,7 @@ Region defaults to `us-east-1` (`--region` to change it). `--run <id>` picks a r
    - Terraform is installed by Reframe itself when the person agrees: the pinned official HashiCorp release for the operating system and processor, checked against HashiCorp's published SHA-256 sums, in `~/.reframe/tools`. Reframe records its path and uses it, so no shell file or PATH is changed, and an older Terraform elsewhere on the PATH does not matter.
    - The MCP server is fetched once with `uvx`, so a run can start it offline.
 2. **AWS sign-in.** The profiles from `aws configure list-profiles` are listed to choose from, then the region (default `us-east-1`). Reframe checks the profile is signed in. If it is not, it offers to run `aws sso login --profile <profile>`, where the person signs in in their browser; with no profiles, it offers `aws configure sso`. Reframe never reads or asks for credentials.
-3. **Source.** A GitHub or Git URL, a local folder or a local ZIP file, checked as it is entered; for Git, the branch, tag or commit.
+3. **Source.** A GitHub or Git URL, a local folder, a local ZIP file or an S3 location, checked as it is entered; for Git, the branch, tag or commit.
 4. **Choices.** The mode (autonomous by default), the project name (from the source's name), and the Neptune choice of section 4, stage 2.
 5. **Summary and start.** What will be created and that the Neptune graph is billed until `reframe teardown`, then one yes to start.
 
@@ -92,6 +92,8 @@ Checks, before any change, and reports every problem together with its fix:
 | A local folder that is not a Git checkout | A ZIP of every file under it, in name order with fixed timestamps, so the same files give the same bytes; `.git`, `.DS_Store` and similar are left out |
 | A local ZIP file | The file itself, after checking it opens, has no unsafe paths (absolute, `..`, links) and is not larger than 2 GB unpacked |
 | A GitHub URL | Cloned into the run folder at `--ref` (default branch when not given), then `git archive` of that commit |
+| `s3://<bucket>/<key>.zip` | The object, read with the run's AWS sign-in (the bucket may be in another account), then checked like any ZIP; nothing is written to that bucket |
+| `s3://<bucket>/<prefix>/` | Every object under the prefix, read with the run's AWS sign-in, then zipped as a plain folder is |
 
 Reframe records the source, the commit when there is one, the number of files, and the archive's SHA-256.
 
@@ -101,6 +103,7 @@ Reframe records the source, the commit when there is one, the number of files, a
 
 - interactive mode asks, with the list;
 - autonomous mode creates a new graph unless `--graph <cluster-name>` names one; `--graph existing` asks even in autonomous mode.
+- `--reuse <run>` (P1-31) reuses that run's AWS Transform workspace and reimagine connector, its source bucket, Neptune graph and the graph's network and roles, and makes only the run's own AWS Transform job (and Claude's graph loader, when Claude's graph is loaded). AWS Transform allows one reimagine connector per workspace and a connector names one bucket, so the bucket is shared: the run's source goes under a key of its own, `reframe/runs/<run>/source/`, and AWS writes its job's results under `transform-output/<job>/`. Nothing of the other run's changes. Reframe checks the other run's records, the account and region, that its graph is available and that its workspace is there, before anything is made, and that its connector is active before the job. Teardown never lists what was reused, only the run's job, loader and its own objects in the shared bucket, and a run is not torn down while another run reuses its resources.
 
 Reframe uses an existing cluster exactly as it is: it never tags, changes or deletes it, and teardown leaves it alone. So a cluster is offered only when it already has everything the reimagine connector needs, and the list shows, for every other cluster, each thing it lacks:
 
@@ -119,6 +122,8 @@ If another reimagine connector already uses the cluster, both write into the sam
 | project | the encrypted source bucket and the sandbox IAM role that can read only that bucket; with a new graph, the Neptune Serverless cluster, its VPC, subnets, security groups, S3 endpoint and loader role; the reimagine connector's IAM role |
 
 Reframe saves each plan, checks that it only creates resources, then applies it.
+
+A new graph needs a VPC of its own, and a region holds a limited number (P1-27). Before a new graph is chosen, and again just before the apply while its VPC is not yet made, Reframe counts the region's VPCs against the account's "VPCs per Region" quota (AWS's default of 5 when the quota cannot be read; the check is skipped when the VPCs cannot be listed). A region at its limit stops the run before anything more is made, saying what to do: wait for another run's teardown, delete an unused VPC, ask for a higher limit, or use an existing cluster. If an AWS limit still refuses part of an apply, the stop says so first, in plain words; what was made is kept and recorded, and `reframe resume` makes the rest.
 
 ### Stage 3: upload
 
@@ -140,15 +145,32 @@ Reframe polls the job every minute, with its open tasks and chat. It answers eac
 |---|---|---|
 | Which plan to run | "Assess and reimagine", with the setup answers (English only, no collaborators) in the same reply | `reframe answer` |
 | Where the source is (the source-location form) | The S3 location of the uploaded snapshot | The same, from the run's own record |
-| Which business functions to reimagine (the catalog's chat message) | One structured chat reply naming every business domain in the catalog and the unassigned programs | The catalog's options through `reframe answer` |
+| Which business functions to reimagine (the catalog's chat message) | One structured chat reply naming every business domain in the catalog and the unassigned programs, saying what those are ("the programs not in any business function", and the "No domain" group's business functions when the catalog has one), so AWS has nothing to clarify (P1-35) | The catalog's options through `reframe answer` |
 | "Do you want to proceed?" after the selection | "Yes, proceed." | `reframe answer` |
 | The readiness menu after the selection: numbered choices (proceed with everything selected, switch the selection, drop the unassigned programs) ending "Please reply with your choice." | The one choice that proceeds, sent as AWS numbers it; when no single choice starts with "Proceed", it waits for `reframe answer` | `reframe answer` |
 | A name that is both a business domain and a business function: AWS lists "domain <name>" and "function <name>" and asks which was meant | The domain, in the words AWS asks for ("domain", or "domain <name>"), since the selection names business domains only | `reframe answer` |
+| What "unassigned programs" means: AWS lists "programs not in any business function" and "business functions in the No domain / Unclassified group" and asks which was intended (P1-28) | Both, so the whole source is assessed: the owner's decision of 1 December 2026 | Each reading, or both, through `reframe answer` |
 | Any other blocking question with options | AWS's default option when AWS marks one, recorded as Reframe's decision | `reframe answer` |
+| A chat question no recorded shape covers (P1-29) | A checked Claude step chooses one reply from an allowed set (confirm and proceed, ask for the status, the run's own selection, one of AWS's own listed options that keeps the whole source, or all of AWS's listed items, composed by Reframe from AWS's list); Reframe checks it, records it as a decision and shows it in `reframe status`. When any part of the question speaks of cancelling, stopping, dropping or narrowing something, only the status reply is sent; an option must be a whole item AWS listed. Cancelling, reselecting, dropping part of the source, or a reply the step is unsure of, waits for `reframe answer`, with the step's reason. Asking AWS to cancel and start again stays with the driver's own recovery, sent once. A reply the step was not sure of but that passes every check is offered to the person as option 1 of `reframe answer` | `reframe answer` |
 | A blocking question with no default | Waits for `reframe answer` | `reframe answer` |
 | Non-blocking forms (for example "Add collaborators") | Left open | Left open |
 
-Selection is answered the way the web app does it: `SendMessage` with the reply text and `interactionResults` naming the catalog message. The review form "Review business functions discovery results" is not submitted; its own hint sends the selection to chat. Only when the job has waited five quiet polls after the selection was confirmed does Reframe submit the form with AWS's own response template (AWS sometimes leaves it open). A poll is not quiet while a question that offers choices or asks for a reply is waiting: the form is never submitted over a question, because AWS then asks for the selection again. A message saying no action is needed is a notice, not a question.
+Reading the job's chat goes through a helper that starts AWS Transform's server for each call. When the server fails at its start ("Not configured. Call configure first." or "Not connected to AWS Transform"), which passes within a minute, a read is tried again after 5, 15 and 30 seconds, as `load_instructions` is (P1-28). A change is never sent again on this. If it still fails, the run stops saying that AWS Transform's connection could not be set up, and `reframe resume` checks the AWS sign-in first.
+
+AWS's refusal of the same selection as already in progress, while its plan has no reimagine steps, is recognised whether it says it "cannot" start a new request or asks whether "this same reimagine request" was meant to check the status or cancel and restart (P1-28). Either way Reframe asks once what is running and to start again, and stops submitting the reopened review form.
+
+Selection is answered the way the web app does it: `SendMessage` with the reply text and `interactionResults` naming the catalog message. The review form "Review business functions discovery results" is not submitted; its own hint sends the selection to chat. Only when the job has waited two quiet polls after the selection was confirmed does Reframe submit the form with AWS's own response template (AWS left it open in every run of 5 December 2026, then asked for the selection again, which Reframe resends). A poll is not quiet while a question that offers choices or asks for a reply is waiting: the form is never submitted over a question, because AWS then asks for the selection again. A message saying no action is needed is a notice, not a question.
+
+**By the job's structure, not by AWS's wordings (P1-35, the owner's decision of 5 December 2026).** AWS's chat is an AI that words things differently on every run, so the rules above are a fast path, not the gate:
+
+- The job's phase is read from its plan: *setup* before the catalog, *selection* from the catalog until AWS's reimagine steps are in the plan, then *requirements*. Each phase allows only some replies: setup: proceed, English, one of AWS's options, status; selection: the selection, all of AWS's items, proceed, an option, status; requirements: status only. A recorded shape or a Claude reading outside its phase is never sent (a "continue to Build?" once requirements run waits for the person), and Claude is told the phase and its replies.
+- Every reply is one Reframe wrote, or one of AWS's own listed options. For an option, Claude also says what choosing it does, and it is sent only when Claude says it keeps everything and its words say nothing of dropping, cancelling or reselecting.
+- A message Claude reads as asking nothing is noted. One rule covers a job that waits while nothing moves: quiet polls (AWS awaits input, nothing answered, nothing waiting for the person) lead to the catalog form after two polls once the selection is confirmed; otherwise after five, Reframe asks AWS for its status once, in reply to its latest message; five more and the message goes to the person.
+- A message Claude could not read (its usage limit, its sign-in) is asked about again every five minutes; the person sees it meanwhile and may answer it.
+- When a recorded shape cannot answer (a menu with no single choice that proceeds, a known closing with an unknown layout), Claude reads the message as it reads an unknown one.
+- The words check ignores a risk word right after a negation ("this won't stop the workflow"), judges a yes without the alternative offered for a no ("or **no** to cancel"), and takes a choice offered in a sentence ("check which input is needed, or resume the next phase?") as AWS's listed options. A status question is sent only to a message that asks something; one that only offers a status check is a notice.
+- The first question about what the job should do is answered with "Assess and reimagine" and every setup answer however it is worded, even before AWS says the job awaits input.
+- Every recorded conversation is replayed through the driver as a test (`python -m tests.transform.replay`; CONTRIBUTING.md says how), and every message Reframe acts on is reworded by Claude as AWS might word it on another run and replayed with Claude reading the new words (`python -m tests.transform.reword`); both are kept as offline tests, so a gap is found before a live run.
 
 The job is done when every step in its plan has SUCCEEDED and the plan includes "Generate requirements". (Before the selection, the plan holds only the assessment steps, so "every step succeeded" alone is not enough.) AWS keeps the job's own status at EXECUTING while a non-blocking form is open, so Reframe does not wait for COMPLETED. A step that fails stops the run with AWS's reason.
 
@@ -195,7 +217,7 @@ The run keeps its AWS resources until the person runs `reframe teardown`. Then R
    2. deletes the workspace;
    3. checks account-wide that the run's connector is gone; if it is still listed, calls `DeleteConnector` once and records the result; if AWS refuses, reports the connector by name as left over (its IAM role is removed in step 5, so it can no longer reach anything);
    4. deletes the detached AWS Transform network interfaces in the run's VPC, which block the security group and subnet from being deleted;
-   5. destroys the project Terraform root, then the bootstrap root, each from a saved plan checked to destroy only what the run created; a destroy that stops part way is planned again for what is left and continued;
+   5. destroys the project Terraform root, then the bootstrap root, each from a saved plan checked to destroy only what the run created; a destroy that stops part way is planned again for what is left and continued. What a run created is its record (`terraform/<root>/created.json`), written from each apply's own plan before the apply, so an apply that stops part way is recorded too (P1-32). If the state holds resources the record lacks, only the recorded ones are destroyed, by a destroy targeted at them and checked the same way, and the rest are named as left. While any are left, the bootstrap root (the state bucket, which holds the project's state) is kept, and the next teardown plans the project's destroy again;
 5. checks, read-only, that nothing tagged with the run remains. AWS's tag index keeps entries for a while after deletion, so each entry it still lists is checked against its own service, and only one that still exists counts.
 
 ## 5. Modes

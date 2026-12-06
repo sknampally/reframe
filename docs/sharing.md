@@ -14,9 +14,10 @@ People who review the results (business users, subject-matter experts, a client)
 - AWS Transform's own pages as it wrote them: its business-function catalog and its specifications with the coverage report (`aws/transform/`), linked from its review;
 - Claude's business review (`claude/index.html`), when pipeline 2 ran;
 - the comparison (`comparison/index.html`), when both did;
-- the plugin's own report and interactive map (`claude/plugin/`), never its `SECRETS.local.md`;
+- the plugin's own report and interactive map (`claude/plugin/`), and its brief as it wrote it (`MODERNIZATION_BRIEF.md`) when it was asked for, never its `SECRETS.local.md`;
 - the reconciled review (`reconciled/index.html`) and the design with its prototype (`design/`), when pipelines 3 and 4 ran;
-- an index page naming the source, its commit and SHA-256, when each assessment ran, and the tool versions.
+- an index page naming the source, its commit and SHA-256, when each assessment ran, and the tool versions;
+- with `--with-source`, every source file's page with the rules marked on it (`code/`, [RV-01](code-pages.md)). They copy the whole source, so they are left out unless asked for, and the reviews' citations are then plain text.
 
 The links between the pages still work in the copy. Every page except the package's has a bar at its top: where it is
 (for example Overview › The design › Prototype) and a link to every other part, so a reader can go back and forth
@@ -119,7 +120,7 @@ People who plan the new system work in spreadsheets: they sort, filter, assign a
 |---|---|
 | `reframe export --to xlsx` | Writes `outputs/reconcile/<project>-<run>-requirements.xlsx` from the latest run's reconciliation |
 | `reframe export --to xlsx --out <file or folder>` | Writes it there instead; a folder gets the same file name |
-| `reframe export --to xlsx --context <folder>` | Adds the reviewers' marks from the review downloads in that folder (default: the reconciliation's context folder) |
+| `reframe export --to xlsx --context <folder>` | Adds the reviewers' marks from the review downloads in that folder (default: the folder given to `reframe reconcile --context`; the run's `inputs/reconcile/` is not read here) |
 | `reframe export --to xlsx --open` | Opens it in the computer's spreadsheet app when written |
 
 It needs the reconciliation done. It runs nothing, uses no AWS and no Claude, and reads only the run folder and the context folder.

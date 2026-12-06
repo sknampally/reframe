@@ -7,6 +7,7 @@ or written. The upload is checked with S3's own SHA-256 checksum.
 from __future__ import annotations
 
 import base64
+import json
 import os
 import tempfile
 from dataclasses import dataclass
@@ -38,9 +39,11 @@ def _b64(digest_hex: str) -> str:
     return base64.b64encode(bytes.fromhex(digest_hex)).decode()
 
 
-def upload(aws: Aws, folder: RunFolder, changes: Changes, bucket: Bucket, data: bytes, digest_hex: str) -> dict[str, Any]:
-    """Stage 3: the snapshot, written once to source/<sha>.zip, and checked."""
-    key = f"source/{digest_hex[:16]}.zip"
+def upload(aws: Aws, folder: RunFolder, changes: Changes, bucket: Bucket, data: bytes, digest_hex: str,
+           prefix: str = "source/") -> dict[str, Any]:
+    """Stage 3: the snapshot, written once to <prefix><sha>.zip, and checked. A run that shares another run's bucket
+    (reframe run --reuse) writes under a prefix of its own."""
+    key = f"{prefix}{digest_hex[:16]}.zip"
 
     def matches(found: dict[str, Any] | None) -> bool:
         if not found:
@@ -88,6 +91,33 @@ def list_keys(aws: Aws, bucket: Bucket, prefix: str) -> list[dict[str, Any]]:
         token = page.get("NextContinuationToken")
         if not token:
             return items
+
+
+def versions(aws: Aws, bucket: Bucket, prefix: str) -> list[dict[str, str]]:
+    """Every version and delete marker under the prefix (the bucket is versioned), for deleting them."""
+    items: list[dict[str, str]] = []
+    key_marker = version_marker = None
+    while True:
+        arguments = ["s3api", "list-object-versions", "--bucket", bucket.name, "--prefix", prefix, "--expected-bucket-owner", bucket.owner]
+        if key_marker:
+            arguments += ["--key-marker", key_marker] + (["--version-id-marker", version_marker] if version_marker else [])
+        page = aws.read(*arguments)
+        items += [{"Key": o["Key"], "VersionId": o["VersionId"]} for o in (page.get("Versions") or []) + (page.get("DeleteMarkers") or [])]
+        if not page.get("IsTruncated"):
+            return items
+        key_marker, version_marker = page.get("NextKeyMarker"), page.get("NextVersionIdMarker")
+
+
+def delete_versions(aws: Aws, bucket: Bucket, items: list[dict[str, str]]) -> int:
+    """Deletes the given object versions, a thousand at a time; returns how many."""
+    for start in range(0, len(items), 1000):
+        reply = aws.write("s3api", "delete-objects", "--bucket", bucket.name, "--expected-bucket-owner", bucket.owner,
+                          "--delete", json.dumps({"Objects": items[start:start + 1000], "Quiet": True}))
+        errors = (reply or {}).get("Errors") if isinstance(reply, dict) else None
+        if errors:
+            raise Stop(Outcome.UNCERTAIN, f"S3 did not delete {len(errors)} object versions, for example {errors[0].get('Key')}: "
+                                          f"{errors[0].get('Message')}; reframe teardown tries again")
+    return len(items)
 
 
 def download(aws: Aws, bucket: Bucket, key: str, target: Path) -> None:

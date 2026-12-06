@@ -142,7 +142,8 @@ def label(s: dict[str, Any], registry: dict[str, Any]) -> dict[str, Any]:
     req = {q["code"]: f"{code}-{q['code']}" for q in s["requirements"]}
     return {**s, "code": code, "id": cap, "folder": f"{code.lower()}-{s['number']:02d}-{slug(s['title'], 50)}",
             "req_ids": req, "rule_ids": {r["key"]: registry["rules"][r["key"]] for r in s["rules"]},
-            "ac_ids": {x["id"]: f"{cap}-{x['id']}" for x in s["acceptance"]}}
+            "ac_ids": {x["id"]: f"{cap}-{x['id']}" for x in s["acceptance"]},
+            "need_ids": {n["id"]: f"{cap}-{n['id']}" for n in s.get("needs") or []}}
 
 
 # ---- tasks -------------------------------------------------------------------------------------------------------------
@@ -213,6 +214,11 @@ def tasks(s: dict[str, Any], dataset: dict[str, Any] | None = None) -> list[dict
     if touched:
         add("compliance", f"Review the handling of {', '.join(touched)}", reqs, ["Check storage, logs, screens and audit against the rules."],
             [t["id"] for t in found if t["role"] != "test-generation"], rules=[])
+    if s.get("fold_target"):  # P4-15, P4-17: built inside the capability it serves; the IDs stay, for the trace to the code
+        for t in found:
+            t["title"] = f"Within {s['fold_target']}: {t['title'][0].lower()}{t['title'][1:]}"
+            t["details"] = [f"Build this inside {s['fold_target']}, not as a step of its own: this capability only moves or prepares "
+                            "data for it."] + t["details"]
     return found
 
 
@@ -221,8 +227,29 @@ def tasks(s: dict[str, Any], dataset: dict[str, Any] | None = None) -> list[dict
 def status_line(s: dict[str, Any]) -> str:
     if s["status"] == "final":
         who = "; ".join(f"{x.get('reviewer') or 'a reviewer'}, {str(x.get('at', ''))[:10]}" for x in s["signed_off"])
-        return f"**Status: FINAL**, signed off by {who}."
-    return "**Status: DRAFT**: the function is not signed off yet. Confirm with the owner before building to it."
+        line = f"**Status: FINAL**, signed off by {who}."
+    else:
+        line = "**Status: DRAFT**: the function is not signed off yet. Confirm with the owner before building to it."
+    return line + fold_line(s)
+
+
+def fold_line(s: dict[str, Any]) -> str:
+    """P4-15: a capability that only moves data for another is built as part of it."""
+    if s.get("fold_target"):
+        return (f"\n\n**Built as part of {s['fold_target']}.** This capability only moves or prepares data for that one: build its business "
+                "needs there, not as a step of its own. Its legacy wording is kept below, as built today.")
+    if s.get("folds_in_ids"):
+        return f"\n\n**Also builds {', '.join(s['folds_in_ids'])}**, which only move or prepare data for this capability: their business needs are built here."
+    return ""
+
+
+def needs_md(s: dict[str, Any]) -> list[str]:
+    """P4-15: the business needs, first; each names the requirements it restates."""
+    if not s.get("needs"):
+        return []
+    return ["## Business needs", "", "What the business needs from this capability, in the reimagined application. Each restates the requirements it names; "
+            "their legacy wording follows, as built today.", ""] + [
+        f"- **{s['need_ids'][n['id']]}**: {md(n['text'])} (restates {', '.join(s['req_ids'][c] for c in n['requirements'])})" for n in s["needs"]] + [""]
 
 
 def criterion(s: dict[str, Any], x: dict[str, Any]) -> str:
@@ -295,6 +322,13 @@ def contract_md(c: dict[str, Any], note: str = "") -> str:
                 out.append(f"| {f['name']} | {md(f.get('key', ''))} | {md(declared)} | {md(f['says'])} | "
                            f"{md((f.get('stack') or {}).get('code', ''))} | {md((f.get('stack') or {}).get('column', ''))} | {md(values)} |")
             out.append("")
+        for h in c.get("host_variables") or []:  # a Db2 table on a mainframe: the copybooks its programs use for it (MP-10)
+            out.append(f"Host variables: copybook {h['copybook']}" + (": its declaration differs from the table's: " + "; ".join(md(d) for d in h["differences"]) + "."
+                                                                     if h["differences"] else ", declared as the table is."))
+        if c.get("also_in"):
+            out.append(f"Also defined in: {', '.join(f'`{x}`' for x in c['also_in'])}.")
+        if c.get("host_variables") or c.get("also_in"):
+            out.append("")
         return "\n".join(out)
     for r in c["records"]:
         out.append(f"Record `{r['name']}`:\n\n| Field | In | PIC | Type | Code type | Column type | Values |\n|---|---|---|---|---|---|---|")
@@ -360,11 +394,18 @@ def stack_md(stack: dict[str, Any] | None, architecture: str) -> str:
 def requirements_md(s: dict[str, Any]) -> str:
     out = [f"# Requirements: {s['title']} ({s['id']})", "", status_line(s), "",
            f"{s['domain']} · {s['function_name']} · runs as {s['runs_as']} · risk {s['risk'] or 'not rated'}", "",
-           "## Introduction", "", md(s["summary"]) or md(s["story"]), "", f"**User story:** {md(s['story'])}", "", "## Requirements", ""]
+           "## Introduction", "", md(s["summary"]) or md(s["story"]), "", f"**User story:** {md(s['story'])}", ""] + needs_md(s) + ["## Requirements", ""]
+    needs = {n["id"]: n for n in s.get("needs") or []}
     for i, q in enumerate(s["requirements"], 1):
         rid = s["req_ids"][q["code"]]
-        out += [f"### Requirement {i}: {rid} ({q['class']})", "", "#### Acceptance criteria", "",
-                f"1. {md(q['text'])} (rules {', '.join(s['rule_ids'].get(k, k) for k in q['rules'])})"]
+        out += [f"### Requirement {i}: {rid} ({q['class']})", ""]
+        if q.get("needs"):
+            out += [f"**Business need ({', '.join(s['need_ids'][n] for n in q['needs'])}):** " + " ".join(md(needs[n]["text"]) for n in q["needs"]), "",
+                    f"**As built today:** {md(q['text'])}", ""]
+        if q.get("exempt"):  # the old screen's key or cursor handling: nothing to test in the modern application
+            out += ["#### Acceptance criteria", "", f"None: {md(q['exempt'])}.", ""]
+            continue
+        out += ["#### Acceptance criteria", "", f"1. {md(q['text'])} (rules {', '.join(s['rule_ids'].get(k, k) for k in q['rules'])})"]
         mine = [x for x in s["acceptance"] if q["code"] in x["requirements"]]
         out += [f"{n}. {criterion(s, x)}" for n, x in enumerate(mine, 2)]
         out.append("")
@@ -404,8 +445,11 @@ def speckit_spec(s: dict[str, Any]) -> str:
     out = [f"# Feature specification: {s['title']}", "", f"**Feature:** {s['id']} · {s['function_name']} · {s['domain']}", "", status_line(s), "",
            "## User scenarios and testing", "", f"### User story ({s['id']})", "", md(s["story"]), "", md(s["summary"]), "", "**Acceptance scenarios:**", ""]
     out += [f"{n}. **Given** {md(x['given'])}, **when** {md(x['when'])}, **then** {md(x['then'])} ({s['ac_ids'][x['id']]})" for n, x in enumerate(s["acceptance"], 1)]
-    out += ["", "## Requirements", "", "### Functional requirements", ""]
-    out += [f"- **{s['req_ids'][q['code']]}** ({q['class']}): {md(q['text'])} Rules: {', '.join(s['rule_ids'].get(k, k) for k in q['rules'])}." for q in s["requirements"]]
+    out += [""] + needs_md(s) + ["## Requirements", "", "### Functional requirements", ""]
+    needs = {n["id"]: n for n in s.get("needs") or []}
+    out += [f"- **{s['req_ids'][q['code']]}** ({q['class']}): "
+            + (" ".join(md(needs[n]["text"]) for n in q["needs"]) + f" *As built today:* {md(q['text'])}" if q.get("needs") else md(q["text"]))
+            + f" Rules: {', '.join(s['rule_ids'].get(k, k) for k in q['rules'])}." for q in s["requirements"]]
     out += ["", "### Business rules", "", rules_table(s), "", "### Key entities", ""]
     out += [f"- {b['copybook']} ({b['role']})" for b in s["contracts"]] or ["None found in the source."]
     out += ["", "### Needs clarification", "", questions_md(s), "", "### Decision table gaps", ""]
@@ -511,6 +555,9 @@ def write(root: Path, specs: list[dict[str, Any]], books: dict[str, Any], stack:
     """Every form of the package under root. Returns the tasks by capability."""
     placed = {p["key"]: p for p in (replacement or {}).get("order") or []}
     specs = [{**s, "replacement": {**placed[s["key"]], "of": len(placed)}} if s["key"] in placed else s for s in specs]
+    named = {s["key"]: f"{s['id']} {s['title']}" for s in specs}  # P4-15: what each folded capability is built in, by package ID
+    specs = [{**s, "fold_target": named.get(s.get("folds_into") or "", ""), "folds_in_ids": [named[k] for k in s.get("folded_in") or [] if k in named]}
+             for s in specs]
     by_order = sorted(specs, key=lambda s: (s["replacement"]["position"] if s.get("replacement") else len(specs) + 1))
     ordered = [f"{s['replacement']['position']}. {s['id']} {md(s['title'])} ({s['replacement']['wave_name']}): {s['replacement']['reason']}"
                for s in by_order if s.get("replacement")]
@@ -612,7 +659,8 @@ def check(root: Path, specs: list[dict[str, Any]], ts: dict[str, list[dict[str, 
     seen = {form: {t for p in (root / form).rglob("*.md") if p.name not in shared for t in token.findall(p.read_text())} for form in FORMS}
     for s in specs:
         cases = [c for t in ts[s["id"]] for c in t.get("golden") or []]
-        wanted = list(s["req_ids"].values()) + list(s["rule_ids"].values()) + list(s["ac_ids"].values()) + [t["id"] for t in ts[s["id"]]] + cases
+        wanted = list(s["req_ids"].values()) + list(s["rule_ids"].values()) + list(s["ac_ids"].values()) + list((s.get("need_ids") or {}).values()) \
+            + [t["id"] for t in ts[s["id"]]] + cases
         for form in FORMS:
             missing = [i for i in wanted if i not in seen[form]]
             if missing:
@@ -644,6 +692,8 @@ def manifest(specs: list[dict[str, Any]], ts: dict[str, list[dict[str, Any]]], s
     return {"stack": (stack or {}).get("stack"), "capabilities": {s["id"]: {
         "title": s["title"], "status": s["status"],
         "requirements": {s["req_ids"][q["code"]]: _hash([q["text"], q["rules"]]) for q in s["requirements"]},
+        "needs": {s["need_ids"][n["id"]]: _hash([n["text"], n["requirements"]]) for n in s.get("needs") or []},
+        "built_in": s.get("fold_target", ""),
         "rules": {s["rule_ids"][r["key"]]: _hash([r["text"], r["class"]]) for r in s["rules"]},
         "criteria": {s["ac_ids"][x["id"]]: _hash([x["given"], x["when"], x["then"]]) for x in s["acceptance"]},
         "golden": {c["id"]: _hash([c["input"], c["expected"], c["target"]]) for c in golden.dataset(s)["cases"]},
@@ -671,6 +721,15 @@ def changes(before: dict[str, Any] | None, now: dict[str, Any], version: int, no
         line = []
         if old[k]["status"] != new[k]["status"]:
             line.append(f"now {new[k]['status']} (was {old[k]['status']})")
+        if (old[k].get("built_in") or "") != (new[k].get("built_in") or ""):
+            line.append(f"now built as part of {new[k]['built_in']}" if new[k].get("built_in") else "now built on its own")
+        if "needs" in new[k] and new[k]["needs"] != (old[k].get("needs") or {}):  # P4-15: the business needs
+            a, b = old[k].get("needs") or {}, new[k]["needs"]
+            n_added, n_changed = [i for i in b if i not in a], [i for i in b if i in a and a[i] != b[i]]
+            n_removed = [i for i in a if i not in b]
+            for word, items in (("added", n_added), ("removed", n_removed), ("changed", n_changed)):
+                if items:
+                    line.append(f"business needs {word}: {', '.join(items[:12])}" + (f" and {len(items) - 12} more" if len(items) > 12 else ""))
         for part in ("requirements", "rules", "criteria", "golden") if had_golden else ("requirements", "rules", "criteria"):
             a, b = old[k].get(part) or {}, new[k].get(part) or {}
             added, removed = [i for i in b if i not in a], [i for i in a if i not in b]

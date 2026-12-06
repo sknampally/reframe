@@ -1,0 +1,622 @@
+{
+ "dataset": "TTRDM-C05-GD",
+ "capability": "TTRDM-C05",
+ "title": "Update a transaction type description from the list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "TTRDM-C05-GD-01",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-070",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-070",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Pending update",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Handled as Enter; nothing is saved.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C05-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-02",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-070",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-070",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Pending update",
+     "value": "row 02",
+     "kind": "text"
+    },
+    {
+     "field": "Description filter",
+     "value": "changed",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Handled as Enter; nothing is saved.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C05-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-03",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-073",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-073",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Pending update type code",
+     "value": "02",
+     "kind": "status"
+    },
+    {
+     "field": "Type 02 in table",
+     "value": "deleted by another user",
+     "kind": "status"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing is saved; the message starts 'Record not found. Deleted by others ? ' and the update stays pending.",
+    "literals": [
+     "Record not found. Deleted by others ? "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C05-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-04",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-074",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-074",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Pending update type code",
+     "value": "02",
+     "kind": "status"
+    },
+    {
+     "field": "Database result",
+     "value": "deadlock (SQLCODE -911)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing is saved; the message starts 'Deadlock. Someone else updating ?' and the update stays pending.",
+    "literals": [
+     "Deadlock. Someone else updating ?"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C05-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-05",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-075",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-075",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Pending update type code",
+     "value": "02",
+     "kind": "status"
+    },
+    {
+     "field": "Database result",
+     "value": "error SQLCODE -805",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing is saved; the message starts 'Update failed with' and the update stays pending.",
+    "literals": [
+     "Update failed with"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C05-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-06",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-070",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Update pending",
+     "value": "no",
+     "kind": "text"
+    },
+    {
+     "field": "Filters and row selection unchanged since prompt",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Save result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "F10 treated as Enter",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-07",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-070",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Update pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters and row selection unchanged since prompt",
+     "value": "no",
+     "kind": "text"
+    },
+    {
+     "field": "Save result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "F10 treated as Enter",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-08",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-072",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 3",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Update pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters and row selection unchanged since prompt",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Save result",
+     "value": "saved",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Description saved and committed; list re-read from first code of page; 'HIGHLIGHTED row was updated'; selection cleared",
+    "literals": [
+     "HIGHLIGHTED row was updated"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-09",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-073",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Update pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters and row selection unchanged since prompt",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Save result",
+     "value": "type no longer exists",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Update kept pending; 'Record not found. Deleted by others ? '",
+    "literals": [
+     "Record not found. Deleted by others ? "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-10",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-074",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Update pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters and row selection unchanged since prompt",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Save result",
+     "value": "deadlock",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Update kept pending; input error; 'Deadlock. Someone else updating ?'",
+    "literals": [
+     "Deadlock. Someone else updating ?"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C05-GD-11",
+   "capability": "TTRDM-C05",
+   "rule": "TTRDM-BR-075",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 6",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Update pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters and row selection unchanged since prompt",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Save result",
+     "value": "other database error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Update kept pending; 'Update failed with'",
+    "literals": [
+     "Update failed with"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 11,
+  "edge": 8,
+  "from_examples": 5,
+  "from_tables": 6,
+  "uncovered": 0
+ }
+}

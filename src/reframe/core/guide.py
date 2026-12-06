@@ -182,11 +182,17 @@ def _reachable(url: str) -> str | None:
 
 
 def source() -> tuple[str, str | None] | None:
-    from reframe.source.snapshot import URL
+    from reframe.source.snapshot import S3, URL
     ui.section("3  Source")
     form = ui.choose("Where is the legacy source?", [("A GitHub or Git URL", "https://github.com/<owner>/<repo>"),
                                                         ("A local folder", "a Git checkout or a plain folder"),
-                                                        ("A local ZIP file", "")], setup.load_config().get("source_form") or 1)
+                                                        ("A local ZIP file", ""),
+                                                        ("An S3 location", "s3://<bucket>/<key>.zip or s3://<bucket>/<prefix>/, read with your AWS sign-in")],
+                     setup.load_config().get("source_form") or 1)
+    if form == 4:
+        location = ui.ask("S3 location", check=lambda v: None if S3.match(v or "") else "Enter s3://<bucket>/<key>.zip or s3://<bucket>/<prefix>/")
+        setup.save_config(source_form=4)
+        return location, None
     if form == 1:
         def check_url(value: str) -> str | None:
             if not URL.match(value):
@@ -315,11 +321,11 @@ def _claude_settings(auth: str, limit_too: bool = True) -> dict[str, Any]:
     from reframe.claude.pipeline import DEFAULT_MAX_AGENTS
     from reframe.claude.runner import environment
     if auth == "subscription":
-        status = preflight.auth_status(environment("subscription"))
-        if status.get("loggedIn"):
-            ui.ok(f"Claude Code is signed in ({status.get('subscriptionType') or status.get('authMethod') or 'signed in'}).")
+        ok, found, _ = preflight.signin(preflight.auth_status(environment("subscription")))  # its expiry too (P2-17)
+        if ok:
+            ui.ok(f"Claude Code is signed in ({found}).")
         else:
-            ui.warn("Claude Code is not signed in.")
+            ui.warn(f"Claude Code: {found}.")
             if ui.yes("Run claude auth login now? You sign in in your browser.", default=True):
                 setup.run_in_terminal("claude auth login")
     elif auth == "api-key":
@@ -357,6 +363,18 @@ def summary(chosen_source: str, ref: str | None, sign: setup.SignIn, picked: dic
     return ui.yes("Start the run?")
 
 
+def brief_options(args, legacy: str | None = None) -> dict[str, Any]:
+    """--brief and --stack (and the family, for a Claude-only run), only when given: the plugin's brief is asked for,
+    never offered by the guided run."""
+    given = (("brief", bool(getattr(args, "brief", False))), ("stack", getattr(args, "stack", None)), ("legacy", legacy))
+    return {key: value for key, value in given if value}
+
+
+def _reader(sign: setup.SignIn | None) -> dict[str, Any]:
+    """The AWS profile and region a Claude-only run reads its S3 source with, when it has one."""
+    return {"profile": sign.profile, "region": sign.region} if sign else {}
+
+
 def run(args) -> int:
     from reframe.core import commands
     if not ui.interactive():
@@ -375,6 +393,11 @@ def run(args) -> int:
             if picked_source is None:
                 return 1
             chosen, ref = picked_source
+            reader = None
+            if chosen.startswith("s3://"):  # read with the AWS sign-in; a Claude-only run still makes no AWS resources
+                reader = sign_in()
+                if reader is None:
+                    return 1
             _, legacy = stack(chosen)
             picked = claude_only_choices(chosen)
             if not claude_only_summary(chosen, ref, picked):
@@ -382,7 +405,7 @@ def run(args) -> int:
                 return 0
             return commands.start_claude_only(source=chosen, ref=ref, mode=picked["mode"], project=picked["project"],
                                               foreground=bool(getattr(args, "foreground", False)), max_agents=picked["claude"]["max_agents"],
-                                              auth=picked["claude"]["auth"], **({"legacy": legacy} if legacy else {}))
+                                              auth=picked["claude"]["auth"], **_reader(reader), **brief_options(args, legacy))
         if not prerequisites(m):
             return 1
         sign = sign_in()
@@ -401,7 +424,8 @@ def run(args) -> int:
                 return 0
             return commands.start_claude_only(source=chosen, ref=ref, mode=picked["mode"], project=picked["project"],
                                               foreground=bool(getattr(args, "foreground", False)), max_agents=picked["claude"]["max_agents"],
-                                              auth=picked["claude"]["auth"], **({"legacy": legacy} if legacy else {}))
+                                              auth=picked["claude"]["auth"], **_reader(sign if chosen.startswith("s3://") else None),
+                                              **brief_options(args, legacy))
         picked = choices(chosen)
         if not summary(chosen, ref, sign, picked):
             ui.hint("Nothing was started or created.")
@@ -410,9 +434,11 @@ def run(args) -> int:
         ui.console.print()
         ui.hint("Stopped. Nothing was started or created.")
         return 130
+    claude = {**picked["claude"], **brief_options(args)} if picked.get("claude") else None
     return commands.start(source=chosen, profile=sign.profile, ref=ref, mode=picked["mode"], region=sign.region, project=picked["project"],
-                          graph=picked["graph"], terraform=None, foreground=bool(getattr(args, "foreground", False)), claude=picked.get("claude"),
-                          **({"legacy": legacy} if legacy else {}))
+                          graph=picked["graph"], terraform=None, foreground=bool(getattr(args, "foreground", False)), claude=claude,
+                          **({"legacy": legacy} if legacy else {}),
+                          **({"stack": args.stack} if getattr(args, "stack", None) and not claude else {}))  # P4-17
 
 
 def setup_only(args) -> int:

@@ -1,0 +1,718 @@
+function: AccountDataExtractionandReporting
+generated_at: '2026-12-05T22:05:04Z'
+summary:
+  total_rules: 29
+  captured: 11
+  not_applicable: 18
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 29
+    written: 29
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 29
+      staged: 29
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 20
+    backed: 20
+    ungrounded: 0
+rules:
+- rule_id: id-1134054481
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Drive account extract until end of file
+  rule_text: WHILE the end of the account master has not been reached (`END-OF-FILE`
+    is not `'Y'`), THE Account Extract Driver SHALL open the account, output, array
+    and variable-record files, then repeatedly fetch and process the next account
+    while the end-of-file indicator remains `'N'`
+  traceability_lines:
+  - 140
+  - 142
+  - 143
+  - 144
+  - 145
+  - 147
+  - 148
+  - 149
+  - 153
+  - 154
+- rule_id: id-203e7f34ca
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on account output failure
+  rule_text: IF the account output status (`OUTFILE-STATUS`) indicates neither success
+    nor end of data, THEN THE Account Output Handler SHALL terminate the run abnormally
+  traceability_lines:
+  - 242
+  - 245
+  - 249
+  - 250
+- rule_id: id-6c4246703c
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Stop extract at end of accounts
+  rule_text: IF the account read reports that no more accounts remain, THEN THE Account
+    Extract Processing SHALL set the application result (`APPL-RESULT`) to `16` and
+    set the end-of-file indicator (`END-OF-FILE`) to `'Y'` so that account processing
+    stops
+  traceability_lines:
+  - 179
+  - 180
+  - 181
+  - 188
+  - 189
+  - 190
+- rule_id: id-847ded1c8f
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on unexpected account read failure
+  rule_text: IF the account read fails for a reason other than reaching the end of
+    the accounts, THEN THE Account Extract Processing SHALL set the application result
+    (`APPL-RESULT`) to `12` and terminate the run abnormally
+  traceability_lines:
+  - 182
+  - 183
+  - 184
+  - 185
+  - 191
+  - 195
+  - 196
+  - 197
+- rule_id: id-d15d4af252
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abort on array file failure
+  rule_text: IF the array file reports a failure other than success or end of data,
+    THEN THE Account Array Record Handler SHALL end the run abnormally
+  traceability_lines:
+  - 263
+  - 266
+  - 267
+  - 272
+  - 273
+- rule_id: id-457c39d8bf
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open account master for input
+  rule_text: IF the account master cannot be opened successfully, THEN THE Account
+    File Preparation SHALL open the account master (`ACCTFILE-FILE`) for input and
+    end the run abnormally if the result is not success
+  traceability_lines:
+  - 317
+  - 319
+  - 325
+  - 326
+  - 327
+  - 331
+  - 332
+- rule_id: id-d1b510321c
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Verify output file preparation
+  rule_text: IF output file preparation does not succeed, THEN THE Output File Preparation
+    SHALL end the run abnormally
+  traceability_lines:
+  - 334
+  - 342
+  - 343
+  - 344
+  - 348
+  - 349
+- rule_id: id-a66767dc55
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Verify array file preparation
+  rule_text: IF array file preparation does not succeed, THEN THE Array File Preparation
+    SHALL end the run abnormally
+  traceability_lines:
+  - 352
+  - 360
+  - 361
+  - 362
+  - 366
+  - 367
+- rule_id: id-a5300d99bf
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open variable record file for output
+  rule_text: IF the variable record file cannot be opened successfully, THEN THE Variable
+    Record File Preparation SHALL open the variable record file (`VBRC-FILE`) for
+    output and end the run abnormally if the result is not success
+  traceability_lines:
+  - 370
+  - 372
+  - 378
+  - 379
+  - 380
+  - 384
+  - 385
+- rule_id: id-30d7637844
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next account and classify result
+  rule_text: 'WHEN the next account is read from the account master, THE Account Read
+    Handler SHALL on success set the result to 0 and produce the account''s outputs;
+    at end of data set the result to 16 and mark end of data ''Y''; on any other read
+    failure set the result to 12 and abend the run (physical store: `ACCTFILE-FILE`)'
+  traceability_lines:
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 172
+  - 173
+  - 174
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 195
+  - 196
+  - 197
+- rule_id: id-4ccc936b19
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Write balance array record
+  rule_text: 'WHEN the balance array record for an account has been built, THE Account
+    Balance Array Writer SHALL write the array record to the array output store and
+    abend the run if the write fails (physical store: `ARRY-FILE`)'
+  traceability_lines:
+  - 263
+  - 264
+  - 266
+  - 267
+  - 272
+  - 273
+- rule_id: id-f99e212b8c
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on variable-record output failure
+  rule_text: IF the variable-record output status (`VBRCFILE-STATUS`) indicates neither
+    success nor end of data, THEN THE Variable Record Output Handler SHALL terminate
+    the run abnormally
+  traceability_lines:
+  - 287
+  - 292
+  - 293
+  - 298
+  - 299
+  - 302
+  - 307
+  - 308
+  - 313
+  - 314
+- rule_id: id-df90a8ca56
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on store preparation failure
+  rule_text: 'IF preparing any input or output store does not end in success, THEN
+    THE Store Preparation Handler SHALL terminate the run abnormally; otherwise continue
+    (physical stores: `ACCTFILE-FILE`, `ARRY-FILE`)'
+  traceability_lines:
+  - 317
+  - 319
+  - 325
+  - 326
+  - 327
+  - 331
+  - 332
+  - 334
+  - 342
+  - 343
+  - 344
+  - 348
+  - 349
+  - 352
+  - 354
+  - 360
+  - 361
+  - 362
+  - 366
+  - 367
+  - 370
+  - 378
+  - 379
+  - 380
+  - 384
+  - 385
+- rule_id: id-dbbece06c5
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next account and classify outcome
+  rule_text: 'WHEN the next account is requested from the account master, THE Account
+    Master Reader SHALL on success set the result to 0 and build and write the output
+    records; at end of data set the result to 16 and mark end of file ''Y''; on any
+    other outcome set the result to 12 and abend the run (physical store: `ACCTFILE-FILE`)'
+  traceability_lines:
+  - 165
+  - 166
+  - 167
+  - 168
+  - 171
+  - 172
+  - 174
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 195
+  - 196
+  - 197
+- rule_id: id-73bab21a88
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Write account output record
+  rule_text: 'WHEN the account output record has been populated, THE Account Output
+    Writer SHALL write the output record to the account output file, accepting success
+    or end-of-file and abending on any other outcome (physical store: `OUT-FILE`)'
+  traceability_lines:
+  - 242
+  - 243
+  - 245
+  - 249
+  - 250
+- rule_id: id-9423c89ba9
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Verify array and variable-record file status
+  rule_text: IF the array file or variable-record file reports a status other than
+    success or end-of-file, THEN THE Auxiliary File Status Control SHALL abend the
+    program
+  traceability_lines:
+  - 263
+  - 266
+  - 267
+  - 272
+  - 273
+  - 287
+  - 292
+  - 293
+  - 298
+  - 299
+  - 302
+  - 307
+  - 308
+  - 313
+  - 314
+- rule_id: id-9964c36076
+  program: CBACT01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open input and output files
+  rule_text: 'WHEN the run starts and the files are opened, THE File Opening Control
+    SHALL open the account master for input and the account output file for output,
+    continuing on a successful result and abending otherwise (physical stores: `ACCTFILE-FILE`,
+    `OUT-FILE`)'
+  traceability_lines:
+  - 317
+  - 319
+  - 325
+  - 326
+  - 327
+  - 331
+  - 332
+  - 334
+  - 336
+  - 342
+  - 343
+  - 344
+  - 348
+  - 349
+  - 352
+  - 360
+  - 361
+  - 362
+  - 366
+  - 367
+  - 370
+  - 378
+  - 379
+  - 380
+  - 384
+  - 385
+- rule_id: id-f842f9967c
+  program: CBACT01C
+  disposition: captured
+  rule_name: Build account balance array record
+  rule_text: WHEN an account has been successfully read, THE Account Balance Array
+    Builder SHALL copy the account identifier and current balance into slots 1 and
+    2, and set fixed debits 1005.00 (slot 1) and 1525.00 (slot 2), plus a fixed balance
+    of -1025.00 and a fixed debit of -2500.00 in slot 3
+  traceability_lines:
+  - 253
+  - 254
+  - 255
+  - 256
+  - 257
+  - 258
+  - 259
+  - 260
+  req_ids:
+  - REQ-F-006
+  - REQ-F-007
+  - REQ-F-008
+- rule_id: id-f220179eae
+  program: CBACT01C
+  disposition: captured
+  rule_name: Copy account attributes to output record
+  rule_text: WHEN an account has been read successfully, THE Account Output Builder
+    SHALL copy the account identifier, active status, balance, credit limits, open
+    and expiration dates, current-cycle credit and group identifier into the output
+    record
+  traceability_lines:
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 235
+  - 239
+  req_id: REQ-F-003
+- rule_id: id-7e024b0026
+  program: CBACT01C
+  disposition: captured
+  rule_name: Reformat account reissue date
+  rule_text: WHEN an account has been read successfully, THE Account Date Formatting
+    SHALL delegate to the date formatting routine (`COBDATFT`) with input type '2'
+    and output type '2' for the reissue date, and store the returned date as the output
+    reissue date
+  traceability_lines:
+  - 223
+  - 224
+  - 225
+  - 226
+  - 231
+  - 233
+  req_id: REQ-F-004
+- rule_id: id-80e87a4349
+  program: CBACT01C
+  disposition: captured
+  rule_name: Default zero cycle debit to 2525.00
+  rule_text: WHEN the account's current-cycle debit (`ACCT-CURR-CYC-DEBIT`) is zero,
+    THE Account Output Builder SHALL set the output current-cycle debit to 2525.00
+  traceability_lines:
+  - 236
+  - 237
+  - 238
+  req_id: REQ-F-005
+- rule_id: id-3dadcee72d
+  program: READACCT
+  disposition: captured
+  rule_name: Extract account master into three files
+  rule_text: 'THE Account Master Extraction SHALL run the account master reading program
+    (`CBACT01C`) with shared read access to the account master (`AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS`),
+    and create three new account extracts: fixed-length 107-byte records (`AWS.M2.CARDDEMO.ACCTDATA.PSCOMP`),
+    fixed-length 110-byte records (`AWS.M2.CARDDEMO.ACCTDATA.ARRYPS`) and variable-length
+    records of at most 84 bytes (`AWS.M2.CARDDEMO.ACCTDATA.VBPS`), each cataloged
+    when the step ends and deleted if the step fails (physical stores: `ACCTFILE`,
+    `ARRYFILE`, `OUTFILE`, `VBRCFILE`)'
+  traceability_lines:
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  req_ids:
+  - REQ-F-001
+  - REQ-N-001
+  - REQ-N-002
+- rule_id: id-4583f30040
+  program: CBACT01C
+  disposition: captured
+  rule_name: Extract successfully read account to outputs
+  rule_text: 'WHEN an account is read successfully from the account master file, THE
+    Account Extract Processing SHALL set the application result (`APPL-RESULT`) to
+    `0`, populate the account outputs, write the account record, write the array record,
+    write the first variable record (identifier and active status) and the second
+    variable record (identifier, balance, credit limit, reissue year), then continue
+    with the next account (physical store: `ACCTFILE-FILE`)'
+  traceability_lines:
+  - 165
+  - 166
+  - 167
+  - 168
+  - 171
+  - 172
+  - 174
+  - 175
+  - 176
+  - 177
+  - 178
+  - 186
+  - 187
+  req_ids:
+  - REQ-F-002
+  - REQ-F-009
+- rule_id: id-ed3c501a11
+  program: CBACT01C
+  disposition: captured
+  rule_name: Stage account reissue date
+  rule_text: WHEN an account record is read successfully, THE Account Extract Processing
+    SHALL copy the account reissue date (`ACCT-REISSUE-DATE`) into the date-conversion
+    input (`CODATECN-INP-DATE`) and the reissue date text (`WS-REISSUE-DATE`)
+  traceability_lines:
+  - 215
+  - 223
+  - 224
+  req_id: REQ-F-010
+- rule_id: id-cf572162cc
+  program: CBACT01C
+  disposition: captured
+  rule_name: Populate account variable extract records
+  rule_text: WHEN an account record is read successfully, THE Account Extract Processing
+    SHALL fill the status extract with account identifier and active status, and fill
+    the balance extract with account identifier, current balance, credit limit and
+    reissue year
+  traceability_lines:
+  - 276
+  - 277
+  - 278
+  - 279
+  - 280
+  - 281
+  - 282
+  req_ids:
+  - REQ-F-009
+  - REQ-F-010
+- rule_id: id-b01755a074
+  program: CBACT01C
+  disposition: captured
+  rule_name: Write account status extract record
+  rule_text: WHEN the account extract records have been populated, THE Variable Record
+    Writer SHALL write a 12-byte status extract record to the variable record file
+    (`VBRC-FILE`), and end the run abnormally if the write fails
+  traceability_lines:
+  - 287
+  - 288
+  - 289
+  - 290
+  - 292
+  - 293
+  - 298
+  - 299
+  req_ids:
+  - REQ-F-011
+  - REQ-F-012
+- rule_id: id-2fbf54207b
+  program: CBACT01C
+  disposition: captured
+  rule_name: Write account balance extract record
+  rule_text: WHEN the account status extract record has been written, THE Variable
+    Record Writer SHALL write a 39-byte balance extract record to the variable record
+    file (`VBRC-FILE`), and end the run abnormally if the write fails
+  traceability_lines:
+  - 302
+  - 303
+  - 304
+  - 305
+  - 307
+  - 308
+  - 313
+  - 314
+  req_ids:
+  - REQ-F-011
+  - REQ-F-013
+- rule_id: id-92a89c7cf1
+  program: PRTCATBL
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Back up the category balance master
+  rule_text: 'THE Transaction Category Balance Backup SHALL copy every record of the
+    transaction category balance master (`AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS`), read
+    in shared mode, into a new generation of the category balance backup (`AWS.M2.CARDDEMO.TCATBALF.BKUP`)
+    of fixed-length 50-byte records, using the copy procedure (`REPROC`) and its control
+    member (`REPROCT`) from the control library (`AWS.M2.CARDDEMO.CNTL`); catalog
+    the generation on success and delete it on failure. (physical stores: `FILEIN`,
+    `FILEOUT`)'
+  traceability_lines:
+  - file: ''
+    lines:
+    - 29
+    - 30
+    - 32
+    - 33
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+  - file: app/app-transaction-type-db2/ctl/REPROCT.ctl
+    lines:
+    - 15
+  - file: app/proc/REPROC.prc
+    lines:
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+- rule_id: id-bc2b689f31
+  program: PRTCATBL
+  disposition: captured
+  rule_name: Produce the sorted category balance report
+  rule_text: 'WHEN the new category balance backup generation has been produced, THE
+    Transaction Category Balance Reporting SHALL sort the category balance backup
+    (`AWS.M2.CARDDEMO.TCATBALF.BKUP`) ascending by account id (`TRANCAT-ACCT-ID`),
+    transaction type code (`TRANCAT-TYPE-CD`) and category code (`TRANCAT-CD`); write
+    each record as account id, type code and category code separated by spaces, followed
+    by the balance (`TRAN-CAT-BAL`) edited as `TTTTTTTTT.TT` and 9 trailing spaces;
+    store the result in the category balance report (`AWS.M2.CARDDEMO.TCATBALF.REPT`)
+    as fixed-length 40-byte records, cataloged on success and deleted on failure.
+    (physical stores: `SORTIN`, `SORTOUT`)'
+  traceability_lines:
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  req_ids:
+  - REQ-F-014
+  - REQ-F-015
+  - REQ-F-016
+  - REQ-F-017
+  - REQ-N-003
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-3dadcee72d
+- req_id: REQ-F-002
+  rule_ids:
+  - id-4583f30040
+- req_id: REQ-F-003
+  rule_ids:
+  - id-f220179eae
+- req_id: REQ-F-004
+  rule_ids:
+  - id-7e024b0026
+- req_id: REQ-F-005
+  rule_ids:
+  - id-80e87a4349
+- req_id: REQ-F-006
+  rule_ids:
+  - id-f842f9967c
+- req_id: REQ-F-007
+  rule_ids:
+  - id-f842f9967c
+- req_id: REQ-F-008
+  rule_ids:
+  - id-f842f9967c
+- req_id: REQ-F-009
+  rule_ids:
+  - id-cf572162cc
+  - id-4583f30040
+- req_id: REQ-F-010
+  rule_ids:
+  - id-cf572162cc
+  - id-ed3c501a11
+- req_id: REQ-F-011
+  rule_ids:
+  - id-b01755a074
+  - id-2fbf54207b
+- req_id: REQ-F-012
+  rule_ids:
+  - id-b01755a074
+- req_id: REQ-F-013
+  rule_ids:
+  - id-2fbf54207b
+- req_id: REQ-F-014
+  rule_ids:
+  - id-bc2b689f31
+- req_id: REQ-F-015
+  rule_ids:
+  - id-bc2b689f31
+- req_id: REQ-F-016
+  rule_ids:
+  - id-bc2b689f31
+- req_id: REQ-F-017
+  rule_ids:
+  - id-bc2b689f31
+- req_id: REQ-N-001
+  rule_ids:
+  - id-3dadcee72d
+- req_id: REQ-N-002
+  rule_ids:
+  - id-3dadcee72d
+- req_id: REQ-N-003
+  rule_ids:
+  - id-bc2b689f31

@@ -1,0 +1,274 @@
+{
+ "dataset": "OTEI-C01-GD",
+ "capability": "OTEI-C01",
+ "title": "Require a signed-on session",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "OTEI-C01-GD-01",
+   "capability": "OTEI-C01",
+   "rule": "OTEI-BR-001",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-001",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:95-141",
+    "app/cbl/COTRN00C.cbl:510-521",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/cbl/COTRN00C.cbl:36-37"
+   ],
+   "input": [
+    {
+     "field": "Session data length",
+     "value": "0",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The user is sent to the sign-on screen COSGN00C.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C01-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C01-GD-02",
+   "capability": "OTEI-C01",
+   "rule": "OTEI-BR-002",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-002",
+   "program": "COTRN01C",
+   "source": [
+    "app/cbl/COTRN01C.cbl:94-96",
+    "app/cbl/COTRN01C.cbl:115-127",
+    "app/cbl/COTRN01C.cbl:197-208"
+   ],
+   "input": [
+    {
+     "field": "Session data",
+     "value": "none (transaction CT01 entered directly)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Control passes to sign-on COSGN00C",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C01-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C01-GD-03",
+   "capability": "OTEI-C01",
+   "rule": "OTEI-BR-003",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-003",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:115-117",
+    "app/cbl/COTRN02C.cbl:500-511"
+   ],
+   "input": [
+    {
+     "field": "how started",
+     "value": "CT02 typed at a blank terminal, no sign-on",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The user is sent to the sign-on screen.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C01-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C01-GD-04",
+   "capability": "OTEI-C01",
+   "rule": "OTEI-BR-001",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:95-141",
+    "app/cbl/COTRN00C.cbl:510-521",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/cbl/COTRN00C.cbl:36-37"
+   ],
+   "input": [
+    {
+     "field": "Screen started",
+     "value": "Transaction List (CT00)",
+     "kind": "text"
+    },
+    {
+     "field": "Session data passed",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Transfer to sign-on screen (COSGN00C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C01-GD-05",
+   "capability": "OTEI-C01",
+   "rule": "OTEI-BR-002",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COTRN01C",
+   "source": [
+    "app/cbl/COTRN01C.cbl:94-96",
+    "app/cbl/COTRN01C.cbl:115-127",
+    "app/cbl/COTRN01C.cbl:197-208"
+   ],
+   "input": [
+    {
+     "field": "Screen started",
+     "value": "Transaction View",
+     "kind": "text"
+    },
+    {
+     "field": "Session data passed",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Send user to sign-on screen (COSGN00C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C01-GD-06",
+   "capability": "OTEI-C01",
+   "rule": "OTEI-BR-003",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COTRN02C",
+   "source": [
+    "app/cbl/COTRN02C.cbl:115-117",
+    "app/cbl/COTRN02C.cbl:500-511"
+   ],
+   "input": [
+    {
+     "field": "Screen started",
+     "value": "Add Transaction (CT02)",
+     "kind": "text"
+    },
+    {
+     "field": "Session data passed",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Transfer to sign-on program (COSGN00C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 6,
+  "edge": 0,
+  "from_examples": 3,
+  "from_tables": 3,
+  "uncovered": 0
+ }
+}

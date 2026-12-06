@@ -7,7 +7,7 @@ One page, start to finish. The detail of each step is in [the guide](guide.md); 
 ## 0. Install, once
 
 ```bash
-uv tool install "git+https://github.com/sknampally/reframe@v1.1.0"
+uv tool install "git+https://github.com/sknampally/reframe@v1.2.0"
 ```
 
 Then choose what this computer will run:
@@ -50,7 +50,7 @@ Run every `reframe` command from the same folder: your workspace. Reframe keeps 
 reframe run
 ```
 
-The guided run first asks: *AWS Transform and Claude, or Claude only?* Then it asks for the source (a folder, a ZIP file or a GitHub URL) and a project name, plus your AWS profile when both tools are used. The assessments run on one snapshot, in the background:
+The guided run first asks: *AWS Transform and Claude, or Claude only?* Then it asks for the source (a folder, a ZIP file, an S3 location or a GitHub URL) and a project name, plus your AWS profile when both tools are used. The assessments run on one snapshot, in the background:
 - Claude's code-modernization plugin takes about two hours;
 - AWS Transform takes about an hour, alongside it.
 
@@ -80,7 +80,7 @@ reframe report --open
 reframe compare --open
 ```
 
-These open AWS Transform's business review and the comparison of the two tools. On a Claude-only run, `reframe report --open` opens Claude's business review, and there is no comparison. Reviewers mark items *Agree*, *Needs change* or *Question* and download their marks. Put the downloads in `inputs/reconcile/`.
+These open AWS Transform's business review and the comparison of the two tools. On a Claude-only run, `reframe report --open` opens Claude's business review, and there is no comparison. Reviewers mark items *Agree*, *Needs change* or *Question* and download their marks. Put the downloads in `inputs/reconcile/`, with any documents (Markdown, text, PDF or Word) that explain the business. On these two reviews the marks on business rules are the ones the reconciliation acts on.
 
 ## 4. Reconcile against the code
 
@@ -94,7 +94,15 @@ Reframe shows the estimate and stops above the batch limit. On a Claude-only run
 reframe reconcile --open
 ```
 
-Put the answered SME list (`reconcile/questions.csv`, with the `answer` column filled in), more review downloads and sign-offs in `inputs/reconcile/`, and run `reframe reconcile` again: only what they bear on is decided again. `reframe review` shows each reviewer's coverage and sign-offs; `reframe export --to xlsx` writes everything as one Excel workbook.
+To add what people know, copy the SME list (`reconcile/questions.csv` in the run folder) into `inputs/reconcile/` and fill in the copy's `answer` column; never answer the original, which each round writes again. Add the reconciliation page's review downloads (marks and sign-offs) there too, and run `reframe reconcile` again: only what they bear on is decided again. Only sign-offs made on the reconciliation page make a function final for the design. Check what will be read first:
+
+```bash
+reframe review --context .reframe/<project>/<run>/inputs/reconcile
+```
+
+It shows each reviewer's coverage and sign-offs, where reviewers disagree, and any file that will be ignored. `reframe export --to xlsx` writes everything as one Excel workbook.
+
+If you once gave `reframe reconcile --context <folder>`, that folder is kept for every later round and `inputs/reconcile/` is not read; pass `--context .reframe/<project>/<run>/inputs/reconcile` to come back to it.
 
 ## 5. Design the modern application
 
@@ -113,9 +121,9 @@ reframe design --open
 - a final specification for every capability (final where its function is signed off, draft otherwise);
 - the AI-DLC package.
 
-The round runs in the background, like the assessment and the reconciliation, so the terminal is free. `reframe status` shows its stage (legacy screens and flow, journeys, modern screens, specifications, package), and `reframe events --follow` shows each stage as it starts. `--open` opens the design page when the round is done; `--foreground` runs it in the terminal instead. If a round stops part-way (for example at Claude's usage limit), `reframe resume` (or `reframe design` again) finishes the same round.
+The round runs in the background, like the assessment and the reconciliation, so the terminal is free. `reframe status` shows its stage (legacy screens and flow, journeys, modern screens, specifications, package), and `reframe events --follow` shows each stage as it starts. `--open` opens the design page when the round is done; `--foreground` runs it in the terminal instead. Later, `reframe design --view` opens the latest design page without a round, and `reframe publish --open` writes every review and the design into one cleaned copy (`~/reframe-reports/<project>` unless `--to` names a folder) and opens it, with a bar on every page linking the parts. If a round stops part-way (for example at Claude's usage limit), `reframe resume` (or `reframe design` again) finishes the same round.
 
-To change the design, put more context in `inputs/design/` and run `reframe design` again. That can be personas, decisions, a design system, a style reference, the prototype's review downloads or sign-offs from the reconciliation page. Only the parts it touches are redone, and `design/changes-<round>.md` says what changed and why. Give the target stack when you know it; Reframe never chooses one:
+To change the design, put more context in `inputs/design/` and run `reframe design` again. That can be personas, decisions, a design system, a style reference, the prototype's review downloads (`outputs/design/prototype/index.html` has *Your review*) or sign-offs from the reconciliation page. Marks on the reconciliation page's rules and requirements go to `inputs/reconcile/` and a `reframe reconcile` round first; the design reads only that page's sign-offs. Only the parts it touches are redone, and `design/changes-<round>.md` says what changed and why. Give the target stack when you know it; Reframe never chooses one:
 
 ```bash
 reframe design --stack "React with TypeScript; Java 21 with Spring Boot; PostgreSQL"

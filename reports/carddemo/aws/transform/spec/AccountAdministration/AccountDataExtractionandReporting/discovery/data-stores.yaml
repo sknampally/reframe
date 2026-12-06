@@ -1,0 +1,525 @@
+offset_convention: 1-based
+data_stores:
+- name: ACCOUNT-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - READACCT
+- name: ACCOUNT-INPUT
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - READACCT
+- name: ACCT-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - READACCT
+- name: ACCTFILE-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBACT01C
+  - READACCT
+- name: ARRY-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBACT01C
+  - READACCT
+- name: ARRYFILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBACT01C
+- name: AWS.M2.CARDDEMO.ACCTDATA.ARRYPS
+  type: Dataset
+  record_formats:
+  - name: CBACT01C:ARR-ARRAY-REC
+  copybook_views:
+  - copybook: CBACT01C:ARR-ARRAY-REC.cpy
+    programs:
+    - CBACT01C
+    - READACCT
+    fields:
+    - name: ARR-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier in array record
+    - name: ARR-ACCT-CURR-BAL
+      type: DECIMAL
+      offset: 12
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Current balance for each cycle in the array
+    - name: ARR-ACCT-CURR-CYC-DEBIT
+      type: PACKED
+      offset: 24
+      length: 7
+      decimals: 2
+      signed: true
+      storage: COMP-3
+      native_type: S9(10)V99 COMP-3
+      description: Current cycle debit for each array entry
+    - name: ARR-FILLER
+      type: ALPHANUMERIC
+      offset: 107
+      length: 4
+      storage: DISPLAY
+      native_type: X(04)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 34
+  internal_readers: []
+  internal_writers:
+  - CBACT01C
+  - READACCT
+- name: AWS.M2.CARDDEMO.ACCTDATA.PSCOMP
+  type: Dataset
+  record_formats:
+  - name: CBACT01C:OUT-ACCT-REC
+  copybook_views:
+  - copybook: CBACT01C:OUT-ACCT-REC.cpy
+    programs:
+    - CBACT01C
+    - READACCT
+    fields:
+    - name: OUT-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier for output
+    - name: OUT-ACCT-ACTIVE-STATUS
+      type: ALPHANUMERIC
+      offset: 12
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Current active or inactive status of the account
+    - name: OUT-ACCT-CURR-BAL
+      type: DECIMAL
+      offset: 13
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Current account balance
+    - name: OUT-ACCT-CREDIT-LIMIT
+      type: DECIMAL
+      offset: 25
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Maximum credit limit for the account
+    - name: OUT-ACCT-CASH-CREDIT-LIMIT
+      type: DECIMAL
+      offset: 37
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Maximum cash advance credit limit
+    - name: OUT-ACCT-OPEN-DATE
+      type: ALPHANUMERIC
+      offset: 49
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Date the account was opened
+    - name: OUT-ACCT-EXPIRAION-DATE
+      type: ALPHANUMERIC
+      offset: 59
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Date the account expires or expires
+    - name: OUT-ACCT-REISSUE-DATE
+      type: ALPHANUMERIC
+      offset: 69
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Date the account card was reissued
+    - name: OUT-ACCT-CURR-CYC-CREDIT
+      type: DECIMAL
+      offset: 79
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Credit amount in current billing cycle
+    - name: OUT-ACCT-CURR-CYC-DEBIT
+      type: PACKED
+      offset: 91
+      length: 7
+      decimals: 2
+      signed: true
+      storage: COMP-3
+      native_type: S9(10)V99 COMP-3
+      description: Debit amount in current billing cycle
+    - name: OUT-ACCT-GROUP-ID
+      type: ALPHANUMERIC
+      offset: 98
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Group identifier associated with the account
+  record_length: 107
+  internal_readers: []
+  internal_writers:
+  - CBACT01C
+  - READACCT
+- name: AWS.M2.CARDDEMO.ACCTDATA.VBPS
+  type: Dataset
+  record_formats:
+  - name: CBACT01C:VBR-REC
+  copybook_views:
+  - copybook: CBACT01C:VBR-REC.cpy
+    programs:
+    - CBACT01C
+    - READACCT
+    fields:
+    - name: VBR-REC
+      type: ALPHANUMERIC
+      offset: 1
+      length: 80
+      storage: DISPLAY
+      native_type: X(80)
+      description: Variable-length record buffer
+  record_length: 80
+  internal_readers: []
+  internal_writers:
+  - CBACT01C
+  - READACCT
+- name: AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBACT01C:FD-ACCTFILE-REC
+  - name: CBACT04C:FD-ACCTFILE-REC
+  - name: CBSTM03B:FD-ACCTFILE-REC
+  - name: CBTRN02C:FD-ACCTFILE-REC
+  - name: CVACT01Y
+  copybook_views:
+  - copybook: CBACT01C:FD-ACCTFILE-REC.cpy
+    programs:
+    - CBACT01C
+    - READACCT
+    fields:
+    - name: ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Unique account identifier
+    - name: FD-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier from input file
+    - name: FD-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier in account file
+    - name: FD-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier in numeric form
+    - name: FD-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Unique numeric identifier for the account
+    - name: ACCT-ACTIVE-STATUS
+      type: ALPHANUMERIC
+      offset: 12
+      length: 1
+      storage: DISPLAY
+      native_type: X(01)
+      description: Current active or inactive status of the account
+    - name: FD-ACCT-DATA
+      type: ALPHANUMERIC
+      offset: 12
+      length: 289
+      storage: DISPLAY
+      native_type: X(289)
+      description: Account data
+    - name: FD-ACCT-DATA
+      type: ALPHANUMERIC
+      offset: 12
+      length: 289
+      storage: DISPLAY
+      native_type: X(289)
+      description: Account data payload in account file
+    - name: FD-ACCT-DATA
+      type: ALPHANUMERIC
+      offset: 12
+      length: 289
+      storage: DISPLAY
+      native_type: X(289)
+      description: Account information and details
+    - name: FD-ACCT-DATA
+      type: ALPHANUMERIC
+      offset: 12
+      length: 289
+      storage: DISPLAY
+      native_type: X(289)
+      description: Raw account data from input file
+    - name: ACCT-CURR-BAL
+      type: DECIMAL
+      offset: 13
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Current account balance
+    - name: ACCT-CREDIT-LIMIT
+      type: DECIMAL
+      offset: 25
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Maximum credit limit for the account
+    - name: ACCT-CASH-CREDIT-LIMIT
+      type: DECIMAL
+      offset: 37
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Maximum cash advance credit limit for the account
+    - name: ACCT-OPEN-DATE
+      type: ALPHANUMERIC
+      offset: 49
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Date the account was opened
+    - name: ACCT-EXPIRAION-DATE
+      type: ALPHANUMERIC
+      offset: 59
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Date the account expires or is set to expire
+    - name: ACCT-REISSUE-DATE
+      type: ALPHANUMERIC
+      offset: 69
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Date the account was reissued
+    - name: ACCT-CURR-CYC-CREDIT
+      type: DECIMAL
+      offset: 79
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Credit transactions posted in the current billing cycle
+    - name: ACCT-CURR-CYC-DEBIT
+      type: DECIMAL
+      offset: 91
+      length: 12
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(10)V99
+      description: Debit transactions posted in the current billing cycle
+    - name: ACCT-ADDR-ZIP
+      type: ALPHANUMERIC
+      offset: 103
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Postal zip code for the account address
+    - name: ACCT-GROUP-ID
+      type: ALPHANUMERIC
+      offset: 113
+      length: 10
+      storage: DISPLAY
+      native_type: X(10)
+      description: Identifier linking the account to a group or portfolio
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 123
+      length: 178
+      storage: DISPLAY
+      native_type: X(178)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 1500
+  internal_readers:
+  - CBACT01C
+  - READACCT
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.TCATBALF.BKUP
+  type: GDG Base
+  internal_readers:
+  - PRTCATBL
+  internal_writers:
+  - PRTCATBL
+- name: AWS.M2.CARDDEMO.TCATBALF.REPT
+  type: Non VSAM
+  internal_readers: []
+  internal_writers:
+  - PRTCATBL
+- name: AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBACT04C:FD-TRAN-CAT-BAL-RECORD
+  - name: CBTRN02C:FD-TRAN-CAT-BAL-RECORD
+  - name: CVTRA01Y
+  copybook_views:
+  - copybook: CBACT04C:FD-TRAN-CAT-BAL-RECORD.cpy
+    programs:
+    - PRTCATBL
+    fields:
+    - name: FD-TRANCAT-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier component of transaction category key
+    - name: FD-TRANCAT-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier for transaction category balance
+    - name: TRANCAT-ACCT-ID
+      type: NUMERIC
+      offset: 1
+      length: 11
+      storage: DISPLAY
+      native_type: 9(11)
+      description: Account identifier for the transaction category balance
+    - name: FD-TRANCAT-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 12
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Transaction type code component of transaction category key
+    - name: FD-TRANCAT-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 12
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Transaction type code for category balance
+    - name: TRANCAT-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 12
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Transaction type code for categorization
+    - name: FD-TRANCAT-CD
+      type: NUMERIC
+      offset: 14
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Transaction category code component of transaction category key
+    - name: FD-TRANCAT-CD
+      type: NUMERIC
+      offset: 14
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Transaction category code for balance
+    - name: TRANCAT-CD
+      type: NUMERIC
+      offset: 14
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Transaction category code
+    - name: FD-FD-TRAN-CAT-DATA
+      type: ALPHANUMERIC
+      offset: 18
+      length: 33
+      storage: DISPLAY
+      native_type: X(33)
+      description: Transaction category balance and related data
+    - name: FD-FD-TRAN-CAT-DATA
+      type: ALPHANUMERIC
+      offset: 18
+      length: 33
+      storage: DISPLAY
+      native_type: X(33)
+      description: Transaction category balance data payload
+    - name: TRAN-CAT-BAL
+      type: DECIMAL
+      offset: 18
+      length: 11
+      decimals: 2
+      signed: true
+      storage: DISPLAY
+      native_type: S9(09)V99
+      description: Balance amount for the transaction category
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 29
+      length: 22
+      storage: DISPLAY
+      native_type: X(22)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 150
+  internal_readers:
+  - PRTCATBL
+  internal_writers: []
+- name: OUT-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBACT01C
+  - READACCT
+- name: OUTFILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBACT01C
+- name: VBRC-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBACT01C
+  - READACCT
+- name: VBRCFILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CBACT01C

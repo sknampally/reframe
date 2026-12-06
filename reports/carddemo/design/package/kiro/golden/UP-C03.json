@@ -1,0 +1,198 @@
+{
+ "dataset": "UP-C03-GD",
+ "capability": "UP-C03",
+ "title": "List the card cross-reference",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "UP-C03-GD-01",
+   "capability": "UP-C03",
+   "rule": "UP-BR-014",
+   "rule_class": "formatting",
+   "from": "worked example 1 of UP-BR-014",
+   "program": "CBACT03C",
+   "source": [
+    "app/cbl/CBACT03C.cbl:29-33",
+    "app/cbl/CBACT03C.cbl:70-87",
+    "app/cbl/CBACT03C.cbl:92-116",
+    "app/cbl/CBACT03C.cbl:118-152",
+    "app/cbl/CBACT03C.cbl:154-174",
+    "app/cpy/CVACT03Y.cpy:4-8"
+   ],
+   "input": [
+    {
+     "field": "records in file",
+     "value": "2",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "4 record lines are printed, each record twice in a row",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT03C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C03-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C03-GD-02",
+   "capability": "UP-C03",
+   "rule": "UP-BR-014",
+   "rule_class": "formatting",
+   "from": "worked example 2 of UP-BR-014",
+   "program": "CBACT03C",
+   "source": [
+    "app/cbl/CBACT03C.cbl:29-33",
+    "app/cbl/CBACT03C.cbl:70-87",
+    "app/cbl/CBACT03C.cbl:92-116",
+    "app/cbl/CBACT03C.cbl:118-152",
+    "app/cbl/CBACT03C.cbl:154-174",
+    "app/cpy/CVACT03Y.cpy:4-8"
+   ],
+   "input": [
+    {
+     "field": "records in file",
+     "value": "0",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "no record lines are printed",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT03C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C03-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C03-GD-03",
+   "capability": "UP-C03",
+   "rule": "UP-BR-015",
+   "rule_class": "formatting",
+   "from": "worked example 1 of UP-BR-015",
+   "program": "CBACT03C",
+   "source": [
+    "app/cbl/CBACT03C.cbl:29-33",
+    "app/cbl/CBACT03C.cbl:70-87",
+    "app/cbl/CBACT03C.cbl:92-116",
+    "app/cbl/CBACT03C.cbl:118-152",
+    "app/cbl/CBACT03C.cbl:154-174",
+    "app/cpy/CVACT03Y.cpy:4-8"
+   ],
+   "input": [
+    {
+     "field": "records in file",
+     "value": "1",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "the output is 'START OF EXECUTION OF PROGRAM CBACT03C', the record twice, then 'END OF EXECUTION OF PROGRAM CBACT03C'",
+    "literals": [
+     "START OF EXECUTION OF PROGRAM CBACT03C",
+     "END OF EXECUTION OF PROGRAM CBACT03C"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT03C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C03-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C03-GD-04",
+   "capability": "UP-C03",
+   "rule": "UP-BR-016",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-016",
+   "program": "CBACT03C",
+   "source": [
+    "app/cbl/CBACT03C.cbl:29-33",
+    "app/cbl/CBACT03C.cbl:70-87",
+    "app/cbl/CBACT03C.cbl:92-116",
+    "app/cbl/CBACT03C.cbl:118-152",
+    "app/cbl/CBACT03C.cbl:154-174",
+    "app/cpy/CVACT03Y.cpy:4-8"
+   ],
+   "input": [
+    {
+     "field": "read file status",
+     "value": "10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "normal end of file; no error",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT03C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C03-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 4,
+  "edge": 1,
+  "from_examples": 4,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

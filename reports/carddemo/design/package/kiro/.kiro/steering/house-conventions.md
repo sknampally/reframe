@@ -21,3 +21,4 @@ What your team builds to. Reframe cannot know these; fill them in.
 - Build a draft capability only after the owner confirms it; build final ones first.
 - Money is an exact decimal, never a float; keep each field's precision from the data contracts.
 - The screens follow the prototype in the Claude Code form's ui-reference/ and the screen specifications; meet WCAG 2.2 AA.
+- A capability is done when its acceptance criteria pass and its golden dataset in golden/ shows no business difference (golden/README.md).

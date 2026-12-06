@@ -1,0 +1,224 @@
+{
+ "dataset": "DTRB-C02-GD",
+ "capability": "DTRB-C02",
+ "title": "Select the period's transactions sorted by card",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "DTRB-C02-GD-01",
+   "capability": "DTRB-C02",
+   "rule": "DTRB-BR-004",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTRB-BR-004",
+   "program": "TRANREPT",
+   "source": [
+    "app/jcl/TRANREPT.jcl:34-55",
+    "app/jcl/TRANREPT.jcl:29-33",
+    "app/proc/TRANREPT.prc:35-53"
+   ],
+   "input": [
+    {
+     "field": "processing date",
+     "value": "2022-03-15",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction is kept for the daily transaction file.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANREPT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTRB-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTRB-C02-GD-02",
+   "capability": "DTRB-C02",
+   "rule": "DTRB-BR-004",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTRB-BR-004",
+   "program": "TRANREPT",
+   "source": [
+    "app/jcl/TRANREPT.jcl:34-55",
+    "app/jcl/TRANREPT.jcl:29-33",
+    "app/proc/TRANREPT.prc:35-53"
+   ],
+   "input": [
+    {
+     "field": "processing date",
+     "value": "2022-07-07",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction is left out of the daily transaction file.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANREPT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTRB-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTRB-C02-GD-03",
+   "capability": "DTRB-C02",
+   "rule": "DTRB-BR-004",
+   "rule_class": "business rule",
+   "from": "worked example 3 of DTRB-BR-004",
+   "program": "TRANREPT",
+   "source": [
+    "app/jcl/TRANREPT.jcl:34-55",
+    "app/jcl/TRANREPT.jcl:29-33",
+    "app/proc/TRANREPT.prc:35-53"
+   ],
+   "input": [
+    {
+     "field": "processing date",
+     "value": "2022-01-01",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction is kept, because the start date is included.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANREPT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTRB-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTRB-C02-GD-04",
+   "capability": "DTRB-C02",
+   "rule": "DTRB-BR-006",
+   "rule_class": "error handling",
+   "from": "worked example 1 of DTRB-BR-006",
+   "program": "TRANREPT",
+   "source": [
+    "app/jcl/TRANREPT.jcl:34-55",
+    "app/jcl/TRANREPT.jcl:29-33",
+    "app/proc/TRANREPT.prc:35-53"
+   ],
+   "input": [
+    {
+     "field": "sort step outcome",
+     "value": "ends normally",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The new AWS.M2.CARDDEMO.TRANSACT.DALY generation is cataloged and read by the report step.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANREPT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTRB-C02-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTRB-C02-GD-05",
+   "capability": "DTRB-C02",
+   "rule": "DTRB-BR-006",
+   "rule_class": "error handling",
+   "from": "worked example 2 of DTRB-BR-006",
+   "program": "TRANREPT",
+   "source": [
+    "app/jcl/TRANREPT.jcl:34-55",
+    "app/jcl/TRANREPT.jcl:29-33",
+    "app/proc/TRANREPT.prc:35-53"
+   ],
+   "input": [
+    {
+     "field": "sort step outcome",
+     "value": "abends",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The new daily transaction generation is deleted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANREPT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTRB-C02-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 5,
+  "edge": 2,
+  "from_examples": 5,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

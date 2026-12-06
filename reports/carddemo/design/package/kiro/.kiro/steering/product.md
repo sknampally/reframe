@@ -8,37 +8,36 @@ The modernized application, designed by Reframe from the legacy source's reconci
 
 ## Functions
 
-- **Customer Account Self-Service: Account Statement Generation and Delivery (ASGD)**, draft: 8 capabilities
-- **Customer Account Self-Service: Daily Transaction Processing and Reporting (DTPR)**, final: 17 capabilities
-- **Customer Account Self-Service: Online Account and Transaction Management (OATM)**, final: 35 capabilities
-- **Customer Data Setup: Credit Card List Detail View and Update (CCLDV)**, draft: 11 capabilities
-- **Customer Data Setup: Customer Profile Branch Migration (CPBM)**, draft: 8 capabilities
-- **Customer Data Setup: Master Data File Initialization (MDFI)**, draft: 4 capabilities
-- **Customer Data Setup: Transaction Type Reference Data Maintenance (TTRDM)**, draft: 24 capabilities
-- **Programs not in a business function: Unassigned-Programs (UP)**, draft: 11 capabilities
-- **Unclassified: Card Authorization and Fraud Management (CAFM)**, draft: 21 capabilities
-- **User Access Control: System Operations and Maintenance (SOM)**, draft: 6 capabilities
-- **User Access Control: User Security Profile Management (USPM)**, draft: 9 capabilities
+- **Account Administration: Account Data Extraction and Reporting (ADER)**, draft: 4 capabilities
+- **Account Administration: Account Profile and Payment Administration (APPA)**, draft: 28 capabilities
+- **Account Administration: Master Data Loading and Branch Migration (MDLBM)**, draft: 12 capabilities
+- **Account Administration: User Security Profile Management (USPM)**, draft: 12 capabilities
+- **Programs not in a business function: Unassigned-Programs (UP)**, draft: 10 capabilities
+- **Technical: System Operations and Application Administration (SOAA)**, draft: 7 capabilities
+- **Transaction Processing: Account Statement Generation and Delivery (ASGD)**, draft: 6 capabilities
+- **Transaction Processing: Card Authorization and Pending Authorization Management (CAPAM)**, draft: 21 capabilities
+- **Transaction Processing: Credit Card Record Management (CCRM)**, draft: 13 capabilities
+- **Transaction Processing: Daily Transaction Processing and Interest Posting (DTPIP)**, draft: 9 capabilities
+- **Transaction Processing: Daily Transaction Reporting and Backup (DTRB)**, draft: 4 capabilities
+- **Transaction Processing: Online Transaction Entry and Inquiry (OTEI)**, draft: 9 capabilities
+- **Transaction Processing: Transaction Type Reference Data Maintenance (TTRDM)**, draft: 17 capabilities
 
 ## Journeys
 
-- J01 Find and view an account: Look up an account by its number and review its financial details and the cardholder's profile.
-- J02 Update an account: Change an account's details and its customer's details, checked and saved together only after confirmation.
-- J03 Find and view a transaction: Browse the transaction list, pick a transaction and see its full details.
-- J04 Add a transaction: Enter a new transaction against an account or card and have it validated, confirmed and recorded.
-- J05 Pay an account balance: See the balance owed on an account and pay it in full.
-- J06 Request a transaction report: Submit a monthly, yearly or custom-period transaction report for printing.
-- J07 Find and view a card: Browse or filter the card list, pick a card and check its embossed name, expiry date and active status.
-- J08 Look up a card by number: Go straight to a card by entering its account and card number and see its details.
-- J09 Update a card from the card list: Pick a card from the list and change its embossed name, active status or expiry date, saving the change safely.
-- J10 Update a card by number: Find a card by account and card number and update its embossed name, active status or expiry date.
-- J11 Review and maintain transaction types from the list: Find transaction types in the list and correct a description or delete an obsolete type, confirming each change.
-- J12 Add a transaction type: Add a new transaction type code with its description so new kinds of transactions can be classified.
-- J13 Change or delete a transaction type: Look up a transaction type by code and change its description or delete it, with confirmation and the option to cancel.
-- J14 Review an account's pending authorizations: Look up an account to see its customer, limits and pending-authorization totals, page through its pending authorizations and open any one to review its full details.
-- J15 Report or clear fraud on an authorization: Find a suspect authorization on an account, mark it as fraud (or remove an earlier fraud mark) and have the action recorded in the fraud register.
-- J16 Sign in and sign out: Sign on with a User ID and password, land on the menu that matches the user type, and later sign out.
-- J17 Choose a function from the Main Menu: Pick a numbered option on the Main Menu to reach an allowed business function, and come back to the menu when done.
-- J18 Add a user: Create a new CardDemo user with name, User ID, password and user type so the person can sign on.
-- J19 Find and update a user: Find a user in the user list and change their name, password or user type.
-- J20 Delete a user: Find a user and remove them from the user security file so they can no longer sign on.
+- J01 Sign in: Sign on with a User ID and password and reach the menu that matches the user type.
+- J02 View an account: Look up an account by number and see its account and customer details.
+- J03 Update an account: Change an account's and its customer's details and save them after validation and confirmation.
+- J04 Pay an account balance: Pay the account's full current balance and have the payment recorded.
+- J05 Add a user: Create a new CardDemo user with name, User ID, password and user type.
+- J06 Find and update a user: Find a user in the user list and change their security profile.
+- J07 Delete a user: Find a user and remove them from the user security file.
+- J08 Sign in and open a business function: Get from sign-on to the business function they need through the Main Menu, and sign off when done.
+- J09 Sign in as administrator and open an admin function: Reach user or transaction-type maintenance from the Admin Menu and sign off afterwards.
+- J10 Request a transaction report: Submit a monthly, yearly or custom-period transaction report job for printing.
+- J11 Review pending authorizations and flag fraud: Look up an account's pending card authorizations, inspect the ones in question and mark or unmark them as fraud.
+- J12 Find and view a card: Find a credit card by account and/or card number and see its embossed name, expiry date and status.
+- J13 Update a card: Change a credit card's embossed name, active status or expiry month and year, and save the change safely.
+- J14 Look up a transaction: Find a posted transaction in the transaction list and see all its details.
+- J15 Add a transaction: Enter a new card transaction online, have it checked and confirmed, and get its new transaction ID.
+- J16 Update or delete transaction types from the list: Find transaction types by code or description and change a type's description or remove an obsolete type.
+- J17 Add, change or delete a transaction type: Maintain one transaction type by its code: add a new type, change its description or delete it.

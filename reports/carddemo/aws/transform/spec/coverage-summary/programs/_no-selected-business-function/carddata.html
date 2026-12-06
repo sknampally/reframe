@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>carddata — Not in any selected business function · AWS Transform for mainframe</title>
+<link rel="stylesheet" href="../../assets/dispositions.css">
+<link rel="stylesheet" href="../../assets/program.css">
+</head>
+<body><nav class="rf-crumbs" aria-label="Where you are" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding:7px 16px;border-bottom:1px solid rgba(128,128,128,.35)"><span><a href="../../../../../../index.html">Overview</a> › <a href="../../../../../../aws/index.html">AWS Transform&#x27;s review</a> › <a href="../../../../../../aws/transform/spec/coverage-summary/coverage-report.html">AWS Transform&#x27;s coverage report</a> › <b aria-current="page">carddata — Not in any selected business function · AWS Transform for m…</b></span><span><b>AWS Transform&#x27;s review</b> · <a href="../../../../../../aws/transform/catalog/index.html">AWS Transform&#x27;s catalog</a> · <b>AWS Transform&#x27;s coverage report</b> · <a href="../../../../../../claude/index.html">Claude&#x27;s review</a> · <a href="../../../../../../claude/plugin/REPORT.html">The plugin&#x27;s report</a> · <a href="../../../../../../comparison/index.html">Compared</a> · <a href="../../../../../../reconciled/index.html">Reconciled review</a> · <a href="../../../../../../design/index.html">The design</a> · <a href="../../../../../../design/prototype/index.html">Prototype</a> · <a href="../../../../../../code/index.html">Source code</a></span></nav>
+<main class="layout">
+<nav class="crumbs" id="crumbs" aria-label="Breadcrumbs"></nav>
+<div class="head">
+  <div>
+    <h1 id="title"></h1>
+    <p class="page-sub" id="sub"></p>
+  </div>
+</div>
+<div class="fn-switch" id="fnSwitch"></div>
+<div class="summary">
+  <div class="c-header"><h2>Summary</h2></div>
+  <div class="summary-row">
+    <div class="summary-row-label">Program</div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="summary-row">
+    <div class="summary-row-label">Disposition</div>
+    <div class="bars">
+      <div class="bar-label">By line</div><div class="stackbar" id="barLines"></div>
+      <div class="bar-label">By rule</div><div class="stackbar" id="barRules"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</div>
+<div class="filterbar" id="filterbar">
+  <span class="fb-label">Show</span>
+  <div class="fb-group" id="dispFilter" role="group" aria-label="Disposition"></div>
+  <span class="fb-div"></span>
+  <input id="q" type="search" placeholder="Search rules, requirement IDs, code…" title="Searches rule names and text, requirement IDs and text, rule IDs and source code" aria-label="Search">
+  <div class="fb-meta"><span id="fbCount"></span><button id="resetF" disabled>Reset</button></div>
+</div>
+<div class="workspace">
+  <div class="pane src-pane">
+    <div class="pane-head">
+      <span id="srcTitle"></span><span class="sub" id="srcSub"></span>
+    </div>
+    <div class="src-body">
+      <div class="code-wrap">
+        <div class="code" id="code"></div>
+        <div class="minimap" id="minimap" title="Disposition map: click to jump"></div>
+      </div>
+    </div>
+    <div class="statusbar" id="status">Click a line to see its disposition and the rules that cite it.</div>
+  </div>
+  <div class="pane rules-pane">
+    <div class="pane-head">
+      <span class="pane-title">Rules &amp; lines by disposition</span>
+      <span class="spacer"></span>
+      <span class="pane-links"><a id="expandAll">Expand all</a> &middot; <a id="collapseAll">Collapse all</a></span>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+</main>
+<script id="data" type="application/json">{"program": "carddata", "function": "Not in any selected business function", "sourcePath": "app/data/ASCII/carddata.txt", "programType": "TXT", "reportHref": "../../coverage-report.html", "backHref": "../../coverage-report.html#programs", "lines": ["050002445376574000000000050747Aniya Von                                         2023-03-09Y                                                           ", "068358619817151600000000027567Ward Jones                                        2025-07-13Y                                                           ", "092387719324733000000000002028Enrico Rosenbaum                                  2024-08-11Y                                                           ", "092798710863623200000000020003Carter Veum                                       2024-03-13Y                                                           ", "098249621362979500000000012075Maci Robel                                        2023-07-07Y                                                           ", "101408656522435000000000044640Irving Emard                                      2024-01-17Y                                                           ", "114216769287893100000000037625Shany Walker                                      2023-10-24Y                                                           ", "156140910649160000000000035031Angelica Dach                                     2025-09-23Y                                                           ", "274530372000209000000000039033Aliyah Berge                                      2025-09-08Y                                                           ", "276083679710756500000000024859Stefanie Dickinson                                2025-02-11Y                                                           ", "287196825281249000000000006775Ignacio Douglas                                   2025-10-08Y                                                           ", "294013936230044900000000022876Allene Brown                                      2025-12-28Y                                                           ", "298809135309431200000000004795Delbert Parisian                                  2023-12-16Y                                                           ", "326076361233756000000000010342Maybell Mann                                      2023-01-27Y                                                           ", "376628198415515400000000041622Lucinda Dach                                      2023-04-24Y                                                           ", "394024601614148900000000019375Hadley Hamill                                     2025-07-23Y                                                           ", "399916924637588500000000003317Larry Homenick                                    2024-01-10Y                                                           ", "401150089177736700000000013390Mariane Fadel                                     2024-08-04Y                                                           ", "438527147662781900000000034709Faustino Schmidt                                  2025-10-06Y                                                           ", "453478410271395100000000036644Toney Gerhold                                     2024-12-23Y                                                           ", "485945261287706500000000007321Cooper Mayert                                     2024-12-13Y                                                           ", "540709985047986600000000021524Jerrold Maggio                                    2023-01-06Y                                                           ", "565683054498121600000000046196Cindy Cremin                                      2025-06-20Y                                                           ", "567118447850584400000000018137Emile White                                       2023-09-10Y                                                           ", "578735122887933900000000047067Rigoberto Hoeger                                  2025-08-23Y                                                           ", "597511751661607700000000042426Heather Nienow                                    2025-09-19Y                                                           ", "600961915067452600000000005021Treva Schowalter                                  2025-03-09Y                                                           ", "634925033164850900000000015735Aubree Hermann                                    2025-06-09Y                                                           ", "650353518179599200000000048413Lyric Pacocha                                     2025-02-06Y                                                           ", "650923036255381600000000030236Layla Ullrich                                     2024-06-27Y                                                           ", "672300046320776400000000028486Hester Hane                                       2024-05-09Y                                                           ", "672705519061601400000000016641Carroll Bergstrom                                 2024-01-25Y                                                           ", "683267604769808700000000033983Bernice Herman                                    2025-10-07Y                                                           ", "702663761503227700000000031920Lucious O'Connell                                 2025-06-08Y                                                           ", "705826726183775200000000043401Britney Waters                                    2025-08-29Y                                                           ", "709414275105555100000000032659Stephany Fisher                                   2025-05-19Y                                                           ", "725150814918888300000000029717Rickie Daugherty                                  2024-06-04Y                                                           ", "737933563466114200000000045134Dixie Beier                                       2025-07-09Y                                                           ", "742768486342320900000000011892Hayden Pfannerstill                               2025-03-12Y                                                           ", "744387098889753000000000038708Angela Ankunding                                  2023-07-23Y                                                           ", "804058041034868000000000026971Marjory Stracke                                   2024-12-19Y                                                           ", "811254583423973500000000023440Johnson Ruecker                                   2025-03-18Y                                                           ", "826259360247307600000000049457Immanuel Bednar                                   2023-09-17Y                                                           ", "851786695820600800000000014955Chelsea Marks                                     2025-12-11Y                                                           ", "893136935189478300000000008230Kelsie Dicki                                      2024-05-20Y                                                           ", "905629793166401100000000025931Elliott Howell                                    2025-07-10Y                                                           ", "934910747586921400000000017218Sigrid Mann                                       2025-03-01Y                                                           ", "950173372142989300000000009725Melvin Ondricka                                   2024-12-27Y                                                           ", "968029415460369700000000001045Immanuel Kessler                                  2025-05-20Y                                                           ", "980558340899658800000000040908Davon Emmerich                                    2023-10-27Y                                                           "], "dispRuns": [["technical", 50]], "noteTable": [""], "noteRuns": [[0, 50]], "rules": [], "requirements": {}, "functions": []}</script>
+<script src="../../assets/dispositions.js"></script>
+<script src="../../assets/program.js"></script>
+</body>
+</html>

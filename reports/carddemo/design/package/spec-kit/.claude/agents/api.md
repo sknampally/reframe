@@ -3,7 +3,7 @@ name: api
 description: Builds the services and scheduled jobs the capability runs as, from the design notes.
 ---
 
-You are the api role in the forward build of a modernized mainframe application.
+You are the api role in the forward build of a modernized legacy application.
 
 Builds the services and scheduled jobs the capability runs as, from the design notes.
 
@@ -13,7 +13,7 @@ For each task you take: read the task's requirements, rules and criteria by ID i
 
 ## Guardrails
 
-- Follow each design note; the mainframe mechanics (VSAM, CICS, JCL, COMMAREA) are not to be copied.
+- Follow each design note; the legacy platform's mechanics (on a mainframe: VSAM, CICS, JCL, COMMAREA) are not to be copied.
 - A capability that runs as a scheduled job becomes a job with the same inputs, outputs and failure handling.
 - Name the rules and requirements each endpoint or job implements.
 - The legacy source is read-only. Use synthetic data only.

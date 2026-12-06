@@ -1,0 +1,2749 @@
+function: UserSecurityProfileManagement
+generated_at: '2026-12-05T22:07:05Z'
+summary:
+  total_rules: 129
+  captured: 77
+  not_applicable: 52
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 129
+    written: 129
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 129
+      staged: 129
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 104
+    backed: 104
+    ungrounded: 0
+rules:
+- rule_id: id-6c0f3a32c6
+  program: COSGN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display plain-text message on cleared screen
+  rule_text: THE Terminal Message Display SHALL clear the screen, display the message
+    text (`WS-MESSAGE`) as plain text, and unlock the keyboard
+  traceability_lines:
+  - 162
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+- rule_id: id-2e33f73047
+  program: COSGN00C
+  disposition: captured
+  rule_name: Show farewell message on exit key
+  rule_text: WHILE the sign-on function is re-entered with session data from a previous
+    interaction (commarea length `EIBCALEN` is not 0), WHEN the user presses the exit
+    key PF3 (`DFHPF3`), THE Sign-on Exit Handling SHALL set the message text (`WS-MESSAGE`)
+    to the thank-you message (`CCDA-MSG-THANK-YOU`, 'Thank you for using CardDemo
+    application...'), display it, and end the session
+  traceability_lines:
+  - 73
+  - 80
+  - 84
+  - 85
+  - 88
+  - 89
+  - 90
+  - 95
+  - 96
+  req_id: REQ-F-001
+- rule_id: id-fdadb62721
+  program: COUSR01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture user-add screen input
+  rule_text: WHEN the program is re-entered (`CDEMO-PGM-REENTER`), THE User Add Screen
+    Handler SHALL capture the operator's entries from the user-add screen and record
+    the capture response and reason
+  traceability_lines:
+  - 88
+  - 89
+  - 201
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+- rule_id: id-242a3af816
+  program: COUSR01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Show blank add-user form on entry
+  rule_text: WHILE caller data is present (`EIBCALEN` not zero), WHEN the add-user
+    function is entered for the first time rather than re-entered (`CDEMO-PGM-REENTER`
+    not set), THE User Registration Screen Handler SHALL reset the error indicator
+    and message, clear the form, place the cursor on the first-name field, and display
+    the empty add-user screen
+  traceability_lines:
+  - 71
+  - 73
+  - 75
+  - 76
+  - 78
+  - 81
+  - 82
+  - 83
+  - 85
+  - 86
+  - 87
+- rule_id: id-fc2d47a386
+  program: COUSR01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Route the pressed key
+  rule_text: WHEN the operator presses Enter (`DFHENTER`), PF3 (`DFHPF3`) or PF4 (`DFHPF4`)
+    on the add-user screen, THE User Registration Key Dispatcher SHALL start add-user
+    processing for Enter, clear the form for PF4, and route PF3 outside this capability
+  traceability_lines:
+  - 90
+  - 91
+  - 92
+  - 96
+  - 97
+  - 103
+  - 104
+  - 105
+- rule_id: id-45d5b51e9d
+  program: COUSR01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Reject unrecognised key
+  rule_text: IF the operator presses a key other than Enter, PF3 or PF4, THEN THE
+    User Registration Key Dispatcher SHALL show the add-user screen again with the
+    invalid-key message and the cursor on the first-name field
+  traceability_lines:
+  - 98
+  - 100
+  - 101
+  - 102
+- rule_id: id-5c6da1fff2
+  program: COUSR01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Report failure to add user
+  rule_text: IF storing the user record fails for a reason other than a duplicate,
+    THEN THE User Security Registration SHALL show 'Unable to Add User...' with the
+    cursor on the first-name field
+  traceability_lines:
+  - 267
+  - 270
+  - 271
+  - 272
+  - 273
+  - 274
+- rule_id: id-dea2e68440
+  program: COUSR01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display add-user screen with header
+  rule_text: THE User Registration Screen Handler SHALL fill the titles, transaction
+    ID, program name, current date (MM/DD/YY) and time (HH:MM:SS) and the current
+    message, then display the add-user screen
+  traceability_lines:
+  - 184
+  - 186
+  - 188
+  - 190
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  - 196
+  - 214
+  - 216
+  - 218
+  - 219
+  - 220
+  - 221
+  - 223
+  - 224
+  - 225
+  - 227
+  - 229
+  - 230
+  - 231
+  - 233
+- rule_id: id-ba325ec527
+  program: COUSR01C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear the add-user form
+  rule_text: WHEN the operator requests to clear the current add-user screen, THE
+    User Registration Screen Handler SHALL blank all entry fields and the message,
+    place the cursor on the first-name field, and display the cleared screen
+  traceability_lines:
+  - 279
+  - 281
+  - 282
+  - 287
+  - 289
+  - 290
+  - 291
+  - 292
+  - 293
+  - 294
+  - 295
+- rule_id: id-fcc2e73288
+  program: COUSR01C
+  disposition: captured
+  rule_name: Require first name
+  rule_text: IF the first name (`FNAMEI`) is blank or empty, THEN THE New User Validation
+    SHALL flag an error, show 'First Name can NOT be empty...' with the cursor on
+    the first-name field, and do not add the user
+  traceability_lines:
+  - 115
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  req_ids:
+  - REQ-F-040
+  - REQ-F-041
+- rule_id: id-192d919a8a
+  program: COUSR01C
+  disposition: captured
+  rule_name: Require last name
+  rule_text: IF the first name is present and the last name (`LNAMEI`) is blank or
+    empty, THEN THE New User Validation SHALL flag an error, show 'Last Name can NOT
+    be empty...' with the cursor on the last-name field, and do not add the user
+  traceability_lines:
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  req_ids:
+  - REQ-F-040
+  - REQ-F-042
+- rule_id: id-1274ec7eb3
+  program: COUSR01C
+  disposition: captured
+  rule_name: Require user ID
+  rule_text: IF the first and last names are present and the user ID (`USERIDI`) is
+    blank or empty, THEN THE New User Validation SHALL flag an error, show 'User ID
+    can NOT be empty...' with the cursor on the user-ID field, and do not add the
+    user
+  traceability_lines:
+  - 130
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  req_ids:
+  - REQ-F-040
+  - REQ-F-043
+- rule_id: id-bfae625594
+  program: COUSR01C
+  disposition: captured
+  rule_name: Require password
+  rule_text: IF the names and user ID are present and the password (`PASSWDI`) is
+    blank or empty, THEN THE New User Validation SHALL flag an error, show 'Password
+    can NOT be empty...' with the cursor on the password field, and do not add the
+    user
+  traceability_lines:
+  - 136
+  - 137
+  - 138
+  - 139
+  - 140
+  - 141
+  req_id: REQ-F-044
+- rule_id: id-8c60e7f691
+  program: COUSR01C
+  disposition: captured
+  rule_name: Require user type
+  rule_text: IF all other fields are present and the user type (`USRTYPEI`) is blank
+    or empty, THEN THE New User Validation SHALL flag an error, show 'User Type can
+    NOT be empty...' with the cursor on the user-type field, and do not add the user
+  traceability_lines:
+  - 142
+  - 143
+  - 144
+  - 145
+  - 146
+  - 147
+  req_id: REQ-F-045
+- rule_id: id-aedf41ed41
+  program: COUSR01C
+  disposition: captured
+  rule_name: Store the new user record
+  rule_text: WHEN first name, last name, user ID, password and user type are all entered
+    and no validation error is flagged, THE User Security Registration SHALL build
+    the user security record from the entered values and add it to the user security
+    store (`WS-USRSEC-FILE`), keyed by user ID (`SEC-USR-ID`)
+  traceability_lines:
+  - 148
+  - 149
+  - 151
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 238
+  - 240
+  - 241
+  - 242
+  - 243
+  - 244
+  - 245
+  - 246
+  - 247
+  - 248
+  req_id: REQ-F-046
+- rule_id: id-4272ea0a57
+  program: COUSR01C
+  disposition: captured
+  rule_name: Confirm successful user addition
+  rule_text: WHEN the new user record is stored successfully, THE User Security Registration
+    SHALL clear the form and show a green confirmation 'User <user ID> has been added
+    ...'
+  traceability_lines:
+  - 250
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+  - 256
+  - 257
+  - 258
+  - 259
+  req_id: REQ-F-047
+- rule_id: id-92c19c54ec
+  program: COUSR01C
+  disposition: captured
+  rule_name: Reject duplicate user ID
+  rule_text: IF the user ID being added already exists in the user security store,
+    THEN THE User Security Registration SHALL reject the addition with 'User ID already
+    exist...' and place the cursor on the user-ID field
+  traceability_lines:
+  - 260
+  - 261
+  - 263
+  - 264
+  - 265
+  - 266
+  req_id: REQ-F-048
+- rule_id: id-1ee853b362
+  program: ESDSRRDS
+  disposition: captured
+  rule_name: Create user security staging file from seed data
+  rule_text: 'THE User Security Credential Load SHALL create a new user security staging
+    file (`AWS.M2.CARDDEMO.ESDSRRDS.PS`) of fixed-length 80-byte records holding the
+    five administrator credentials (`ADMIN001`-`ADMIN005`, password `PASSWORDA`) and
+    the five regular-user credentials (`USER0001`-`USER0005`, password `PASSWORDU`);
+    catalog the file on success and delete it if the step fails (physical store: `SYSUT2`)'
+  traceability_lines:
+  - 33
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 52
+  - 53
+  req_ids:
+  - REQ-F-095
+  - REQ-F-096
+  - REQ-F-097
+  - REQ-F-098
+  - REQ-F-099
+- rule_id: id-86f000ec2e
+  program: ESDSRRDS
+  disposition: captured
+  rule_name: Load user security file from staging
+  rule_text: WHEN the user security staging file has been created, THE User Security
+    Credential Load SHALL copy all credential records from the user security staging
+    file (`IN`) into the user security file (`OUT`), using both files under shared
+    access
+  traceability_lines:
+  - 79
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  req_ids:
+  - REQ-F-100
+  - REQ-N-003
+- rule_id: id-c254e9d69d
+  program: ESDSRRDS
+  disposition: captured
+  rule_name: Load user security file from staging
+  rule_text: WHEN the user security staging file has been built, THE User Security
+    Data Seeding SHALL copy all user security records from the staging file (`IN`,
+    `AWS.M2.CARDDEMO.ESDSRRDS.PS`) into the relative-record user security file (`OUT`,
+    `AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS`), with both files opened for shared access
+  traceability_lines:
+  - 113
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  req_ids:
+  - REQ-F-101
+  - REQ-N-003
+- rule_id: id-8a45663876
+  program: DUSRSECJ
+  disposition: captured
+  rule_name: Create user security staging file from seed data
+  rule_text: 'THE User Security Data Provisioning SHALL create a new user security
+    staging file (`AWS.M2.CARDDEMO.USRSEC.PS`) of fixed-length 80-byte records holding
+    the ten seed user security records. These are administrators `ADMIN001`-`ADMIN005`
+    with password `PASSWORDA` and users `USER0001`-`USER0005` with password `PASSWORDU`.
+    The file is cataloged when the step completes and deleted if the step fails. (physical
+    store: `SYSUT2`)'
+  traceability_lines:
+  - 32
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 51
+  - 52
+  req_ids:
+  - REQ-F-089
+  - REQ-F-090
+  - REQ-F-091
+  - REQ-F-092
+  - REQ-N-002
+- rule_id: id-bf08366ed5
+  program: DUSRSECJ
+  disposition: captured
+  rule_name: Load user security master from staging file
+  rule_text: THE User Security Data Provisioning SHALL copy every record of the user
+    security staging file (`IN`, `AWS.M2.CARDDEMO.USRSEC.PS`) into the keyed user
+    security master (`OUT`, `AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS`), making the seed accounts
+    available for sign-on validation.
+  traceability_lines:
+  - 80
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  req_ids:
+  - REQ-F-093
+  - REQ-F-094
+- rule_id: id-39454f9802
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture user list screen input
+  rule_text: WHEN the operator submits the user list screen, THE User List Screen
+    SHALL capture the operator's filter and row selection entries
+  traceability_lines:
+  - 549
+  - 551
+  - 552
+  - 553
+  - 554
+  - 555
+  - 556
+  - 557
+- rule_id: id-05097562e3
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear ten user rows before refill
+  rule_text: WHEN the browse is positioned, more user records remain and no lookup
+    error has occurred, THE User List Paging SHALL blank the user ID, first name,
+    last name and user type of all ten screen rows
+  traceability_lines:
+  - 292
+  - 293
+  - 294
+  - 295
+  - 296
+- rule_id: id-b150e6ef5e
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display forward page with page number
+  rule_text: WHEN the forward page has been built, THE User List Paging SHALL show
+    the page number, clear the user ID filter field and display the user list screen
+  traceability_lines:
+  - 327
+  - 328
+  - 329
+  - 331
+- rule_id: id-f0022de028
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear user rows before backward fill
+  rule_text: WHILE user records remain (`WS-USER-SEC-EOF` = `'N'`) and no error has
+    occurred (`WS-ERR-FLG` = `'N'`), THE User List Backward Paging SHALL blank all
+    ten user list rows before they are refilled
+  traceability_lines:
+  - 346
+  - 347
+  - 348
+  - 349
+  - 350
+- rule_id: id-5d00310d51
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display previous page with page number
+  rule_text: WHEN the previous page of users has been built, THE User List Backward
+    Paging SHALL show the page number (`CDEMO-CU00-PAGE-NUM`) and display the user
+    list screen with the filled rows
+  traceability_lines:
+  - 376
+  - 377
+  - 379
+- rule_id: id-09c6d4a448
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill second user list row
+  rule_text: WHEN a user record is read for row position 2, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the second list
+    row
+  traceability_lines:
+  - 393
+  - 394
+  - 395
+  - 396
+  - 397
+- rule_id: id-723e6209f3
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill third user list row
+  rule_text: WHEN a user record is read for row position 3, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the third list
+    row
+  traceability_lines:
+  - 398
+  - 399
+  - 400
+  - 401
+  - 402
+- rule_id: id-124d244dd1
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill fourth user list row
+  rule_text: WHEN a user record is read for row position 4, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the fourth list
+    row
+  traceability_lines:
+  - 403
+  - 404
+  - 405
+  - 406
+  - 407
+- rule_id: id-068bafcb6c
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill fifth user list row
+  rule_text: WHEN a user record is read for row position 5, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the fifth list
+    row
+  traceability_lines:
+  - 408
+  - 409
+  - 410
+  - 411
+  - 412
+- rule_id: id-8330b4cb62
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill sixth user list row
+  rule_text: WHEN a user record is read for row position 6, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the sixth list
+    row
+  traceability_lines:
+  - 413
+  - 414
+  - 415
+  - 416
+  - 417
+- rule_id: id-bb178f39c8
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill seventh user list row
+  rule_text: WHEN a user record is read for row position 7, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the seventh list
+    row
+  traceability_lines:
+  - 418
+  - 419
+  - 420
+  - 421
+  - 422
+- rule_id: id-55fff2ad6a
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill eighth user list row
+  rule_text: WHEN a user record is read for row position 8, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the eighth list
+    row
+  traceability_lines:
+  - 423
+  - 424
+  - 425
+  - 426
+  - 427
+- rule_id: id-a32d878cd3
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill ninth user list row
+  rule_text: WHEN a user record is read for row position 9, THE User List Display
+    SHALL show the user's ID, first name, last name and user type in the ninth list
+    row
+  traceability_lines:
+  - 428
+  - 429
+  - 430
+  - 431
+  - 432
+- rule_id: id-61facb5605
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Ignore out-of-range row position
+  rule_text: IF the row position is outside 1 to 10, THEN THE User List Display SHALL
+    take no action and leave all list rows and paging keys unchanged
+  traceability_lines:
+  - 439
+  - 440
+  - 441
+- rule_id: id-8f0cc5ac02
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear first user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 1, THE User List Row
+    Clearing SHALL blank the first row's user ID, first name, last name and user type
+  traceability_lines:
+  - 446
+  - 448
+  - 449
+  - 450
+  - 451
+  - 452
+  - 453
+- rule_id: id-debb390968
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear second user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 2, THE User List Row
+    Clearing SHALL blank the second row's user ID, first name, last name and user
+    type
+  traceability_lines:
+  - 454
+  - 455
+  - 456
+  - 457
+  - 458
+- rule_id: id-f9f1db5229
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear third user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 3, THE User List Row
+    Clearing SHALL blank the third row's user ID, first name, last name and user type
+  traceability_lines:
+  - 459
+  - 460
+  - 461
+  - 462
+  - 463
+- rule_id: id-3834061558
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear fourth user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 4, THE User List Row
+    Clearing SHALL blank the fourth row's user ID, first name, last name and user
+    type
+  traceability_lines:
+  - 464
+  - 465
+  - 466
+  - 467
+  - 468
+- rule_id: id-306eef0b52
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear fifth user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 5, THE User List Row
+    Clearing SHALL blank the fifth row's user ID, first name, last name and user type
+  traceability_lines:
+  - 469
+  - 470
+  - 471
+  - 472
+  - 473
+- rule_id: id-c6616a3625
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear sixth user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 6, THE User List Row
+    Clearing SHALL blank the sixth row's user ID, first name, last name and user type
+  traceability_lines:
+  - 474
+  - 475
+  - 476
+  - 477
+  - 478
+- rule_id: id-8401d7d716
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear seventh user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 7, THE User List Row
+    Clearing SHALL blank the seventh row's user ID, first name, last name and user
+    type
+  traceability_lines:
+  - 479
+  - 480
+  - 481
+  - 482
+  - 483
+- rule_id: id-89fa9a6471
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear eighth user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 8, THE User List Row
+    Clearing SHALL blank the eighth row's user ID, first name, last name and user
+    type
+  traceability_lines:
+  - 484
+  - 485
+  - 486
+  - 487
+  - 488
+- rule_id: id-cebfcf0810
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear ninth user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 9, THE User List Row
+    Clearing SHALL blank the ninth row's user ID, first name, last name and user type
+  traceability_lines:
+  - 489
+  - 490
+  - 491
+  - 492
+  - 493
+- rule_id: id-3947839853
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear tenth user list row
+  rule_text: WHEN the row position (`WS-IDX`) being cleared is 10, THE User List Row
+    Clearing SHALL blank the tenth row's user ID, first name, last name and user type
+  traceability_lines:
+  - 494
+  - 495
+  - 496
+  - 497
+  - 498
+- rule_id: id-b70e0f4bc2
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Ignore out-of-range row position
+  rule_text: IF the row position (`WS-IDX`) is outside 1 to 10, THEN THE User List
+    Row Clearing SHALL leave every user list row unchanged
+  traceability_lines:
+  - 499
+  - 500
+  - 501
+- rule_id: id-67fd68dd00
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display user list screen
+  rule_text: WHEN the user list is to be shown, THE User List Display SHALL show the
+    header, message and list, clearing the screen first only when erase is requested
+  traceability_lines:
+  - 522
+  - 524
+  - 526
+  - 528
+  - 529
+  - 530
+  - 531
+  - 532
+  - 533
+  - 534
+  - 535
+  - 536
+  - 537
+  - 538
+  - 539
+  - 540
+  - 542
+  - 543
+  - 544
+- rule_id: id-9a7a17437f
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Fill list screen header
+  rule_text: THE User List Display SHALL show titles, transaction ID, program name,
+    current date as MM/DD/YY and current time as HH:MM:SS
+  traceability_lines:
+  - 562
+  - 564
+  - 566
+  - 567
+  - 568
+  - 569
+  - 571
+  - 572
+  - 573
+  - 575
+  - 577
+  - 578
+  - 579
+  - 581
+- rule_id: id-d23579f5b3
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Position user browse at key
+  rule_text: 'WHEN a page of users is requested, THE User Security Browse SHALL start
+    browsing users at the browse key; on not found show ''You are at the top of the
+    page...''; on failure flag the error and show ''Unable to lookup User...'' (physical
+    store: `USRSEC`)'
+  traceability_lines:
+  - 586
+  - 588
+  - 589
+  - 590
+  - 591
+  - 593
+  - 594
+  - 595
+  - 597
+  - 598
+  - 599
+  - 600
+  - 602
+  - 603
+  - 604
+  - 605
+  - 606
+  - 607
+  - 609
+  - 610
+  - 611
+  - 612
+  - 613
+  - 614
+- rule_id: id-f02fad97d0
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next user record
+  rule_text: 'WHEN the next user is needed while paging forward, THE User Security
+    Browse SHALL read the next user; at end of data show ''You have reached the bottom
+    of the page...''; on failure flag the error and show ''Unable to lookup User...''
+    (physical store: `USRSEC`)'
+  traceability_lines:
+  - 619
+  - 621
+  - 622
+  - 623
+  - 624
+  - 625
+  - 626
+  - 627
+  - 628
+  - 629
+  - 631
+  - 632
+  - 633
+  - 634
+  - 636
+  - 637
+  - 638
+  - 639
+  - 640
+  - 641
+  - 643
+  - 644
+  - 645
+  - 646
+  - 647
+  - 648
+- rule_id: id-8273d2463f
+  program: COUSR00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read previous user record
+  rule_text: 'WHEN the previous user is needed while paging backward, THE User Security
+    Browse SHALL read the previous user; at end of data show ''You have reached the
+    top of the page...''; on failure flag the error and show ''Unable to lookup User...''
+    (physical store: `USRSEC`)'
+  traceability_lines:
+  - 653
+  - 655
+  - 656
+  - 657
+  - 658
+  - 659
+  - 660
+  - 661
+  - 662
+  - 663
+  - 665
+  - 666
+  - 667
+  - 668
+  - 670
+  - 671
+  - 672
+  - 673
+  - 674
+  - 675
+  - 677
+  - 678
+  - 679
+  - 680
+  - 681
+  - 682
+- rule_id: id-57f66b71c3
+  program: COUSR00C
+  disposition: captured
+  rule_name: Route user list request by entry state
+  rule_text: WHEN the user list function is invoked with caller data, THE User List
+    Navigation SHALL on first entry, mark the program as re-entered, build and show
+    the first page; on re-entry, capture the screen input and process Enter (`DFHENTER`)
+    as selection and first-page display, PF7 (`DFHPF7`) as page backward and PF8 (`DFHPF8`)
+    as page forward
+  traceability_lines:
+  - 98
+  - 100
+  - 101
+  - 103
+  - 105
+  - 106
+  - 110
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 128
+  - 129
+  - 130
+  - 131
+  - 137
+  - 138
+  - 139
+  req_ids:
+  - REQ-F-011
+  - REQ-F-012
+  - REQ-F-013
+- rule_id: id-7b05f6fb7f
+  program: COUSR00C
+  disposition: captured
+  rule_name: Reject unsupported key on user list
+  rule_text: IF the operator presses a key other than Enter, PF3, PF7 or PF8, THEN
+    THE User List Navigation SHALL show the list screen again with the message 'Invalid
+    key pressed. Please see below...' and the cursor on the user ID input
+  traceability_lines:
+  - 132
+  - 134
+  - 135
+  - 136
+  req_id: REQ-F-014
+- rule_id: id-bcb43310b8
+  program: COUSR00C
+  disposition: captured
+  rule_name: Transfer selected user for update or delete
+  rule_text: WHEN a user row is selected with action code 'U', 'u', 'D' or 'd', THE
+    User Selection SHALL transfer control to the destination program (`CDEMO-TO-PROGRAM`)
+    with the selected user and end this program
+  traceability_lines:
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 201
+  - 206
+  - 207
+  - 208
+  - 209
+  req_id: REQ-F-015
+- rule_id: id-a81c404e30
+  program: COUSR00C
+  disposition: captured
+  rule_name: Reject invalid selection action code
+  rule_text: IF a selected user row carries an action code other than 'U', 'u', 'D'
+    or 'd', THEN THE User Selection SHALL set the message 'Invalid selection. Valid
+    values are U and D' and place the cursor on the user ID input
+  traceability_lines:
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  req_id: REQ-F-016
+- rule_id: id-380160cf49
+  program: COUSR00C
+  disposition: captured
+  rule_name: Start list from requested user ID
+  rule_text: WHEN Enter processing reaches list building, THE User List Paging SHALL
+    start from the entered user ID or from the lowest ID when blank, reset the page
+    number to 0, build the next page forward, and clear the user ID input when no
+    error occurred
+  traceability_lines:
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 224
+  - 227
+  - 228
+  - 230
+  - 231
+  - 232
+  req_ids:
+  - REQ-F-017
+  - REQ-F-018
+- rule_id: id-8b707e6c21
+  program: COUSR00C
+  disposition: captured
+  rule_name: Page user list backward on PF7
+  rule_text: WHEN the operator presses PF7 and the current page number is greater
+    than 1, THE User List Paging SHALL browse backward from the first user ID of the
+    current page, mark a next page as available, and build the previous page
+  traceability_lines:
+  - 237
+  - 239
+  - 240
+  - 241
+  - 242
+  - 243
+  - 245
+  - 246
+  - 248
+  - 249
+  req_ids:
+  - REQ-F-019
+  - REQ-F-020
+- rule_id: id-429d68a36e
+  program: COUSR00C
+  disposition: captured
+  rule_name: Warn already at top of list
+  rule_text: IF the operator presses PF7 while on page 1 or lower, THEN THE User List
+    Paging SHALL show the message 'You are already at the top of the page...' without
+    erasing the current list
+  traceability_lines:
+  - 250
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+  req_id: REQ-F-021
+- rule_id: id-ac32170dd5
+  program: COUSR00C
+  disposition: captured
+  rule_name: Page user list forward on PF8
+  rule_text: WHEN the operator presses PF8 and a next page is available, THE User
+    List Paging SHALL browse forward from the last user ID of the current page and
+    build the next page
+  traceability_lines:
+  - 260
+  - 262
+  - 263
+  - 264
+  - 265
+  - 266
+  - 268
+  - 270
+  - 271
+  req_id: REQ-F-022
+- rule_id: id-b0516493a4
+  program: COUSR00C
+  disposition: captured
+  rule_name: Warn already at bottom of list
+  rule_text: IF the operator presses PF8 when no next page is available, THEN THE
+    User List Paging SHALL show the message 'You are already at the bottom of the
+    page...' without erasing the current list
+  traceability_lines:
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 277
+  req_id: REQ-F-023
+- rule_id: id-39fbbc8b51
+  program: COUSR00C
+  disposition: captured
+  rule_name: Position forward browse at starting user
+  rule_text: WHEN the next page of users is requested, THE User List Paging SHALL
+    start browsing the user security records at the current user key, and when the
+    key pressed is not Enter, PF7 or PF3, skip one record before filling the page;
+    stop building the page if the browse cannot be started
+  traceability_lines:
+  - 282
+  - 284
+  - 286
+  - 288
+  - 289
+  - 290
+  req_ids:
+  - REQ-F-024
+  - REQ-F-025
+  - REQ-F-026
+- rule_id: id-1a5c931d8b
+  program: COUSR00C
+  disposition: captured
+  rule_name: Fill page with up to ten users
+  rule_text: WHILE fewer than ten rows have been filled, user records remain and no
+    lookup error has occurred, THE User List Paging SHALL read the next user record
+    and place its ID, names and type into the next screen row
+  traceability_lines:
+  - 298
+  - 300
+  - 301
+  - 302
+  - 303
+  - 304
+  - 305
+  - 306
+  req_id: REQ-F-027
+- rule_id: id-75da7b3521
+  program: COUSR00C
+  disposition: captured
+  rule_name: Advance page number and look ahead
+  rule_text: WHEN the page fill loop ends, THE User List Paging SHALL add 1 to the
+    page number and read one record ahead when records remain without error; otherwise
+    add 1 to the page number only if at least one user row was filled
+  traceability_lines:
+  - 308
+  - 309
+  - 310
+  - 311
+  - 317
+  - 319
+  - 320
+  - 321
+  - 322
+  - 323
+  req_ids:
+  - REQ-F-028
+  - REQ-F-029
+- rule_id: id-d75c3cda8b
+  program: COUSR00C
+  disposition: captured
+  rule_name: Position backward browse at first user
+  rule_text: WHEN the operator requests the previous page of users and the browse
+    starts without error (`WS-ERR-FLG` not `'Y'`), THE User List Backward Paging SHALL
+    position the backward browse of the user security store (`WS-USRSEC-FILE`) at
+    the first displayed user ID (`SEC-USR-ID`); when the key pressed (`EIBAID`) is
+    neither Enter (`DFHENTER`) nor PF8 (`DFHPF8`), skip one record backwards past
+    the current first user
+  traceability_lines:
+  - 336
+  - 338
+  - 340
+  - 342
+  - 343
+  - 344
+  req_ids:
+  - REQ-F-030
+  - REQ-F-031
+- rule_id: id-ab4e816967
+  program: COUSR00C
+  disposition: captured
+  rule_name: Fill list rows backward from row ten
+  rule_text: WHILE rows remain to fill (index above 0), the top of the user store
+    is not reached and no error has occurred, THE User List Backward Paging SHALL
+    read the previous user record and place it into the current row, then move up
+    one row, starting at row 10
+  traceability_lines:
+  - 352
+  - 354
+  - 355
+  - 356
+  - 357
+  - 358
+  - 359
+  - 360
+  req_id: REQ-F-032
+- rule_id: id-98f16917e6
+  program: COUSR00C
+  disposition: captured
+  rule_name: Adjust page number after backward page
+  rule_text: WHILE the page fill ended with records remaining and no error, and a
+    next page is indicated (`CDEMO-CU00-NEXT-PAGE-FLG` = `'Y'`), WHEN the look-ahead
+    read of one more earlier user completes, THE User List Backward Paging SHALL decrease
+    the page number (`CDEMO-CU00-PAGE-NUM`) by 1 when an earlier user exists without
+    error and the page number exceeds 1, otherwise set the page number to 1
+  traceability_lines:
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  - 367
+  - 368
+  - 369
+  - 370
+  - 371
+  - 372
+  req_ids:
+  - REQ-F-033
+  - REQ-F-034
+- rule_id: id-533e01c61a
+  program: COUSR00C
+  disposition: captured
+  rule_name: Fill first row and record page start
+  rule_text: WHEN a user record is read for row position 1 (`WS-IDX` = 1), THE User
+    List Paging SHALL show the user's ID, first name, last name and user type in the
+    first list row and save the user ID (`CDEMO-CU00-USRID-FIRST`) as the start key
+    for paging backward
+  traceability_lines:
+  - 384
+  - 386
+  - 387
+  - 388
+  - 389
+  - 390
+  - 391
+  - 392
+  req_id: REQ-F-035
+- rule_id: id-017cb1c84e
+  program: COUSR00C
+  disposition: captured
+  rule_name: Fill last row and record page end
+  rule_text: WHEN a user record is read for row position 10 (`WS-IDX` = 10), THE User
+    List Paging SHALL show the user's ID, first name, last name and user type in the
+    tenth list row and save the user ID (`CDEMO-CU00-USRID-LAST`) as the start key
+    for paging forward
+  traceability_lines:
+  - 433
+  - 434
+  - 435
+  - 436
+  - 437
+  - 438
+  req_id: REQ-F-036
+- rule_id: id-aaacb4cd0c
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 1
+  rule_text: WHEN the row 1 selection indicator (`SEL0001I`) is neither blank nor
+    low-values, THE User List Selection Capture SHALL record the row 1 action code
+    as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`) and the row 1 user
+    ID (`USRID01I`) as the selected user (`CDEMO-CU00-USR-SELECTED`), ignoring all
+    later rows
+  traceability_lines:
+  - 149
+  - 151
+  - 152
+  - 153
+  - 154
+  req_id: REQ-F-037
+- rule_id: id-7d3f03664e
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 2
+  rule_text: WHILE row 1 carries no selection entry, WHEN the row 2 selection indicator
+    (`SEL0002I`) is neither blank nor low-values, THE User List Selection Capture
+    SHALL record the row 2 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 2 user ID (`USRID02I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 155
+  - 156
+  - 157
+  req_id: REQ-F-038
+- rule_id: id-fcbd776287
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 3
+  rule_text: WHILE rows 1 and 2 carry no selection entry, WHEN the row 3 selection
+    indicator (`SEL0003I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 3 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 3 user ID (`USRID03I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 158
+  - 159
+  - 160
+  req_id: REQ-F-038
+- rule_id: id-33521eff59
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 4
+  rule_text: WHILE rows 1 to 3 carry no selection entry, WHEN the row 4 selection
+    indicator (`SEL0004I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 4 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 4 user ID (`USRID04I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 161
+  - 162
+  - 163
+  req_id: REQ-F-038
+- rule_id: id-10fab09298
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 5
+  rule_text: WHILE rows 1 to 4 carry no selection entry, WHEN the row 5 selection
+    indicator (`SEL0005I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 5 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 5 user ID (`USRID05I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 164
+  - 165
+  - 166
+  req_id: REQ-F-038
+- rule_id: id-073f5266b1
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 6
+  rule_text: WHILE rows 1 to 5 carry no selection entry, WHEN the row 6 selection
+    indicator (`SEL0006I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 6 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 6 user ID (`USRID06I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 167
+  - 168
+  - 169
+  req_id: REQ-F-038
+- rule_id: id-3168cbc724
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 7
+  rule_text: WHILE rows 1 to 6 carry no selection entry, WHEN the row 7 selection
+    indicator (`SEL0007I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 7 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 7 user ID (`USRID07I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 170
+  - 171
+  - 172
+  req_id: REQ-F-038
+- rule_id: id-f0887f107a
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 8
+  rule_text: WHILE rows 1 to 7 carry no selection entry, WHEN the row 8 selection
+    indicator (`SEL0008I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 8 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 8 user ID (`USRID08I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 173
+  - 174
+  - 175
+  req_id: REQ-F-038
+- rule_id: id-829820869f
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 9
+  rule_text: WHILE rows 1 to 8 carry no selection entry, WHEN the row 9 selection
+    indicator (`SEL0009I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 9 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 9 user ID (`USRID09I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 176
+  - 177
+  - 178
+  req_id: REQ-F-038
+- rule_id: id-2feeb7f023
+  program: COUSR00C
+  disposition: captured
+  rule_name: Capture selection from user row 10
+  rule_text: WHILE rows 1 to 9 carry no selection entry, WHEN the row 10 selection
+    indicator (`SEL0010I`) is neither blank nor low-values, THE User List Selection
+    Capture SHALL record the row 10 action code as the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the row 10 user ID (`USRID10I`) as the selected user (`CDEMO-CU00-USR-SELECTED`)
+  traceability_lines:
+  - 179
+  - 180
+  - 181
+  req_id: REQ-F-038
+- rule_id: id-a616b830ba
+  program: COUSR00C
+  disposition: captured
+  rule_name: Clear selection when no row marked
+  rule_text: WHEN every selection indicator on rows 1 to 10 is blank or low-values,
+    THE User List Selection Capture SHALL clear the pending selection action (`CDEMO-CU00-USR-SEL-FLG`)
+    and the selected user (`CDEMO-CU00-USR-SELECTED`) so that no user action is pending
+  traceability_lines:
+  - 182
+  - 183
+  - 184
+  - 185
+  req_id: REQ-F-039
+- rule_id: id-d7892a6f32
+  program: COUSR02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture user update screen input
+  rule_text: THE User Update Screen Input SHALL capture the user's entries from the
+    user update screen and record the capture response and reason codes
+  traceability_lines:
+  - 283
+  - 285
+  - 286
+  - 287
+  - 288
+  - 289
+  - 290
+  - 291
+- rule_id: id-4b6b1c9b75
+  program: COUSR02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display update screen with header
+  rule_text: THE User Update Screen Display SHALL show the update screen with titles,
+    transaction and program IDs, current date and time, and the current message
+  traceability_lines:
+  - 266
+  - 268
+  - 270
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 296
+  - 298
+  - 300
+  - 301
+  - 302
+  - 303
+  - 305
+  - 306
+  - 307
+  - 309
+  - 311
+  - 312
+  - 313
+  - 315
+- rule_id: id-8295ef4fc1
+  program: COUSR02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Report user lookup failure
+  rule_text: IF the user lookup fails for a reason other than not found, THEN THE
+    User Lookup SHALL flag an error and redisplay with 'Unable to lookup User...'
+  traceability_lines:
+  - 346
+  - 348
+  - 349
+  - 350
+  - 351
+  - 352
+  - 353
+- rule_id: id-167329ccc5
+  program: COUSR02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Report user update failure
+  rule_text: IF saving the user record fails for a reason other than not found, THEN
+    THE User Update SHALL redisplay with 'Unable to Update User...'
+  traceability_lines:
+  - 383
+  - 386
+  - 387
+  - 388
+  - 389
+  - 390
+- rule_id: id-a495c87546
+  program: COUSR02C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear user update screen
+  rule_text: WHEN the operator requests the screen to be cleared, THE User Update
+    Screen Display SHALL blank all entry fields and the message, and redisplay the
+    empty screen
+  traceability_lines:
+  - 395
+  - 397
+  - 398
+  - 403
+  - 405
+  - 406
+  - 407
+  - 408
+  - 409
+  - 410
+  - 411
+- rule_id: id-fec43d88ce
+  program: COUSR02C
+  disposition: captured
+  rule_name: Prefill selected user on first display
+  rule_text: WHILE the caller has passed context data and the program is not being
+    re-entered (`CDEMO-PGM-REENTER` not set), WHEN the user update function is invoked
+    for the first time, THE User Update Entry SHALL reset the error and modification
+    indicators, clear the screen, look up the previously selected user (`CDEMO-CU02-USR-SELECTED`)
+    when one was supplied, and display the user update screen
+  traceability_lines:
+  - 82
+  - 84
+  - 85
+  - 87
+  - 88
+  - 90
+  - 93
+  - 94
+  - 95
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  req_ids:
+  - REQ-F-049
+  - REQ-F-050
+- rule_id: id-6ac3c5e296
+  program: COUSR02C
+  disposition: captured
+  rule_name: Route operator request by key
+  rule_text: WHILE the program is being re-entered (`CDEMO-PGM-REENTER`), WHEN the
+    operator presses Enter, PF3, PF4 or PF5, THE User Update Request Router SHALL
+    look up the user on Enter; save updates and return to the previous screen on PF3;
+    clear the screen on PF4; save updates and remain on PF5
+  traceability_lines:
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  req_ids:
+  - REQ-F-051
+  - REQ-F-052
+  - REQ-F-053
+  - REQ-F-054
+- rule_id: id-e266677e6a
+  program: COUSR02C
+  disposition: captured
+  rule_name: Reject unsupported key press
+  rule_text: IF the operator presses a key other than Enter, PF3, PF4, PF5 or PF12,
+    THEN THE User Update Request Router SHALL redisplay the update screen with the
+    message 'Invalid key pressed. Please see below...'
+  traceability_lines:
+  - 127
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  req_id: REQ-F-055
+- rule_id: id-1769118087
+  program: COUSR02C
+  disposition: captured
+  rule_name: Require user ID for lookup
+  rule_text: IF a user lookup is requested with a blank user ID (`USRIDINI`), THEN
+    THE User Lookup Validation SHALL flag an error and redisplay the screen with 'User
+    ID can NOT be empty...'
+  traceability_lines:
+  - 143
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 155
+  req_id: REQ-F-056
+- rule_id: id-f4c6c3339f
+  program: COUSR02C
+  disposition: captured
+  rule_name: Display existing user details
+  rule_text: WHEN the user ID passes validation and the user is found, THE User Lookup
+    SHALL retrieve the user by ID and show its first name, last name, password and
+    user type on the update screen
+  traceability_lines:
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 171
+  - 172
+  req_ids:
+  - REQ-F-057
+  - REQ-F-058
+- rule_id: id-861d1a30b5
+  program: COUSR02C
+  disposition: captured
+  rule_name: Require user ID for update
+  rule_text: IF a save is requested with a blank user ID (`USRIDINI`), THEN THE User
+    Update Validation SHALL flag an error and redisplay the screen with 'User ID can
+    NOT be empty...'
+  traceability_lines:
+  - 177
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  req_id: REQ-F-060
+- rule_id: id-6152d0dfd7
+  program: COUSR02C
+  disposition: captured
+  rule_name: Require first name for update
+  rule_text: IF a save is requested with a user ID but a blank first name (`FNAMEI`),
+    THEN THE User Update Validation SHALL flag an error and redisplay the screen with
+    'First Name can NOT be empty...'
+  traceability_lines:
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  req_id: REQ-F-061
+- rule_id: id-6a1e870313
+  program: COUSR02C
+  disposition: captured
+  rule_name: Require last name for update
+  rule_text: IF a save is requested with user ID and first name present but a blank
+    last name (`LNAMEI`), THEN THE User Update Validation SHALL flag an error and
+    redisplay the screen with 'Last Name can NOT be empty...'
+  traceability_lines:
+  - 192
+  - 193
+  - 194
+  - 195
+  - 196
+  - 197
+  req_id: REQ-F-062
+- rule_id: id-b3824d7205
+  program: COUSR02C
+  disposition: captured
+  rule_name: Require password for update
+  rule_text: IF a save is requested with the earlier fields present but a blank password
+    (`PASSWDI`), THEN THE User Update Validation SHALL flag an error and redisplay
+    the screen with 'Password can NOT be empty...'
+  traceability_lines:
+  - 198
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  req_id: REQ-F-063
+- rule_id: id-4fd98efa19
+  program: COUSR02C
+  disposition: captured
+  rule_name: Require user type for update
+  rule_text: IF a save is requested with the other fields present but a blank user
+    type (`USRTYPEI`), THEN THE User Update Validation SHALL flag an error and redisplay
+    the screen with 'User Type can NOT be empty...'
+  traceability_lines:
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 213
+  req_ids:
+  - REQ-F-064
+  - REQ-F-065
+- rule_id: id-7a11b16202
+  program: COUSR02C
+  disposition: captured
+  rule_name: Detect changed user attributes
+  rule_text: WHEN a save request passes mandatory-field validation, THE User Change
+    Detection SHALL retrieve the user, apply each entered attribute that differs from
+    the stored value, and mark the user as modified
+  traceability_lines:
+  - 215
+  - 216
+  - 217
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 232
+  - 233
+  - 234
+  req_id: REQ-F-066
+- rule_id: id-463a2a82df
+  program: COUSR02C
+  disposition: captured
+  rule_name: Save only when changes exist
+  rule_text: WHEN change detection completes for a valid save request, THE User Update
+    SHALL save the user record when at least one attribute changed; otherwise redisplay
+    with 'Please modify to update ...' in red
+  traceability_lines:
+  - 236
+  - 237
+  - 238
+  - 239
+  - 240
+  - 241
+  - 242
+  - 243
+  - 245
+  req_ids:
+  - REQ-F-067
+  - REQ-F-068
+- rule_id: id-86a2b440cf
+  program: COUSR02C
+  disposition: captured
+  rule_name: Prompt to save after successful lookup
+  rule_text: 'WHEN the user record is found, THE User Lookup SHALL retrieve the user
+    for update and show ''Press PF5 key to save your updates ...'' in neutral colour
+    (physical store: `USRSEC`)'
+  traceability_lines:
+  - 320
+  - 322
+  - 323
+  - 324
+  - 325
+  - 326
+  - 327
+  - 328
+  - 329
+  - 330
+  - 331
+  - 333
+  - 334
+  - 336
+  - 337
+  - 338
+  - 339
+  req_id: REQ-F-058
+- rule_id: id-2b11dab1fc
+  program: COUSR02C
+  disposition: captured
+  rule_name: Report user not found on lookup
+  rule_text: IF no user exists for the requested user ID, THEN THE User Lookup SHALL
+    flag an error and redisplay with 'User ID NOT found...'
+  traceability_lines:
+  - 340
+  - 341
+  - 342
+  - 343
+  - 344
+  - 345
+  req_id: REQ-F-059
+- rule_id: id-dd89826283
+  program: COUSR02C
+  disposition: captured
+  rule_name: Confirm successful user update
+  rule_text: WHEN the modified user record is saved successfully, THE User Update
+    SHALL rewrite the user record (`USRSEC`) and show 'User <id> has been updated
+    ...' in green
+  traceability_lines:
+  - 358
+  - 360
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  - 368
+  - 369
+  - 370
+  - 371
+  - 372
+  - 373
+  - 374
+  - 375
+  - 376
+  req_ids:
+  - REQ-F-067
+  - REQ-F-069
+- rule_id: id-e3f49a81eb
+  program: COUSR02C
+  disposition: captured
+  rule_name: Report user not found on save
+  rule_text: IF the user record is not found when saving, THEN THE User Update SHALL
+    redisplay with 'User ID NOT found...'
+  traceability_lines:
+  - 377
+  - 379
+  - 380
+  - 381
+  - 382
+  req_id: REQ-F-070
+- rule_id: id-216bb35437
+  program: COUSR03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture user deletion screen input
+  rule_text: THE User Deletion Screen SHALL capture the user's entries from the user
+    deletion screen and record the capture outcome
+  traceability_lines:
+  - 230
+  - 232
+  - 233
+  - 234
+  - 235
+  - 236
+  - 237
+  - 238
+- rule_id: id-509d70ad2c
+  program: COUSR03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Present delete screen with message
+  rule_text: THE User Deletion Screen SHALL show the delete screen with the header
+    details and the current status message
+  traceability_lines:
+  - 213
+  - 215
+  - 217
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+- rule_id: id-d4af213a2e
+  program: COUSR03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Populate screen header details
+  rule_text: THE User Deletion Screen SHALL fill the header with the titles, transaction
+    ID, program name, current date (MM/DD/YY) and current time (HH:MM:SS)
+  traceability_lines:
+  - 243
+  - 245
+  - 247
+  - 248
+  - 249
+  - 250
+  - 252
+  - 253
+  - 254
+  - 256
+  - 258
+  - 259
+  - 260
+  - 262
+- rule_id: id-700f09fece
+  program: COUSR03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Clear deletion screen fields
+  rule_text: WHEN the operator asks to clear the screen, THE User Deletion Screen
+    SHALL blank all user fields and the message and show the empty delete screen
+  traceability_lines:
+  - 341
+  - 343
+  - 344
+  - 349
+  - 351
+  - 352
+  - 353
+  - 354
+  - 355
+  - 356
+- rule_id: id-64a3a2058c
+  program: COUSR03C
+  disposition: captured
+  rule_name: Show delete screen on first entry
+  rule_text: WHEN the user deletion function is entered with caller data and is not
+    a re-entry (`CDEMO-PGM-REENTER` not 1), THE User Deletion SHALL reset the error
+    state and message, prefill the user ID with the previously selected user (`CDEMO-CU03-USR-SELECTED`)
+    and look that user up when one was supplied, then show the delete screen
+  traceability_lines:
+  - 82
+  - 84
+  - 87
+  - 88
+  - 90
+  - 93
+  - 94
+  - 95
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  req_ids:
+  - REQ-F-071
+  - REQ-F-072
+  - REQ-F-073
+- rule_id: id-05e77bd717
+  program: COUSR03C
+  disposition: captured
+  rule_name: Route operator request on re-entry
+  rule_text: WHILE the user deletion function is re-entered (`CDEMO-PGM-REENTER`),
+    WHEN the operator presses Enter, PF4 or PF5, THE User Deletion SHALL look up the
+    user for Enter, clear the screen for PF4, and delete the user for PF5
+  traceability_lines:
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 119
+  - 120
+  - 121
+  - 122
+  - 130
+  - 131
+  - 132
+  req_ids:
+  - REQ-F-074
+  - REQ-F-075
+  - REQ-F-076
+- rule_id: id-0813bcf8bc
+  program: COUSR03C
+  disposition: captured
+  rule_name: Reject unrecognised key
+  rule_text: IF the operator presses a key other than Enter, PF3, PF4, PF5 or PF12,
+    THEN THE User Deletion SHALL show the delete screen again with the invalid-key
+    message
+  traceability_lines:
+  - 126
+  - 128
+  - 129
+  req_id: REQ-F-077
+- rule_id: id-9a63b5466e
+  program: COUSR03C
+  disposition: captured
+  rule_name: Require user ID for lookup
+  rule_text: IF a lookup is requested with an empty user ID (`USRIDINI` is spaces
+    or low-values), THEN THE User Lookup Validation SHALL flag an error, show 'User
+    ID can NOT be empty...' and return the cursor to the user ID field
+  traceability_lines:
+  - 142
+  - 144
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 154
+  req_id: REQ-F-078
+- rule_id: id-89eeda9e1b
+  program: COUSR03C
+  disposition: captured
+  rule_name: Display found user details
+  rule_text: WHEN the entered user ID is not empty and no error has been flagged,
+    THE User Lookup SHALL look up the user by the entered ID and display the user's
+    first name, last name and user type when the lookup succeeds
+  traceability_lines:
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  req_ids:
+  - REQ-F-079
+  - REQ-F-081
+- rule_id: id-33a6850ebc
+  program: COUSR03C
+  disposition: captured
+  rule_name: Require user ID for deletion
+  rule_text: IF a deletion is requested with an empty user ID (`USRIDINI` is spaces
+    or low-values), THEN THE User Deletion Validation SHALL flag an error and show
+    'User ID can NOT be empty...' without deleting anything
+  traceability_lines:
+  - 174
+  - 176
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 186
+  req_id: REQ-F-084
+- rule_id: id-93afd21364
+  program: COUSR03C
+  disposition: captured
+  rule_name: Lock and delete requested user
+  rule_text: WHEN a deletion is requested with a non-empty user ID and no error flagged,
+    THE User Deletion SHALL read the user record for update by the entered user ID
+    and then request its deletion
+  traceability_lines:
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  req_ids:
+  - REQ-F-085
+  - REQ-N-001
+- rule_id: id-d18e3027af
+  program: COUSR03C
+  disposition: captured
+  rule_name: Retrieve user for confirmation
+  rule_text: 'WHEN a user record is requested by user ID, THE User Lookup SHALL retrieve
+    the user for update and prompt for PF5 confirmation on success; on an unexpected
+    failure flag an error and show ''Unable to lookup User...'' (physical store: `USRSEC`)'
+  traceability_lines:
+  - 267
+  - 269
+  - 270
+  - 271
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 280
+  - 281
+  - 283
+  - 284
+  - 285
+  - 286
+  - 293
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 300
+  req_ids:
+  - REQ-F-079
+  - REQ-F-080
+  - REQ-F-083
+- rule_id: id-2e2e73f8e6
+  program: COUSR03C
+  disposition: captured
+  rule_name: Report user not found on lookup
+  rule_text: IF no user exists for the requested user ID, THEN THE User Lookup SHALL
+    flag an error and show 'User ID NOT found...' with the cursor on the user ID field
+  traceability_lines:
+  - 287
+  - 288
+  - 289
+  - 290
+  - 291
+  - 292
+  req_id: REQ-F-082
+- rule_id: id-b66a6cd0ec
+  program: COUSR03C
+  disposition: captured
+  rule_name: Delete user and confirm
+  rule_text: WHEN a confirmed deletion of the user record is requested, THE User Deletion
+    SHALL delete the user record (`USRSEC`); on success clear the screen and show
+    'User <id> has been deleted ...' in green, and on an unexpected failure show 'Unable
+    to Update User...'
+  traceability_lines:
+  - 305
+  - 307
+  - 308
+  - 309
+  - 310
+  - 311
+  - 313
+  - 314
+  - 315
+  - 316
+  - 317
+  - 318
+  - 319
+  - 320
+  - 321
+  - 322
+  - 329
+  - 332
+  - 333
+  - 334
+  - 335
+  - 336
+  req_ids:
+  - REQ-F-086
+  - REQ-F-088
+- rule_id: id-32ca4899a2
+  program: COUSR03C
+  disposition: captured
+  rule_name: Report user not found on deletion
+  rule_text: IF the user to delete is not found, THEN THE User Deletion SHALL show
+    'User ID NOT found...' with the cursor on the user ID field
+  traceability_lines:
+  - 323
+  - 325
+  - 326
+  - 327
+  - 328
+  req_id: REQ-F-087
+- rule_id: id-4568a1a7ae
+  program: COSGN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture sign-on screen entries
+  rule_text: WHEN the user submits the sign-on screen with Enter, THE Sign-On Screen
+    Input SHALL capture the entered sign-on screen values and record the capture outcome
+    in the response and reason codes
+  traceability_lines:
+  - 108
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+- rule_id: id-2b35035913
+  program: COSGN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Populate sign-on screen header
+  rule_text: THE Sign-On Screen Display SHALL fill in the header with the titles,
+    transaction and program identifiers, the current date as MM/DD/YY and the time
+    as HH:MM:SS, and the application and system identifiers
+  traceability_lines:
+  - 177
+  - 179
+  - 181
+  - 182
+  - 183
+  - 184
+  - 186
+  - 187
+  - 188
+  - 190
+  - 192
+  - 193
+  - 194
+  - 196
+  - 198
+  - 199
+  - 200
+  - 202
+  - 203
+  - 204
+- rule_id: id-2609ae9fd9
+  program: COSGN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Display blank sign-on screen on first entry
+  rule_text: WHEN the sign-on transaction is started with no prior caller data (`EIBCALEN`
+    = `0`), THE Sign-On Screen Handler SHALL reset the error state and message, clear
+    the screen content, position the cursor on the user ID field and display the blank
+    sign-on screen
+  traceability_lines:
+  - 73
+  - 75
+  - 77
+  - 78
+  - 80
+  - 81
+  - 82
+  - 83
+- rule_id: id-d53c6aed88
+  program: COSGN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Report user verification failure
+  rule_text: IF the user security lookup fails with an error, THEN THE Sign-On Credential
+    Validation SHALL redisplay the sign-on screen with 'Unable to verify the User
+    ...' and the cursor on the user ID field
+  traceability_lines:
+  - 252
+  - 254
+  - 255
+  - 256
+  - 257
+- rule_id: id-105e837722
+  program: COSGN00C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Show sign-on screen with message
+  rule_text: THE Sign-On Screen Handler SHALL display the sign-on screen with the
+    header information and the current message
+  traceability_lines:
+  - 145
+  - 147
+  - 149
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+- rule_id: id-9c9f4187f8
+  program: COSGN00C
+  disposition: captured
+  rule_name: Reject sign-on with missing user ID
+  rule_text: IF the entered user ID (`USERIDI`) is blank or low-values, THEN THE Sign-On
+    Validation SHALL set the error indicator to `'Y'`, prompt with `'Please enter
+    User ID ...'`, position the cursor on the user ID field and redisplay the sign-on
+    screen
+  traceability_lines:
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  req_id: REQ-F-004
+- rule_id: id-7538c0df1b
+  program: COSGN00C
+  disposition: captured
+  rule_name: Reject sign-on with missing password
+  rule_text: IF a user ID was entered but the password (`PASSWDI`) is blank or low-values,
+    THEN THE Sign-On Validation SHALL set the error indicator to `'Y'`, prompt with
+    `'Please enter Password ...'`, position the cursor on the password field and redisplay
+    the sign-on screen
+  traceability_lines:
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  req_id: REQ-F-005
+- rule_id: id-035daa5ec8
+  program: COSGN00C
+  disposition: captured
+  rule_name: Route Enter key to credential processing
+  rule_text: WHEN the user submits the sign-on screen by pressing Enter (`DFHENTER`),
+    THE Sign-On Request Router SHALL process the entered user ID and password credentials
+  traceability_lines:
+  - 84
+  - 85
+  - 86
+  - 87
+  - 95
+  - 96
+  req_id: REQ-F-002
+- rule_id: id-de9766d991
+  program: COSGN00C
+  disposition: captured
+  rule_name: Reject unsupported key with invalid-key message
+  rule_text: IF the user presses a key other than Enter or PF3 on the sign-on screen,
+    THEN THE Sign-On Request Router SHALL redisplay the sign-on screen with the message
+    'Invalid key pressed. Please see below...'
+  traceability_lines:
+  - 91
+  - 93
+  - 94
+  req_id: REQ-F-003
+- rule_id: id-0ef5dc2987
+  program: COSGN00C
+  disposition: captured
+  rule_name: Normalize credentials to upper case
+  rule_text: THE Sign-On Credential Validation SHALL convert the entered user ID and
+    password to upper case and record the user ID as the executing user
+  traceability_lines:
+  - 128
+  - 129
+  - 130
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  req_id: REQ-F-006
+- rule_id: id-c7b68d667d
+  program: COSGN00C
+  disposition: captured
+  rule_name: Look up user security record
+  rule_text: WHILE no sign-on validation error has been flagged (`WS-ERR-FLG` is not
+    `'Y'`), THE Sign-On Credential Validation SHALL read the user security record
+    for the entered user ID from the user security file (`WS-USRSEC-FILE`) and evaluate
+    the result
+  traceability_lines:
+  - 138
+  - 139
+  - 140
+  - 209
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 221
+  req_ids:
+  - REQ-F-007
+  - REQ-F-008
+- rule_id: id-072fc2a430
+  program: COSGN00C
+  disposition: captured
+  rule_name: Reject wrong password
+  rule_text: WHILE the user security record for the entered user ID was found, WHEN
+    the stored password (`SEC-USR-PWD`) does not match the entered password (`WS-USER-PWD`),
+    THE Sign-On Credential Validation SHALL redisplay the sign-on screen with 'Wrong
+    Password. Try again ...' and the cursor on the password field
+  traceability_lines:
+  - 222
+  - 223
+  - 241
+  - 242
+  - 243
+  - 244
+  - 245
+  - 246
+  req_id: REQ-F-009
+- rule_id: id-59a6429b3d
+  program: COSGN00C
+  disposition: captured
+  rule_name: Reject unknown user
+  rule_text: IF no user security record is found for the entered user ID, THEN THE
+    Sign-On Credential Validation SHALL redisplay the sign-on screen with 'User not
+    found. Try again ...' and the cursor on the user ID field
+  traceability_lines:
+  - 247
+  - 249
+  - 250
+  - 251
+  req_id: REQ-F-010
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-2e33f73047
+- req_id: REQ-F-002
+  rule_ids:
+  - id-035daa5ec8
+- req_id: REQ-F-003
+  rule_ids:
+  - id-de9766d991
+- req_id: REQ-F-004
+  rule_ids:
+  - id-9c9f4187f8
+- req_id: REQ-F-005
+  rule_ids:
+  - id-7538c0df1b
+- req_id: REQ-F-006
+  rule_ids:
+  - id-0ef5dc2987
+- req_id: REQ-F-007
+  rule_ids:
+  - id-c7b68d667d
+- req_id: REQ-F-008
+  rule_ids:
+  - id-c7b68d667d
+- req_id: REQ-F-009
+  rule_ids:
+  - id-072fc2a430
+- req_id: REQ-F-010
+  rule_ids:
+  - id-59a6429b3d
+- req_id: REQ-F-011
+  rule_ids:
+  - id-57f66b71c3
+- req_id: REQ-F-012
+  rule_ids:
+  - id-57f66b71c3
+- req_id: REQ-F-013
+  rule_ids:
+  - id-57f66b71c3
+- req_id: REQ-F-014
+  rule_ids:
+  - id-7b05f6fb7f
+- req_id: REQ-F-015
+  rule_ids:
+  - id-bcb43310b8
+- req_id: REQ-F-016
+  rule_ids:
+  - id-a81c404e30
+- req_id: REQ-F-017
+  rule_ids:
+  - id-380160cf49
+- req_id: REQ-F-018
+  rule_ids:
+  - id-380160cf49
+- req_id: REQ-F-019
+  rule_ids:
+  - id-8b707e6c21
+- req_id: REQ-F-020
+  rule_ids:
+  - id-8b707e6c21
+- req_id: REQ-F-021
+  rule_ids:
+  - id-429d68a36e
+- req_id: REQ-F-022
+  rule_ids:
+  - id-ac32170dd5
+- req_id: REQ-F-023
+  rule_ids:
+  - id-b0516493a4
+- req_id: REQ-F-024
+  rule_ids:
+  - id-39fbbc8b51
+- req_id: REQ-F-025
+  rule_ids:
+  - id-39fbbc8b51
+- req_id: REQ-F-026
+  rule_ids:
+  - id-39fbbc8b51
+- req_id: REQ-F-027
+  rule_ids:
+  - id-1a5c931d8b
+- req_id: REQ-F-028
+  rule_ids:
+  - id-75da7b3521
+- req_id: REQ-F-029
+  rule_ids:
+  - id-75da7b3521
+- req_id: REQ-F-030
+  rule_ids:
+  - id-d75c3cda8b
+- req_id: REQ-F-031
+  rule_ids:
+  - id-d75c3cda8b
+- req_id: REQ-F-032
+  rule_ids:
+  - id-ab4e816967
+- req_id: REQ-F-033
+  rule_ids:
+  - id-98f16917e6
+- req_id: REQ-F-034
+  rule_ids:
+  - id-98f16917e6
+- req_id: REQ-F-035
+  rule_ids:
+  - id-533e01c61a
+- req_id: REQ-F-036
+  rule_ids:
+  - id-017cb1c84e
+- req_id: REQ-F-037
+  rule_ids:
+  - id-aaacb4cd0c
+- req_id: REQ-F-038
+  rule_ids:
+  - id-7d3f03664e
+  - id-fcbd776287
+  - id-33521eff59
+  - id-10fab09298
+  - id-073f5266b1
+  - id-3168cbc724
+  - id-f0887f107a
+  - id-829820869f
+  - id-2feeb7f023
+- req_id: REQ-F-039
+  rule_ids:
+  - id-a616b830ba
+- req_id: REQ-F-040
+  rule_ids:
+  - id-fcc2e73288
+  - id-192d919a8a
+  - id-1274ec7eb3
+- req_id: REQ-F-041
+  rule_ids:
+  - id-fcc2e73288
+- req_id: REQ-F-042
+  rule_ids:
+  - id-192d919a8a
+- req_id: REQ-F-043
+  rule_ids:
+  - id-1274ec7eb3
+- req_id: REQ-F-044
+  rule_ids:
+  - id-bfae625594
+- req_id: REQ-F-045
+  rule_ids:
+  - id-8c60e7f691
+- req_id: REQ-F-046
+  rule_ids:
+  - id-aedf41ed41
+- req_id: REQ-F-047
+  rule_ids:
+  - id-4272ea0a57
+- req_id: REQ-F-048
+  rule_ids:
+  - id-92c19c54ec
+- req_id: REQ-F-049
+  rule_ids:
+  - id-fec43d88ce
+- req_id: REQ-F-050
+  rule_ids:
+  - id-fec43d88ce
+- req_id: REQ-F-051
+  rule_ids:
+  - id-6ac3c5e296
+- req_id: REQ-F-052
+  rule_ids:
+  - id-6ac3c5e296
+- req_id: REQ-F-053
+  rule_ids:
+  - id-6ac3c5e296
+- req_id: REQ-F-054
+  rule_ids:
+  - id-6ac3c5e296
+- req_id: REQ-F-055
+  rule_ids:
+  - id-e266677e6a
+- req_id: REQ-F-056
+  rule_ids:
+  - id-1769118087
+- req_id: REQ-F-057
+  rule_ids:
+  - id-f4c6c3339f
+- req_id: REQ-F-058
+  rule_ids:
+  - id-f4c6c3339f
+  - id-86a2b440cf
+- req_id: REQ-F-059
+  rule_ids:
+  - id-2b11dab1fc
+- req_id: REQ-F-060
+  rule_ids:
+  - id-861d1a30b5
+- req_id: REQ-F-061
+  rule_ids:
+  - id-6152d0dfd7
+- req_id: REQ-F-062
+  rule_ids:
+  - id-6a1e870313
+- req_id: REQ-F-063
+  rule_ids:
+  - id-b3824d7205
+- req_id: REQ-F-064
+  rule_ids:
+  - id-4fd98efa19
+- req_id: REQ-F-065
+  rule_ids:
+  - id-4fd98efa19
+- req_id: REQ-F-066
+  rule_ids:
+  - id-7a11b16202
+- req_id: REQ-F-067
+  rule_ids:
+  - id-463a2a82df
+  - id-dd89826283
+- req_id: REQ-F-068
+  rule_ids:
+  - id-463a2a82df
+- req_id: REQ-F-069
+  rule_ids:
+  - id-dd89826283
+- req_id: REQ-F-070
+  rule_ids:
+  - id-e3f49a81eb
+- req_id: REQ-F-071
+  rule_ids:
+  - id-64a3a2058c
+- req_id: REQ-F-072
+  rule_ids:
+  - id-64a3a2058c
+- req_id: REQ-F-073
+  rule_ids:
+  - id-64a3a2058c
+- req_id: REQ-F-074
+  rule_ids:
+  - id-05e77bd717
+- req_id: REQ-F-075
+  rule_ids:
+  - id-05e77bd717
+- req_id: REQ-F-076
+  rule_ids:
+  - id-05e77bd717
+- req_id: REQ-F-077
+  rule_ids:
+  - id-0813bcf8bc
+- req_id: REQ-F-078
+  rule_ids:
+  - id-9a63b5466e
+- req_id: REQ-F-079
+  rule_ids:
+  - id-89eeda9e1b
+  - id-d18e3027af
+- req_id: REQ-F-080
+  rule_ids:
+  - id-d18e3027af
+- req_id: REQ-F-081
+  rule_ids:
+  - id-89eeda9e1b
+- req_id: REQ-F-082
+  rule_ids:
+  - id-2e2e73f8e6
+- req_id: REQ-F-083
+  rule_ids:
+  - id-d18e3027af
+- req_id: REQ-F-084
+  rule_ids:
+  - id-33a6850ebc
+- req_id: REQ-F-085
+  rule_ids:
+  - id-93afd21364
+- req_id: REQ-F-086
+  rule_ids:
+  - id-b66a6cd0ec
+- req_id: REQ-F-087
+  rule_ids:
+  - id-32ca4899a2
+- req_id: REQ-F-088
+  rule_ids:
+  - id-b66a6cd0ec
+- req_id: REQ-F-089
+  rule_ids:
+  - id-8a45663876
+- req_id: REQ-F-090
+  rule_ids:
+  - id-8a45663876
+- req_id: REQ-F-091
+  rule_ids:
+  - id-8a45663876
+- req_id: REQ-F-092
+  rule_ids:
+  - id-8a45663876
+- req_id: REQ-F-093
+  rule_ids:
+  - id-bf08366ed5
+- req_id: REQ-F-094
+  rule_ids:
+  - id-bf08366ed5
+- req_id: REQ-F-095
+  rule_ids:
+  - id-1ee853b362
+- req_id: REQ-F-096
+  rule_ids:
+  - id-1ee853b362
+- req_id: REQ-F-097
+  rule_ids:
+  - id-1ee853b362
+- req_id: REQ-F-098
+  rule_ids:
+  - id-1ee853b362
+- req_id: REQ-F-099
+  rule_ids:
+  - id-1ee853b362
+- req_id: REQ-F-100
+  rule_ids:
+  - id-86f000ec2e
+- req_id: REQ-F-101
+  rule_ids:
+  - id-c254e9d69d
+- req_id: REQ-N-001
+  rule_ids:
+  - id-93afd21364
+- req_id: REQ-N-002
+  rule_ids:
+  - id-8a45663876
+- req_id: REQ-N-003
+  rule_ids:
+  - id-86f000ec2e
+  - id-c254e9d69d

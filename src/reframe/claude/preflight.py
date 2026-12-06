@@ -13,7 +13,8 @@ import re
 import shutil
 import subprocess
 from dataclasses import dataclass, field
-from typing import Callable
+from datetime import datetime, timedelta, timezone
+from typing import Any, Callable
 
 from reframe.claude import plugin
 from reframe.claude.runner import environment
@@ -68,6 +69,39 @@ def auth_status(env: dict[str, str]) -> dict:
         return {}
 
 
+# A login that runs out partway through fails a step hours into the run (P2-17): the Claude assessment took about two hours
+# on CardDemo and two and a half on Bank-of-Z, so a login must last this long from the start.
+HOURS_NEEDED = 3
+
+
+def login_expires(status: dict[str, Any]) -> datetime | None:
+    """When Claude Code's login runs out (`loginExpiresAt`, as seconds, milliseconds or an ISO time), or None if it says not."""
+    value = status.get("loginExpiresAt")
+    try:
+        if isinstance(value, (int, float)) or (isinstance(value, str) and value.strip().isdigit()):
+            number = float(value)
+            return datetime.fromtimestamp(number / 1000 if number > 1e11 else number, timezone.utc)
+        if isinstance(value, str) and value.strip():
+            when = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+            return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        return None
+    return None
+
+
+def signin(status: dict[str, Any], hours: float = HOURS_NEEDED, now: datetime | None = None) -> tuple[bool, str, str]:
+    """Claude Code's subscription sign-in: (whether it will do, what was found, the fix). It will not do when no one is signed
+    in, or when the login runs out within `hours`."""
+    if not status.get("loggedIn") or status.get("apiProvider", "firstParty") != "firstParty":
+        return False, (status.get("authMethod") or "not signed in") if status else "unknown", "sign in with: claude auth login"
+    method = status.get("subscriptionType") or status.get("authMethod") or "signed in"
+    ends = login_expires(status)
+    if ends and ends - (now or datetime.now(timezone.utc)) < timedelta(hours=hours):
+        return (False, f"{method}, but the login runs out at {ends:%Y-%m-%d %H:%M} UTC",
+                f"the login runs out before a step of up to {hours:g} hours can finish: sign in again with: claude auth login")
+    return True, method + (f", the login lasting until {ends:%Y-%m-%d %H:%M} UTC" if ends else ""), ""
+
+
 def python_version(env: dict[str, str]) -> tuple[int, int] | None:
     result = _run(["python3", "-c", "import sys; print(sys.version_info[0], sys.version_info[1])"], env)
     try:
@@ -94,10 +128,8 @@ def check(auth: str, aws_identity: Callable[[], dict] | None = None, which: Call
     report.checks.append(Check("Claude Code", bool(version), version or "not found",
                                "install Claude Code (reframe setup offers it), then run reframe claude again"))
     if auth == "subscription":
-        status = auth_status(env) if version else {}
-        signed = bool(status.get("loggedIn")) and status.get("apiProvider", "firstParty") == "firstParty"
-        report.checks.append(Check("Claude sign-in (subscription)", signed, status.get("authMethod", "not signed in") if status else "unknown",
-                                   "sign in with: claude auth login  (then run reframe resume)"))
+        signed, found, fix = signin(auth_status(env) if version else {})
+        report.checks.append(Check("Claude sign-in (subscription)", signed, found, f"{fix}  (then run reframe resume)" if fix else ""))
     elif auth == "api-key":
         key = source.get("ANTHROPIC_API_KEY", "")
         report.checks.append(Check("Anthropic API key (ANTHROPIC_API_KEY)", bool(key.strip()), "set" if key.strip() else "not set",

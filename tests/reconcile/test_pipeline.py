@@ -101,7 +101,17 @@ class PipelineTest(InputsTest):
         self.assertEqual([q["id"] for q in data["sme"]], ["SME-001"])
         self.assertEqual(len(data["requirements"]), 3)
         self.assertTrue(all(r["requirements"] for r in data["rules"]))  # every recommended rule backs a requirement
-        self.assertEqual([n[0] for n in data["nav"]], ["AWS Transform's review", "Claude's review", "AWS Transform and Claude compared"])
+        self.assertEqual([n[0] for n in data["nav"]], ["AWS Transform's review", "Claude's review", "AWS Transform and Claude compared", "Source code"])
+        # RV-01: each cited file has a page with the rule marked on its lines, and the review's citations open it
+        self.assertEqual(data["source"]["code"], "../code/")
+        from reframe.report import code
+        program = self.folder.path(code.FOLDER) / "app/cbl/PROG1.cbl.html"
+        shown = json.loads(re.search(r"const D = (.*?);\n", program.read_text()).group(1))
+        mark = next(r for r in shown["rules"] if r["key"] == merged["key"])
+        self.assertEqual((mark["ranges"], mark["review"], shown["lines"][:3]), ([[1, 3]], "reconciled", ["line 1", "line 2", "line 3"]))
+        self.assertTrue(mark["hash"].startswith("#/c/"))
+        self.assertEqual(shown["reviews"]["reconciled"], "../reconcile/index.html")
+        self.assertIn("app/cbl/PROG1.cbl", (self.folder.path(code.FOLDER) / "index.html").read_text())
         self.assertIn('"Reconciled review", "../reconcile/index.html"', self.folder.path("outputs/report/index.html").read_text())
         self.assertIn('"reconciled": "../reconcile/index.html"', self.folder.path("outputs/comparison/index.html").read_text())
 
@@ -116,6 +126,13 @@ class PipelineTest(InputsTest):
         self.assertIn("../aws/index.html", copied)
         self.assertNotIn("../report/index.html", copied)
         self.assertIn('"reconciled": "../reconciled/index.html"', (target / "comparison" / "index.html").read_text())
+        self.assertFalse((target / "code").exists())  # the whole source is copied only when asked
+        self.assertIn('"code": null', copied)
+        manifest = publish.publish(self.folder, target, with_source=True)
+        self.assertIn("code/app/cbl/PROG1.cbl.html", manifest["files"])
+        self.assertIn('"code": "../code/"', (target / "reconciled" / "index.html").read_text())
+        self.assertIn('"reconciled": "../reconciled/index.html"', (target / "code/app/cbl/PROG1.cbl.html").read_text())
+        self.assertIn("Source code", (target / "index.html").read_text())
 
     def test_sign_offs_reach_the_status_and_the_reconciled_review(self):
         import io

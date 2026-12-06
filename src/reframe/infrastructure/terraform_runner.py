@@ -15,6 +15,7 @@ from __future__ import annotations
 import contextlib
 import fcntl
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -23,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from reframe.core.errors import NotSent, Outcome, Stop, Uncertain
-from reframe.core.runfolder import Changes, RunFolder, home
+from reframe.core.runfolder import Changes, RunFolder, home, iso
 from reframe.core.shell import Aws, Runner, base_environment, run_subprocess
 
 ROOTS = ("bootstrap", "project")
@@ -83,7 +84,7 @@ class Terraform:
         if result.returncode != 0:
             message = f"terraform {arguments[0]} in {root} failed: {_last_error(result.stderr or result.stdout)}"
             if changes:
-                raise Uncertain(message)
+                raise Uncertain(limit_reached(result.stderr or result.stdout) + message)
             raise Stop(Outcome.FAILED, message + f" (log: {log})")
         return result.stdout
 
@@ -145,7 +146,12 @@ class Terraform:
     # ---- stage 2 -------------------------------------------------------------------------------
 
     def apply(self, root: str, changes: Changes, backend: dict[str, str] | None = None, step: str | None = None) -> dict[str, Any]:
-        """Plan, check that the plan only creates, apply it, and record what was created and the outputs."""
+        """Plan, check that the plan only creates, record what it will create, apply it, and return the record and outputs.
+
+        The record is written before the apply: an apply that fails part way (a region at its VPC limit, 1 December 2026)
+        has already made some of the plan's resources, and the retry plans only the rest. Recorded after the apply, the
+        first ones were never in the record, and teardown later refused to delete anything. Every address in it is one
+        this run's own plan created; one that never reached AWS is not in the state, so no destroy plan names it."""
         step = step or f"terraform-{root}-apply"
         if changes.receipt(step) is not None:
             return changes.receipt(step)
@@ -154,16 +160,16 @@ class Terraform:
         def check_and_apply() -> dict[str, Any]:
             plan = self.plan(root)
             created = only_creates(plan)
-            if created:
-                self._tf(root, "apply", "-input=false", "-no-color", "apply.tfplan", timeout=3600, changes=True)
             previous = (self.folder.load(f"terraform/{root}/created.json") or [])
             everything = sorted(set(previous) | set(created))
-            self.folder.save(f"terraform/{root}/created.json", everything)
+            self.folder.save(f"terraform/{root}/created.json", everything)  # before the apply, so a part-way apply is recorded
+            if created or outputs_change(plan):  # a plan that changes only outputs is applied too, or they never reach the state
+                self._tf(root, "apply", "-input=false", "-no-color", "apply.tfplan", timeout=3600, changes=True)
             return {"created": everything, "outputs": self.outputs(root)}
 
         def settle():
             plan = self.plan(root)
-            if not only_creates(plan):
+            if not only_creates(plan) and not outputs_change(plan):
                 return {"created": self.folder.load(f"terraform/{root}/created.json") or [], "outputs": self.outputs(root),
                         "settled_from": "an empty plan"}
             return None
@@ -176,23 +182,41 @@ class Terraform:
 
     def destroy(self, root: str, changes: Changes, backend: dict[str, str] | None = None, targets: list[str] | None = None,
                 step: str | None = None) -> dict[str, Any]:
-        """Plan a destroy (of the whole root, or only `targets`), check it deletes only what this run created, and apply it."""
+        """Plan a destroy (of the whole root, or only `targets`), check it deletes only what this run created, and apply it.
+
+        When the root's state holds resources the run has no record of (a run from before the record was written ahead of
+        the apply), only the recorded ones are destroyed, by a destroy targeted at them, which is checked the same way; the
+        rest are returned in `left` for the person to see. A destroy that would reach anything unrecorded is still refused."""
         step = step or f"terraform-{root}-destroy"
-        if changes.receipt(step) is not None:
-            return changes.receipt(step)
+        prior = changes.receipt(step)
+        if prior is not None and not prior.get("left"):
+            return prior
+        if prior is not None:  # it left resources: a later teardown plans again, for what is recorded by then
+            self.folder.rename(f"changes/{step}.receipt.json", f"changes/{step}.left-{len(prior['left'])}-{iso().replace(':', '')}.json")
         created = set(self.folder.load(f"terraform/{root}/created.json") or [])
         self.init(root, backend)
 
-        def check_and_destroy() -> dict[str, Any]:
+        def unrecorded(plan: dict[str, Any]) -> list[str]:
+            return sorted(c["address"] for c in _managed(plan) if c["change"]["actions"] == ["delete"] and not recorded(c, created))
+
+        def destroy_plan() -> tuple[dict[str, Any], list[str]]:
             plan = self.plan(root, destroy=True, targets=targets)
+            left = unrecorded(plan) if not targets else []
+            if left:  # destroy only what this run recorded; the targeted plan is checked again below
+                mine = sorted(c["address"] for c in _managed(plan) if recorded(c, created))
+                plan = self.plan(root, destroy=True, targets=mine) if mine else {"resource_changes": []}
+            return plan, left
+
+        def check_and_destroy() -> dict[str, Any]:
+            plan, left = destroy_plan()
             deleted = only_deletes(plan, created)
             if deleted:
                 self._tf(root, "apply", "-input=false", "-no-color", "destroy.tfplan", timeout=3600, changes=True)
-            return {"deleted": deleted}
+            return {"deleted": deleted, "left": left}
 
         def settle():
-            plan = self.plan(root, destroy=True, targets=targets)
-            return {"deleted": [], "settled_from": "nothing left to destroy"} if not only_deletes(plan, created) else None
+            plan, left = destroy_plan()
+            return {"deleted": [], "left": left, "settled_from": "nothing left to destroy"} if not only_deletes(plan, created) else None
 
         receipt = changes.apply(step, "terraform destroy", {"root": root}, check_and_destroy, settle)
         self.folder.event("terraform_destroyed", root=root, resources=len(receipt["deleted"]))
@@ -267,18 +291,53 @@ def only_creates(plan: dict[str, Any]) -> list[str]:
     return created
 
 
+def outputs_change(plan: dict[str, Any]) -> bool:
+    """Whether the plan sets or changes an output. A run that reuses another run's resources (P1-31) makes nothing in the
+    project root, and its outputs reach the state only by an apply: on 2 December 2026 a run that skipped the apply found
+    no outputs and stopped."""
+    return any((change.get("actions") or ["no-op"]) != ["no-op"] for change in (plan.get("output_changes") or {}).values())
+
+
+# Modules the project root renamed with `moved` blocks (P1-31, 1 December 2026): a run recorded before then holds the old address
+MOVED = ("module.repo", "module.reimagine_role")
+
+
+def recorded(change: dict[str, Any], created: set[str]) -> bool:
+    """Whether a planned change is to a resource this run recorded, under its address now, the address Terraform says it
+    moved from, or the address it had before the `moved` blocks."""
+    names = {change["address"], change.get("previous_address") or ""}
+    for module in MOVED:
+        names |= {n.replace(f"{module}[0].", f"{module}.", 1) for n in list(names) if n.startswith(f"{module}[0].")}
+    return bool(names & created)
+
+
 def only_deletes(plan: dict[str, Any], created: set[str]) -> list[str]:
     """The addresses a destroy plan deletes. Anything else, or anything this run did not create, is refused."""
     deleted, refused = [], []
     for change in _managed(plan):
         actions = change["change"]["actions"]
-        if actions == ["delete"] and change["address"] in created:
+        if actions == ["delete"] and recorded(change, created):
             deleted.append(change["address"])
         elif actions != ["no-op"]:
             refused.append(f"{change['address']} ({'/'.join(actions)})")
     if refused:
         raise Stop(Outcome.REFUSED, "the destroy plan reaches resources this run did not create, so nothing was destroyed: " + ", ".join(refused))
     return deleted
+
+
+LIMITS = {"VpcLimitExceeded": "the region is at its VPC limit", "AddressLimitExceeded": "the region is at its Elastic IP limit",
+          "InternetGatewayLimitExceeded": "the region is at its internet gateway limit"}
+
+
+def limit_reached(text: str) -> str:
+    """Put first, in plain words, an AWS limit that refused part of an apply (P1-27): the resources made before it are kept
+    and recorded, and reframe resume makes the rest once there is room. Empty when no limit is named."""
+    found = re.search(r"\b(\w*LimitExceeded)\b", text)
+    if not found:
+        return ""
+    name = found.group(1)
+    return (f"AWS refused part of it: {LIMITS.get(name, 'an AWS limit was reached')} ({name}). Make room (another run's teardown, "
+            "or a higher limit), then reframe resume makes the rest; ")
 
 
 def _last_error(text: str) -> str:

@@ -1,0 +1,328 @@
+screens:
+- id: SCR-001
+  name: COACTUP.bms
+  program: COACTUPC
+  description: '[INFERRED: Screen for program COACTUPC]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: ACCTSID
+    type: input
+    length: 11
+  - name: ACSTTUS
+    type: input
+    length: 1
+  - name: OPNYEAR
+    type: input
+    length: 4
+  - name: OPNMON
+    type: input
+    length: 2
+  - name: OPNDAY
+    type: input
+    length: 2
+  - name: ACRDLIM
+    type: input
+    length: 15
+  - name: EXPYEAR
+    type: input
+    length: 4
+  - name: EXPMON
+    type: input
+    length: 2
+  - name: EXPDAY
+    type: input
+    length: 2
+  - name: ACSHLIM
+    type: input
+    length: 15
+  - name: RISYEAR
+    type: input
+    length: 4
+  - name: RISMON
+    type: input
+    length: 2
+  - name: RISDAY
+    type: input
+    length: 2
+  - name: ACURBAL
+    type: input
+    length: 15
+  - name: ACRCYCR
+    type: input
+    length: 15
+  - name: AADDGRP
+    type: input
+    length: 10
+  - name: ACRCYDB
+    type: input
+    length: 15
+  - name: ACSTNUM
+    type: input
+    length: 9
+  - name: ACTSSN1
+    type: input
+    length: 3
+  - name: ACTSSN2
+    type: input
+    length: 2
+  - name: ACTSSN3
+    type: input
+    length: 4
+  - name: DOBYEAR
+    type: input
+    length: 4
+  - name: DOBMON
+    type: input
+    length: 2
+  - name: DOBDAY
+    type: input
+    length: 2
+  - name: ACSTFCO
+    type: input
+    length: 3
+  - name: ACSFNAM
+    type: input
+    length: 25
+  - name: ACSMNAM
+    type: input
+    length: 25
+  - name: ACSLNAM
+    type: input
+    length: 25
+  - name: ACSADL1
+    type: input
+    length: 50
+  - name: ACSSTTE
+    type: input
+    length: 2
+  - name: ACSADL2
+    type: input
+    length: 50
+  - name: ACSZIPC
+    type: input
+    length: 5
+  - name: ACSCITY
+    type: input
+    length: 50
+  - name: ACSCTRY
+    type: input
+    length: 3
+  - name: ACSPH1A
+    type: input
+    length: 3
+  - name: ACSPH1B
+    type: input
+    length: 3
+  - name: ACSPH1C
+    type: input
+    length: 4
+  - name: ACSGOVT
+    type: input
+    length: 20
+  - name: ACSPH2A
+    type: input
+    length: 3
+  - name: ACSPH2B
+    type: input
+    length: 3
+  - name: ACSPH2C
+    type: input
+    length: 4
+  - name: ACSEFTC
+    type: input
+    length: 10
+  - name: ACSPFLG
+    type: input
+    length: 1
+  - name: INFOMSG
+    type: input
+    length: 45
+  - name: ERRMSG
+    type: input
+    length: 78
+  - name: FKEYS
+    type: input
+    length: 21
+  - name: FKEY05
+    type: input
+    length: 7
+  - name: FKEY12
+    type: input
+    length: 10
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-002
+  name: COACTVW.bms
+  program: COACTVWC
+  description: '[INFERRED: Screen for program COACTVWC]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: ACCTSID
+    type: input
+    length: 11
+  - name: ACSTTUS
+    type: input
+    length: 1
+  - name: ADTOPEN
+    type: input
+    length: 10
+  - name: ACRDLIM
+    type: input
+    length: 15
+  - name: AEXPDT
+    type: input
+    length: 10
+  - name: ACSHLIM
+    type: input
+    length: 15
+  - name: AREISDT
+    type: input
+    length: 10
+  - name: ACURBAL
+    type: input
+    length: 15
+  - name: ACRCYCR
+    type: input
+    length: 15
+  - name: AADDGRP
+    type: input
+    length: 10
+  - name: ACRCYDB
+    type: input
+    length: 15
+  - name: ACSTNUM
+    type: input
+    length: 9
+  - name: ACSTSSN
+    type: input
+    length: 12
+  - name: ACSTDOB
+    type: input
+    length: 10
+  - name: ACSTFCO
+    type: input
+    length: 3
+  - name: ACSFNAM
+    type: input
+    length: 25
+  - name: ACSMNAM
+    type: input
+    length: 25
+  - name: ACSLNAM
+    type: input
+    length: 25
+  - name: ACSADL1
+    type: input
+    length: 50
+  - name: ACSSTTE
+    type: input
+    length: 2
+  - name: ACSADL2
+    type: input
+    length: 50
+  - name: ACSZIPC
+    type: input
+    length: 5
+  - name: ACSCITY
+    type: input
+    length: 50
+  - name: ACSCTRY
+    type: input
+    length: 3
+  - name: ACSPHN1
+    type: input
+    length: 13
+  - name: ACSGOVT
+    type: input
+    length: 20
+  - name: ACSPHN2
+    type: input
+    length: 13
+  - name: ACSEFTC
+    type: input
+    length: 10
+  - name: ACSPFLG
+    type: input
+    length: 1
+  - name: INFOMSG
+    type: input
+    length: 45
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-003
+  name: COBIL00.bms
+  program: COBIL00C
+  description: '[INFERRED: Screen for program COBIL00C]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: ACTIDIN
+    type: input
+    length: 11
+  - name: CURBAL
+    type: input
+    length: 14
+  - name: CONFIRM
+    type: input
+    length: 1
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation

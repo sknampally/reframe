@@ -1,6 +1,8 @@
 # One run's resources (docs/specification.md, section 4, stage 2): the source
 # bucket and sandbox role, the Neptune graph with its private network, and the
-# reimagine connector's role. State lives in the run's state bucket; Reframe
+# reimagine connector's role. A run that reuses another run's resources
+# (reframe run --reuse, shared_bucket set) makes none of these: only the graph
+# loader, when Claude's graph is loaded. State lives in the run's state bucket; Reframe
 # passes the bucket, key and region at init. Each run is disposable: destroy
 # deletes the source bucket with its contents and the graph without a final
 # snapshot, so nothing billable is left behind.
@@ -61,6 +63,16 @@ variable "existing_graph" {
   }
 }
 
+variable "shared_bucket" {
+  description = "Another run's source bucket that this run uses with that run's connector and graph (reframe run --reuse): no bucket, sandbox role or reimagine role is made. Needs existing_graph."
+  type        = string
+  default     = null
+  validation {
+    condition     = var.shared_bucket == null || var.existing_graph != null
+    error_message = "A shared bucket comes with the other run's graph (existing_graph)."
+  }
+}
+
 variable "graph_loader" {
   description = "Pipeline 2: create the graph loader function that loads Claude's graph into the cluster (docs/pipeline-2.md, stage C7)."
   type        = bool
@@ -90,16 +102,26 @@ provider "aws" {
 
 module "repo" {
   source        = "../modules/repo"
+  count         = var.shared_bucket == null ? 1 : 0
   bucket_name   = "${local.prefix}-src"
   role_name     = "${local.prefix}-sandbox"
   force_destroy = true
+}
+
+moved {
+  from = module.repo
+  to   = module.repo[0]
+}
+
+locals {
+  bucket = var.shared_bucket != null ? var.shared_bucket : one(module.repo[*].bucket)
 }
 
 module "neptune_graph" {
   source         = "../modules/neptune_graph"
   count          = var.existing_graph == null ? 1 : 0
   name           = "${local.prefix}-kg"
-  bucket_name    = module.repo.bucket
+  bucket_name    = local.bucket
   max_capacity   = var.neptune_max_capacity
   instance_count = 1
   final_snapshot = false
@@ -119,10 +141,16 @@ locals {
 
 module "reimagine_role" {
   source              = "../modules/reimagine_role"
+  count               = var.shared_bucket == null ? 1 : 0
   role_name           = "${local.prefix}-rmg"
-  bucket_name         = module.repo.bucket
+  bucket_name         = local.bucket
   cluster_arn         = local.graph.cluster_arn
   cluster_resource_id = local.graph.cluster_resource_id
+}
+
+moved {
+  from = module.reimagine_role
+  to   = module.reimagine_role[0]
 }
 
 module "graph_loader" {
@@ -141,14 +169,14 @@ output "graph_loader" {
 }
 
 output "bucket" {
-  value = module.repo.bucket
+  value = local.bucket
 }
 
 output "reimagine_connector" {
   description = "What Reframe creates the reimagine connector from."
   value = {
     configuration = local.graph.configuration
-    role_arn      = module.reimagine_role.role_arn
+    role_arn      = one(module.reimagine_role[*].role_arn)
     graph         = var.existing_graph != null ? "existing" : "new"
   }
 }

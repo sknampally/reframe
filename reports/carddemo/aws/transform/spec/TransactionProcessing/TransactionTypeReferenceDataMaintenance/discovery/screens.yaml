@@ -1,0 +1,182 @@
+screens:
+- id: SCR-001
+  name: COTRTLI.bms
+  program: COTRTLIC
+  description: '[INFERRED: Screen for program COTRTLIC]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: PAGENO
+    type: input
+    length: 3
+  - name: TRTYPE
+    type: input
+    length: 2
+  - name: TRDESC
+    type: input
+    length: 50
+  - name: TRTSEL1
+    type: input
+    length: 1
+  - name: TRTTYP1
+    type: input
+    length: 2
+  - name: TRTYPD1
+    type: input
+    length: 50
+  - name: TRTSEL2
+    type: input
+    length: 1
+  - name: TRTTYP2
+    type: input
+    length: 2
+  - name: TRTYPD2
+    type: input
+    length: 50
+  - name: TRTSEL3
+    type: input
+    length: 1
+  - name: TRTTYP3
+    type: input
+    length: 2
+  - name: TRTYPD3
+    type: input
+    length: 50
+  - name: TRTSEL4
+    type: input
+    length: 1
+  - name: TRTTYP4
+    type: input
+    length: 2
+  - name: TRTYPD4
+    type: input
+    length: 50
+  - name: TRTSEL5
+    type: input
+    length: 1
+  - name: TRTTYP5
+    type: input
+    length: 2
+  - name: TRTYPD5
+    type: input
+    length: 50
+  - name: TRTSEL6
+    type: input
+    length: 1
+  - name: TRTTYP6
+    type: input
+    length: 2
+  - name: TRTYPD6
+    type: input
+    length: 50
+  - name: TRTSEL7
+    type: input
+    length: 1
+  - name: TRTTYP7
+    type: input
+    length: 2
+  - name: TRTYPD7
+    type: input
+    length: 50
+  - name: TRTSELA
+    type: input
+    length: 1
+  - name: TRTTYPA
+    type: input
+    length: 2
+  - name: TRTDSCA
+    type: input
+    length: 50
+  - name: INFOMSG
+    type: input
+    length: 45
+  - name: ERRMSG
+    type: input
+    length: 78
+  - name: BUTNF02
+    type: input
+    length: 7
+  - name: BUTNF03
+    type: input
+    length: 7
+  - name: BUTNF07
+    type: input
+    length: 10
+  - name: BUTNF08
+    type: input
+    length: 10
+  - name: BUTNF10
+    type: input
+    length: 8
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-002
+  name: COTRTUP.bms
+  program: COTRTUPC
+  description: '[INFERRED: Screen for program COTRTUPC]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: TRTYPCD
+    type: input
+    length: 2
+  - name: TRTYDSC
+    type: input
+    length: 50
+  - name: INFOMSG
+    type: input
+    length: 45
+  - name: ERRMSG
+    type: input
+    length: 78
+  - name: FKEYS
+    type: input
+    length: 21
+  - name: FKEY04
+    type: input
+    length: 9
+  - name: FKEY05
+    type: input
+    length: 8
+  - name: FKEY06
+    type: input
+    length: 6
+  - name: FKEY12
+    type: input
+    length: 10
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation

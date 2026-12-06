@@ -27,7 +27,7 @@ class FakeTerraform:
 
     def destroy(self, root, changes, backend=None):
         self.destroyed.append(root)
-        return {"deleted": ["a"]}
+        return {"deleted": ["a"], "left": list(getattr(self, "left", [])) if root == "project" else []}
 
 
 class TeardownTest(unittest.TestCase):
@@ -68,6 +68,16 @@ class TeardownTest(unittest.TestCase):
         self.assertEqual(self.api.deleted, ["con-1"])
         self.assertEqual(self.tf.destroyed, ["project", "bootstrap"])
         self.assertEqual(result["leftovers"]["exists"], [])
+
+    def test_the_state_bucket_is_kept_while_project_resources_are_left(self):
+        # run 0bd843, 3 December 2026: the state bucket went with the project's Terraform state of what was left in it
+        self.tf.left = ["module.repo.aws_s3_bucket.source"]
+        out = []
+        consented = teardown.ask(self.ctx, lambda prompt: "yes", out.append)
+        result = teardown.delete(self.ctx, consented, out.append)
+        self.assertEqual(self.tf.destroyed, ["project"])
+        kept = next(s for s in result["steps"] if s["step"] == "state bucket (Terraform)")
+        self.assertIn("kept: it holds the Terraform state of the 1 project resources left", kept["outcome"])
 
     def test_job_from_job_json_when_run_json_lost_it(self):
         self.folder.update(transform={"workspace_id": "ws-1", "connector_id": "con-1"})

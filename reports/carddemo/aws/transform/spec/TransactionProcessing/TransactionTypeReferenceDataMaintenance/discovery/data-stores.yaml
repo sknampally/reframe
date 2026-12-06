@@ -1,0 +1,349 @@
+offset_convention: 1-based
+data_stores:
+- name: AWS.M2.CARDDEMO.CNTL(DB2CREAT)
+  type: Non VSAM
+  internal_readers:
+  - CREADB21
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.CNTL(DB2LTCAT)
+  type: Non VSAM
+  internal_readers:
+  - CREADB21
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.CNTL(DB2LTTYP)
+  type: Non VSAM
+  internal_readers:
+  - CREADB21
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.DBRMLIB
+  type: Dataset
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - COBTUPDT
+  - MNTTRDB2
+- name: AWS.M2.CARDDEMO.DISCGRP.BKUP
+  type: GDG Base
+  internal_readers: []
+  internal_writers:
+  - DEFGDGD
+- name: AWS.M2.CARDDEMO.DISCGRP.PS
+  type: Non VSAM
+  internal_readers:
+  - DEFGDGD
+  internal_writers: []
+- name: AWS.M2.CARDDEMO.LOADLIB
+  type: Non VSAM
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - MNTTRDB2
+- name: AWS.M2.CARDDEMO.TRANCATG.PS
+  type: Non VSAM
+  internal_readers:
+  - DEFGDGD
+  - TRANCATG
+  - TRANEXTR
+  internal_writers:
+  - TRANEXTR
+- name: AWS.M2.CARDDEMO.TRANCATG.PS.BKUP
+  type: GDG Base
+  internal_readers: []
+  internal_writers:
+  - DEFGDGD
+  - TRANEXTR
+- name: AWS.M2.CARDDEMO.TRANCATG.PS.BKUP(+1)
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - TRANEXTR
+- name: AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBTRN03C:FD-TRAN-CAT-RECORD
+  - name: CVTRA04Y
+  copybook_views:
+  - copybook: CBTRN03C:FD-TRAN-CAT-RECORD.cpy
+    programs:
+    - TRANCATG
+    fields:
+    - name: FD-TRAN-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Two-character transaction type code for category
+    - name: TRAN-TYPE-CD
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Transaction type code
+    - name: FD-TRAN-CAT-CD
+      type: NUMERIC
+      offset: 3
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Four-digit transaction category code
+    - name: TRAN-CAT-CD
+      type: NUMERIC
+      offset: 3
+      length: 4
+      storage: DISPLAY
+      native_type: 9(04)
+      description: Transaction category code
+    - name: FD-TRAN-CAT-DATA
+      type: ALPHANUMERIC
+      offset: 7
+      length: 54
+      storage: DISPLAY
+      native_type: X(54)
+      description: Category data and attributes for the transaction
+    - name: TRAN-CAT-TYPE-DESC
+      type: ALPHANUMERIC
+      offset: 7
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: Description of the transaction category type
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 57
+      length: 4
+      storage: DISPLAY
+      native_type: X(04)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 120
+  internal_readers:
+  - TRANCATG
+  internal_writers:
+  - TRANCATG
+- name: AWS.M2.CARDDEMO.TRANTYPE.BKUP
+  type: GDG Base
+  internal_readers: []
+  internal_writers:
+  - DEFGDGD
+  - TRANEXTR
+- name: AWS.M2.CARDDEMO.TRANTYPE.BKUP(+1)
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - TRANEXTR
+- name: AWS.M2.CARDDEMO.TRANTYPE.PS
+  type: Non VSAM
+  internal_readers:
+  - DEFGDGD
+  - TRANEXTR
+  - TRANTYPE
+  internal_writers:
+  - TRANEXTR
+- name: AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS
+  type: VSAM KSDS
+  record_formats:
+  - name: CBTRN03C:FD-TRANTYPE-REC
+  - name: CVTRA03Y
+  copybook_views:
+  - copybook: CBTRN03C:FD-TRANTYPE-REC.cpy
+    programs:
+    - TRANTYPE
+    fields:
+    - name: FD-TRAN-TYPE
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Two-character transaction type code
+    - name: TRAN-TYPE
+      type: ALPHANUMERIC
+      offset: 1
+      length: 2
+      storage: DISPLAY
+      native_type: X(02)
+      description: Transaction type code (2-character code)
+    - name: FD-TRAN-DATA
+      type: ALPHANUMERIC
+      offset: 3
+      length: 58
+      storage: DISPLAY
+      native_type: X(58)
+      description: Transaction data associated with the transaction type
+    - name: TRAN-TYPE-DESC
+      type: ALPHANUMERIC
+      offset: 3
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: Description of the transaction type
+    - name: FILLER-1
+      type: ALPHANUMERIC
+      offset: 53
+      length: 8
+      storage: DISPLAY
+      native_type: X(08)
+      description: Reserved placeholder field used for data structure alignment, padding,
+        or holding constant values
+  record_length: 120
+  internal_readers:
+  - TRANTYPE
+  internal_writers:
+  - TRANTYPE
+- name: C-TR-TYPE-BACKWARD
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - COTRTLIC
+- name: C-TR-TYPE-FORWARD
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - COTRTLIC
+- name: CARDDEMO.TRANSACTION_TYPE
+  type: DB2
+  keys:
+  - fields:
+    - TR_TYPE
+    unique: true
+    primary: true
+  columns:
+  - columnName: TR_TYPE
+    dataType: ALPHANUMERIC
+    length: 2
+    position: 1
+    storageFormat: CHAR
+    nullable: false
+    primaryKey: true
+    description: Unique code identifying a transaction type
+  - columnName: TR_DESCRIPTION
+    dataType: ALPHANUMERIC
+    length: 50
+    position: 3
+    storageFormat: VARCHAR
+    nullable: false
+    primaryKey: false
+    description: Business description of the transaction type
+  internal_readers:
+  - COTRTLIC
+  - COTRTUPC
+  - TRANEXTR
+  internal_writers:
+  - COBTUPDT
+  - COTRTLIC
+  - COTRTUPC
+  - CREADB21
+- name: CARDDEMO.TRANSACTION_TYPE_CATEGORY
+  type: DB2
+  keys:
+  - fields:
+    - TRC_TYPE_CODE
+    - TRC_TYPE_CATEGORY
+    unique: true
+    primary: true
+  columns:
+  - columnName: TRC_TYPE_CODE
+    dataType: ALPHANUMERIC
+    length: 2
+    position: 1
+    storageFormat: CHAR
+    nullable: false
+    primaryKey: true
+    description: Transaction type this category belongs to
+  - columnName: TRC_TYPE_CATEGORY
+    dataType: ALPHANUMERIC
+    length: 4
+    position: 3
+    storageFormat: CHAR
+    nullable: false
+    primaryKey: true
+    description: Category code classifying the transaction type
+  - columnName: TRC_CAT_DATA
+    dataType: ALPHANUMERIC
+    length: 50
+    position: 7
+    storageFormat: VARCHAR
+    nullable: false
+    primaryKey: false
+    description: Category data associated with the transaction type category
+  internal_readers:
+  - TRANEXTR
+  internal_writers:
+  - CREADB21
+- name: CEE.SCEERUN
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CREADB21
+- name: INPFILE
+  type: Dataset
+  record_formats:
+  - name: COBTUPDT:WS-INPUT-VARS
+  copybook_views:
+  - copybook: COBTUPDT:WS-INPUT-VARS.cpy
+    programs:
+    - COBTUPDT
+    - MNTTRDB2
+    fields:
+    - name: INPUT-TYPE
+      type: ALPHANUMERIC
+      offset: 1
+      length: 1
+      storage: DISPLAY
+      native_type: X(1)
+      description: Type of input transaction being processed
+    - name: INPUT-TR-NUMBER
+      type: ALPHANUMERIC
+      offset: 2
+      length: 2
+      storage: DISPLAY
+      native_type: X(2)
+      description: Transaction number identifier
+    - name: INPUT-TR-DESC
+      type: ALPHANUMERIC
+      offset: 4
+      length: 50
+      storage: DISPLAY
+      native_type: X(50)
+      description: Transaction description text
+  record_length: 53
+  internal_readers:
+  - COBTUPDT
+  - MNTTRDB2
+  internal_writers: []
+- name: OEM.DB2.DAZ1.SDSNLOAD
+  type: Dataset
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CREADB21
+- name: OEMA.DB2.VERSIONA.SDSNLOAD
+  type: Dataset
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - CREADB21
+  - MNTTRDB2
+  - TRANEXTR
+- name: SYSIBM.SYSDUMMY1
+  internal_readers:
+  - COTRTLIC
+  internal_writers: []
+- name: TR-RECORD
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - COBTUPDT
+  - MNTTRDB2
+- name: TRANCATG-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - TRANCATG
+- name: TRANTYPE-FILE
+  internal_readers: []
+  internal_writers: []
+  internal_accessors:
+  - TRANTYPE

@@ -85,15 +85,31 @@ def prepare(ctx: Context, prompt: Callable[[str], str] | None, say: Callable[[st
     preflight.require(report)
     assert report.account  # preflight.require refuses a sign-in that names no account
     ctx.folder.update(account=report.account, terraform_version=report.terraform)
+    if ctx.state.get("graph") is None and state.get("reuse_arg"):  # P1-31: another run's workspace, graph and network
+        from reframe.core import reuse
+        lent = reuse.borrow(reuse.lender(state["reuse_arg"]), report.account, state["region"], neptune.Reader(ctx.aws),
+                            _listed(client.call("list_resources", {"resource": "workspaces"})))
+        ctx.folder.update(**lent)
+        ctx.folder.event("graph_chosen", kind="existing", from_run=lent["reuse"]["run"])
+        say(f"This run reuses run {lent['reuse']['run']}'s AWS Transform workspace and connector, source bucket, Neptune graph and "
+            "network; it makes its own AWS Transform job, and puts its source under a key of its own in that bucket. Its "
+            "teardown deletes only those and leaves what it reused alone.\n")
     if ctx.state.get("graph") is None:
         names = ctx.names()
         found = neptune.candidates(neptune.Reader(ctx.aws), names["bucket"], report.account) if state.get("graph_arg") != "new" else []
         if found or state.get("graph_arg") not in (None, "new"):
             ctx.folder.save("graph-candidates.json", [{"name": c.name, "usable": c.usable, "problems": list(c.problems)} for c in found])
         chosen = neptune.choose(found, state.get("graph_arg"), state["mode"], prompt, say)
+        if not chosen:  # a new graph needs a VPC of its own: refused now if the region has no room (P1-27)
+            from reframe.infrastructure import network
+            network.need_a_vpc(ctx.aws, state["region"])
         ctx.folder.update(graph={"kind": "existing" if chosen else "new", "name": chosen.name if chosen else None,
                                  "variables": neptune.terraform_variables(chosen)})
         ctx.folder.event("graph_chosen", kind="existing" if chosen else "new")
+
+
+def _listed(listing: Any) -> list[dict[str, Any]]:
+    return listing.get("items", []) if isinstance(listing, dict) else []
 
 
 # ---- the worker ----------------------------------------------------------------------------------
@@ -121,7 +137,7 @@ def work(ctx: Context, on_resources: Callable[[], Any] | None = None) -> Outcome
     state = ctx.state
     names = ctx.names()
     ctx.stage("snapshot")
-    record = snapshot.take(ctx.folder, state["source"], state.get("ref"))
+    record = snapshot.take(ctx.folder, state["source"], state.get("ref"), aws=ctx.aws)
     refuse_unless_mainframe(ctx.folder)
 
     ctx.stage("infrastructure")
@@ -131,25 +147,36 @@ def work(ctx: Context, on_resources: Callable[[], Any] | None = None) -> Outcome
     tf.variables("bootstrap", {"region": state["region"], "project": state["project"], "run": run, "state_bucket": names["state_bucket"]})
     tf.apply("bootstrap", ctx.changes)
     tf.variables("project", {"region": state["region"], "project": state["project"], "run": run, **(state["graph"]["variables"])})
+    # the VPC is looked for in the project's state: the record lists what a plan was to make, made or not (P1-32)
+    if state["graph"].get("kind") == "new" and not any(i["type"] == "aws_vpc" for i in tf.inventory("project", ctx.backend())):
+        from reframe.infrastructure import network  # the VPC is not made yet: room for it, before the apply (P1-27)
+        network.need_a_vpc(ctx.aws, state["region"])
     outputs = tf.apply("project", ctx.changes, ctx.backend())["outputs"]
     bucket = s3.Bucket(outputs["bucket"], state["account"])
     if on_resources is not None:
         on_resources()
 
     ctx.stage("upload")
-    upload = s3.upload(ctx.aws, ctx.folder, ctx.changes, bucket, snapshot.archive_bytes(ctx.folder, record), record["sha256"])
+    from reframe.core import reuse
+    lent = reuse.shared(state)
+    upload = s3.upload(ctx.aws, ctx.folder, ctx.changes, bucket, snapshot.archive_bytes(ctx.folder, record), record["sha256"],
+                       **({"prefix": reuse.source_prefix(run)} if lent else {}))
 
     ctx.stage("transform")
     from reframe.transform import workspace
     client = ctx.client()
     ids = workspace.set_up(client, ctx.folder, ctx.changes, workspace_name=names["workspace"], connector_name=names["connector"],
-                           connector=outputs["reimagine_connector"], account=state["account"], project=state["project"])
+                           connector=outputs["reimagine_connector"], account=state["account"], project=state["project"],
+                           workspace_id=(state.get("reuse") or {}).get("workspace_id"),
+                           connector_id=lent["connector_id"] if lent else None)
 
     ctx.stage("job")
     from reframe.transform.driver import Driver
     if not ctx.state.get("job_done"):
+        from reframe.transform import fallback  # P1-29: on by default in autonomous mode, the owner's decision of 1 December 2026
         Driver(client, ctx.api(), ctx.folder, ctx.changes, workspace_id=ids["workspace_id"], job_name=names["prefix"],
-               source_uri=upload["uri"], mode=state["mode"]).run()
+               source_uri=upload["uri"], mode=state["mode"],
+               fallback=fallback.for_run(ctx.folder) if state["mode"] == "autonomous" else None).run()
         ctx.folder.update(job_done=iso())
 
     ctx.stage("retrieve")

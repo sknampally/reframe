@@ -1,0 +1,684 @@
+{
+  "schema_version": "3",
+  "run_id": "237bb54339f9",
+  "business_functions": [
+    {
+      "bf_id": "BF-system-operations-and-application-admini-2a8ccd71",
+      "name": "System Operations and Application Administration",
+      "description": "Handles low-level system operations including CICS resource setup, security command execution, and FTP data transfers, and presents the main and administration menus to route users to the appropriate application function.",
+      "business_domain_id": "BD-technical",
+      "business_domain_placement": "undetermined",
+      "quality_summary": {
+        "proven": 0,
+        "structural": 9,
+        "incomplete": 0,
+        "paths_with_notes": 9
+      },
+      "data_paths": [
+        {
+          "path_id": "DP-CBADMCDJ-3d09ad8b",
+          "display_name": "CICS Resource Definition Administration",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/CBADMCDJ.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/CBADMCDJ.jcl"
+          },
+          "terminal_datastore": "DFHCSDUP",
+          "terminal_type": "data_utility",
+          "exits": [
+            {
+              "id": "DFHCSDUP",
+              "display": "DFHCSDUP",
+              "category": "BOUNDARY",
+              "type": "data_utility",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 137,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/CBADMCDJ.jcl"
+          ],
+          "reads": [
+            "OEM.CICSTS.DFHCSD"
+          ],
+          "writes": [
+            "DFHCSDUP"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_5724acecedb6_e0196d0045d0",
+                "sinks": [
+                  {
+                    "datastore": "DFHCSDUP",
+                    "type": "data_utility",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COADM01C-d8503573",
+          "display_name": "Admin Menu Display and Navigation",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CA00",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CA00"
+          },
+          "terminal_datastore": "SCREEN:COADM1A",
+          "terminal_type": "bms",
+          "exits": [
+            {
+              "id": "SCREEN:COADM1A",
+              "display": "COADM1A",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 135,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.5789473684210527,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COADM01C.cbl"
+          ],
+          "reads": [
+            "SCREEN:COADM1A"
+          ],
+          "writes": [],
+          "evidence": {
+            "guard_catalog": {
+              "4a0b46ccdb7d9246": {
+                "expression": "!(CDEMO-PGM-REENTER)",
+                "variables": [
+                  "CDEMO-PGM-REENTER"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_385b562b6298_f7d9ef993bd7",
+                "sinks": [
+                  {
+                    "datastore": "SCREEN:COADM1A",
+                    "type": "bms",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "4a0b46ccdb7d9246"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-COMEN01C-988bc7a3",
+          "display_name": "Main Menu Display and Navigation",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CM00",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CM00"
+          },
+          "terminal_datastore": "SCREEN:COMEN1A",
+          "terminal_type": "bms",
+          "exits": [
+            {
+              "id": "SCREEN:COMEN1A",
+              "display": "COMEN1A",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 157,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.6190476190476191,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/COMEN01C.cbl"
+          ],
+          "reads": [
+            "SCREEN:COMEN1A"
+          ],
+          "writes": [],
+          "evidence": {
+            "guard_catalog": {
+              "4a0b46ccdb7d9246": {
+                "expression": "!(CDEMO-PGM-REENTER)",
+                "variables": [
+                  "CDEMO-PGM-REENTER"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_90096622fff4_7bef7d9038d3",
+                "sinks": [
+                  {
+                    "datastore": "SCREEN:COMEN1A",
+                    "type": "bms",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "4a0b46ccdb7d9246"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-CORPT00C-a336de62",
+          "display_name": "Transaction Report Job Submission",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "online",
+            "mechanism_label": "cics_transaction",
+            "launcher_id": "CR00",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=cics_transaction, launcher=CR00"
+          },
+          "terminal_datastore": "CICS_TD:JOBS",
+          "terminal_type": "cics",
+          "exits": [
+            {
+              "id": "CICS_TD:JOBS",
+              "display": "JOBS",
+              "category": "QUEUE",
+              "type": "CICS_TD",
+              "resolution": "resolved"
+            },
+            {
+              "id": "CEEDAYS",
+              "display": "CEEDAYS",
+              "category": "BOUNDARY",
+              "type": "missing_program",
+              "resolution": "resolved"
+            },
+            {
+              "id": "SCREEN:CORPT0A",
+              "display": "CORPT0A",
+              "category": "SCREEN",
+              "type": "BMS",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 3,
+          "program_count": 2,
+          "loc": 391,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/CORPT00C.cbl",
+            "app/cbl/CSUTLDTC.cbl"
+          ],
+          "reads": [
+            "SCREEN:CORPT0A"
+          ],
+          "writes": [
+            "CEEDAYS",
+            "CICS_TD:JOBS"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "1b7b268af369239b": {
+                "expression": "SEND-ERASE-YES",
+                "variables": [
+                  "SEND-ERASE-YES"
+                ]
+              },
+              "7c6f50dbf24a15f5": {
+                "expression": "!(WS-IDX > \"1000\" || END-LOOP-YES || ERR-FLG-ON)",
+                "variables": [
+                  "END-LOOP-YES",
+                  "ERR-FLG-ON",
+                  "WS-IDX"
+                ]
+              },
+              "e4e4309ff1e461d8": {
+                "expression": "NOT (SEND-ERASE-YES)",
+                "variables": [
+                  "SEND-ERASE-YES"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_6fe2e16e2ce7_26827ba461a4",
+                "sinks": [
+                  {
+                    "datastore": "CEEDAYS",
+                    "type": "missing_program",
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_85931700529a_3c6af4cd1762",
+                "sinks": [
+                  {
+                    "datastore": "CICS_TD:JOBS",
+                    "type": "cics",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "7c6f50dbf24a15f5"
+                      ]
+                    ]
+                  },
+                  {
+                    "datastore": "SCREEN:CORPT0A",
+                    "type": "bms",
+                    "guard_sets": [
+                      [
+                        "1b7b268af369239b",
+                        "e4e4309ff1e461d8"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-FTPJCL-b94d9ba9",
+          "display_name": "Batch FTP Data Transfer",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/FTPJCL.JCL",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/FTPJCL.JCL"
+          },
+          "terminal_datastore": "TRANSFER:FTP@E0143C69",
+          "terminal_type": "egress",
+          "exits": [
+            {
+              "id": "TRANSFER:FTP@E0143C69",
+              "display": "FTP",
+              "category": "TRANSFER",
+              "type": "FTP",
+              "resolution": "unresolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 19,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/FTPJCL.JCL"
+          ],
+          "reads": [],
+          "writes": [
+            "TRANSFER:FTP@E0143C69"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_e179da7f7e26_ecdc65a09d7f",
+                "sinks": [
+                  {
+                    "datastore": "TRANSFER:FTP@E0143C69",
+                    "type": "egress",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-INTRDRJ1-0441e42a",
+          "display_name": "FTP Test Data Backup",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/INTRDRJ1.JCL",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/INTRDRJ1.JCL"
+          },
+          "terminal_datastore": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+          "terminal_type": "DD:OUT",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+              "display": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 7,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/INTRDRJ1.JCL"
+          ],
+          "reads": [
+            "AWS.M2.CARDEMO.FTP.TEST"
+          ],
+          "writes": [
+            "AWS.M2.CARDEMO.FTP.TEST.BKUP"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_f209dc75fe6b_5fcaa5ee19de",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+                    "type": "DD:OUT",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-INTRDRJ1-83794223",
+          "display_name": "Batch Job Stream Generation",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/INTRDRJ1.JCL",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/INTRDRJ1.JCL"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+          "terminal_type": "DD:SYSUT1",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+              "display": "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 5,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/INTRDRJ1.JCL"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.JCL(INTRDRJ2)"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.JCL(INTRDRJ2)"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_f209dc75fe6b_23a0166a2e29",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+                    "type": "DD:SYSUT1",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-INTRDRJ2-ff417073",
+          "display_name": "FTP Backup Internal Reader Submission",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/INTRDRJ2.JCL",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/INTRDRJ2.JCL"
+          },
+          "terminal_datastore": "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+          "terminal_type": "DD:OUT",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+              "display": "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 8,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/INTRDRJ2.JCL"
+          ],
+          "reads": [
+            "AWS.M2.CARDEMO.FTP.TEST.BKUP"
+          ],
+          "writes": [
+            "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_63cb581babf8_a06e6b554197",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+                    "type": "DD:OUT",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-RACFCMDS-e8ffc8d5",
+          "display_name": "RACF Security Access Administration",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "samples/jcl/RACFCMDS.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=samples/jcl/RACFCMDS.jcl"
+          },
+          "terminal_datastore": "IKJEFT01",
+          "terminal_type": "wrapper",
+          "exits": [
+            {
+              "id": "IKJEFT01",
+              "display": "IKJEFT01",
+              "category": "BOUNDARY",
+              "type": "wrapper",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 12,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "samples/jcl/RACFCMDS.jcl"
+          ],
+          "reads": [],
+          "writes": [
+            "IKJEFT01"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_b16a33c42a00_42cffad17953",
+                "sinks": [
+                  {
+                    "datastore": "IKJEFT01",
+                    "type": "wrapper",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "readiness": {
+        "missing_programs": 0,
+        "missing_entry_points": 0,
+        "missing_other": 0,
+        "missing_file_names": [],
+        "unsupported_file_count": 0,
+        "unsupported_file_names": [],
+        "total_files": 12,
+        "sources": {
+          "evidence_deps": true,
+          "missing_manifest": true,
+          "classification_errors": true,
+          "file_catalog": true,
+          "bi_graph": true
+        }
+      }
+    }
+  ]
+}

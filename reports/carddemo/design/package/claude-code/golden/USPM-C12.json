@@ -1,0 +1,358 @@
+{
+ "dataset": "USPM-C12-GD",
+ "capability": "USPM-C12",
+ "title": "Load the initial user security files",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "USPM-C12-GD-01",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-103",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-103",
+   "program": "DUSRSECJ",
+   "source": [
+    "app/jcl/DUSRSECJ.jcl:32-52",
+    "app/jcl/DUSRSECJ.jcl:1-2"
+   ],
+   "input": [
+    {
+     "field": "user ID",
+     "value": "ADMIN003",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The password stored is 'PASSWORDA'.",
+    "literals": [
+     "PASSWORDA"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DUSRSECJ"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C12-GD-02",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-103",
+   "rule_class": "business rule",
+   "from": "worked example 2 of USPM-BR-103",
+   "program": "DUSRSECJ",
+   "source": [
+    "app/jcl/DUSRSECJ.jcl:32-52",
+    "app/jcl/DUSRSECJ.jcl:1-2"
+   ],
+   "input": [
+    {
+     "field": "user ID",
+     "value": "USER0002",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The password stored is 'PASSWORDU'.",
+    "literals": [
+     "PASSWORDU"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DUSRSECJ"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C12-GD-03",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-104",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-104",
+   "program": "DUSRSECJ",
+   "source": [
+    "app/jcl/DUSRSECJ.jcl:32-52",
+    "app/jcl/DUSRSECJ.jcl:1-2"
+   ],
+   "input": [
+    {
+     "field": "copy step outcome",
+     "value": "abends",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "AWS.M2.CARDDEMO.USRSEC.PS is deleted and is not cataloged.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DUSRSECJ"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C12-GD-04",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-106",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-106",
+   "program": "DUSRSECJ",
+   "source": [
+    "app/jcl/DUSRSECJ.jcl:58-73",
+    "app/jcl/DUSRSECJ.jcl:80-87",
+    "app/csd/CARDDEMO.CSD:88-89",
+    "app/cbl/COSGN00C.cbl:212-227"
+   ],
+   "input": [
+    {
+     "field": "user ID",
+     "value": "ADMIN001",
+     "kind": "id"
+    },
+    {
+     "field": "password entered",
+     "value": "PASSWORD",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "After the load, ADMIN001 can sign on as an administrator.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DUSRSECJ"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C12-GD-05",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-107",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-107",
+   "program": "ESDSRRDS",
+   "source": [
+    "app/jcl/ESDSRRDS.jcl:24-27",
+    "app/jcl/ESDSRRDS.jcl:33-53",
+    "app/cpy/CSUSR01Y.cpy:17-23"
+   ],
+   "input": [
+    {
+     "field": "seed line",
+     "value": "ADMIN001MARGARET            GOLD                PASSWORDA",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "User ADMIN001, Margaret Gold, password 'PASSWORD', user type 'A' (administrator).",
+    "literals": [
+     "PASSWORD",
+     "A"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "ESDSRRDS"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C12-GD-06",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-107",
+   "rule_class": "business rule",
+   "from": "worked example 2 of USPM-BR-107",
+   "program": "ESDSRRDS",
+   "source": [
+    "app/jcl/ESDSRRDS.jcl:24-27",
+    "app/jcl/ESDSRRDS.jcl:33-53",
+    "app/cpy/CSUSR01Y.cpy:17-23"
+   ],
+   "input": [
+    {
+     "field": "seed line",
+     "value": "USER0002AJITH               KUMAR               PASSWORDU",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "User USER0002, Ajith Kumar, password 'PASSWORD', user type 'U' (regular user).",
+    "literals": [
+     "PASSWORD",
+     "U"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "ESDSRRDS"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C12-GD-07",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-109",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of USPM-BR-109",
+   "program": "ESDSRRDS",
+   "source": [
+    "app/jcl/ESDSRRDS.jcl:59-73",
+    "app/jcl/ESDSRRDS.jcl:79-86"
+   ],
+   "input": [
+    {
+     "field": "staging file",
+     "value": "10 seed users",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The entry-sequenced user security file holds the same 10 users in the same order.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "ESDSRRDS"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C12-GD-08",
+   "capability": "USPM-C12",
+   "rule": "USPM-BR-110",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of USPM-BR-110",
+   "program": "ESDSRRDS",
+   "source": [
+    "app/jcl/ESDSRRDS.jcl:93-107",
+    "app/jcl/ESDSRRDS.jcl:113-120"
+   ],
+   "input": [
+    {
+     "field": "staging file",
+     "value": "10 seed users, ADMIN001 first",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The relative-record file holds ADMIN001 as record 1 through USER0005 as record 10.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "ESDSRRDS"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "USPM-C12-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 8,
+  "edge": 1,
+  "from_examples": 8,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

@@ -1,0 +1,284 @@
+screens:
+- id: SCR-001
+  name: COPAU00.bms
+  program: COPAUS0C
+  description: '[INFERRED: Screen for program COPAUS0C]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: ACCTID
+    type: input
+    length: 11
+  - name: CNAME
+    type: input
+    length: 25
+  - name: CUSTID
+    type: input
+    length: 9
+  - name: ADDR001
+    type: input
+    length: 25
+  - name: ACCSTAT
+    type: input
+    length: 1
+  - name: ADDR002
+    type: input
+    length: 25
+  - name: PHONE1
+    type: input
+    length: 13
+  - name: APPRCNT
+    type: input
+    length: 3
+  - name: DECLCNT
+    type: input
+    length: 3
+  - name: CREDLIM
+    type: input
+    length: 12
+  - name: CASHLIM
+    type: input
+    length: 9
+  - name: APPRAMT
+    type: input
+    length: 10
+  - name: CREDBAL
+    type: input
+    length: 12
+  - name: CASHBAL
+    type: input
+    length: 9
+  - name: DECLAMT
+    type: input
+    length: 10
+  - name: SEL0001
+    type: input
+    length: 1
+  - name: TRNID01
+    type: input
+    length: 16
+  - name: PDATE01
+    type: input
+    length: 8
+  - name: PTIME01
+    type: input
+    length: 8
+  - name: PTYPE01
+    type: input
+    length: 4
+  - name: PAPRV01
+    type: input
+    length: 1
+  - name: PSTAT01
+    type: input
+    length: 1
+  - name: PAMT001
+    type: input
+    length: 12
+  - name: SEL0002
+    type: input
+    length: 1
+  - name: TRNID02
+    type: input
+    length: 16
+  - name: PDATE02
+    type: input
+    length: 8
+  - name: PTIME02
+    type: input
+    length: 8
+  - name: PTYPE02
+    type: input
+    length: 4
+  - name: PAPRV02
+    type: input
+    length: 1
+  - name: PSTAT02
+    type: input
+    length: 1
+  - name: PAMT002
+    type: input
+    length: 12
+  - name: SEL0003
+    type: input
+    length: 1
+  - name: TRNID03
+    type: input
+    length: 16
+  - name: PDATE03
+    type: input
+    length: 8
+  - name: PTIME03
+    type: input
+    length: 8
+  - name: PTYPE03
+    type: input
+    length: 4
+  - name: PAPRV03
+    type: input
+    length: 1
+  - name: PSTAT03
+    type: input
+    length: 1
+  - name: PAMT003
+    type: input
+    length: 12
+  - name: SEL0004
+    type: input
+    length: 1
+  - name: TRNID04
+    type: input
+    length: 16
+  - name: PDATE04
+    type: input
+    length: 8
+  - name: PTIME04
+    type: input
+    length: 8
+  - name: PTYPE04
+    type: input
+    length: 4
+  - name: PAPRV04
+    type: input
+    length: 1
+  - name: PSTAT04
+    type: input
+    length: 1
+  - name: PAMT004
+    type: input
+    length: 12
+  - name: TRNID05
+    type: input
+    length: 16
+  - name: PDATE05
+    type: input
+    length: 8
+  - name: PTIME05
+    type: input
+    length: 8
+  - name: PTYPE05
+    type: input
+    length: 4
+  - name: PAPRV05
+    type: input
+    length: 1
+  - name: PSTAT05
+    type: input
+    length: 1
+  - name: PAMT005
+    type: input
+    length: 12
+  - name: SEL0005
+    type: input
+    length: 1
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-002
+  name: COPAU01.bms
+  program: COPAUS1C
+  description: '[INFERRED: Screen for program COPAUS1C]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: CARDNUM
+    type: input
+    length: 16
+  - name: AUTHDT
+    type: input
+    length: 10
+  - name: AUTHTM
+    type: input
+    length: 10
+  - name: AUTHRSP
+    type: input
+    length: 1
+  - name: AUTHRSN
+    type: input
+    length: 20
+  - name: AUTHCD
+    type: input
+    length: 6
+  - name: AUTHAMT
+    type: input
+    length: 12
+  - name: POSEMD
+    type: input
+    length: 4
+  - name: AUTHSRC
+    type: input
+    length: 10
+  - name: MCCCD
+    type: input
+    length: 4
+  - name: CRDEXP
+    type: input
+    length: 5
+  - name: AUTHTYP
+    type: input
+    length: 14
+  - name: TRNID
+    type: input
+    length: 15
+  - name: AUTHMTC
+    type: input
+    length: 1
+  - name: AUTHFRD
+    type: input
+    length: 10
+  - name: MERNAME
+    type: input
+    length: 25
+  - name: MERID
+    type: input
+    length: 15
+  - name: MERCITY
+    type: input
+    length: 25
+  - name: MERST
+    type: input
+    length: 2
+  - name: MERZIP
+    type: input
+    length: 10
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation

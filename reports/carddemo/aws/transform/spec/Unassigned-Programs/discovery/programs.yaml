@@ -1,0 +1,389 @@
+# Unassigned-Programs - Program Discovery
+# Generated: 2026-12-05T22:07:34Z
+# Source: TransformKG (Python discovery)
+
+function: Unassigned-Programs
+programs:
+- name: BATCMP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - CEE.SCEELKED
+  - CEE.SCEELKEX
+  - CEE.SCEESAMP
+  - CSF.SCSFMOD0
+  - SYS1.LINKLIB
+  - SYSIN
+  - SYSLIN
+  - SYSLMOD
+  - SYSPRINT
+  - SYSUT1
+  data_stores_write:
+  - SYSLIN
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.CPY
+  - AWS.M2.CARDDEMO.LOADLIB
+  calls:
+  - BUILDBAT.prc
+- name: BMSCMP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - CEE.SCEEMAC
+  - OEM.CICSTS.V05R06M0.CICS.SDFHMAC
+  - SYS1.MACLIB
+  - SYSIN
+  - SYSLIN
+  - SYSLMOD
+  - SYSPRINT
+  - SYSPUNCH
+  - SYSUT1
+  data_stores_write:
+  - SYSPUNCH
+  - SYSUT2
+  calls:
+  - BUILDBMS.prc
+  - SDSF
+  invokes: SDSF
+- name: CBACT02C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - READCARD
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_accessed:
+  - CARDFILE-FILE
+  calls:
+  - CEE3ABD
+  includes:
+  - CVACT02Y
+- name: CBACT03C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - READXREF
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  data_stores_accessed:
+  - XREFFILE-FILE
+  calls:
+  - CEE3ABD
+  includes:
+  - CVACT03Y
+- name: CBCUS01C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - READCUST
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+  data_stores_accessed:
+  - CUSTFILE-FILE
+  calls:
+  - CEE3ABD
+  includes:
+  - CVCUS01Y
+- name: CBTRN01C
+  type: COBOL
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - ACCOUNT-FILE
+  - DALYTRAN-FILE
+  - XREF-FILE
+  data_stores_accessed:
+  - CARD-FILE
+  - CUSTOMER-FILE
+  - DALYTRAN
+  - TRANSACT-FILE
+  calls:
+  - CEE3ABD
+  includes:
+  - CVACT01Y
+  - CVACT02Y
+  - CVACT03Y
+  - CVCUS01Y
+  - CVTRA05Y
+  - CVTRA06Y
+- name: CICCMP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - CEE.SCEELKED
+  - CEE.SCEELKEX
+  - CEE.SCEESAMP
+  - CSF.SCSFMOD0
+  - OEM.CICSTS.V05R06M0.CICS.SDFHCOB
+  - OEM.CICSTS.V05R06M0.CICS.SDFHLOAD
+  - OEM.CICSTS.V05R06M0.CICS.SDFHSAMP(DFHEILID)
+  - SYS1.LINKLIB
+  - SYSIN
+  - SYSLIN
+  - SYSLMOD
+  - SYSPRINT
+  data_stores_write:
+  - SYSLIN
+  - SYSUT2
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.CPY
+  - AWS.M2.CARDDEMO.LOADLIB
+  calls:
+  - BUILDONL.prc
+  - SDSF
+  invokes: SDSF
+- name: CICDBCMP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CPY
+  - AWS.M2.CARDDEMO.DCL
+  - AWS.M2.CARDDEMO.LOADLIB
+  - CEE.SCEELKED
+  - CEE.SCEELKEX
+  - DBRMLIB
+  - GDDM.SADMMOD
+  - ISP.SISPLOAD
+  - OEM.CICSTS.V05R06M0.CICS.SDFHCOB
+  - OEM.CICSTS.V05R06M0.CICS.SDFHCOB(DFHEILIC)
+  - OEM.CICSTS.V05R06M0.CICS.SDFHLOAD
+  - OEM.CICSTS.V05R06M0.CICS.SDFHMAC
+  - SYSIN
+  - SYSLMOD
+  data_stores_write:
+  - OEM.CICSTS.V05R06M0.CICS.SDFHCOB(DFHEILIC)
+  - SYSCIN
+  - SYSPUNCH
+  data_stores_accessed:
+  - OEM.DB2.DAZ1.SDSNLOAD
+  calls:
+  - BLDCIDB2.prc
+- name: CLOSEFIL
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  calls:
+  - SDSF
+  invokes: SDSF
+- name: COBDATFT
+  type: Assembler
+  execution: subroutine
+  description: ''
+  transaction_id: null
+  includes:
+  - COCDATFT.mac
+- name: COBSWAIT
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - WAITSTEP
+  calls:
+  - MVSWAIT
+- name: DALYREJS
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_write:
+  - AWS.M2.CARDDEMO.DALYREJS
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: DEFCUST
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_write:
+  - AWS.CUSTDATA.CLUSTER
+  - AWS.CCDA.CUSTDATA.CLUSTER
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: DEFGDGB
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_write:
+  - AWS.M2.CARDDEMO.SYSTRAN
+  - AWS.M2.CARDDEMO.TCATBALF.BKUP
+  - AWS.M2.CARDDEMO.TRANREPT
+  - AWS.M2.CARDDEMO.TRANSACT.BKUP
+  - AWS.M2.CARDDEMO.TRANSACT.COMBINED
+  - AWS.M2.CARDDEMO.TRANSACT.DALY
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: IMSMQCMP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CICSLOAD(IMSMQPGM)
+  - AWS.M2.COBCOPY
+  - AWS.M2.COBOL.SRC(IMSMQPGM)
+  - CEE.SCEELKED
+  - CEE.SCEESAMP
+  - CICSTS.CICS.SDFHCOB
+  - CICSTS.CICS.SDFHLOAD
+  - IMS.SDFSRESL
+  - MQ.SCSQCOBC
+  - MQ.SCSQLOAD
+  - SYS1.LINKLIB
+  - SYSLIN
+  data_stores_write:
+  - SYSLIN
+  - SYSPUNCH
+  - SYSUT2
+  data_stores_accessed:
+  - CEE.SCEERUN
+  - CEE.SCEERUN2
+  calls:
+  - DFHECP1$
+  - IEBGENER
+  - IEWL
+  - IGYCRCTL
+  invokes: DFHECP1$, IEBGENER, IEWL, IGYCRCTL
+- name: LISTCAT
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_write:
+  - AWS.M2.CARDDEMO.LISTCAT
+  calls:
+  - IDCAMS
+  - IEFBR14
+  invokes: IDCAMS, IEFBR14
+- name: MVSWAIT
+  type: Assembler
+  execution: subroutine
+  description: ''
+  transaction_id: null
+  calls:
+  - ASMWAIT.mac
+- name: OPENFIL
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  calls:
+  - SDSF
+  invokes: SDSF
+- name: READCARD
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+  data_stores_accessed:
+  - CARD-FILE
+  - CARD-INPUT
+  - CARDFILE-FILE
+  calls:
+  - CBACT02C
+  invokes: CBACT02C
+- name: READCUST
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+  data_stores_accessed:
+  - CUST-FILE
+  - CUSTFILE-FILE
+  - CUSTOMER-FILE
+  - CUSTOMER-INPUT
+  calls:
+  - CBCUS01C
+  invokes: CBCUS01C
+- name: READXREF
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  data_stores_accessed:
+  - XREF-FILE
+  - XREF-INPUT
+  - XREFFILE-FILE
+  calls:
+  - CBACT03C
+  invokes: CBACT03C
+- name: REPTFILE
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANREPT
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: TRANIDX
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: WAITSTEP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  calls:
+  - COBSWAIT
+  invokes: COBSWAIT
+- name: compile_batch.jcl.template
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CBL(ZZZZZZZZ)
+  - AWS.M2.CARDDEMO.CPY
+  - AWS.M2.CARDDEMO.LISTING(ZZZZZZZZ)
+  - AWS.M2.CARDDEMO.LOADLIB
+  - AWS.M2.CARDDEMO.LOADLIB(ZZZZZZZZ)
+  - CEE.SCEELKED
+  - CEE.SCEELKEX
+  - CSF.SCSFMOD0
+  - SYS1.LINKLIB
+  - SYSLIN
+  data_stores_write:
+  - SYSLIN
+  calls:
+  - HEWL
+  - IEBGENER
+  - IGYCRCTL
+  invokes: HEWL, IEBGENER, IGYCRCTL

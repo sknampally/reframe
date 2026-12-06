@@ -1,0 +1,352 @@
+{
+ "dataset": "USPM-C03-GD",
+ "capability": "USPM-C03",
+ "title": "Choose a user to update or delete",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "USPM-C03-GD-01",
+   "capability": "USPM-C03",
+   "rule": "USPM-BR-044",
+   "rule_class": "formatting",
+   "from": "worked example 1 of USPM-BR-044",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:149-185",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COUSR00C.cbl:218-232",
+    "app/cbl/COUSR00C.cbl:66-75",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:522-526"
+   ],
+   "input": [
+    {
+     "field": "Row 9 selection",
+     "value": "'U'",
+     "kind": "text"
+    },
+    {
+     "field": "Row 9 user ID",
+     "value": "blank (empty row)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing is opened; the list is redisplayed from page 1 with no message.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C03-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C03-GD-02",
+   "capability": "USPM-C03",
+   "rule": "USPM-BR-044",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 1",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:149-185",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COUSR00C.cbl:218-232",
+    "app/cbl/COUSR00C.cbl:66-75",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:522-526"
+   ],
+   "input": [
+    {
+     "field": "Any row has a selection code",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row's selection code",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row has a user ID",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Clear pending selection; show list again from page 1 without message",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C03-GD-03",
+   "capability": "USPM-C03",
+   "rule": "USPM-BR-040",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:149-185",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COUSR00C.cbl:218-232",
+    "app/cbl/COUSR00C.cbl:66-75",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:522-526"
+   ],
+   "input": [
+    {
+     "field": "Any row has a selection code",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row's selection code",
+     "value": "'U' or 'u'",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row has a user ID",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Pass user ID to Update User screen, leave list",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C03-GD-04",
+   "capability": "USPM-C03",
+   "rule": "USPM-BR-041",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:149-185",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COUSR00C.cbl:218-232",
+    "app/cbl/COUSR00C.cbl:66-75",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:522-526"
+   ],
+   "input": [
+    {
+     "field": "Any row has a selection code",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row's selection code",
+     "value": "'D' or 'd'",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row has a user ID",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Pass user ID to Delete User screen, leave list",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C03-GD-05",
+   "capability": "USPM-C03",
+   "rule": "USPM-BR-042",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:149-185",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COUSR00C.cbl:218-232",
+    "app/cbl/COUSR00C.cbl:66-75",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:522-526"
+   ],
+   "input": [
+    {
+     "field": "Any row has a selection code",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row's selection code",
+     "value": "Anything other than 'U', 'u', 'D' or 'd'",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row has a user ID",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid selection. Valid values are U and D', show list from page 1",
+    "literals": [
+     "Invalid selection. Valid values are U and D"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C03-GD-06",
+   "capability": "USPM-C03",
+   "rule": "USPM-BR-044",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 5",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:149-185",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COUSR00C.cbl:218-232",
+    "app/cbl/COUSR00C.cbl:66-75",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:522-526"
+   ],
+   "input": [
+    {
+     "field": "Any row has a selection code",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row's selection code",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row has a user ID",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show list again from page 1 without message",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Any row has a selection code",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row's selection code",
+     "value": "Anything other than 'U', 'u', 'D' or 'd'",
+     "kind": "status"
+    },
+    {
+     "field": "Chosen row has a user ID",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "note": "Both R31 (invalid code message) and R32 (no user ID, no message) could apply; which one wins is not stated."
+  }
+ ],
+ "counts": {
+  "cases": 6,
+  "edge": 1,
+  "from_examples": 1,
+  "from_tables": 5,
+  "uncovered": 1
+ }
+}

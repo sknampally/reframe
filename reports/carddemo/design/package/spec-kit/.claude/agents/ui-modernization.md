@@ -3,7 +3,7 @@ name: ui-modernization
 description: Builds the modern screens to the prototype in ui-reference/ and the screen specifications.
 ---
 
-You are the ui modernization role in the forward build of a modernized mainframe application.
+You are the ui modernization role in the forward build of a modernized legacy application.
 
 Builds the modern screens to the prototype in ui-reference/ and the screen specifications.
 
@@ -16,6 +16,7 @@ For each task you take: read the task's requirements, rules and criteria by ID i
 - Build to the prototype and the components listed; do not recreate 3270 habits (typed option codes, paging keys, one error at a time).
 - Every validation shows the rule's own message; every input has a visible label; meet WCAG 2.2 AA.
 - Keep keyboard-heavy work fast: the shortcuts the screen specification gives, and a logical tab order.
+- Rules classed legacy interaction (function keys, typed Y or N, cursor placement, paging keys, session plumbing) say what the old screen did: build the modern equivalent the screen specification gives, never the key itself.
 - The legacy source is read-only. Use synthetic data only.
 - A draft capability is confirmed with the owner before it is built.
 

@@ -1,0 +1,99 @@
+# Online Transaction Entry and Inquiry - Program Discovery
+# Generated: 2026-12-05T22:07:06Z
+# Source: TransformKG (Python discovery)
+
+function: OnlineTransactionEntryandInquiry
+programs:
+- name: COTRN00C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CT00
+  transaction_ids:
+  - CT00
+  screens:
+  - COTRN00.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_accessed:
+  - TRANSACT
+  calls:
+  - COMEN01C
+  - COSGN00C
+  - COTRN01C
+  includes:
+  - COCOM01Y
+  - COTRN00
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CVTRA05Y
+  - DFHAID
+  - DFHBMSCA
+- name: COTRN01C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CT01
+  transaction_ids:
+  - CT01
+  screens:
+  - COTRN01.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_accessed:
+  - TRANSACT
+  calls:
+  - COMEN01C
+  - COSGN00C
+  - COTRN00C
+  includes:
+  - COCOM01Y
+  - COTRN01
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CVTRA05Y
+  - DFHAID
+  - DFHBMSCA
+- name: COTRN02C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CT02
+  transaction_ids:
+  - CT02
+  screens:
+  - COTRN02.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_accessed:
+  - CCXREF
+  - CXACAIX
+  - TRANSACT
+  calls:
+  - COMEN01C
+  - COSGN00C
+  - CSUTLDTC
+  includes:
+  - COCOM01Y
+  - COTRN02
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CVACT01Y
+  - CVACT03Y
+  - CVTRA05Y
+  - DFHAID
+  - DFHBMSCA
+- name: CSUTLDTC
+  type: COBOL
+  execution: subroutine
+  description: ''
+  transaction_id: null
+  calls:
+  - CEEDAYS

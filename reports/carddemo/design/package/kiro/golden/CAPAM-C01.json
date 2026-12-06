@@ -1,0 +1,1016 @@
+{
+ "dataset": "CAPAM-C01-GD",
+ "capability": "CAPAM-C01",
+ "title": "Decide card authorization requests",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CAPAM-C01-GD-01",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-003",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-003",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:438-466",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:472-513",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:520-561",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:568-609",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:665-704",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:980-1022"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (in cross-reference)",
+     "kind": "id"
+    },
+    {
+     "field": "Amount",
+     "value": "50.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Account, customer and summary are read; a reply is sent; the summary is updated and an authorization detail is stored",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-02",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-003",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CAPAM-BR-003",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:438-466",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:472-513",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:520-561",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:568-609",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:665-704",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:980-1022"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "4999999999999999 (not in cross-reference)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No account, customer or summary lookup; a reply is sent; nothing is written to the pending-authorization database",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-03",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-004",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-004",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:438-466",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:472-513",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:520-561",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:568-609",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:665-704",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:980-1022"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (not in CCXREF)",
+     "kind": "id"
+    },
+    {
+     "field": "Amount",
+     "value": "120.50",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Warning 'A001' 'CARD NOT FOUND IN XREF' is logged; the reply has response '05', reason '3100' and approved amount 0; nothing is stored",
+    "literals": [
+     "A001",
+     "CARD NOT FOUND IN XREF",
+     "05",
+     "3100"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-04",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-006",
+   "rule_class": "error handling",
+   "from": "worked example 1 of CAPAM-BR-006",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:85-87",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:1008-1010"
+   ],
+   "input": [
+    {
+     "field": "summary read status",
+     "value": "'BA'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Error 'I002' 'IMS GET SUMMARY FAILED' is logged and the run ends",
+    "literals": [
+     "I002",
+     "IMS GET SUMMARY FAILED"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-05",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-007",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-007",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Summary credit limit",
+     "value": "5000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Summary credit balance",
+     "value": "4800.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "250.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Available 200.00; declined with response '05', reason '4100'",
+    "literals": [
+     "05",
+     "4100"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-06",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-007",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CAPAM-BR-007",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Summary credit limit",
+     "value": "5000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Summary credit balance",
+     "value": "4800.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "200.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Approved with response '00', approved amount 200.00",
+    "literals": [
+     "00"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-07",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-008",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-008",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Summary",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "Account credit limit",
+     "value": "3000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Account current balance",
+     "value": "2900.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "150.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Available 100.00; declined with reason '4100'",
+    "literals": [
+     "4100"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-08",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-008",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CAPAM-BR-008",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Summary",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "Account credit limit",
+     "value": "3000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Account current balance",
+     "value": "1000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Amount",
+     "value": "150.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Approved with response '00'",
+    "literals": [
+     "00"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-12"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-09",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-009",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Summary",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "Account",
+     "value": "not in account master",
+     "kind": "id"
+    },
+    {
+     "field": "Amount",
+     "value": "1.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Declined with response '05', reason '3100', approved amount 0",
+    "literals": [
+     "05",
+     "3100"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-13"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-10",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-010",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CAPAM-BR-010",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-686,688-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-696"
+   ],
+   "input": [
+    {
+     "field": "Available credit (limit minus balance)",
+     "value": "1000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Transaction amount",
+     "value": "250.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Response code '00', approved amount 250.00, reason '0000'",
+    "literals": [
+     "00",
+     "0000"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-14"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-11",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-010",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CAPAM-BR-010",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-686,688-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-696"
+   ],
+   "input": [
+    {
+     "field": "Available credit (limit minus balance)",
+     "value": "1000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Transaction amount",
+     "value": "1500.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Response code '05', approved amount 0, reason '4100'",
+    "literals": [
+     "05",
+     "4100"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-15"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-12",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-010",
+   "rule_class": "business rule",
+   "from": "worked example 3 of CAPAM-BR-010",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-686,688-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-696"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "not in the card cross-reference",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Response code '05', approved amount 0, reason '3100'",
+    "literals": [
+     "05",
+     "3100"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-16"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-13",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-011",
+   "rule_class": "side effect",
+   "from": "worked example 1 of CAPAM-BR-011",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:983-1023",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:940-977",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:33-34",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:589-595"
+   ],
+   "input": [
+    {
+     "field": "error",
+     "value": "detail insert failed",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "A 'CSSL' record with location 'I004' and message 'IMS INSERT DETL FAILED' is written",
+    "literals": [
+     "CSSL",
+     "I004",
+     "IMS INSERT DETL FAILED"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-17"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-14",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-012",
+   "rule_class": "error handling",
+   "from": "worked example 1 of CAPAM-BR-012",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:983-1023",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:940-977",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:33-34",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:589-595"
+   ],
+   "input": [
+    {
+     "field": "error",
+     "value": "'I004' 'IMS INSERT DETL FAILED' (critical)",
+     "kind": "text"
+    },
+    {
+     "field": "messages still on request queue",
+     "value": "3",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The run ends; the 3 messages stay on the queue",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-18"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-15",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-012",
+   "rule_class": "error handling",
+   "from": "worked example 2 of CAPAM-BR-012",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:983-1023",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:940-977",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:33-34",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:589-595"
+   ],
+   "input": [
+    {
+     "field": "error",
+     "value": "'A003' 'CUST NOT FOUND IN XREF' (warning)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The error is logged and processing continues",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C01-AC-19"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-16",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-007",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Pending-authorization summary exists",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Any",
+     "kind": "id"
+    },
+    {
+     "field": "Amount vs available credit",
+     "value": "Exceeds credit limit minus credit balance",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Decline for insufficient funds (response '05', approved amount 0)",
+    "literals": [
+     "05"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-17",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-007",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Pending-authorization summary exists",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Any",
+     "kind": "id"
+    },
+    {
+     "field": "Amount vs available credit",
+     "value": "Equal to or below credit limit minus credit balance",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Approve (response '00', approved amount = transaction amount)",
+    "literals": [
+     "00"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-18",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-008",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Pending-authorization summary exists",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Amount vs available credit",
+     "value": "Exceeds credit limit minus current balance",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Decline for insufficient funds (response '05', approved amount 0)",
+    "literals": [
+     "05"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-19",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-008",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Pending-authorization summary exists",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Amount vs available credit",
+     "value": "Equal to or below credit limit minus current balance",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Approve (response '00', approved amount = transaction amount)",
+    "literals": [
+     "00"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C01-GD-20",
+   "capability": "CAPAM-C01",
+   "rule": "CAPAM-BR-009",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COPAUA0C",
+   "source": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:664-696",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-640",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:445-446"
+   ],
+   "input": [
+    {
+     "field": "Pending-authorization summary exists",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Account in account master",
+     "value": "No (including card not in cross-reference)",
+     "kind": "id"
+    },
+    {
+     "field": "Amount vs available credit",
+     "value": "Any",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Decline (response '05')",
+    "literals": [
+     "05"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C01"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 20,
+  "edge": 11,
+  "from_examples": 15,
+  "from_tables": 5,
+  "uncovered": 0
+ }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTRIBUTING — Not in any selected business function · AWS Transform for mainframe</title>
+<link rel="stylesheet" href="../../assets/dispositions.css">
+<link rel="stylesheet" href="../../assets/program.css">
+</head>
+<body><nav class="rf-crumbs" aria-label="Where you are" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding:7px 16px;border-bottom:1px solid rgba(128,128,128,.35)"><span><a href="../../../../../../index.html">Overview</a> › <a href="../../../../../../aws/index.html">AWS Transform&#x27;s review</a> › <a href="../../../../../../aws/transform/spec/coverage-summary/coverage-report.html">AWS Transform&#x27;s coverage report</a> › <b aria-current="page">CONTRIBUTING — Not in any selected business function · AWS Transform f…</b></span><span><b>AWS Transform&#x27;s review</b> · <a href="../../../../../../aws/transform/catalog/index.html">AWS Transform&#x27;s catalog</a> · <b>AWS Transform&#x27;s coverage report</b> · <a href="../../../../../../claude/index.html">Claude&#x27;s review</a> · <a href="../../../../../../claude/plugin/REPORT.html">The plugin&#x27;s report</a> · <a href="../../../../../../comparison/index.html">Compared</a> · <a href="../../../../../../reconciled/index.html">Reconciled review</a> · <a href="../../../../../../design/index.html">The design</a> · <a href="../../../../../../design/prototype/index.html">Prototype</a> · <a href="../../../../../../code/index.html">Source code</a></span></nav>
+<main class="layout">
+<nav class="crumbs" id="crumbs" aria-label="Breadcrumbs"></nav>
+<div class="head">
+  <div>
+    <h1 id="title"></h1>
+    <p class="page-sub" id="sub"></p>
+  </div>
+</div>
+<div class="fn-switch" id="fnSwitch"></div>
+<div class="summary">
+  <div class="c-header"><h2>Summary</h2></div>
+  <div class="summary-row">
+    <div class="summary-row-label">Program</div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="summary-row">
+    <div class="summary-row-label">Disposition</div>
+    <div class="bars">
+      <div class="bar-label">By line</div><div class="stackbar" id="barLines"></div>
+      <div class="bar-label">By rule</div><div class="stackbar" id="barRules"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</div>
+<div class="filterbar" id="filterbar">
+  <span class="fb-label">Show</span>
+  <div class="fb-group" id="dispFilter" role="group" aria-label="Disposition"></div>
+  <span class="fb-div"></span>
+  <input id="q" type="search" placeholder="Search rules, requirement IDs, code…" title="Searches rule names and text, requirement IDs and text, rule IDs and source code" aria-label="Search">
+  <div class="fb-meta"><span id="fbCount"></span><button id="resetF" disabled>Reset</button></div>
+</div>
+<div class="workspace">
+  <div class="pane src-pane">
+    <div class="pane-head">
+      <span id="srcTitle"></span><span class="sub" id="srcSub"></span>
+    </div>
+    <div class="src-body">
+      <div class="code-wrap">
+        <div class="code" id="code"></div>
+        <div class="minimap" id="minimap" title="Disposition map: click to jump"></div>
+      </div>
+    </div>
+    <div class="statusbar" id="status">Click a line to see its disposition and the rules that cite it.</div>
+  </div>
+  <div class="pane rules-pane">
+    <div class="pane-head">
+      <span class="pane-title">Rules &amp; lines by disposition</span>
+      <span class="spacer"></span>
+      <span class="pane-links"><a id="expandAll">Expand all</a> &middot; <a id="collapseAll">Collapse all</a></span>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+</main>
+<script id="data" type="application/json">{"program": "CONTRIBUTING", "function": "Not in any selected business function", "sourcePath": "CONTRIBUTING.md", "programType": "MD", "reportHref": "../../coverage-report.html", "backHref": "../../coverage-report.html#programs", "lines": ["# Contributing Guidelines", "", "Thank you for your interest in contributing to our project. Whether it's a bug report, new feature, correction, or additional", "documentation, we greatly value feedback and contributions from our community.", "", "Please read through this document before submitting any issues or pull requests to ensure we have all the necessary", "information to effectively respond to your bug report or contribution.", "", "", "## Reporting Bugs/Feature Requests", "", "We welcome you to use the GitHub issue tracker to report bugs or suggest features.", "", "When filing an issue, please check existing open, or recently closed, issues to make sure somebody else hasn't already", "reported the issue. Please try to include as much information as you can. Details like these are incredibly useful:", "", "* A reproducible test case or series of steps", "* The version of our code being used", "* Any modifications you've made relevant to the bug", "* Anything unusual about your environment or deployment", "", "", "## Contributing via Pull Requests", "Contributions via pull requests are much appreciated. Before sending us a pull request, please ensure that:", "", "1. You are working against the latest source on the *main* branch.", "2. You check existing open, and recently merged, pull requests to make sure someone else hasn't addressed the problem already.", "3. You open an issue to discuss any significant work - we would hate for your time to be wasted.", "", "To send us a pull request, please:", "", "1. Fork the repository.", "2. Modify the source; please focus on the specific change you are contributing. If you also reformat all the code, it will be hard for us to focus on your change.", "3. Ensure local tests pass.", "4. Commit to your fork using clear commit messages.", "5. Send us a pull request, answering any default questions in the pull request interface.", "6. Pay attention to any automated CI failures reported in the pull request, and stay involved in the conversation.", "", "GitHub provides additional document on [forking a repository](https://help.github.com/articles/fork-a-repo/) and", "[creating a pull request](https://help.github.com/articles/creating-a-pull-request/).", "", "", "## Finding contributions to work on", "Looking at the existing issues is a great way to find something to contribute on. As our projects, by default, use the default GitHub issue labels (enhancement/bug/duplicate/help wanted/invalid/question/wontfix), looking at any 'help wanted' issues is a great place to start.", "", "", "## Code of Conduct", "This project has adopted the [Amazon Open Source Code of Conduct](https://aws.github.io/code-of-conduct).", "For more information see the [Code of Conduct FAQ](https://aws.github.io/code-of-conduct-faq) or contact", "<email> with any additional questions or comments.", "", "", "## Security issue notifications", "If you discover a potential security issue in this project we ask that you notify AWS/Amazon Security via our [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/). Please do **not** create a public github issue.", "", "", "## Licensing", "", "See the [LICENSE](LICENSE) file for our project's licensing. We will ask you to confirm the licensing of your contribution."], "dispRuns": [["technical", 59]], "noteTable": [""], "noteRuns": [[0, 59]], "rules": [], "requirements": {}, "functions": []}</script>
+<script src="../../assets/dispositions.js"></script>
+<script src="../../assets/program.js"></script>
+</body>
+</html>

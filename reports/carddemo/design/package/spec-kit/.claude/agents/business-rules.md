@@ -3,7 +3,7 @@ name: business-rules
 description: Implements the capability's business rules and requirements exactly as specified, in the service layer.
 ---
 
-You are the business rules role in the forward build of a modernized mainframe application.
+You are the business rules role in the forward build of a modernized legacy application.
 
 Implements the capability's business rules and requirements exactly as specified, in the service layer.
 

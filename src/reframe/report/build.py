@@ -17,7 +17,9 @@ from typing import Any
 
 import yaml
 
+from reframe.claude.retrieve import BRIEF
 from reframe.core.runfolder import RunFolder, iso
+from reframe.report import sources
 from reframe.transform import documents
 from reframe.transform.traceability import load as load_traceability
 
@@ -159,7 +161,7 @@ def collect(folder: RunFolder) -> dict[str, Any]:
     issues = next((_json(p) for p in sorted(results.glob("codebase_issues_*.json"))), None) or []
     state = folder.state
     snapshot = folder.load("snapshot.json") or {}
-    return {
+    return sources.linked(folder, snapshot, {
         "generated_at": iso(),
         "run": folder.root.name,
         "project": state.get("project"),
@@ -181,7 +183,7 @@ def collect(folder: RunFolder) -> dict[str, Any]:
         "decisions": folder.load("decisions.json", []),
         "links": {"coverage": _link(outputs / "requirements" / "spec" / "coverage-summary" / "coverage-report.html", outputs),
                   "catalog": _link(outputs / "catalog" / "index.html", outputs)},
-    }
+    })
 
 
 def _link(path: Path, outputs: Path) -> str | None:
@@ -222,11 +224,22 @@ def render_markdown(text: str) -> str:
                            + "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in row) + "</tr>" for row in body) + "</tbody></table></div>")
             table = []
 
+    fence: list[str] | None = None  # a fenced block (a Mermaid diagram, say), shown as it is written
     for raw in text.splitlines():
         line = raw.rstrip()
         stripped = line.strip()
+        if fence is not None:
+            if stripped.startswith("```"):
+                out.append("<pre><code>" + html.escape("\n".join(fence), quote=False) + "</code></pre>")
+                fence = None
+            else:
+                fence.append(line)
+            continue
         heading = re.match(r"^(#{1,6})\s+(.*)$", stripped)
-        if heading:
+        if stripped.startswith("```"):
+            flush()
+            fence = []
+        elif heading:
             flush()
             level = min(len(heading.group(1)) + 1, 6)
             out.append(f"<h{level}>{_inline(heading.group(2))}</h{level}>")
@@ -252,6 +265,8 @@ def render_markdown(text: str) -> str:
                 flush()
             paragraph.append(stripped)
     flush()
+    if fence:  # a block left open at the end
+        out.append("<pre><code>" + html.escape("\n".join(fence), quote=False) + "</code></pre>")
     return "\n".join(out)
 
 
@@ -264,10 +279,11 @@ def build(folder: RunFolder) -> Path:
         data["nav"] = [["Claude's review", "../claude/report/index.html"], ["AWS Transform and Claude compared", "../comparison/index.html"]]
     if folder.exists("outputs/reconcile/index.html"):
         data.setdefault("nav", []).append(["Reconciled review", "../reconcile/index.html"])
+    _with_code(folder, data, "../code/")
     target = folder.path("outputs/report/index.html")
     target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    payload = json.dumps(data, default=str).replace("</", "<\\/")
-    page = TEMPLATE.replace("/*DATA*/", payload).replace("{{title}}", html.escape(f"Business review: {data['project'] or 'run'}"))
+    payload = json.dumps(data, default=str).replace("<", "\\u003c")
+    page = TEMPLATE.replace("{{title}}", html.escape(f"Business review: {data['project'] or 'run'}")).replace("/*DATA*/", payload)
     target.write_text(page)
     target.chmod(0o600)
     folder.update(report="outputs/report/index.html")
@@ -285,9 +301,24 @@ EARS = {"ubiquitous": "Ubiquitous", "event-driven": "Event-driven", "state-drive
         "optional feature": "Optional", "complex": "Complex"}
 
 
+def brief_section(folder: RunFolder, brief: str) -> dict[str, Any]:
+    """The plugin's brief (P2-16), shown as the plugin wrote it, with the stack it was written for and what it is for."""
+    used = (folder.state.get("claude") or {}).get("brief_stack")
+    now = (folder.load("design/stack.json") or {}).get("stack")  # the run's one target stack, shared with the design
+    note = ("The plugin's modernize-brief step wrote this for the target stack the person gave: " + used + "." if used else
+            "The plugin's modernize-brief step wrote this with no target stack given, so the stack in it is the plugin's recommendation.")
+    note += (" It is kept as the plugin wrote it: the plugin's view of the phases. The design's package (reframe design) is what "
+             "engineers build from, and the brief never overrides it.")
+    if now and now != used:
+        note += f" The run's target stack is now {now}, so this brief was written for another stack."
+    return {"title": "The plugin's brief", "html": f"<p>{html.escape(note)}</p>" + render_markdown(brief)}
+
+
 def collect_claude(folder: RunFolder) -> dict[str, Any]:
     model = folder.load("outputs/claude/model.json") or {}
     generated = folder.load("outputs/claude/requirements.json") or {}
+    if generated.get("complete") is False:  # half a result, as earlier versions kept it while the step ran: not a result yet
+        generated = {}
     project = folder.state.get("project")
     cards = {c["id"]: c for c in model.get("rules") or []}
     rule_key = lambda rid: f"claude/{rid}"  # noqa: E731
@@ -387,13 +418,17 @@ def collect_claude(folder: RunFolder) -> dict[str, Any]:
         f"<p>{html.escape(CLAUDE['generated_note'])}</p><p>Reframe asked Claude once per domain, with only the plugin's results for that domain. "
         f"Every requirement cites a rule card or a file and line that exist; {generated.get('dropped', 0)} proposed requirements cited neither and were dropped. "
         f"{generated.get('rules_cited', 0)} of {generated.get('rules_total', 0)} rule cards are cited by a requirement.</p>")})
+    if model.get("brief"):
+        sections.append(brief_section(folder, model["brief"]))
     data_objects = "".join(f"<h3>{html.escape(s['title'])}</h3>" + render_markdown(s["markdown"]) for s in model.get("data_objects") or [] if s.get("title"))
     up = "../../../"
     pages = [["The plugin's own report", up + model["links"]["REPORT.html"], "REPORT.html"]] if (model.get("links") or {}).get("REPORT.html") else []
     if (model.get("links") or {}).get("TOPOLOGY.html"):
         pages.append(["The plugin's interactive map", up + model["links"]["TOPOLOGY.html"], "TOPOLOGY.html"])
+    if (model.get("links") or {}).get(BRIEF):
+        pages.append(["The plugin's brief", up + model["links"][BRIEF], BRIEF])
     decisions = [d for d in folder.load("decisions.json", []) if str(d.get("question", "")).startswith("claude")]
-    return {
+    return sources.linked(folder, snapshot, {
         "generated_at": iso(), "run": folder.root.name, "project": project, "tool": CLAUDE,
         "source": {"form": snapshot.get("form"), "commit": snapshot.get("commit"), "files": snapshot.get("files"), "sha256": snapshot.get("sha256"),
                    "name": Path(str(snapshot.get("source") or "")).name or snapshot.get("source"), "package": _package(folder), "stack": _stack(folder)},
@@ -404,15 +439,30 @@ def collect_claude(folder: RunFolder) -> dict[str, Any]:
         "nav": ([] if folder.state.get("tools") == "claude" else  # a Claude-only run has no AWS review and no comparison
                 [["AWS Transform's review", "../../report/index.html"], ["AWS Transform and Claude compared", "../../comparison/index.html"]])
                + ([["Reconciled review", "../../reconcile/index.html"]] if folder.exists("outputs/reconcile/index.html") else []),
-    }
+    })
+
+
+def _with_code(folder: RunFolder, data: dict[str, Any], base: str, reconciled: bool = False) -> None:
+    """The run's code pages (RV-01), written again unless the reconciled review writes them, and the review's links to them."""
+    from reframe.report import code
+    try:
+        if reconciled or not folder.exists("outputs/reconcile/rules.json") or not folder.exists(code.FOLDER + "/index.html"):
+            code.build_code(folder)
+    except Exception as error:  # noqa: BLE001 - the code pages are extra: a failure there must not cost the run its review
+        folder.event("code_pages_failed", error=f"{type(error).__name__}: {str(error)[:300]}")
+    if folder.exists(code.FOLDER + "/index.html"):
+        data["source"]["code"] = base
+        data["source"]["code_files"] = folder.load("code/files.json") or []
+        data.setdefault("nav", []).append(["Source code", base + "index.html"])
 
 
 def build_claude(folder: RunFolder) -> Path:
     data = collect_claude(folder)
+    _with_code(folder, data, "../../code/")
     target = folder.path("outputs/claude/report/index.html")
     target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    payload = json.dumps(data, default=str).replace("</", "<\\/")
-    page = TEMPLATE.replace("/*DATA*/", payload).replace("{{title}}", html.escape(f"Business review (Claude): {data['project'] or 'run'}"))
+    payload = json.dumps(data, default=str).replace("<", "\\u003c")
+    page = TEMPLATE.replace("{{title}}", html.escape(f"Business review (Claude): {data['project'] or 'run'}")).replace("/*DATA*/", payload)
     target.write_text(page)
     target.chmod(0o600)
     folder.event("claude_report_built", functions=len(data["functions"]), requirements=len(data["requirements"]), rules=len(data["rules"]),

@@ -1,0 +1,541 @@
+# Unassigned-Programs - Batch Job Discovery
+# Generated: 2026-12-05T22:07:34Z
+# Source: TransformKG (Python discovery)
+
+function: Unassigned-Programs
+jobs:
+  migrate:
+  - id: BAT-001
+    name: BATCMP
+    description: ''
+    programs:
+    - BATCMP
+    data_stores_read:
+    - CEE.SCEELKED
+    - CEE.SCEELKEX
+    - CEE.SCEESAMP
+    - CSF.SCSFMOD0
+    - SYS1.LINKLIB
+    - SYSIN
+    - SYSLIN
+    - SYSLMOD
+    - SYSPRINT
+    - SYSUT1
+    data_stores_write:
+    - SYSLIN
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-002
+    name: BMSCMP
+    description: ''
+    programs:
+    - SDSF
+    data_stores_read:
+    - CEE.SCEEMAC
+    - OEM.CICSTS.V05R06M0.CICS.SDFHMAC
+    - SYS1.MACLIB
+    - SYSIN
+    - SYSLIN
+    - SYSLMOD
+    - SYSPRINT
+    - SYSPUNCH
+    - SYSUT1
+    data_stores_write:
+    - SYSPUNCH
+    - SYSUT2
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-003
+    name: CICCMP
+    description: ''
+    programs:
+    - SDSF
+    data_stores_read:
+    - CEE.SCEELKED
+    - CEE.SCEELKEX
+    - CEE.SCEESAMP
+    - CSF.SCSFMOD0
+    - OEM.CICSTS.V05R06M0.CICS.SDFHCOB
+    - OEM.CICSTS.V05R06M0.CICS.SDFHLOAD
+    - OEM.CICSTS.V05R06M0.CICS.SDFHSAMP(DFHEILID)
+    - SYS1.LINKLIB
+    - SYSIN
+    - SYSLIN
+    - SYSLMOD
+    - SYSPRINT
+    data_stores_write:
+    - SYSLIN
+    - SYSUT2
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-004
+    name: CICDBCMP
+    description: ''
+    programs:
+    - CICDBCMP
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CPY
+    - AWS.M2.CARDDEMO.DCL
+    - AWS.M2.CARDDEMO.LOADLIB
+    - CEE.SCEELKED
+    - CEE.SCEELKEX
+    - DBRMLIB
+    - GDDM.SADMMOD
+    - ISP.SISPLOAD
+    - OEM.CICSTS.V05R06M0.CICS.SDFHCOB
+    - OEM.CICSTS.V05R06M0.CICS.SDFHCOB(DFHEILIC)
+    - OEM.CICSTS.V05R06M0.CICS.SDFHLOAD
+    - OEM.CICSTS.V05R06M0.CICS.SDFHMAC
+    - SYSIN
+    - SYSLMOD
+    data_stores_write:
+    - OEM.CICSTS.V05R06M0.CICS.SDFHCOB(DFHEILIC)
+    - SYSCIN
+    - SYSPUNCH
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-005
+    name: CLOSEFIL
+    description: ''
+    programs:
+    - SDSF
+    data_stores_read: []
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-006
+    name: DALYREJS
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read: []
+    data_stores_write:
+    - AWS.M2.CARDDEMO.DALYREJS
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-007
+    name: DEFCUST
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read: []
+    data_stores_write:
+    - AWS.CUSTDATA.CLUSTER
+    - AWS.CCDA.CUSTDATA.CLUSTER
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-008
+    name: DEFGDGB
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read: []
+    data_stores_write:
+    - AWS.M2.CARDDEMO.SYSTRAN
+    - AWS.M2.CARDDEMO.TCATBALF.BKUP
+    - AWS.M2.CARDDEMO.TRANREPT
+    - AWS.M2.CARDDEMO.TRANSACT.BKUP
+    - AWS.M2.CARDDEMO.TRANSACT.COMBINED
+    - AWS.M2.CARDDEMO.TRANSACT.DALY
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-009
+    name: IMSMQCMP
+    description: ''
+    programs:
+    - DFHECP1$
+    - IEBGENER
+    - IEWL
+    - IGYCRCTL
+    data_stores_read:
+    - AWS.M2.CICSLOAD(IMSMQPGM)
+    - AWS.M2.COBCOPY
+    - AWS.M2.COBOL.SRC(IMSMQPGM)
+    - CEE.SCEELKED
+    - CEE.SCEESAMP
+    - CICSTS.CICS.SDFHCOB
+    - CICSTS.CICS.SDFHLOAD
+    - IMS.SDFSRESL
+    - MQ.SCSQCOBC
+    - MQ.SCSQLOAD
+    - SYS1.LINKLIB
+    - SYSLIN
+    data_stores_write:
+    - SYSLIN
+    - SYSPUNCH
+    - SYSUT2
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-010
+    name: LISTCAT
+    description: ''
+    programs:
+    - IDCAMS
+    - IEFBR14
+    data_stores_read: []
+    data_stores_write:
+    - AWS.M2.CARDDEMO.LISTCAT
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-011
+    name: OPENFIL
+    description: ''
+    programs:
+    - SDSF
+    data_stores_read: []
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-012
+    name: READCARD
+    description: ''
+    programs:
+    - CBACT02C
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-013
+    name: READCUST
+    description: ''
+    programs:
+    - CBCUS01C
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-014
+    name: READXREF
+    description: ''
+    programs:
+    - CBACT03C
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-015
+    name: REPTFILE
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read: []
+    data_stores_write:
+    - AWS.M2.CARDDEMO.TRANREPT
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-016
+    name: TRANIDX
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read:
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-017
+    name: WAITSTEP
+    description: ''
+    programs:
+    - COBSWAIT
+    data_stores_read: []
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-018
+    name: compile_batch.jcl.template
+    description: ''
+    programs:
+    - HEWL
+    - IEBGENER
+    - IGYCRCTL
+    data_stores_read:
+    - AWS.M2.CARDDEMO.CBL(ZZZZZZZZ)
+    - AWS.M2.CARDDEMO.CPY
+    - AWS.M2.CARDDEMO.LISTING(ZZZZZZZZ)
+    - AWS.M2.CARDDEMO.LOADLIB
+    - AWS.M2.CARDDEMO.LOADLIB(ZZZZZZZZ)
+    - CEE.SCEELKED
+    - CEE.SCEELKEX
+    - CSF.SCSFMOD0
+    - SYS1.LINKLIB
+    - SYSLIN
+    data_stores_write:
+    - SYSLIN
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  interface: []
+  setup: []
+  skip: []
+  inferred_dependencies:
+  - predecessor: BATCMP
+    successor: BMSCMP
+    shared_dataset: SYSLIN
+    evidence: '[INFERRED] BATCMP writes, BMSCMP reads'
+  - predecessor: CICCMP
+    successor: BMSCMP
+    shared_dataset: SYSLIN
+    evidence: '[INFERRED] CICCMP writes, BMSCMP reads'
+  - predecessor: CICDBCMP
+    successor: BMSCMP
+    shared_dataset: SYSPUNCH
+    evidence: '[INFERRED] CICDBCMP writes, BMSCMP reads'
+  - predecessor: IMSMQCMP
+    successor: BMSCMP
+    shared_dataset: SYSLIN
+    evidence: '[INFERRED] IMSMQCMP writes, BMSCMP reads'
+  - predecessor: IMSMQCMP
+    successor: BMSCMP
+    shared_dataset: SYSPUNCH
+    evidence: '[INFERRED] IMSMQCMP writes, BMSCMP reads'
+  - predecessor: compile_batch.jcl.template
+    successor: BMSCMP
+    shared_dataset: SYSLIN
+    evidence: '[INFERRED] compile_batch.jcl.template writes, BMSCMP reads'
+  unresolved_data_sources:
+  - dataset: CEE.SCEELKED
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKEX
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEESAMP
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CSF.SCSFMOD0
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYS1.LINKLIB
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSIN
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSLMOD
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSPRINT
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSUT1
+    consumed_by: BATCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEEMAC
+    consumed_by: BMSCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.CICSTS.V05R06M0.CICS.SDFHMAC
+    consumed_by: BMSCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYS1.MACLIB
+    consumed_by: BMSCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSIN
+    consumed_by: BMSCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSLMOD
+    consumed_by: BMSCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSPRINT
+    consumed_by: BMSCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSUT1
+    consumed_by: BMSCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKED
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKEX
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEESAMP
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CSF.SCSFMOD0
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.CICSTS.V05R06M0.CICS.SDFHCOB
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.CICSTS.V05R06M0.CICS.SDFHLOAD
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.CICSTS.V05R06M0.CICS.SDFHSAMP(DFHEILID)
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYS1.LINKLIB
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSIN
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSLMOD
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSPRINT
+    consumed_by: CICCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CPY
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.DCL
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.LOADLIB
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKED
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKEX
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: DBRMLIB
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: GDDM.SADMMOD
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: ISP.SISPLOAD
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.CICSTS.V05R06M0.CICS.SDFHCOB
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.CICSTS.V05R06M0.CICS.SDFHLOAD
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.CICSTS.V05R06M0.CICS.SDFHMAC
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSIN
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYSLMOD
+    consumed_by: CICDBCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CICSLOAD(IMSMQPGM)
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.COBCOPY
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.COBOL.SRC(IMSMQPGM)
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKED
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEESAMP
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CICSTS.CICS.SDFHCOB
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CICSTS.CICS.SDFHLOAD
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: IMS.SDFSRESL
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: MQ.SCSQCOBC
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: MQ.SCSQLOAD
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYS1.LINKLIB
+    consumed_by: IMSMQCMP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+    consumed_by: READCARD
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+    consumed_by: READCUST
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    consumed_by: READXREF
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CBL(ZZZZZZZZ)
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CPY
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.LISTING(ZZZZZZZZ)
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.LOADLIB
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.LOADLIB(ZZZZZZZZ)
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKED
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CEE.SCEELKEX
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: CSF.SCSFMOD0
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: SYS1.LINKLIB
+    consumed_by: compile_batch.jcl.template
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'

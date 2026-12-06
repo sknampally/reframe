@@ -1,0 +1,449 @@
+{
+ "dataset": "UP-C08-GD",
+ "capability": "UP-C08",
+ "title": "Set up transaction file generation groups",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "UP-C08-GD-01",
+   "capability": "UP-C08",
+   "rule": "UP-BR-050",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-050",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:30-35"
+   ],
+   "input": [
+    {
+     "field": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+     "value": "already defined",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C08-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-02",
+   "capability": "UP-C08",
+   "rule": "UP-BR-051",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-051",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-29"
+   ],
+   "input": [
+    {
+     "field": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+     "value": "already defined",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C08-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-03",
+   "capability": "UP-C08",
+   "rule": "UP-BR-052",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-052",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:36-41"
+   ],
+   "input": [
+    {
+     "field": "AWS.M2.CARDDEMO.TRANREPT",
+     "value": "already defined",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C08-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-04",
+   "capability": "UP-C08",
+   "rule": "UP-BR-053",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-053",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:48-53"
+   ],
+   "input": [
+    {
+     "field": "AWS.M2.CARDDEMO.SYSTRAN",
+     "value": "already defined",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The define ends with code 12, the job's return code is set back to 0 and the next group is defined.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C08-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-05",
+   "capability": "UP-C08",
+   "rule": "UP-BR-054",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-054",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:54-59"
+   ],
+   "input": [
+    {
+     "field": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+     "value": "already defined",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The define ends with code 12 and the job's return code is set back to 0.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "UP-C08-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-06",
+   "capability": "UP-C08",
+   "rule": "UP-BR-050",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 1",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:30-35"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-07",
+   "capability": "UP-C08",
+   "rule": "UP-BR-051",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 2",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-29"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANSACT.BKUP",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-08",
+   "capability": "UP-C08",
+   "rule": "UP-BR-054",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:54-59"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-09",
+   "capability": "UP-C08",
+   "rule": "UP-BR-052",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:36-41"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.TRANREPT",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C08-GD-10",
+   "capability": "UP-C08",
+   "rule": "UP-BR-053",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "DEFGDGB",
+   "source": [
+    "app/jcl/DEFGDGB.jcl:21-23",
+    "app/jcl/DEFGDGB.jcl:48-53"
+   ],
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "AWS.M2.CARDDEMO.SYSTRAN",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reset highest return code to 0 and go on to the next definition",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "DEFGDGB"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Generation group",
+     "value": "Any group",
+     "kind": "text"
+    },
+    {
+     "field": "Definition condition code",
+     "value": "Non-zero code other than 12",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what the job does when a group definition fails with a condition code other than 12."
+  }
+ ],
+ "counts": {
+  "cases": 10,
+  "edge": 5,
+  "from_examples": 5,
+  "from_tables": 5,
+  "uncovered": 1
+ }
+}

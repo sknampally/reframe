@@ -1,0 +1,196 @@
+screens:
+- id: SCR-001
+  name: COADM01.bms
+  program: COADM01C
+  description: '[INFERRED: Screen for program COADM01C]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: OPTN001
+    type: input
+    length: 40
+  - name: OPTN002
+    type: input
+    length: 40
+  - name: OPTN003
+    type: input
+    length: 40
+  - name: OPTN004
+    type: input
+    length: 40
+  - name: OPTN005
+    type: input
+    length: 40
+  - name: OPTN006
+    type: input
+    length: 40
+  - name: OPTN007
+    type: input
+    length: 40
+  - name: OPTN008
+    type: input
+    length: 40
+  - name: OPTN009
+    type: input
+    length: 40
+  - name: OPTN010
+    type: input
+    length: 40
+  - name: OPTN011
+    type: input
+    length: 40
+  - name: OPTN012
+    type: input
+    length: 40
+  - name: OPTION
+    type: input
+    length: 2
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-002
+  name: COMEN01.bms
+  program: COMEN01C
+  description: '[INFERRED: Screen for program COMEN01C]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: OPTN001
+    type: input
+    length: 40
+  - name: OPTN002
+    type: input
+    length: 40
+  - name: OPTN003
+    type: input
+    length: 40
+  - name: OPTN004
+    type: input
+    length: 40
+  - name: OPTN005
+    type: input
+    length: 40
+  - name: OPTN006
+    type: input
+    length: 40
+  - name: OPTN007
+    type: input
+    length: 40
+  - name: OPTN008
+    type: input
+    length: 40
+  - name: OPTN009
+    type: input
+    length: 40
+  - name: OPTN010
+    type: input
+    length: 40
+  - name: OPTN011
+    type: input
+    length: 40
+  - name: OPTN012
+    type: input
+    length: 40
+  - name: OPTION
+    type: input
+    length: 2
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation
+- id: SCR-003
+  name: CORPT00.bms
+  program: CORPT00C
+  description: '[INFERRED: Screen for program CORPT00C]'
+  fields:
+  - name: TRNNAME
+    type: input
+    length: 4
+  - name: TITLE01
+    type: input
+    length: 40
+  - name: CURDATE
+    type: input
+    length: 8
+  - name: PGMNAME
+    type: input
+    length: 8
+  - name: TITLE02
+    type: input
+    length: 40
+  - name: CURTIME
+    type: input
+    length: 8
+  - name: MONTHLY
+    type: input
+    length: 1
+  - name: YEARLY
+    type: input
+    length: 1
+  - name: CUSTOM
+    type: input
+    length: 1
+  - name: SDTMM
+    type: input
+    length: 2
+  - name: SDTDD
+    type: input
+    length: 2
+  - name: SDTYYYY
+    type: input
+    length: 4
+  - name: EDTMM
+    type: input
+    length: 2
+  - name: EDTDD
+    type: input
+    length: 2
+  - name: EDTYYYY
+    type: input
+    length: 4
+  - name: CONFIRM
+    type: input
+    length: 1
+  - name: ERRMSG
+    type: input
+    length: 78
+  actions:
+  - key: ENTER
+    action: Submit/confirm current operation

@@ -1,11 +1,12 @@
 # Start here
 
-This package was written by Reframe from aws-carddemo's legacy source, its reconciled requirements and rules, and the reviewers' sign-offs. It holds what
+This package was written by Reframe from aws-carddemo's legacy source (COBOL, mainframe), its reconciled requirements and rules, and the reviewers' sign-offs. It holds what
 those settle. What only your team can give is marked `[FILL IN: ...]`. These steps make it ready for forward engineering.
 
 - Specifications: `specs/<nnn-capability>/` (spec.md, plan.md, tasks.md).
 - Stack, technical context and house conventions: `.specify/memory/constitution.md`. Roles: `.claude/agents/`; skills: `.claude/skills/`.
-- Every form: `data-contracts.md` (the copybooks as typed records) and `traceability.md` (every ID back to the legacy source).
+- Every form: `data-contracts.md` (the copybooks, tables or entities as typed records), `traceability.md` (every ID back to the legacy source) and `golden/`
+  (each capability's golden dataset, the cases the new system must answer as the legacy one does, and `compare.py`).
 
 ## 1. Copy the package
 
@@ -15,7 +16,7 @@ carry your filled-in files across; `CHANGES.md` says what changed, by ID.
 
 ## 2. Give the target stack
 
-The stack is not given yet. Give or change it with
+The stack is given: Blazor (.NET); .NET serverless APIs on AWS (API Gateway and Lambda); Amazon Aurora PostgreSQL. Give or change it with
 `reframe design --stack "<front end>; <back end>; <data>"` (today: `python -m reframe.design.specs --stack ...`, then write the package again).
 Reframe adds the stack's code and column types to the data contracts, with no model step. It never chooses a stack for you.
 
@@ -31,20 +32,24 @@ Reframe adds the stack's code and column types to the data contracts, with no mo
 
 ## 4. Settle what is still open
 
-- **Draft capabilities:** 102 of 154 are draft because their function is not signed off. Sign off
+- **Draft capabilities:** 152 of 152 are draft because their function is not signed off. Sign off
   each function on the reconciliation page, read the review download with `reframe reconcile --context <folder>`, and write the design again.
-  - Account Statement Generation and Delivery: 8 draft
-  - Card Authorization and Fraud Management: 21 draft
-  - Credit Card List Detail View and Update: 11 draft
-  - Customer Profile Branch Migration: 8 draft
-  - Master Data File Initialization: 4 draft
-  - System Operations and Maintenance: 6 draft
-  - Transaction Type Reference Data Maintenance: 24 draft
-  - Unassigned-Programs: 11 draft
-  - User Security Profile Management: 9 draft
-- **SME questions:** 485 open. Answer them in `reconcile/questions.csv` and run `reframe reconcile --context <folder>`.
-- **Decision table gaps:** 82 combinations no rule covers, listed in each design. Decide each with the owner.
-- **Historical artifacts:** rules to keep or drop with the owner before anyone builds them: CAFM-BR-017, CAFM-BR-070, CPBM-BR-030, CPBM-BR-031, DTPR-BR-006, DTPR-BR-035, DTPR-BR-051, OATM-BR-003, SOM-BR-012, TTRDM-BR-092, TTRDM-BR-102, TTRDM-BR-118, UP-BR-005, UP-BR-014, UP-BR-025, UP-BR-040.
+  - Account Data Extraction and Reporting: 4 draft
+  - Account Profile and Payment Administration: 28 draft
+  - Account Statement Generation and Delivery: 6 draft
+  - Card Authorization and Pending Authorization Management: 21 draft
+  - Credit Card Record Management: 13 draft
+  - Daily Transaction Processing and Interest Posting: 9 draft
+  - Daily Transaction Reporting and Backup: 4 draft
+  - Master Data Loading and Branch Migration: 12 draft
+  - Online Transaction Entry and Inquiry: 9 draft
+  - System Operations and Application Administration: 7 draft
+  - Transaction Type Reference Data Maintenance: 17 draft
+  - Unassigned-Programs: 10 draft
+  - User Security Profile Management: 12 draft
+- **SME questions:** 473 open. Answer them in `reconcile/questions.csv` and run `reframe reconcile --context <folder>`.
+- **Decision table gaps:** 71 combinations no rule covers, listed in each design. Decide each with the owner.
+- **Historical artifacts:** rules to keep or drop with the owner before anyone builds them: ADER-BR-009, CAPAM-BR-039, CAPAM-BR-057, CAPAM-BR-067, CAPAM-BR-164, CAPAM-BR-165, CCRM-BR-040, CCRM-BR-116, DTPIP-BR-032, DTPIP-BR-041, MDLBM-BR-060, OTEI-BR-093, SOAA-BR-008, SOAA-BR-018, TTRDM-BR-095, UP-BR-022, USPM-BR-109, USPM-BR-110.
 
 ## 5. Check what is left
 
@@ -53,12 +58,16 @@ placeholder is left and the capabilities you are building are final.
 
 ## 6. Prove it: build Sign in
 
-In a scratch repository, with the Claude Code form and the stack filled in, ask Claude Code to build the sign-in slice:
-  - USPM-C01 Sign on to CardDemo (19 acceptance criteria; draft: confirm it with the owner first, or sign off its function)
+In a scratch repository, with the Claude Code form and the stack filled in, ask Claude Code to build the slice behind the screen most journeys
+start on (COSGN0A):
+  - USPM-C01 Sign on and route by user type (16 acceptance criteria; draft: confirm it with the owner first, or sign off its function)
 
-Use the `build-capability` and `write-acceptance-tests` skills. Record whether it builds and which acceptance criteria pass, by ID. A failure
-here is a gap in the package or the placeholders: fix it before the full build.
+Use the `build-capability` and `write-acceptance-tests` skills. Record whether it builds and which acceptance criteria pass, by ID, then run
+the slice's golden datasets through `golden/compare.py` (`golden/README.md` says how). A failure here is a gap in the package or the
+placeholders: fix it before the full build.
 
 ## 7. Build
 
 Final capabilities first; each task names its role and the requirement, rule and criterion IDs it implements. Keep every ID in code and tests.
+A capability is done when its acceptance criteria pass and its golden dataset shows no business difference. Until legacy outputs are
+captured, the golden datasets' expected outputs come from the rules: they assert equivalence, they do not prove it.

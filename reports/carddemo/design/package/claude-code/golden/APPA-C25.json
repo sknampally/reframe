@@ -1,0 +1,1008 @@
+{
+ "dataset": "APPA-C25-GD",
+ "capability": "APPA-C25",
+ "title": "Select account and confirm a bill payment",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C25-GD-01",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-183",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-183",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:154-171",
+    "app/cbl/COBIL00C.cbl:173-184",
+    "app/cbl/COBIL00C.cbl:197-208",
+    "app/cbl/COBIL00C.cbl:343-372"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Acct ID can NOT be empty...' is shown and no payment is made",
+    "literals": [
+     "Acct ID can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-02",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-184",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-184",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:154-171",
+    "app/cbl/COBIL00C.cbl:173-184",
+    "app/cbl/COBIL00C.cbl:197-208",
+    "app/cbl/COBIL00C.cbl:343-372"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "99999999999 (not on file)",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "(blank)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Account ID NOT found...' is shown and no payment is made",
+    "literals": [
+     "Account ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-03",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-185",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-185",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:154-171",
+    "app/cbl/COBIL00C.cbl:173-184",
+    "app/cbl/COBIL00C.cbl:197-208",
+    "app/cbl/COBIL00C.cbl:343-372"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Account file read result",
+     "value": "file closed / other error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to lookup Account...' is shown and no payment is made",
+    "literals": [
+     "Unable to lookup Account..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-04",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-186",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-186",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:197-206"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "ACCT-CURR-BAL",
+     "value": "0.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "No payment is made; the screen shows 'You have nothing to pay...' with the cursor on Account ID",
+    "literals": [
+     "You have nothing to pay..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-05",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-186",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-186",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:197-206"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "ACCT-CURR-BAL",
+     "value": "-25.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "No payment is made; the screen shows 'You have nothing to pay...'",
+    "literals": [
+     "You have nothing to pay..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-06",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-186",
+   "rule_class": "business rule",
+   "from": "worked example 3 of APPA-BR-186",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:197-206"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "ACCT-CURR-BAL",
+     "value": "150.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "No error; the balance is shown and the payment can be confirmed",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-07",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-187",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-187",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "0.00",
+     "kind": "money"
+    },
+    {
+     "field": "Confirm",
+     "value": "Y",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'You have nothing to pay...' is shown; no payment",
+    "literals": [
+     "You have nothing to pay..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-08",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-188",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-188",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "1250.75",
+     "kind": "money"
+    },
+    {
+     "field": "Confirm",
+     "value": "(blank)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Balance 1250.75 is shown with 'Confirm to make a bill payment...'; nothing posted",
+    "literals": [
+     "Confirm to make a bill payment..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-09",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-189",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-189",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "1250.75",
+     "kind": "money"
+    },
+    {
+     "field": "Confirm",
+     "value": "y",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The payment is posted",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-10",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-190",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-190",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "N",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen is cleared; no payment",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-11",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-191",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-191",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "X",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid value. Valid values are (Y/N)...' is shown; no payment",
+    "literals": [
+     "Invalid value. Valid values are (Y/N)..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C25-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-12",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-183",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:154-171",
+    "app/cbl/COBIL00C.cbl:173-184",
+    "app/cbl/COBIL00C.cbl:197-208",
+    "app/cbl/COBIL00C.cbl:343-372"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "not performed",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "-",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Acct ID can NOT be empty...', cursor on account ID, nothing further processed",
+    "literals": [
+     "Acct ID can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-13",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-184",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:154-171",
+    "app/cbl/COBIL00C.cbl:173-184",
+    "app/cbl/COBIL00C.cbl:197-208",
+    "app/cbl/COBIL00C.cbl:343-372"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "'Y', 'y' or blank",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "not on account file",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "-",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Account ID NOT found...', cursor on account ID, no payment",
+    "literals": [
+     "Account ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-14",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-185",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:154-171",
+    "app/cbl/COBIL00C.cbl:173-184",
+    "app/cbl/COBIL00C.cbl:197-208",
+    "app/cbl/COBIL00C.cbl:343-372"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "'Y', 'y' or blank",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "read fails for other reason",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "-",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Unable to lookup Account...', log response codes, no payment",
+    "literals": [
+     "Unable to lookup Account..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-15",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-187",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "'Y', 'y' or blank",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "found",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "zero or less",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'You have nothing to pay...', cursor on account ID, nothing posted",
+    "literals": [
+     "You have nothing to pay..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-16",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-188",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 5",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "blank",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "found",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "above zero",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Show current balance and 'Confirm to make a bill payment...', cursor on Confirm, nothing posted",
+    "literals": [
+     "Confirm to make a bill payment..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-17",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-189",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "'Y' or 'y'",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "found",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "above zero",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Post the bill payment",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-18",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-190",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "'N' or 'n'",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "not performed",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "-",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Clear account ID, balance and confirm fields, nothing posted",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C25-GD-19",
+   "capability": "APPA-C25",
+   "rule": "APPA-BR-191",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 8",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:169-195",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:236-242",
+    "app/cbl/COBIL00C.cbl:552-566"
+   ],
+   "input": [
+    {
+     "field": "Account ID entered",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm value",
+     "value": "any other value",
+     "kind": "text"
+    },
+    {
+     "field": "Account lookup",
+     "value": "not performed",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "-",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Invalid value. Valid values are (Y/N)...', cursor on Confirm, nothing posted",
+    "literals": [
+     "Invalid value. Valid values are (Y/N)..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 19,
+  "edge": 11,
+  "from_examples": 11,
+  "from_tables": 8,
+  "uncovered": 0
+ }
+}

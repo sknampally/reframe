@@ -49,7 +49,7 @@ def _start_worker(folder: RunFolder, task: str = "run") -> int:
 
 # the commands, after the helpers they look up here
 from reframe.core.commands.starting import (  # noqa: E402
-    _claude_wanted as _claude_wanted, claude, resume, run, start, start_claude_if_ready, start_claude_only, worker)
+    _claude_wanted as _claude_wanted, aws_signin, claude, claude_signin, resume, run, start, start_claude_if_ready, start_claude_only, worker)
 from reframe.core.commands.reconciling import reconcile, review  # noqa: E402
 from reframe.core.commands.designing import design, design_work, export  # noqa: E402
 from reframe.core.commands.sharing import publish, reports  # noqa: E402
@@ -60,6 +60,6 @@ from reframe.core.commands.answering import answer  # noqa: E402
 from reframe.core.commands.tearing_down import teardown, teardown_work  # noqa: E402
 
 __all__ = ["say", "find_run",
-           "run", "start", "start_claude_only", "start_claude_if_ready", "resume", "worker", "claude",
+           "run", "start", "start_claude_only", "start_claude_if_ready", "resume", "worker", "claude", "claude_signin", "aws_signin",
            "status", "events", "report", "compare", "claude_next", "NEXT", "STATUS_STYLE", "STEP_STYLE", "CLAUDE_NEXT",
            "answer", "reconcile", "review", "design", "design_work", "export", "publish", "reports", "teardown", "teardown_work"]

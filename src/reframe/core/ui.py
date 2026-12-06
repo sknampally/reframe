@@ -121,13 +121,16 @@ def yes(label: str, default: bool = True) -> bool:
         fail("Answer y or n.")
 
 
-def choose(label: str, options: Sequence[tuple[str, str]], default: int = 1) -> int:
-    """Numbered choices: (title, detail) pairs. Returns the 1-based choice."""
+def choose(label: str, options: Sequence[tuple[str, str]], default: int = 1, back: str | None = None) -> int:
+    """Numbered choices: (title, detail) pairs. Returns the 1-based choice, or 0 for `back` when it is offered."""
     section(label)
     for number, (title, detail) in enumerate(options, 1):
         console.print(Text(f"  {number}  ", style="bold bright_cyan") + Text(title, style="bold") + (Text("  " + detail, style="dim") if detail else Text("")))
+    if back:
+        console.print(Text("  0  ", style="bold bright_cyan") + Text(back, style="bold"))
+    lowest = 0 if back else 1
     while True:
         value = _read(Text("Choose", style="bold") + Text(f" [{default}]: ", style="dim")) or str(default)
-        if value.isdigit() and 1 <= int(value) <= len(options):
+        if value.isdigit() and lowest <= int(value) <= len(options):
             return int(value)
-        fail(f"Choose a number from 1 to {len(options)}.")
+        fail(f"Choose a number from {lowest} to {len(options)}.")

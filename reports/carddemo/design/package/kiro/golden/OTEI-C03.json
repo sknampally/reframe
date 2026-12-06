@@ -1,0 +1,468 @@
+{
+ "dataset": "OTEI-C03-GD",
+ "capability": "OTEI-C03",
+ "title": "Select a transaction from the list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "OTEI-C03-GD-01",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-025",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-025",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Row 3 selection",
+     "value": "'S'",
+     "kind": "text"
+    },
+    {
+     "field": "Row 3 Tran ID",
+     "value": "0000000000000123",
+     "kind": "id"
+    },
+    {
+     "field": "Row 7 selection",
+     "value": "'S'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Only row 3 is used: transaction 0000000000000123 is the selected one; the mark on row 7 is ignored.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C03-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-02",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-027",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-027",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Row 3 selection",
+     "value": "'s'",
+     "kind": "text"
+    },
+    {
+     "field": "Row 3 Tran ID",
+     "value": "0000000000000123",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The user is taken to the Transaction View screen (COTRN01C) for transaction 0000000000000123.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C03-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-03",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-027",
+   "rule_class": "business rule",
+   "from": "worked example 2 of OTEI-BR-027",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Row 1 selection",
+     "value": "'S'",
+     "kind": "text"
+    },
+    {
+     "field": "Row 1 Tran ID",
+     "value": "0000000000000001",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The Transaction View screen opens for transaction 0000000000000001, and returning from it goes back to the Transaction List.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C03-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-04",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-028",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-028",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Row 3 selection",
+     "value": "'X'",
+     "kind": "text"
+    },
+    {
+     "field": "Row 3 Tran ID",
+     "value": "0000000000000123",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Invalid selection. Valid value is S' is shown and the list is shown again; no detail screen opens.",
+    "literals": [
+     "Invalid selection. Valid value is S"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C03-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-05",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-029",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-029",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Row 9 selection",
+     "value": "'S'",
+     "kind": "text"
+    },
+    {
+     "field": "Row 9 Tran ID",
+     "value": "(blank \u2013 page has only 8 transactions)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing is selected; the list is redisplayed with no message about the selection.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C03-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-06",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-026",
+   "rule_class": "design note",
+   "from": "decision table 1, row 1",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:148-184"
+   ],
+   "input": [
+    {
+     "field": "Any row marked",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Code on first marked row",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "First marked row has Tran ID",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No transaction selected; no detail opened",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-07",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-027",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Any row marked",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Code on first marked row",
+     "value": "'S' or 's'",
+     "kind": "status"
+    },
+    {
+     "field": "First marked row has Tran ID",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Open Transaction View (COTRN01C) for that Tran ID",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-08",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-028",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Any row marked",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Code on first marked row",
+     "value": "other than 'S' or 's'",
+     "kind": "status"
+    },
+    {
+     "field": "First marked row has Tran ID",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Invalid selection. Valid value is S'; redisplay list",
+    "literals": [
+     "Invalid selection. Valid value is S"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C03-GD-09",
+   "capability": "OTEI-C03",
+   "rule": "OTEI-BR-029",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:146-182",
+    "app/cbl/COTRN00C.cbl:183-204",
+    "app/cbl/COTRN00C.cbl:36-37",
+    "app/cbl/COTRN00C.cbl:221-229",
+    "app/cbl/COTRN00C.cbl:279-327"
+   ],
+   "input": [
+    {
+     "field": "Any row marked",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Code on first marked row",
+     "value": "any",
+     "kind": "status"
+    },
+    {
+     "field": "First marked row has Tran ID",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Redisplay list; no detail, no message",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 9,
+  "edge": 3,
+  "from_examples": 5,
+  "from_tables": 4,
+  "uncovered": 0
+ }
+}

@@ -1,0 +1,1141 @@
+{
+ "dataset": "USPM-C02-GD",
+ "capability": "USPM-C02",
+ "title": "Browse the user list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "USPM-C02-GD-01",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-016",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-016",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:110-139",
+    "app/cbl/COUSR00C.cbl:506-517",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/bms/COUSR00.bms:153",
+    "app/bms/COUSR00.bms:162"
+   ],
+   "input": [
+    {
+     "field": "Transaction",
+     "value": "CU00 typed on a blank screen",
+     "kind": "id"
+    },
+    {
+     "field": "Session data",
+     "value": "none",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The sign-on screen (COSGN00C) is shown.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-APP-SHELL"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-02",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-017",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-017",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:110-139",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COSGN00C.cbl:230-240",
+    "app/cpy/COADM02Y.cpy:26-29",
+    "app/cpy/COCOM01Y.cpy:27-28"
+   ],
+   "input": [
+    {
+     "field": "User type",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "Path",
+     "value": "sign-on then the regular menu",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "No option leads to the user list.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-APP-SHELL"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-03",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-017",
+   "rule_class": "business rule",
+   "from": "worked example 2 of USPM-BR-017",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:110-139",
+    "app/cbl/COUSR00C.cbl:187-216",
+    "app/cbl/COSGN00C.cbl:230-240",
+    "app/cpy/COADM02Y.cpy:26-29",
+    "app/cpy/COCOM01Y.cpy:27-28"
+   ],
+   "input": [
+    {
+     "field": "User type",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "Session data",
+     "value": "present, passed to CU00",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The user list is shown and U/D selections are accepted; the program does not test the user type.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-APP-SHELL"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-04",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-018",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-018",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:110-139",
+    "app/cbl/COUSR00C.cbl:506-517",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/bms/COUSR00.bms:153",
+    "app/bms/COUSR00.bms:162"
+   ],
+   "input": [
+    {
+     "field": "Came from",
+     "value": "Admin menu option 1 'User List (Security)'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 1 with up to 10 users is shown.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-05",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-021",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-021",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Search user ID",
+     "value": "blank",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The list shows the first 10 users on file as page 1.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-06",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-021",
+   "rule_class": "business rule",
+   "from": "worked example 2 of USPM-BR-021",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Search user ID",
+     "value": "USER0005",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The list starts with USER0005 (or the next ID after it on file) in row 1.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-07",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-022",
+   "rule_class": "formatting",
+   "from": "worked example 1 of USPM-BR-022",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Users left after the start point",
+     "value": "3 (users 21-23)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Rows 1-3 show users 21-23 and rows 4-10 are blank.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-08",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-025",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-025",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Users on file",
+     "value": "23",
+     "kind": "text"
+    },
+    {
+     "field": "Page shown",
+     "value": "users 11-20",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page becomes 2 and next-page is 'Y' because user 21 exists.",
+    "literals": [
+     "Y"
+    ],
+    "values": [
+     {
+      "field": "Page",
+      "value": "2",
+      "kind": "count"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-09",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-025",
+   "rule_class": "business rule",
+   "from": "worked example 2 of USPM-BR-025",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Users on file",
+     "value": "20",
+     "kind": "text"
+    },
+    {
+     "field": "Page shown",
+     "value": "users 11-20",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page becomes 2, next-page is 'N' and the message 'You have reached the bottom of the page...' shows.",
+    "literals": [
+     "N",
+     "You have reached the bottom of the page..."
+    ],
+    "values": [
+     {
+      "field": "Page",
+      "value": "2",
+      "kind": "count"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-10",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-026",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-026",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Users on file",
+     "value": "23",
+     "kind": "text"
+    },
+    {
+     "field": "Current page",
+     "value": "2",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Rows 1-3 show users 21-23, the page becomes 3 and next-page is 'N'.",
+    "literals": [
+     "N"
+    ],
+    "values": [
+     {
+      "field": "page",
+      "value": "3",
+      "kind": "count"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-12"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-11",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-032",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-032",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:124-131",
+    "app/cbl/COUSR00C.cbl:237-277",
+    "app/cbl/COUSR00C.cbl:336-379",
+    "app/cbl/COUSR00C.cbl:586-614",
+    "app/cbl/COUSR00C.cbl:653-682",
+    "app/cpy/COADM02Y.cpy:26-29"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "3",
+     "kind": "id"
+    },
+    {
+     "field": "Earlier user exists before the new page",
+     "value": "yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number shown becomes 2.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Page number shown",
+      "value": "2",
+      "kind": "id"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-13"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-12",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-032",
+   "rule_class": "business rule",
+   "from": "worked example 2 of USPM-BR-032",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:124-131",
+    "app/cbl/COUSR00C.cbl:237-277",
+    "app/cbl/COUSR00C.cbl:336-379",
+    "app/cbl/COUSR00C.cbl:586-614",
+    "app/cbl/COUSR00C.cbl:653-682",
+    "app/cpy/COADM02Y.cpy:26-29"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "2",
+     "kind": "id"
+    },
+    {
+     "field": "Earlier user exists before the new page",
+     "value": "no",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number shown becomes 1.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Page number shown",
+      "value": "1",
+      "kind": "id"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-14"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-13",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-033",
+   "rule_class": "formatting",
+   "from": "worked example 1 of USPM-BR-033",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:124-131",
+    "app/cbl/COUSR00C.cbl:237-277",
+    "app/cbl/COUSR00C.cbl:336-379",
+    "app/cbl/COUSR00C.cbl:586-614",
+    "app/cbl/COUSR00C.cbl:653-682",
+    "app/cpy/COADM02Y.cpy:26-29"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Page number",
+     "value": "2",
+     "kind": "id"
+    },
+    {
+     "field": "Users before page 2",
+     "value": "exactly 10",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 1 shows the first 10 users with 'You have reached the top of the page...'.",
+    "literals": [
+     "You have reached the top of the page..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-15"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-14",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-034",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-034",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "User security file",
+     "value": "unavailable",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen shows 'Unable to lookup User...' and no new page is built.",
+    "literals": [
+     "Unable to lookup User..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-16"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-15",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-035",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-035",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:124-131",
+    "app/cbl/COUSR00C.cbl:237-277",
+    "app/cbl/COUSR00C.cbl:336-379",
+    "app/cbl/COUSR00C.cbl:586-614",
+    "app/cbl/COUSR00C.cbl:653-682",
+    "app/cpy/COADM02Y.cpy:26-29"
+   ],
+   "input": [
+    {
+     "field": "User security file response",
+     "value": "I/O error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'Unable to lookup User...' is shown.",
+    "literals": [
+     "Unable to lookup User..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C02-AC-17"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-16",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-021",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Current page number",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Next-page indicator",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number 0, start at search user ID (or first user), build page forward",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-17",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-028",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 2",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Current page number",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Next-page indicator",
+     "value": "'N'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Leave list as shown, 'You are already at the bottom of the page...'",
+    "literals": [
+     "You are already at the bottom of the page..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-18",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-027",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 3",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:227-228",
+    "app/cbl/COUSR00C.cbl:260-277",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:433-438",
+    "app/cbl/COUSR00C.cbl:586-648"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Current page number",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Next-page indicator",
+     "value": "Next page available",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Restart after last user ID shown, show next page",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-19",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-030",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 4",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:124-131",
+    "app/cbl/COUSR00C.cbl:237-277",
+    "app/cbl/COUSR00C.cbl:336-379",
+    "app/cbl/COUSR00C.cbl:586-614",
+    "app/cbl/COUSR00C.cbl:653-682",
+    "app/cpy/COADM02Y.cpy:26-29"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Current page number",
+     "value": "1 or lower",
+     "kind": "id"
+    },
+    {
+     "field": "Next-page indicator",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'You are already at the top of the page...', redisplay current list",
+    "literals": [
+     "You are already at the top of the page..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-20",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-031",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:124-131",
+    "app/cbl/COUSR00C.cbl:237-277",
+    "app/cbl/COUSR00C.cbl:336-379",
+    "app/cbl/COUSR00C.cbl:586-614",
+    "app/cbl/COUSR00C.cbl:653-682",
+    "app/cpy/COADM02Y.cpy:26-29"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Current page number",
+     "value": "Above 1",
+     "kind": "id"
+    },
+    {
+     "field": "Next-page indicator",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Read backwards from first user ID shown, fill rows 10 down to 1, mark next page available",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-21",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-036",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 6",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:110-139",
+    "app/cbl/COUSR00C.cbl:506-517",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/bms/COUSR00.bms:153",
+    "app/bms/COUSR00.bms:162"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Current page number",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Next-page indicator",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Return to Admin menu",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-APP-SHELL"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C02-GD-22",
+   "capability": "USPM-C02",
+   "rule": "USPM-BR-037",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 7",
+   "program": "COUSR00C",
+   "source": [
+    "app/cbl/COUSR00C.cbl:110-139",
+    "app/cbl/COUSR00C.cbl:506-517",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/bms/COUSR00.bms:153",
+    "app/bms/COUSR00.bms:162"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Other key",
+     "kind": "status"
+    },
+    {
+     "field": "Current page number",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Next-page indicator",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Show list as it was with 'Invalid key pressed. Please see below...'",
+    "literals": [
+     "Invalid key pressed. Please see below..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 22,
+  "edge": 4,
+  "from_examples": 15,
+  "from_tables": 7,
+  "uncovered": 0
+ }
+}

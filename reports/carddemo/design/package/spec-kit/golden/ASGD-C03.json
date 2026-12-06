@@ -1,0 +1,266 @@
+{
+ "dataset": "ASGD-C03-GD",
+ "capability": "ASGD-C03",
+ "title": "List the card's transactions and total expenses",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "ASGD-C03-GD-01",
+   "capability": "ASGD-C03",
+   "rule": "ASGD-BR-019",
+   "rule_class": "business rule",
+   "from": "worked example 1 of ASGD-BR-019",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:316-329",
+    "app/cbl/CBSTM03A.CBL:416-437",
+    "app/cbl/CBSTM03A.CBL:458-503",
+    "app/cbl/CBSTM03A.CBL:345-366",
+    "app/jcl/CREASTMT.JCL:44-55"
+   ],
+   "input": [
+    {
+     "field": "card",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "its transactions",
+     "value": "25.00 and 75.50",
+     "kind": "text"
+    },
+    {
+     "field": "other card's transaction on same account",
+     "value": "10.00",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The statement lists the 25.00 and 75.50 transactions and shows a total of 100.50.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C03-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C03-GD-02",
+   "capability": "ASGD-C03",
+   "rule": "ASGD-BR-019",
+   "rule_class": "business rule",
+   "from": "worked example 2 of ASGD-BR-019",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:316-329",
+    "app/cbl/CBSTM03A.CBL:416-437",
+    "app/cbl/CBSTM03A.CBL:458-503",
+    "app/cbl/CBSTM03A.CBL:345-366",
+    "app/jcl/CREASTMT.JCL:44-55"
+   ],
+   "input": [
+    {
+     "field": "card",
+     "value": "4333333333333333",
+     "kind": "id"
+    },
+    {
+     "field": "its transactions",
+     "value": "none",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The statement is still produced, with no transaction rows and a total of 0.00.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C03-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C03-GD-03",
+   "capability": "ASGD-C03",
+   "rule": "ASGD-BR-020",
+   "rule_class": "formatting",
+   "from": "worked example 1 of ASGD-BR-020",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:675-723",
+    "app/cbl/CBSTM03A.CBL:428"
+   ],
+   "input": [
+    {
+     "field": "transaction ID",
+     "value": "0000000000000123",
+     "kind": "id"
+    },
+    {
+     "field": "description",
+     "value": "Grocery purchase",
+     "kind": "text"
+    },
+    {
+     "field": "amount",
+     "value": "45.20",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The text statement and the HTML statement each get a row with 0000000000000123, Grocery purchase and 45.20.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C03-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C03-GD-04",
+   "capability": "ASGD-C03",
+   "rule": "ASGD-BR-021",
+   "rule_class": "business rule",
+   "from": "worked example 1 of ASGD-BR-021",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:416-456",
+    "app/cbl/CBSTM03A.CBL:675-723",
+    "app/cbl/CBSTM03A.CBL:132-146",
+    "app/cbl/CBSTM03A.CBL:324-326",
+    "app/cbl/CBSTM03A.CBL:818-853",
+    "app/cpy/COSTM01.cpy:20-35",
+    "app/jcl/CREASTMT.JCL:53-54"
+   ],
+   "input": [
+    {
+     "field": "Transactions for card 4111111111111111",
+     "value": "120.50, 35.25, -20.00",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Total is 135.75.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Total",
+      "value": "135.75",
+      "kind": "money"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C03-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C03-GD-05",
+   "capability": "ASGD-C03",
+   "rule": "ASGD-BR-021",
+   "rule_class": "business rule",
+   "from": "worked example 2 of ASGD-BR-021",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:416-456",
+    "app/cbl/CBSTM03A.CBL:675-723",
+    "app/cbl/CBSTM03A.CBL:132-146",
+    "app/cbl/CBSTM03A.CBL:324-326",
+    "app/cbl/CBSTM03A.CBL:818-853",
+    "app/cpy/COSTM01.cpy:20-35",
+    "app/jcl/CREASTMT.JCL:53-54"
+   ],
+   "input": [
+    {
+     "field": "Transactions for card",
+     "value": "none",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Statement is still produced, with a total of .00.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C03-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 5,
+  "edge": 0,
+  "from_examples": 5,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

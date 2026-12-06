@@ -81,6 +81,33 @@ class DriverTest(unittest.TestCase):
         self.clock[0] += 61
         return driver.poll_once()
 
+    def test_the_job_limit_counts_only_awss_working_time(self):  # 3 December 2026: stopped after a night waiting for the person
+        from reframe.transform import driver as module
+        d = self.driver()
+        d._ensure_job()
+        d.state.update(last_seen=self.clock[0], was_waiting=True)
+        self.clock[0] += 9 * 3600  # a night with a question waiting for the person
+        d._count_active_time()
+        self.assertEqual(d.state.get("active_seconds", 0), 0)
+        d.state["was_waiting"] = False
+        self.clock[0] += 60
+        d._count_active_time()
+        self.assertEqual(d.state["active_seconds"], 60)
+        self.clock[0] += 5 * 3600  # no worker ran: the gap counts for at most ACTIVE_GAP_SECONDS
+        d._count_active_time()
+        self.assertEqual(d.state["active_seconds"], 60 + module.ACTIVE_GAP_SECONDS)
+
+    def test_the_job_stops_after_ten_hours_of_awss_work(self):
+        from reframe.core.errors import Stop
+        from reframe.transform import driver as module
+        d = self.driver()
+        d._ensure_job()
+        d.state.update(created_at=0, active_seconds=module.JOB_LIMIT_SECONDS - 1, last_seen=self.clock[0], was_waiting=False)
+        self.clock[0] += 120
+        with self.assertRaises(Stop) as stopped:
+            d.run()
+        self.assertIn("time waiting for you does not count", stopped.exception.message)
+
     def test_spike_one_sequence_autonomous(self):
         d = self.driver()
         d._ensure_job()
@@ -98,7 +125,8 @@ class DriverTest(unittest.TestCase):
                   system("m2", CATALOG, "2026-11-21T18:20:41", SELECT))
         selection = self.api.sent[1]
         self.assertEqual(selection["origin"], "m2")
-        self.assertEqual(selection["text"], 'Reimagine business domain "Payments", business domain "Accounts", and unassigned programs')
+        self.assertEqual(selection["text"], 'Reimagine business domain "Payments", business domain "Accounts", and the unassigned programs '
+                                            '(the programs not in any business function)')  # P1-35 step 2: nothing left to clarify
         self.assertEqual(len(self.client.changed("complete_task")), 1)  # neither the catalog form nor the collaborators form
         self.step(d, snapshot("AWAITING_HUMAN_INPUT", [("Discover business functions", "PENDING_HUMAN_INPUT")], tasks),
                   system("m3", "This will finalize discovery.\n\n**Do you want to proceed?**", "2026-11-21T18:22:31"))
@@ -134,10 +162,8 @@ class DriverTest(unittest.TestCase):
     def test_stalled_catalog_form_gets_aws_template(self):
         d, waiting, template = self.stalled_after_catalog()
         self.assertFalse(self.folder.exists("question.json"))  # the open offer is not a question
-        for _ in range(3):  # the open-offer poll was the first quiet one
-            self.step(d, waiting)
-        self.assertEqual(self.client.changed("complete_task"), [])
-        self.step(d, waiting)
+        self.assertEqual(self.client.changed("complete_task"), [])  # the open-offer poll was the first quiet one
+        self.step(d, waiting)  # P1-35 step 5: the second quiet poll submits it (FORM_POLLS)
         completed = self.client.changed("complete_task")
         self.assertEqual(len(completed), 1)
         self.assertEqual(json.loads(completed[0]["content"]), template)
@@ -174,6 +200,35 @@ class DriverTest(unittest.TestCase):
         question = self.folder.load("question.json")
         self.assertEqual(question["id"], "m8")
         self.assertIn("AWS Transform console", question["text"])
+
+    def test_the_refusal_worded_as_a_question_is_recovered_too(self):
+        # P1-28 (#551), the CardDemo run of 1 December 2026: AWS asked instead of refusing outright, so the question waited for a
+        # person and the reopened form was submitted again; it is the same refusal, and is recovered the same way.
+        from reframe.transform.driver import RECOVERY, refused_as_running
+        asked = ("I need to clarify: you've just submitted this same reimagine request moments ago, and the workflow is already in "
+                 "progress. The system is currently extracting business logic specifications for those 14 business functions and 25 "
+                 "unassigned programs.\n\nAre you asking to:\n- **Check the status** of the current reimagine workflow?\n"
+                 "- **Cancel and restart** the reimagine with a different selection?\n- Something else?")
+        self.assertFalse(refused_as_running([system("n", NO_ACTION, "2026-12-01T13:30:48")]))  # the notice is not a refusal
+        third = ("You've submitted this same reimagine request three times now. The workflow was already initiated and is currently "
+                 "in progress.\n\nWhat would you like to do?\n\n- **Check status** \u2013 I can get you an update on the current reimagine "
+                 "workflow\n- **Continue waiting** \u2013 The system is working on extracting requirements\n\nWhat would be most helpful?")
+        self.assertTrue(refused_as_running([system("t", third, "2026-12-01T13:43:39")]))  # its third wording, minutes later
+        self.assertTrue(refused_as_running([system("c", "I cannot initiate a new reimagine request. A reimagine workflow is already in "
+                                                        "progress.", "2026-11-26T18:40:05")]))  # and its first
+        d, waiting, template = self.stalled_after_catalog()
+        for _ in range(4):
+            self.step(d, waiting)
+        self.step(d, waiting, system("m5", "Please select the business function(s) to Re-Imagine before continuing.", "2026-12-01T13:35:57"))
+        self.step(d, waiting, system("m6", asked, "2026-12-01T13:36:58"))
+        self.assertEqual(self.api.sent[-1]["text"], RECOVERY)
+        self.assertIsNone(self.folder.load("question.json"))  # nothing waits for the person
+        self.client.tasks["t3"] = dict(self.client.tasks["t2"])  # AWS reopens the review form
+        again = snapshot("AWAITING_HUMAN_INPUT", [("Discover business functions", "PENDING_HUMAN_INPUT")],
+                         [{"taskId": "t3", "status": "AWAITING_HUMAN_INPUT", "blockingType": "BLOCKING"}])
+        for _ in range(6):
+            self.step(d, again)
+        self.assertEqual(len(self.client.changed("complete_task")), 1)  # the reopened form is not submitted again
 
     def readiness_after_catalog(self, mode="autonomous", menu=READINESS):
         d = self.driver(mode)
@@ -361,6 +416,19 @@ class AnswersTest(unittest.TestCase):
         notified = ("Reimagine workflow started. Specification generation is now running.\n\nYou'll be notified when the "
                     "specifications are ready. Feel free to query results or check status at any time.")
         self.assertIsNone(answers.chat_question(system("m", notified, "t"), awaiting=True))
+
+    def test_a_notice_that_asks_nothing_is_not_a_question(self):
+        # run d97e64, 4 December 2026: both were shown as waiting for a person, and the first drew a chat round
+        initiated = ("\u2713 **Reimagine workflow initiated.**\n\nYour reimagine workflow is now running for:\n- 14 business functions\n"
+                     "- 25 unassigned programs\n\nThe workflow will generate modernization requirements for your selected business "
+                     "functions and programs. Let me know if you have any questions or need to check on progress.")
+        resumed = ("\u2713 **Plan execution resumed.**\n\nThe workflow is now continuing to the next phase. The job will proceed "
+                   "through:\n- Dependency analysis\n- Requirements generation\n\nYou'll receive updates as each phase completes. "
+                   "Let me know if you need anything else.")
+        for text in (initiated, resumed):
+            self.assertIsNone(answers.chat_question(system("m", text, "t"), awaiting=True), text[:40])
+        asks = "Should I include the 3 copybooks?\n\nLet me know if you need anything else."
+        self.assertEqual(answers.chat_question(system("m", asks, "t"), awaiting=True).kind, "chat")  # a question above it still waits
 
     def test_name_clash(self):
         for text, reply in ((CLASH_BARE, "domain"), (CLASH_INTEND, "domain Web Service Interface Generation"),

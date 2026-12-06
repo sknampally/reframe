@@ -1,0 +1,518 @@
+{
+ "dataset": "ASGD-C04-GD",
+ "capability": "ASGD-C04",
+ "title": "Read master data read-only and stop on file errors",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "ASGD-C04-GD-01",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-023",
+   "rule_class": "business rule",
+   "from": "worked example 1 of ASGD-BR-023",
+   "program": "CBSTM03B",
+   "source": [
+    "app/cbl/CBSTM03B.CBL:31-53",
+    "app/cbl/CBSTM03B.CBL:70-78",
+    "app/cbl/CBSTM03B.CBL:100-112",
+    "app/cbl/CBSTM03B.CBL:116-229",
+    "app/cbl/CBSTM03A.CBL:369-374",
+    "app/cbl/CBSTM03A.CBL:393-398"
+   ],
+   "input": [
+    {
+     "field": "file name",
+     "value": "'ACCTFILE'",
+     "kind": "text"
+    },
+    {
+     "field": "operation",
+     "value": "'O' (open)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The account file is opened for reading only; no account record can be updated during the statement run.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03B"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C04-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C04-GD-02",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-027",
+   "rule_class": "error handling",
+   "from": "worked example 1 of ASGD-BR-027",
+   "program": "CBSTM03B",
+   "source": [
+    "app/cbl/CBSTM03B.CBL:31-53",
+    "app/cbl/CBSTM03B.CBL:70-78",
+    "app/cbl/CBSTM03B.CBL:100-112",
+    "app/cbl/CBSTM03B.CBL:116-229",
+    "app/cbl/CBSTM03A.CBL:369-374",
+    "app/cbl/CBSTM03A.CBL:393-398"
+   ],
+   "input": [
+    {
+     "field": "file name",
+     "value": "'TRNXFILE'",
+     "kind": "text"
+    },
+    {
+     "field": "operation",
+     "value": "'R' (read next)",
+     "kind": "text"
+    },
+    {
+     "field": "situation",
+     "value": "no more transactions",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The status '10' is returned to the statement program.",
+    "literals": [
+     "10"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03B"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C04-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C04-GD-03",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-030",
+   "rule_class": "error handling",
+   "from": "worked example 1 of ASGD-BR-030",
+   "program": "CBSTM03B",
+   "source": [
+    "app/cbl/CBSTM03B.CBL:118-131",
+    "app/cbl/CBSTM03B.CBL:151-152",
+    "app/cbl/CBSTM03B.CBL:200-201",
+    "app/cbl/CBSTM03B.CBL:225-226",
+    "app/cbl/CBSTM03A.CBL:353-362",
+    "app/cbl/CBSTM03A.CBL:379-386",
+    "app/cbl/CBSTM03A.CBL:403-410"
+   ],
+   "input": [
+    {
+     "field": "file name",
+     "value": "ACCTFILE",
+     "kind": "text"
+    },
+    {
+     "field": "returned status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The account record is used and the statement continues.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03B"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ASGD-C04-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C04-GD-04",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-029",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 1",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:368-414",
+    "app/cbl/CBSTM03A.CBL:921-923",
+    "app/cbl/CBSTM03B.CBL:181-226"
+   ],
+   "input": [
+    {
+     "field": "File",
+     "value": "CUSTFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "read by key",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "not '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR READING CUSTFILE' and the return code; abend, no further statements",
+    "literals": [
+     "ERROR READING CUSTFILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C04-GD-05",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-031",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 2",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:368-414",
+    "app/cbl/CBSTM03A.CBL:921-923",
+    "app/cbl/CBSTM03B.CBL:181-226"
+   ],
+   "input": [
+    {
+     "field": "File",
+     "value": "ACCTFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "read by key",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "not '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR READING ACCTFILE' and the return code; abend, no further statements",
+    "literals": [
+     "ERROR READING ACCTFILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C04-GD-06",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-030",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "CBSTM03B",
+   "source": [
+    "app/cbl/CBSTM03B.CBL:118-131",
+    "app/cbl/CBSTM03B.CBL:151-152",
+    "app/cbl/CBSTM03B.CBL:200-201",
+    "app/cbl/CBSTM03B.CBL:225-226",
+    "app/cbl/CBSTM03A.CBL:353-362",
+    "app/cbl/CBSTM03A.CBL:379-386",
+    "app/cbl/CBSTM03A.CBL:403-410"
+   ],
+   "input": [
+    {
+     "field": "File",
+     "value": "CUSTFILE or ACCTFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "read by key",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "not '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Stop the run abnormally rather than skip the card",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03B"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C04-GD-07",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-032",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "CBSTM03A",
+   "source": [
+    "app/cbl/CBSTM03A.CBL:730-761",
+    "app/cbl/CBSTM03B.CBL:133-152"
+   ],
+   "input": [
+    {
+     "field": "File",
+     "value": "TRNXFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "open or first read",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "other than '00' or '04'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR OPENING TRNXFILE' or 'ERROR READING TRNXFILE' with the return code; abend",
+    "literals": [
+     "ERROR OPENING TRNXFILE",
+     "ERROR READING TRNXFILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03A"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ASGD-C04-GD-08",
+   "capability": "ASGD-C04",
+   "rule": "ASGD-BR-028",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "CBSTM03B",
+   "source": [
+    "app/cbl/CBSTM03B.CBL:118-131",
+    "app/cbl/CBSTM03B.CBL:151-152",
+    "app/cbl/CBSTM03B.CBL:200-201",
+    "app/cbl/CBSTM03B.CBL:225-226",
+    "app/cbl/CBSTM03A.CBL:353-362",
+    "app/cbl/CBSTM03A.CBL:379-386",
+    "app/cbl/CBSTM03A.CBL:403-410"
+   ],
+   "input": [
+    {
+     "field": "File",
+     "value": "Not TRNXFILE, XREFFILE, CUSTFILE or ACCTFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "none",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Return without touching any file; return code left as caller set it",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBSTM03B"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "File",
+     "value": "XREFFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "open or read",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "other than '00' or '10'",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what the statement run does when the cross-reference file cannot be opened or read."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "File",
+     "value": "TRNXFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "later read (after the first)",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "other than '00', '04' or '10'",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when a later transaction read fails."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "File",
+     "value": "Any of the four files",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "close",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "not '00'",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when closing a file fails."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "File",
+     "value": "CUSTFILE or ACCTFILE",
+     "kind": "text"
+    },
+    {
+     "field": "Operation",
+     "value": "open",
+     "kind": "text"
+    },
+    {
+     "field": "Status returned",
+     "value": "not '00'",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when the customer or account file cannot be opened."
+  }
+ ],
+ "counts": {
+  "cases": 8,
+  "edge": 5,
+  "from_examples": 3,
+  "from_tables": 5,
+  "uncovered": 4
+ }
+}

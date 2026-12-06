@@ -120,7 +120,9 @@ def typed(t: dict[str, Any], types: dict[str, Any]) -> dict[str, str]:
 
 # ---- SQL DDL, with no model --------------------------------------------------------------------------------------------
 
-CREATE = re.compile(r"\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([\w.\"`\[\]]+)\s*\(", re.I)
+CREATE = re.compile(r"\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?((?:\{\{[^}]*\}\}\.)?[\w.\"`\[\]]+)\s*\(", re.I)
+# A unique index names a table's key when the table declares no primary key (Db2 keeps keys that way: MP-10)
+UNIQUE = re.compile(r"\bCREATE\s+UNIQUE\s+INDEX\s+([\w.\"`]+)\s+ON\s+([\w.\"`{}\s]+?)\s*\(([^)]*)\)", re.I)
 
 
 def _split(body: str) -> list[tuple[str, int]]:
@@ -154,15 +156,16 @@ def tables(text: str, rel: str, types: dict[str, Any]) -> list[dict[str, Any]]:
             if not clause:
                 continue
             line = text[:base + offset + len(part) - len(part.lstrip())].count("\n") + 1
-            pk = re.match(r"(?:CONSTRAINT\s+\w+\s+)?PRIMARY\s+KEY\s*\(([^)]*)\)", clause, re.I)
-            fk = re.match(r"(?:CONSTRAINT\s+\w+\s+)?FOREIGN\s+KEY\s*\(([^)]*)\)\s*REFERENCES\s+([\w.\"`]+)\s*\(([^)]*)\)", clause, re.I)
+            # Db2 lets a key name itself after KEY ("FOREIGN KEY TRC_TYPE_CODE (TRC_TYPE_CODE) REFERENCES ..."), as CardDemo does
+            pk = re.match(r"(?:CONSTRAINT\s+\w+\s+)?PRIMARY\s+KEY\s*(?:\w+\s*)?\(([^)]*)\)", clause, re.I)
+            fk = re.match(r"(?:CONSTRAINT\s+\w+\s+)?FOREIGN\s+KEY\s*(?:\w+\s*)?\(([^)]*)\)\s*REFERENCES\s+([\w.\"`]+)\s*\(([^)]*)\)", clause, re.I)
             if pk:
                 primary |= {c.strip().strip('"`').upper() for c in pk.group(1).split(",")}
                 continue
             if fk:
                 foreign[fk.group(1).strip().strip('"`').upper()] = f"{fk.group(2).strip(chr(34) + '`')}({fk.group(3).strip()})"
                 continue
-            if re.match(r"(CONSTRAINT|UNIQUE|CHECK|INDEX|KEY)\b", clause, re.I):
+            if re.match(r"(CONSTRAINT|UNIQUE|CHECK|INDEX|KEY|PRIMARY\s+KEY|FOREIGN\s+KEY)\b", clause, re.I):  # never a column
                 continue
             col = re.match(r"([\w\"`\[\]]+)\s+(.+)", clause)
             if not col:
@@ -183,9 +186,16 @@ def tables(text: str, rel: str, types: dict[str, Any]) -> list[dict[str, Any]]:
             if stack:
                 field["stack"] = stack
             fields.append(field)
+        unique = ""
+        if not primary:
+            for u in UNIQUE.finditer(text):
+                if u.group(2).strip().strip('"`').split(".")[-1].upper() == name.upper():
+                    primary = {c.strip().strip('"`').split()[0].upper() for c in u.group(3).split(",") if c.strip()}
+                    unique = u.group(1).strip('"`').split(".")[-1]
+                    break
         for f in fields:
             if f["name"].upper() in primary:
-                f["key"] = "primary"
+                f["key"] = f"unique: {unique}" if unique else "primary"
             elif f["name"].upper() in foreign:
                 f["key"] = f"foreign: {foreign[f['name'].upper()]}"
         found.append({"copybook": name.upper(), "kind": "table", "file": rel, "how": "SQL DDL, read with no model",

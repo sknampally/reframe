@@ -48,13 +48,24 @@ def status(args) -> int:
             ui.hint(note)
     if state.get("graph"):
         graph = state["graph"]
-        ui.state("Neptune", "existing cluster " + graph["name"] if graph["kind"] == "existing" else "a new graph", "")
+        if graph.get("from_run"):  # P1-31
+            ui.state("Reuses", f"run {graph['from_run']}'s AWS Transform workspace" + (" and connector, source bucket," if state.get("reuse", {}).get("bucket") else ",")
+                     + f" Neptune graph ({graph['name']}) and network", "")
+        else:
+            ui.state("Neptune", "existing cluster " + graph["name"] if graph["kind"] == "existing" else "a new graph", "")
     job = state.get("job")
     if job:
         ui.state("AWS Transform job", f"{job['status']} (poll {job['poll']} at {job['at']})", "")
         steps = job.get("steps") or []
         if steps:
             ui.table(("Plan step", ""), [(step["name"], STEP_STYLE.get(step["status"], step["status"])) for step in steps])
+    chose = state.get("aws_fallback")  # P1-29: the last reply Reframe's fallback chose for AWS, as it happens
+    if chose:
+        ui.state("Last AWS question Reframe answered by its fallback" if chose.get("replied") else
+                 "Last AWS message Reframe read as a notice" if chose.get("noted") else "Fallback did not answer",
+                 f"{chose.get('at', '')[:19]}: AWS asked \"{str(chose.get('asked', ''))[:160]}\""
+                 + (f"; replied \"{str(chose['replied'])[:160]}\"" if chose.get("replied") else "")
+                 + f" ({str(chose.get('why', ''))[:200]})", "")
     question = folder.load("question.json")
     if question:
         ui.warn(f"AWS is waiting for an answer ({question['kind']}). See it with: reframe answer")
@@ -198,7 +209,7 @@ def _claude_status(folder: RunFolder, state: dict[str, Any]) -> None:
         ui.warn("The Claude assessment is waiting for an answer. See it with: reframe answer")
     from reframe.claude.steps import receipts
     rows = []
-    order = {"preflight": 0, "assess": 1, "map": 2, "extract-rules": 3}
+    order = {"preflight": 0, "assess": 1, "map": 2, "extract-rules": 3, "brief": 4}
     for name, value in sorted(receipts(folder).items(), key=lambda item: order.get(item[0], 9)):
         rows.append((name, "[green]✓ done[/]" if value.get("ok") else f"[yellow]{value.get('problem') or 'running'}[/]",
                      (f"{value.get('seconds', 0) // 60} min" if value.get("seconds") else "") + (" (from the spike)" if value.get("seeded_from") else ""),

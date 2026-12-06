@@ -2,8 +2,9 @@
 
 The plugin's files stay in claude/analysis/<project>/. This module reads them into one model (outputs/claude/model.json):
 the preflight answers, the assessment's sections, the map (domains, modules, jobs, screens, data stores, edges, entry
-points, flows), the rule cards and the data objects. Rule cards are read from BUSINESS_RULES.md, whose headings the
-plugin fixes as `### RULE-NNN: <name>`, with fields `**Category:**`, `**Priority:**`, `**Source:**` and so on.
+points, flows), the rule cards, the data objects and, when it was asked for, the brief as written. Rule cards are read
+from BUSINESS_RULES.md, whose headings the plugin fixes as `### RULE-NNN: <name>`, with fields `**Category:**`,
+`**Priority:**`, `**Source:**` and so on.
 """
 
 from __future__ import annotations
@@ -20,6 +21,9 @@ FIELD = re.compile(r"^\*\*([^*:]+):\*\*\s*(.*)$")
 SOURCE = re.compile(r"`?([^`\s:]+(?:\.[A-Za-z0-9]+)?|[^`\s:]+):(\d+)(?:-(\d+))?`?")
 SME_LINE = re.compile(r"^\s*[-*]\s*\*{0,2}(RULE-\d+)\*{0,2}\s*(?:\(([^)]*)\))?\s*[:\u2014-]\s*(.+)$")
 GWT = re.compile(r"^\s*(Given|When|Then|And)\b\s*(.*)$", re.I)
+BRIEF = "MODERNIZATION_BRIEF.md"
+# the plugin's own pages, and its brief, linked from Claude's review and published under claude/plugin/
+PAGES = ("REPORT.html", "TOPOLOGY.html", BRIEF)
 
 
 def sections(markdown: str, level: int = 2) -> list[dict[str, str]]:
@@ -191,7 +195,8 @@ def read(folder: RunFolder) -> dict[str, Any]:
         "sme_questions": sme_questions(rules_md, cards),
         "rule_stats": stats or {},
         "data_objects": data_objects(text("DATA_OBJECTS.md")),
-        "links": {name: f"claude/analysis/{folder.state['project']}/{name}" for name in ("REPORT.html", "TOPOLOGY.html") if (analysis / name).exists()},
+        "brief": text(BRIEF),  # the plugin's brief, when asked for (P2-16), as it wrote it
+        "links": {name: f"claude/analysis/{folder.state['project']}/{name}" for name in PAGES if (analysis / name).exists()},
     }
 
 

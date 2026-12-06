@@ -1,0 +1,309 @@
+{
+ "dataset": "ADER-C01-GD",
+ "capability": "ADER-C01",
+ "title": "Extract account master into account extract file",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "ADER-C01-GD-01",
+   "capability": "ADER-C01",
+   "rule": "ADER-BR-003",
+   "rule_class": "business rule",
+   "from": "worked example 1 of ADER-BR-003",
+   "program": "CBACT01C",
+   "source": [
+    "app/cbl/CBACT01C.cbl:147-160",
+    "app/cbl/CBACT01C.cbl:165-198",
+    "app/cbl/CBACT01C.cbl:406-426"
+   ],
+   "input": [
+    {
+     "field": "accounts in master",
+     "value": "3",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "3 extract records, 3 array records and 6 variable-length records are written.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT01C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ADER-C01-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ADER-C01-GD-02",
+   "capability": "ADER-C01",
+   "rule": "ADER-BR-009",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of ADER-BR-009",
+   "program": "CBACT01C",
+   "source": [
+    "app/cbl/CBACT01C.cbl:215-240",
+    "app/cpy/CODATECN.cpy:17-52",
+    "app/asm/COBDATFT.asm:46-54",
+    "app/cbl/CBACT01C.cbl:56-69"
+   ],
+   "input": [
+    {
+     "field": "current-cycle debit",
+     "value": "0.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The extract's cycle debit is 2525.00.",
+    "literals": [],
+    "values": [
+     {
+      "field": "extract's cycle debit",
+      "value": "2525.00",
+      "kind": "money"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT01C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ADER-C01-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ADER-C01-GD-03",
+   "capability": "ADER-C01",
+   "rule": "ADER-BR-009",
+   "rule_class": "historical artifact",
+   "from": "worked example 2 of ADER-BR-009",
+   "program": "CBACT01C",
+   "source": [
+    "app/cbl/CBACT01C.cbl:215-240",
+    "app/cpy/CODATECN.cpy:17-52",
+    "app/asm/COBDATFT.asm:46-54",
+    "app/cbl/CBACT01C.cbl:56-69"
+   ],
+   "input": [
+    {
+     "field": "current-cycle debit",
+     "value": "300.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The extract's cycle debit is not set from the account (it is not 300.00 by design of the code).",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT01C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ADER-C01-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ADER-C01-GD-04",
+   "capability": "ADER-C01",
+   "rule": "ADER-BR-010",
+   "rule_class": "error handling",
+   "from": "worked example 1 of ADER-BR-010",
+   "program": "CBACT01C",
+   "source": [
+    "app/cbl/CBACT01C.cbl:242-251",
+    "app/cbl/CBACT01C.cbl:406-426"
+   ],
+   "input": [
+    {
+     "field": "extract file write status",
+     "value": "10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The batch carries on with the next step for the account.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT01C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "ADER-C01-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ADER-C01-GD-05",
+   "capability": "ADER-C01",
+   "rule": "ADER-BR-003",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "CBACT01C",
+   "source": [
+    "app/cbl/CBACT01C.cbl:147-160",
+    "app/cbl/CBACT01C.cbl:165-198",
+    "app/cbl/CBACT01C.cbl:406-426"
+   ],
+   "input": [
+    {
+     "field": "Account master read status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Write one extract record, one array record and two variable-length records, then read the next account",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT01C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ADER-C01-GD-06",
+   "capability": "ADER-C01",
+   "rule": "ADER-BR-004",
+   "rule_class": "design note",
+   "from": "decision table 1, row 2",
+   "program": "CBACT01C",
+   "source": [
+    "app/cbl/CBACT01C.cbl:147-160",
+    "app/cbl/CBACT01C.cbl:165-198",
+    "app/cbl/CBACT01C.cbl:406-426"
+   ],
+   "input": [
+    {
+     "field": "Account master read status",
+     "value": "'10' (end of file)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Stop reading, close the account master and end normally",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT01C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "ADER-C01-GD-07",
+   "capability": "ADER-C01",
+   "rule": "ADER-BR-005",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 3",
+   "program": "CBACT01C",
+   "source": [
+    "app/cbl/CBACT01C.cbl:147-160",
+    "app/cbl/CBACT01C.cbl:165-198",
+    "app/cbl/CBACT01C.cbl:406-426"
+   ],
+   "input": [
+    {
+     "field": "Account master read status",
+     "value": "any other status",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR READING ACCOUNT FILE' and the formatted file status, then abend with code 999",
+    "literals": [
+     "ERROR READING ACCOUNT FILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBACT01C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 7,
+  "edge": 2,
+  "from_examples": 4,
+  "from_tables": 3,
+  "uncovered": 0
+ }
+}

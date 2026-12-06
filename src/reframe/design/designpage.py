@@ -74,8 +74,14 @@ def _table(rows: list[str], head: list[str]) -> str:
 
 
 def capability(s: dict[str, Any], rule_names: dict[str, str]) -> str:
-    reqs = [f'<tr><td class="code"><code>{e(q["code"])}</code></td><td>{e(q["class"])}</td><td>{e(q["text"])}</td>'
-            f'<td class="small">{e(", ".join(q["criteria"]) or "–")}</td></tr>' for q in s["requirements"]]
+    needs = {n["id"]: n for n in s.get("needs") or []}  # P4-15: the business need first, the legacy wording as built today
+    reqs = [f'<tr><td class="code"><code>{e(q["code"])}</code></td><td>{e(q["class"])}</td><td>'
+            + (f'<b>{e(" ".join(needs[n]["text"] for n in q["needs"] if n in needs))}</b> <span class="ev">{e(", ".join(q["needs"]))}</span>'
+               f'<br><span class="small muted">As built today: {e(q["text"])}</span>' if q.get("needs") else e(q["text"]))
+            + f'</td><td class="small">{e(", ".join(q["criteria"]) or "–")}</td></tr>' for q in s["requirements"]]
+    folded = (f'<p class="small"><b>Built as part of {e(s["folds_into"])}</b>: this capability only moves or prepares data for that one.</p>'
+              if s.get("folds_into") else "") + (f'<p class="small"><b>Also builds</b> {e(", ".join(s["folded_in"]))}, which only move or prepare data for it.</p>'
+                                                 if s.get("folded_in") else "")
     rules = []
     for r in s["rules"]:
         examples = "".join(f'<li>{e("; ".join(str(g.get("field", "")) + ": " + str(g.get("value", "")) for g in x.get("given") or []) or "–")} → {e(x.get("then", ""))}</li>'
@@ -113,7 +119,7 @@ def capability(s: dict[str, Any], rule_names: dict[str, str]) -> str:
             f'<p>{e(s["summary"]) or "<span class=muted>No summary written.</span>"}</p><p class="muted small">{e(s["story"])}</p>'
             f'<p class="small">{"Final: signed off by " + signed if s["status"] == "final" else "Draft: the function is not signed off yet."}'
             f' Risk {e(s["risk"] or "–")}{"; touches " + e(", ".join(s["touches"])) if s["touches"] else ""}. <code>{e(s["key"])}</code></p>'
-            f'<h3>Requirements</h3>{_table(reqs, ["Code", "Class", "Requirement", "Criteria"])}'
+            f'{folded}<h3>Requirements</h3>{_table(reqs, ["Code", "Class", "Business need, and the requirement as built today" if needs else "Requirement", "Criteria"])}'
             f'<h3>Business rules</h3>{_table(rules, ["Rule", "Class", "Text, worked examples and evidence"])}'
             f'<h3>Acceptance criteria</h3>{_table(criteria, ["ID", "Criterion", "Checks"])}'
             f'<h3>Screens</h3>{"<ul>" + "".join(screens) + "</ul>" if screens else "<p class=muted small>None: " + e(s["runs_as"]) + ".</p>"}'
@@ -134,9 +140,13 @@ def contract_block(c: dict[str, Any]) -> str:
                 f'<td><code>{e(f["pic"])}</code> <span class="ev">{e(f["usage"])}</span></td><td>{e(f["says"])}'
                 + (f'<br><span class="ev">occurs {e(f["occurs"])}</span>' if f.get("occurs") else "") + (f'<br><span class="ev">redefines {e(f["redefines"])}</span>' if f.get("redefines") else "")
                 + (f'<br><span class="ev">{e(", ".join(x["name"] + " = " + str(x["value"]) for x in f["conditions"]))}</span>' if f.get("conditions") else "")
+                + (f'<br><span class="ev">key: {e(f["key"])}</span>' if f.get("key") else "")
                 + f'</td><td>{e((f.get("stack") or {}).get("code", ""))}</td><td>{e((f.get("stack") or {}).get("column", ""))}</td><td class="ev">{e(c["file"])}:{e(f["line"])}</td></tr>'
                 for f in r["fields"]]
         parts.append(f'<h4>{e(r["name"])}</h4>' + _table(rows, ["Field", "PIC", "Type", "Code type", "Column type", "Source"]))
+    for h in c.get("host_variables") or []:
+        parts.append(f'<p class="small">Host variables: copybook <code>{e(h["copybook"])}</code>'
+                     + (f'. Its declaration differs: {e("; ".join(h["differences"]))}.</p>' if h["differences"] else ', declared as the table is.</p>'))
     return f'<details class="cap" id="contract-{e(c["copybook"])}"><summary><b>{e(c["copybook"])}</b> <span class="muted small">{e(c["file"])} · ' \
            f'{len(c["records"])} record(s), {sum(len(r["fields"]) for r in c["records"])} fields</span></summary>{"".join(parts)}</details>'
 
@@ -174,8 +184,12 @@ def draw(folder, value: dict[str, Any]) -> Path:
     replacement = _table([f'<tr><td>{p["position"]}</td><td><a href="#{anchor(p["key"])}">{e(p["title"])}</a></td><td>{e(p["wave_name"])}</td>'
                           f'<td class="small">{e(p["reason"])}</td></tr>' for p in placed], ["#", "Capability", "Wave", "Why here"]) if placed else \
         '<p class="muted small">None yet.</p>'
+    kinds_found = {x.get("kind") for x in value["contracts"].values()}
     contracts_how = ("The tables and entities the capabilities' code uses, as typed records: the tables read from the SQL DDL with no model, the "
-                     "entities by a Claude step whose every cited line Reframe checked." if any(x.get("kind") for x in value["contracts"].values()) else
+                     "entities by a Claude step whose every cited line Reframe checked." if "entity" in kinds_found else
+                     "The copybooks the capabilities' programs copy and the Db2 tables they use, as typed records, read from the source with no model: "
+                     "each table from its CREATE TABLE, in SQL DDL or in JCL." if "table" in kinds_found and None in kinds_found else
+                     "The tables the capabilities' code uses, as typed records, read from the SQL DDL with no model." if "table" in kinds_found else
                      "The copybooks the capabilities' programs copy, as typed records, read from the source with no model.")
     nav = (f'<p class="muted">{e(folder.state.get("project") or "")}</p>' if left_out else
            '<p class="muted"><a href="legacy/index.html">Legacy screens</a> · <a href="flow.html">Screen flow</a> · <a href="journeys.html">Journeys</a> ·\n'
@@ -186,7 +200,9 @@ def draw(folder, value: dict[str, Any]) -> Path:
               f'\n<p class="small muted">Screens and flow read by Reframe\'s general reader: each view\'s fields and actions by a Claude step whose '
               f'every cited line Reframe checked; {links.get("by_pattern", 0)} links by the code\'s patterns with no model, {links.get("by_model", 0)} by a '
               f'checked Claude step, {links.get("unresolved", 0)} left open.</p>' if inventory.get("reader") == "general" else
-              '\n<p class="small muted">Screens and flow read by Reframe\'s BMS and CICS readers, with no model.</p>')
+              '\n<p class="small muted">Screens and flow read by Reframe\'s BMS and CICS readers, with no model.'
+              + (f' The web front end\'s {inventory["web"]["pages"]} pages were read by the general reader (a checked Claude step), and their '
+                 f'{inventory["web"]["calls"]} calls followed to the programs with no model.' if inventory.get("web") else "") + '</p>')
     body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The design</title><style>{STYLE}{EXTRA}</style></head><body><main>
 {nav}

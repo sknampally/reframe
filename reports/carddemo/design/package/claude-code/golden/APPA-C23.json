@@ -1,0 +1,563 @@
+{
+ "dataset": "APPA-C23-GD",
+ "capability": "APPA-C23",
+ "title": "Look up and display account and customer details",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C23-GD-01",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-169",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-169",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:723-769",
+    "app/cbl/COACTVWC.cbl:774-819",
+    "app/cbl/COACTVWC.cbl:825-868",
+    "app/cbl/COACTVWC.cbl:86-104",
+    "app/cbl/COACTVWC.cbl:126-133",
+    "app/cbl/COACTVWC.cbl:184-193"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Cross-reference record",
+     "value": "customer 000000001, card 4111111111111111",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Customer 000000001 and card 4111111111111111 are kept for the next reads",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C23-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-02",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-172",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-172",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:723-769",
+    "app/cbl/COACTVWC.cbl:774-819",
+    "app/cbl/COACTVWC.cbl:825-868",
+    "app/cbl/COACTVWC.cbl:86-104",
+    "app/cbl/COACTVWC.cbl:126-133",
+    "app/cbl/COACTVWC.cbl:184-193"
+   ],
+   "input": [
+    {
+     "field": "Account master",
+     "value": "no record",
+     "kind": "id"
+    },
+    {
+     "field": "Customer master",
+     "value": "found",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Customer is still read; the account-not-found message is kept",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C23-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-03",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-175",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-175",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:460-525",
+    "app/cbl/COACTVWC.cbl:532",
+    "app/cbl/COACTVWC.cbl:394-395",
+    "app/cbl/COACTVWC.cbl:825-858"
+   ],
+   "input": [
+    {
+     "field": "Account master",
+     "value": "found, status Y, balance 1500.00, credit limit 5000.00",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Status 'Y', balance 1500.00 and credit limit 5000.00 are shown",
+    "literals": [
+     "Y"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C23-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-04",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-177",
+   "rule_class": "formatting",
+   "from": "worked example 1 of APPA-BR-177",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:493-523",
+    "app/cpy/CVCUS01Y.cpy:17",
+    "app/cbl/COACTVWC.cbl:825-838"
+   ],
+   "input": [
+    {
+     "field": "Customer number",
+     "value": "000000001",
+     "kind": "id"
+    },
+    {
+     "field": "FICO score",
+     "value": "720",
+     "kind": "text"
+    },
+    {
+     "field": "Last name",
+     "value": "Smith",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen shows customer 000000001, FICO 720 and last name Smith with the rest of the customer's details.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C23-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-05",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-177",
+   "rule_class": "formatting",
+   "from": "worked example 2 of APPA-BR-177",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:493-523",
+    "app/cpy/CVCUS01Y.cpy:17",
+    "app/cbl/COACTVWC.cbl:825-838"
+   ],
+   "input": [
+    {
+     "field": "Customer record",
+     "value": "not found",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The customer section of the screen is left empty.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C23-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-06",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-170",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:723-769",
+    "app/cbl/COACTVWC.cbl:774-819",
+    "app/cbl/COACTVWC.cbl:825-868",
+    "app/cbl/COACTVWC.cbl:86-104",
+    "app/cbl/COACTVWC.cbl:126-133",
+    "app/cbl/COACTVWC.cbl:184-193"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Lookup stopped; 'Account:<account> not found in Cross ref file...'",
+    "literals": [
+     "Account:<account> not found in Cross ref file..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-07",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-175",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 2",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:460-525",
+    "app/cbl/COACTVWC.cbl:532",
+    "app/cbl/COACTVWC.cbl:394-395",
+    "app/cbl/COACTVWC.cbl:825-858"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account financial details and customer details shown",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-08",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-180",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 3",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:460-525",
+    "app/cbl/COACTVWC.cbl:532",
+    "app/cbl/COACTVWC.cbl:394-395",
+    "app/cbl/COACTVWC.cbl:825-858"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account details with all customer fields blank, plus the customer not-found message",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-09",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-172",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:723-769",
+    "app/cbl/COACTVWC.cbl:774-819",
+    "app/cbl/COACTVWC.cbl:825-868",
+    "app/cbl/COACTVWC.cbl:86-104",
+    "app/cbl/COACTVWC.cbl:126-133",
+    "app/cbl/COACTVWC.cbl:184-193"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Customer still read; account financial details section and customer details shown, with the 'not found in Acct Master file' message kept",
+    "literals": [
+     "not found in Acct Master file"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C23-GD-10",
+   "capability": "APPA-C23",
+   "rule": "APPA-BR-174",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COACTVWC",
+   "source": [
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:723-769",
+    "app/cbl/COACTVWC.cbl:774-819",
+    "app/cbl/COACTVWC.cbl:825-868",
+    "app/cbl/COACTVWC.cbl:86-104",
+    "app/cbl/COACTVWC.cbl:126-133",
+    "app/cbl/COACTVWC.cbl:184-193"
+   ],
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Earlier 'not found in Acct Master file' message kept rather than replaced by the customer not-found message",
+    "literals": [
+     "not found in Acct Master file"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-VIEW"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "note": "No rule says whether any account or customer details are shown when neither the account nor the customer is found."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Account in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Customer in customer master",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "note": "R55 shows account financial details when only the customer was found; no rule says what values those fields hold when the account was not found."
+  }
+ ],
+ "counts": {
+  "cases": 10,
+  "edge": 6,
+  "from_examples": 5,
+  "from_tables": 5,
+  "uncovered": 2
+ }
+}

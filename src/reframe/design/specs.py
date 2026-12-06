@@ -44,7 +44,7 @@ FILE = "design/specs.json"
 CONTRACTS = "design/contracts.json"
 STACK = "design/stack.json"
 SPECS = "design/specs"
-METHOD = "specs-1"
+METHOD = "specs-2"  # P4-15: the business needs and folding
 PARALLEL = 4
 BATCH = 12  # capabilities per step
 
@@ -76,21 +76,29 @@ MECHANICS_ONLY = (
 MENTIONS = re.compile(rf"\b{KEY}\b|\((?:Y/N|Y or N)\)|\bY or N\b|\btyp(?:e|es|ing) [YN]\b|\bcursor\b|EIBCALEN|EIBAID|COMMAREA", re.I)
 
 SCHEMA = {"type": "object", "required": ["capabilities"], "properties": {
-    "capabilities": {"type": "array", "items": {"type": "object", "required": ["key", "summary", "acceptance", "design_notes"], "properties": {
+    "capabilities": {"type": "array", "items": {"type": "object", "required": ["key", "summary", "needs", "acceptance", "design_notes"], "properties": {
         "key": {"type": "string"}, "summary": {"type": "string"},
+        "needs": {"type": "array", "items": {"type": "object", "required": ["text", "requirements"], "properties": {
+            "text": {"type": "string"}, "requirements": {"type": "array", "items": {"type": "string"}}}}},
+        "folds_into": {"type": "string"},
         "acceptance": {"type": "array", "items": {"type": "object", "required": ["requirement", "rules", "given", "when", "then"], "properties": {
             "requirement": {"type": "string"}, "rules": {"type": "array", "items": {"type": "string"}},
             "given": {"type": "string"}, "when": {"type": "string"}, "then": {"type": "string"}}}},
         "design_notes": {"type": "array", "items": {"type": "object", "required": ["rule", "note"], "properties": {
-            "rule": {"type": "string"}, "note": {"type": "string"}}}}}}}}}
+            "rule": {"type": "string"}, "note": {"type": "string"}}}},
+        "placement": {"type": "array", "items": {"type": "object", "required": ["example", "requirements"], "properties": {
+            "example": {"type": "string"}, "requirements": {"type": "array", "items": {"type": "string"}}}}}}}}}}
 
 PROMPT = """Read {input}. It holds capabilities of one business function of a legacy mainframe application being modernized: each with its requirements (EARS), the business rules behind them (with their kind) and the modern screens that serve it. The legacy source is under {legacy}/ if you need it; do not change anything.
 
 For each capability listed, write the parts of its final specification that need words:
 
 - "summary": two or three sentences for the team building the new application: what the capability does, for whom, and what it must never get wrong. Plain words; name programs or files only where the business does.
-- "acceptance": a Given/When/Then acceptance criterion for each requirement listed under "needs_criteria" (at least one each), each naming the "requirement" (its code) and the "rules" (keys) it checks, taken from that requirement's own rules. Make them testable, with the concrete values the rule text gives (messages word for word, limits, codes); do not invent behaviour the rules do not state. The other requirements already have criteria from the rules' worked examples.
+- "needs": the business needs the capability's requirements serve, for the reimagined application, not a copy of the legacy one. Each is one sentence a business owner would sign ("The system shall ..."), saying what the business must get, not how the legacy system does it: no data sets, record layouts, byte positions or program names, and without the mainframe mechanics (VSAM, CICS, JCL, COMMAREA), unless the business itself names them. Keep the values the rules give (limits, messages, codes) and invent nothing they do not state. Each need names the "requirements" (codes) it restates; every requirement of the capability is named by at least one need. Requirements that say the same thing for the business share one need. A requirement only about how the legacy system moves its data still gets the need it serves: for a sort by card number before statements, "Each card's statement lists only that card's transactions, in transaction order".
+- "folds_into": only when every requirement of the capability just moves or prepares data for another capability listed here (a sort, a copy, a file load, an extract) and nothing in it would be asked for on its own: that capability's key. It is then built as part of that one. Otherwise leave it out.
+- "acceptance": a Given/When/Then acceptance criterion for each requirement listed under "needs_criteria" (at least one each), each naming the "requirement" (its code) and the "rules" (keys) it checks, taken from that requirement's own rules. Make them testable, with the concrete values the rule text gives (messages word for word, limits, codes); do not invent behaviour the rules do not state. Where a requirement's rules are the old screen's mechanics (rules listed with "mechanics": paging, an exit key, re-entry), write the criterion against what the modern screen does instead (a Next or Back control, a kept or reloaded state), not the key or the terminal. The other requirements already have criteria from the rules' worked examples.
 - "design_notes": one note for each rule listed under "technical_rules", naming the "rule" key: what the new application needs from that technical step (a keyed lookup, a sorted extract, a scheduled job, a message to another system), without the mainframe mechanics (VSAM, CICS, JCL, COMMAREA) unless there is no other way to say it.
+- "placement": only for a capability that lists "shared_examples" (worked examples whose rule is behind more than one requirement): for each one, its "example" id and the "requirements" (codes, from that example's own list) whose case its given and then actually show. A rule with two branches, say kept on success and discarded on failure, has an example that tests one branch only. If that leaves a requirement of "shared_examples" with no criterion (not placed, and not under "example_covered"), write one for it under "acceptance".
 
 If the file lists "decisions", the owner made them: follow each one that applies to these capabilities.
 
@@ -131,6 +139,23 @@ def class_for(rule: dict[str, Any]) -> str:
     if kind != "technical" and mechanics_of(rule):
         return LEGACY
     return class_of(kind)
+
+
+# The mechanics that carry no business meaning at all: a criterion for them would test a key or the cursor (release review,
+# 3 December 2026). A requirement only about these is exempt from acceptance criteria, with the reason recorded. Every other
+# legacy interaction (paging, an exit key, re-entry and session handling) can hide behaviour the business needs, so it gets
+# a criterion written against what the modern screen does instead.
+PURE = ("an unsupported key", "cursor placement")
+PURE_WORDS = {"an unsupported key": "handling of unsupported keys", "cursor placement": "cursor placement"}
+
+
+def exempt(rules: list[dict[str, Any]]) -> str:
+    """Why a requirement has no acceptance criterion, or "" when it needs one."""
+    legacy = [r for r in rules if class_for(r) == LEGACY]
+    if requirement_class(rules) != LEGACY or not legacy or any(set(mechanics_of(r)) - set(PURE) for r in legacy):
+        return ""
+    found = sorted({PURE_WORDS[m] for r in legacy for m in mechanics_of(r)})
+    return f"it is only about the old screen's {' and '.join(found)}, which the modern screen replaces, so it has no acceptance criterion"
 
 
 def requirement_class(rules: list[dict[str, Any]]) -> str:
@@ -180,15 +205,19 @@ def example_criteria(reqs: list[dict[str, Any]], rules: dict[str, Any]) -> list[
     for q in reqs:
         for k in q["rules"]:
             behind[k].append(q["code"])
-    found = []
+    found: list[dict[str, Any]] = []
+    shared = 0
     for k, codes in behind.items():
         r = rules.get(k) or {}
         if class_for(r) == LEGACY:
             continue  # the old screen's mechanics: the modern screen replaces them, so no criterion
         mentions = list(dict.fromkeys(m.group(0) for m in MENTIONS.finditer(r.get("text", ""))))
         for i, x in enumerate(r.get("examples") or [], 1):
-            item = {"requirements": codes, "rules": [k], "given": given_of(x), "when": event_of(r), "then": str(x.get("then", "")),
-                    "from": f"worked example {i} of the rule"}
+            item: dict[str, Any] = {"requirements": list(codes), "rules": [k], "given": given_of(x), "when": event_of(r), "then": str(x.get("then", "")),
+                                    "from": f"worked example {i} of the rule"}
+            if len(codes) > 1:  # the rule is behind several requirements: the model says which its case tests (P4-16)
+                shared += 1
+                item["example"] = f"E{shared}"
             if mentions:
                 item["note"] = ("Legacy interaction: " + ", ".join(mentions) + ". The modern screen replaces it; build and test the "
                                 "equivalent its screen specification gives, not the key or the typed answer.")
@@ -338,6 +367,10 @@ def assemble(folder, legacy: Path | None, signoffs: list[dict[str, Any]] | None 
                         entry["role"] = role
             criteria = example_criteria(reqs, rules)
             covered = {c for x in criteria for c in x["requirements"]}
+            shared = [{"example": x["example"], "rule": x["rules"][0], "given": x["given"], "then": x["then"], "requirements": x["requirements"]}
+                      for x in criteria if x.get("example")]
+            placing = {"shared_examples": shared,
+                       "example_covered": sorted({c for x in criteria if not x.get("example") for c in x["requirements"]})} if shared else {}
             found.append({
                 "key": key, "function": fid, "function_name": (names.get(fid) or {}).get("name", fid), "domain": domain.get("name", "No domain"),
                 "domain_key": domain.get("key", ""), "number": cap["number"], "title": cap.get("title", ""), "story": cap.get("story", ""),
@@ -345,15 +378,16 @@ def assemble(folder, legacy: Path | None, signoffs: list[dict[str, Any]] | None 
                 "status": "final" if signed.get(page) else "draft", "signed_off": signed.get(page) or [],
                 "runs_as": runs_as(mine, online, jobs, routes),
                 "requirements": [{"key": f"{page}/{q['code']}", "code": q["code"], "kind": q.get("kind", ""), "pattern": q.get("pattern", ""), "text": q["text"],
-                                  "rules": q.get("rules") or [], "class": requirement_class([rules[k] for k in q.get("rules") or [] if k in rules])} for q in reqs],
+                                  "rules": q.get("rules") or [], "class": requirement_class([rules[k] for k in q.get("rules") or [] if k in rules]),
+                                  **({"exempt": why} if (why := exempt([rules[k] for k in q.get("rules") or [] if k in rules])) else {})} for q in reqs],
                 "rules": [{"key": r["key"], "name": r.get("name", ""), "kind": r.get("kind", ""), "class": class_for(r),
                            **({"mechanics": mechanics_of(r)} if class_for(r) == LEGACY else {}),
                            "confidence": r.get("confidence", ""), "decision": r.get("decision", ""), "program": r.get("program", ""), "text": r["text"],
                            "examples": r.get("examples") or [], "evidence": r.get("evidence") or []} for r in mine],
                 "acceptance": criteria,
-                "needs_criteria": [q["code"] for q in reqs if q["code"] not in covered
-                                   and requirement_class([rules[k] for k in q.get("rules") or [] if k in rules]) != LEGACY],
+                "needs_criteria": [q["code"] for q in reqs if q["code"] not in covered and not exempt([rules[k] for k in q.get("rules") or [] if k in rules])],
                 "technical_rules": [r["key"] for r in mine if r.get("kind") == "technical"],
+                **placing,
                 "screens": screens, "journeys": journey_ids, "context_screens": context, "screen_titles": titles,
                 "contracts": sorted(books.values(), key=lambda b: (b["role"] not in PERSISTENT, b["copybook"])),
                 "tables": cap.get("tables") or [],
@@ -383,7 +417,8 @@ def batch_input(mine: list[dict[str, Any]]) -> dict[str, Any]:
         "requirements": [{"code": q["code"], "text": q["text"], "rules": q["rules"]} for q in s["requirements"]],
         "rules": [{"key": r["key"], "kind": r["kind"], "name": r["name"], "text": r["text"][:400]} for r in s["rules"]],
         "screens": s.get("screen_titles", [x["title"] for x in s["screens"]]),
-        "needs_criteria": s["needs_criteria"], "technical_rules": s["technical_rules"]} for s in mine]}
+        "needs_criteria": s["needs_criteria"], "technical_rules": s["technical_rules"],
+        **{k: s[k] for k in ("shared_examples", "example_covered") if k in s}} for s in mine]}
 
 
 def batch_parts(data: dict[str, Any]) -> dict[str, str]:
@@ -428,6 +463,40 @@ def problems(answer: dict[str, Any] | None, data: dict[str, Any]) -> list[str]:
         for code in cap["needs_criteria"]:
             if code not in met:
                 found.append(f"{key}: requirement {code} has no acceptance criterion")
+        codes = {q["code"] for q in cap["requirements"]}
+        named: set[str] = set()
+        for i, n in enumerate(a.get("needs") or [], 1):
+            cited = set(n.get("requirements") or [])
+            if not str(n.get("text", "")).strip():
+                found.append(f"{key}: business need {i} is empty")
+            if not cited or cited - codes:
+                found.append(f"{key}: business need {i} must name one or more of this capability's requirements"
+                             + (f' (not {", ".join(sorted(cited - codes))})' if cited - codes else ""))
+            named |= cited & codes
+        for code in sorted(codes - named):
+            found.append(f"{key}: requirement {code} is named by no business need")
+        into = str(a.get("folds_into") or "")
+        if into and (into == key or into not in caps):
+            found.append(f'{key}: folds into "{into}", which is not another capability listed here')
+        if cap.get("shared_examples"):  # P4-16: each such example sits only under the requirements its case tests
+            shared = {x["example"]: set(x["requirements"]) for x in cap["shared_examples"]}
+            placed: dict[str, int] = defaultdict(int)
+            shown = set(cap.get("example_covered") or []) | met
+            for x in a.get("placement") or []:
+                ex, codes = x.get("example", ""), set(x.get("requirements") or [])
+                if ex not in shared:
+                    found.append(f'{key}: placement names example "{ex}", which is not one of this capability\'s shared examples')
+                    continue
+                placed[ex] += 1
+                if not codes or codes - shared[ex]:
+                    found.append(f"{key}: example {ex} must be placed under one or more of its own requirements ({', '.join(sorted(shared[ex]))})")
+                    continue
+                shown |= codes
+            for ex in shared:
+                if placed[ex] != 1:
+                    found.append(f"{key}: example {ex} is placed {placed[ex]} times, not once")
+            for code in sorted({c for codes in shared.values() for c in codes} - shown):
+                found.append(f"{key}: requirement {code} has no acceptance criterion once its shared examples are placed")
         technical = set(cap["technical_rules"])
         noted = set()
         for n in a.get("design_notes") or []:
@@ -438,6 +507,10 @@ def problems(answer: dict[str, Any] | None, data: dict[str, Any]) -> list[str]:
         for k in cap["technical_rules"]:
             if k not in noted:
                 found.append(f"{key}: technical rule {k} has no design note")
+    folding = {str(a.get("key", "")): str(a.get("folds_into") or "") for a in answer.get("capabilities") or [] if a.get("folds_into")}
+    for key, into in folding.items():
+        if folding.get(into):
+            found.append(f'{key}: folds into "{into}", which itself folds into "{folding[into]}"; fold into the capability that is built')
     for key in caps:
         if given.get(key, 0) == 0:
             found.append(f"capability {key} is not answered")
@@ -451,9 +524,17 @@ def problems(answer: dict[str, Any] | None, data: dict[str, Any]) -> list[str]:
 def finish(spec: dict[str, Any], written: dict[str, Any] | None) -> dict[str, Any]:
     """A specification with the model's parts added, and its acceptance criteria numbered."""
     written = written or {}
-    out = {k: v for k, v in spec.items() if k not in ("needs_criteria", "technical_rules", "screen_titles")}
+    out = {k: v for k, v in spec.items() if k not in ("needs_criteria", "technical_rules", "screen_titles", "shared_examples", "example_covered")}
     out["summary"] = written.get("summary", "")
-    criteria = list(spec["acceptance"]) + [{"requirements": [x["requirement"]], "rules": x.get("rules") or [], "given": x["given"], "when": x["when"],
+    placed = {x.get("example"): x.get("requirements") or [] for x in written.get("placement") or []}
+    examples = []
+    for before in spec["acceptance"]:
+        x = {k: v for k, v in before.items() if k != "example"}
+        codes = [c for c in placed.get(before.get("example"), []) if c in before["requirements"]]
+        if codes:  # the requirements its case tests (P4-16); with no placement, every requirement its rule is behind
+            x["requirements"] = codes
+        examples.append(x)
+    criteria = examples + [{"requirements": [x["requirement"]], "rules": x.get("rules") or [], "given": x["given"], "when": x["when"],
                                             "then": x["then"], "from": "written from the rule"} for x in written.get("acceptance") or []
                                            if x.get("requirement") in {q["code"] for q in spec["requirements"]}]
     for i, x in enumerate(criteria, 1):
@@ -468,7 +549,35 @@ def finish(spec: dict[str, Any], written: dict[str, Any] | None) -> dict[str, An
     for q in out["requirements"]:
         q["criteria"] = by_code.get(q["code"], [])
     out["gaps"] = sum(len(t.get("gaps") or []) for t in spec["tables"])
+    # P4-15: the business needs, each citing the requirements it restates and their rules; the legacy wording stays as built today
+    own = {q["code"]: q for q in out["requirements"]}
+    needs: list[dict[str, Any]] = []
+    for x in written.get("needs") or []:
+        cited = [c for c in dict.fromkeys(x.get("requirements") or []) if c in own]
+        if str(x.get("text", "")).strip() and cited:
+            needs.append({"id": f"N-{len(needs) + 1:02d}", "text": str(x["text"]).strip(), "requirements": cited,
+                          "rules": list(dict.fromkeys(k for c in cited for k in own[c]["rules"]))})
+    out["needs"] = needs
+    for q in out["requirements"]:
+        q["needs"] = [n["id"] for n in needs if q["code"] in n["requirements"]]
+    out["folds_into"] = str(written.get("folds_into") or "")
     return out
+
+
+def fold(specs: list[dict[str, Any]]) -> None:
+    """P4-15: a capability that only moves data for another is built as part of it. Each says so: the folded one names the
+    one it is built in, and that one lists what it folds in. A fold into an unknown or folded capability is dropped."""
+    by_key = {s["key"]: s for s in specs}
+    for s in specs:  # first the folds into nothing known, or into itself...
+        target = by_key.get(s.get("folds_into") or "")
+        if not target or target is s:
+            s["folds_into"] = ""
+    chained = {s["key"] for s in specs if s.get("folds_into") and by_key[s["folds_into"]].get("folds_into")}
+    for s in specs:  # ...then, all at once, the folds into a capability that folds itself: the result is the same in any order
+        if s["key"] in chained:
+            s["folds_into"] = ""
+    for s in specs:
+        s["folded_in"] = [x["key"] for x in specs if x.get("folds_into") == s["key"]]
 
 
 def check(spec: dict[str, Any], source: dict[str, Any], rules: dict[str, Any], screens: set[str], books: dict[str, Any]) -> list[str]:
@@ -480,7 +589,7 @@ def check(spec: dict[str, Any], source: dict[str, Any], rules: dict[str, Any], s
     found += [f"{key}: requirement {c} is not in the specification" for c in sorted(wanted - have)]
     for q in spec["requirements"]:
         found += [f"{key}: {q['code']} cites rule {k}, which does not exist" for k in q["rules"] if k not in rules]
-        if not q["criteria"]:
+        if not q["criteria"] and not q.get("exempt"):
             found.append(f"{key}: {q['code']} has no acceptance criterion")
     for x in spec["acceptance"]:
         found += [f"{key}: {x['id']} cites rule {k}, which does not exist" for k in x["rules"] if k not in rules]
@@ -489,6 +598,11 @@ def check(spec: dict[str, Any], source: dict[str, Any], rules: dict[str, Any], s
     for t in spec["tables"]:
         found += [f"{key}: decision table \"{t.get('title', '')}\" cites rule {r['rule']}, which does not exist" for r in t.get("rows") or []
                   if r.get("rule") and r["rule"] not in rules]
+    if spec.get("needs"):  # P4-15: every requirement restated as a business need, each need citing real ones
+        cited = {c for n in spec["needs"] for c in n["requirements"]}
+        found += [f"{key}: {q['code']} is in no business need" for q in spec["requirements"] if q["code"] not in cited]
+        found += [f"{key}: business need {n['id']} cites requirement {c}, which is not in the specification" for n in spec["needs"]
+                  for c in n["requirements"] if c not in have]
     noted = {n["rule"] for n in spec["design_notes"]}
     found += [f"{key}: technical rule {r['key']} has no design note" for r in spec["rules"] if r["kind"] == "technical" and r["key"] not in noted]
     return found
@@ -605,6 +719,7 @@ def run(folder, claude, stack: str | None = None, more=None, plan_only: bool = F
         done = finish(spec, written.get(spec["key"]))
         found += check(done, sources[spec["key"]], built["rules"], screen_ids, books)
         specs.append(done)
+    fold(specs)
     folder.path(SPECS).mkdir(parents=True, exist_ok=True)
     for old in folder.path(SPECS).glob("*.json"):
         old.unlink()
@@ -631,6 +746,7 @@ def counts(specs: list[dict[str, Any]], books: dict[str, Any]) -> dict[str, Any]
             "requirements": sum(len(s["requirements"]) for s in specs), "rules": len({r["key"] for s in specs for r in s["rules"]}),
             "criteria": len(criteria), "from_examples": sum(1 for x in criteria if x["from"].startswith("worked")),
             "written": sum(1 for x in criteria if x["from"].startswith("written")), "design_notes": sum(len(s["design_notes"]) for s in specs),
+            "needs": sum(len(s.get("needs") or []) for s in specs), "folded": sum(1 for s in specs if s.get("folds_into")),
             "contracts": len(books), "tables": sum(len(s["tables"]) for s in specs), "gaps": sum(s["gaps"] for s in specs),
             "questions": len({q["id"] or q["question"] for s in specs for q in s["questions"]}),
             "classes": {c: sum(1 for s in specs for r in s["rules"] if r["class"] == c) for c in CLASS_ORDER},

@@ -1,0 +1,378 @@
+# Card Authorization and Pending Authorization Management - Program Discovery
+# Generated: 2026-12-05T22:06:39Z
+# Source: TransformKG (Python discovery)
+
+function: CardAuthorizationandPendingAuthorizationManagement
+programs:
+- name: CBPAUP0C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - CBPAUP0J
+  data_stores_read:
+  - DBPAUTP0/PAUTDTL1
+  - DBPAUTP0/PAUTSUM0
+  data_stores_write:
+  - DBPAUTP0/PAUTDTL1
+  - DBPAUTP0/PAUTSUM0
+  data_stores_accessed:
+  - IMS.DBDLIB
+  - IMS.PROCLIB
+  - IMS.PSBLIB
+  - IMS.SDFSRESL
+  includes:
+  - CIPAUDTY
+  - CIPAUSMY
+- name: CBPAUP0J
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - IMS.SDFSRESL
+  data_stores_accessed:
+  - IMS.DBDLIB
+  - IMS.PROCLIB
+  - IMS.PSBLIB
+  - XXXXXXXX.PROD.LOADLIB
+  calls:
+  - CBPAUP0C
+  - DFSRRC00
+  invokes: CBPAUP0C, DFSRRC00
+- name: COACCT01
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CDRA
+  transaction_ids:
+  - CDRA
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  data_stores_accessed:
+  - ACCTDAT
+  calls:
+  - MQCLOSE
+  - MQGET
+  - MQOPEN
+  - MQPUT
+  includes:
+  - CMQGMOV
+  - CMQMDV
+  - CMQODV
+  - CMQPMOV
+  - CMQTML
+  - CMQV
+  - CVACT01Y
+- name: CODATE01
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CDRD
+  transaction_ids:
+  - CDRD
+  calls:
+  - MQCLOSE
+  - MQGET
+  - MQOPEN
+  - MQPUT
+  includes:
+  - CMQGMOV
+  - CMQMDV
+  - CMQODV
+  - CMQPMOV
+  - CMQTML
+  - CMQV
+- name: COPAUA0C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CP00
+  transaction_ids:
+  - CP00
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+  - DBPAUTP0/PAUTSUM0
+  data_stores_write:
+  - DBPAUTP0/PAUTDTL1
+  - DBPAUTP0/PAUTSUM0
+  data_stores_accessed:
+  - ACCTDAT
+  - CCXREF
+  - CUSTDAT
+  calls:
+  - MQCLOSE
+  - MQGET
+  - MQOPEN
+  - MQPUT1
+  includes:
+  - CCPAUERY
+  - CCPAURLY
+  - CCPAURQY
+  - CIPAUDTY
+  - CIPAUSMY
+  - CMQGMOV
+  - CMQMDV
+  - CMQODV
+  - CMQPMOV
+  - CMQTML
+  - CMQV
+  - CVACT01Y
+  - CVACT03Y
+  - CVCUS01Y
+- name: COPAUS0C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CPVS
+  transaction_ids:
+  - CPVS
+  screens:
+  - COPAU00.bms
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+  - DBPAUTP0/PAUTDTL1
+  - DBPAUTP0/PAUTSUM0
+  data_stores_accessed:
+  - ACCTDAT
+  - CUSTDAT
+  - CXACAIX
+  calls:
+  - COMEN01C
+  - COPAUS1C
+  - COSGN00C
+  includes:
+  - CIPAUDTY
+  - CIPAUSMY
+  - COCOM01Y
+  - COPAU00
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSMSG02Y
+  - CVACT01Y
+  - CVACT02Y
+  - CVACT03Y
+  - CVCUS01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COPAUS1C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CPVD
+  transaction_ids:
+  - CPVD
+  screens:
+  - COPAU01.bms
+  data_stores_read:
+  - DBPAUTP0/PAUTDTL1
+  - DBPAUTP0/PAUTSUM0
+  data_stores_write:
+  - DBPAUTP0/PAUTDTL1
+  calls:
+  - COPAUS0C
+  - COPAUS2C
+  includes:
+  - CIPAUDTY
+  - CIPAUSMY
+  - COCOM01Y
+  - COPAU01
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSMSG02Y
+  - DFHAID
+  - DFHBMSCA
+- name: COPAUS2C
+  type: COBOL
+  execution: subroutine
+  description: ''
+  transaction_id: null
+  data_stores_write:
+  - CARDDEMO.AUTHFRDS
+  includes:
+  - AUTHFRDS
+  - AUTHFRDS.ddl
+  - CIPAUDTY
+  - SQLCA
+- name: DBPAUTP0
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - OEM.IMS.IMSP.PAUTHDB
+  - OEM.IMS.IMSP.PAUTHDBX
+  - OEM.IMS.IMSP.RECON1
+  - OEM.IMS.IMSP.RECON2
+  - OEM.IMS.IMSP.RECON3
+  data_stores_write:
+  - AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.LOADLIB
+  - OEM.IMS.IMSP.DBDLIB
+  - OEM.IMS.IMSP.PSBLIB
+  - OEMA.IMS.IMSP.SDFSRESL
+  calls:
+  - DFSRRC00
+  - IEFBR14
+  invokes: DFSRRC00, IEFBR14
+- name: DBUNLDGS
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - UNLDGSAM
+  data_stores_read:
+  - DBPAUTP0/PAUTDTL1
+  - DBPAUTP0/PAUTSUM0
+  - OEM.IMS.IMSP.PAUTHDB
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.PAUTDB.CHILD.GSAM
+  - AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM
+  - OEM.IMS.IMSP.DBDLIB
+  - OEM.IMS.IMSP.PAUTHDBX
+  - OEM.IMS.IMSP.PSBLIB
+  - OEMA.IMS.IMSP.SDFSRESL
+  - OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)
+  calls:
+  - CBLTDLI
+  - Unresolved dynamic call to CHILD-UNQUAL-SSA
+  - Unresolved dynamic call to ROOT-UNQUAL-SSA
+  includes:
+  - CIPAUDTY
+  - CIPAUSMY
+  - IMSFUNCS
+  - PADFLPCB
+  - PASFLPCB
+  - PAUTBPCB
+- name: LOADPADB
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO
+  - AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.LOADLIB
+  - INFILE1
+  - INFILE2
+  - OEM.IMS.IMSP.DBDLIB
+  - OEM.IMS.IMSP.PSBLIB
+  - OEMA.IMS.IMSP.SDFSRESL
+  - OEMA.IMS.IMSP.SDFSRESL.V151
+  calls:
+  - DFSRRC00
+  - PAUDBLOD
+  invokes: DFSRRC00, PAUDBLOD
+- name: PAUDBLOD
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - LOADPADB
+  data_stores_read:
+  - AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO
+  - AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO
+  data_stores_accessed:
+  - INFILE1
+  - INFILE2
+  - OEM.IMS.IMSP.DBDLIB
+  - OEM.IMS.IMSP.PSBLIB
+  - OEMA.IMS.IMSP.SDFSRESL
+  - OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)
+  calls:
+  - Unresolved dynamic call to CHILD-UNQUAL-SSA
+  - Unresolved dynamic call to ROOT-QUAL-SSA
+  - Unresolved dynamic call to ROOT-UNQUAL-SSA
+  includes:
+  - CIPAUDTY
+  - CIPAUSMY
+  - IMSFUNCS
+  - PAUTBPCB
+- name: PAUDBUNL
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - UNLDPADB
+  data_stores_read:
+  - DBPAUTP0/PAUTDTL1
+  - DBPAUTP0/PAUTSUM0
+  - OEM.IMS.IMSP.PAUTHDB
+  data_stores_write:
+  - AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO
+  - AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO
+  data_stores_accessed:
+  - OEM.IMS.IMSP.DBDLIB
+  - OEM.IMS.IMSP.PAUTHDBX
+  - OEM.IMS.IMSP.PSBLIB
+  - OEMA.IMS.IMSP.SDFSRESL
+  - OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)
+  - OPFILE1
+  - OPFILE2
+  - OUTFIL1
+  - OUTFIL2
+  calls:
+  - Unresolved dynamic call to CHILD-UNQUAL-SSA
+  - Unresolved dynamic call to ROOT-UNQUAL-SSA
+  includes:
+  - CIPAUDTY
+  - CIPAUSMY
+  - IMSFUNCS
+  - PAUTBPCB
+- name: UNLDGSAM
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.PAUTDB.CHILD.GSAM
+  - AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM
+  - OEM.IMS.IMSP.PAUTHDB
+  - OEM.IMS.IMSP.PAUTHDBX
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.LOADLIB
+  - OEM.IMS.IMSP.DBDLIB
+  - OEM.IMS.IMSP.PSBLIB
+  - OEMA.IMS.IMSP.SDFSRESL
+  - OEMA.IMS.IMSP.SDFSRESL.V151
+  calls:
+  - DBUNLDGS
+  - DFSRRC00
+  invokes: DBUNLDGS, DFSRRC00
+- name: UNLDPADB
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - OEM.IMS.IMSP.PAUTHDB
+  - OEM.IMS.IMSP.PAUTHDBX
+  data_stores_write:
+  - AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO
+  - AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.LOADLIB
+  - OEM.IMS.IMSP.DBDLIB
+  - OEM.IMS.IMSP.PSBLIB
+  - OEMA.IMS.IMSP.SDFSRESL
+  - OEMA.IMS.IMSP.SDFSRESL.V151
+  - OPFILE1
+  - OPFILE2
+  calls:
+  - DFSRRC00
+  - IEFBR14
+  - PAUDBUNL
+  invokes: DFSRRC00, IEFBR14, PAUDBUNL

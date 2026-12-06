@@ -32,6 +32,15 @@ class PlanCheckTest(unittest.TestCase):
         with self.assertRaises(Stop):
             terraform.only_deletes(plan(("a", ["update"])), {"a"})
 
+    def test_a_resource_recorded_before_the_moved_blocks_is_still_this_runs(self):
+        moved = {"resource_changes": [{"address": "module.repo[0].aws_s3_bucket.source", "previous_address": "module.repo.aws_s3_bucket.source",
+                                       "mode": "managed", "change": {"actions": ["delete"]}},
+                                      {"address": "module.reimagine_role[0].aws_iam_role.connector", "mode": "managed", "change": {"actions": ["delete"]}}]}
+        old = {"module.repo.aws_s3_bucket.source", "module.reimagine_role.aws_iam_role.connector"}
+        self.assertEqual(terraform.only_deletes(moved, old), ["module.repo[0].aws_s3_bucket.source", "module.reimagine_role[0].aws_iam_role.connector"])
+        with self.assertRaises(Stop):  # another module's [0] is not renamed
+            terraform.only_deletes(plan(("module.neptune_graph[0].aws_vpc.graph", ["delete"])), {"module.neptune_graph.aws_vpc.graph"})
+
     def test_inits_across_runs_wait_for_each_other(self):
         import os
         import threading
@@ -121,6 +130,22 @@ class ApplyTest(unittest.TestCase):
         self.assertNotIn("AWS_PROFILE", env)
         self.assertTrue((tf.base / "modules" / "neptune_graph" / "main.tf").exists())
 
+    def test_a_plan_that_changes_only_outputs_is_applied(self):
+        outputs_only = {**plan(), "output_changes": {"bucket": {"actions": ["create"]}}}
+        fake = self.fake([outputs_only])
+        tf = terraform.Terraform(self.folder, Aws("p", "us-east-1", fake), "terraform", fake)
+        tf.install()
+        receipt = tf.apply("project", Changes(self.folder, "t"), {"bucket": "s", "key": "k", "region": "us-east-1"})
+        self.assertEqual(receipt["created"], [])
+        self.assertEqual(len(fake.ran("terraform", f"-chdir={tf.base / 'project'}", "apply")), 1)  # so the outputs reach the state
+
+    def test_a_plan_that_changes_nothing_is_not_applied(self):
+        fake = self.fake([{**plan(), "output_changes": {"bucket": {"actions": ["no-op"]}}}])
+        tf = terraform.Terraform(self.folder, Aws("p", "us-east-1", fake), "terraform", fake)
+        tf.install()
+        tf.apply("project", Changes(self.folder, "t"), {"bucket": "s", "key": "k", "region": "us-east-1"})
+        self.assertEqual(fake.ran("terraform", f"-chdir={tf.base / 'project'}", "apply"), [])
+
     def test_plan_tried_again_when_the_provider_stops_responding(self):
         fake = self.fake([plan(("module.repo.aws_s3_bucket.source", ["create"]))])
         tf_handler = fake.script[-1][1]
@@ -153,6 +178,56 @@ class ApplyTest(unittest.TestCase):
         changes = Changes(self.folder, "t")
         tf.apply("bootstrap", changes)
         self.assertEqual(tf.destroy("bootstrap", changes)["deleted"], ["a"])
+
+    def test_an_apply_that_fails_part_way_has_already_recorded_its_plan(self):
+        # 1 December 2026: the apply stopped at the region's VPC limit after making the IAM roles and the bucket, and the
+        # retry planned only the rest, so the first ones were never recorded and teardown refused to delete anything
+        fake = self.fake([plan(("module.repo.aws_s3_bucket.source", ["create"]), ("module.neptune_graph[0].aws_vpc.graph", ["create"]))])
+        handler = fake.script[-1][1]
+
+        def stops_at_the_vpc(argv, env, data):
+            if argv[2] == "apply":
+                return Result(1, "", "Error: creating EC2 VPC: VpcLimitExceeded")
+            return handler(argv, env, data)
+        fake.script[-1] = (("terraform",), stops_at_the_vpc)
+        tf = terraform.Terraform(self.folder, Aws("p", "us-east-1", fake), "terraform", fake)
+        tf.install()
+        with self.assertRaises(Stop):
+            tf.apply("project", Changes(self.folder, "t"))
+        self.assertEqual(self.folder.load("terraform/project/created.json"),
+                         ["module.neptune_graph[0].aws_vpc.graph", "module.repo.aws_s3_bucket.source"])
+
+    def test_a_destroy_deletes_only_what_the_run_recorded_and_names_the_rest(self):
+        self.folder.save("terraform/project/created.json", ["a"])
+        fake = self.fake([plan(("a", ["delete"]), ("b", ["delete"])), plan(("a", ["delete"]))])
+        tf = terraform.Terraform(self.folder, Aws("p", "us-east-1", fake), "terraform", fake)
+        tf.install()
+        done = tf.destroy("project", Changes(self.folder, "t"))
+        self.assertEqual((done["deleted"], done["left"]), (["a"], ["b"]))
+        plans = fake.ran("terraform", f"-chdir={tf.base / 'project'}", "plan")
+        self.assertEqual([[x for x in argv if x.startswith("-target=")] for argv in plans], [[], ["-target=a"]])
+        self.assertEqual(len(fake.ran("terraform", f"-chdir={tf.base / 'project'}", "apply")), 1)
+
+    def test_a_destroy_that_left_resources_is_planned_again_next_time(self):
+        self.folder.save("terraform/project/created.json", ["a"])
+        # the second destroy first settles the earlier attempt against the state (one plan), then plans and destroys
+        fake = self.fake([plan(("a", ["delete"]), ("b", ["delete"])), plan(("a", ["delete"])), plan(("b", ["delete"])), plan(("b", ["delete"]))])
+        tf = terraform.Terraform(self.folder, Aws("p", "us-east-1", fake), "terraform", fake)
+        tf.install()
+        changes = Changes(self.folder, "t")
+        self.assertEqual(tf.destroy("project", changes)["left"], ["b"])
+        self.folder.save("terraform/project/created.json", ["a", "b"])  # b recorded since
+        self.assertEqual(tf.destroy("project", changes), {"deleted": ["b"], "left": []})
+
+    def test_a_targeted_destroy_that_reaches_anything_unrecorded_is_refused(self):
+        self.folder.save("terraform/project/created.json", ["a"])
+        # destroying "a" would also destroy "b", which depends on it and which the run did not record
+        fake = self.fake([plan(("a", ["delete"]), ("b", ["delete"])), plan(("a", ["delete"]), ("b", ["delete"]))])
+        tf = terraform.Terraform(self.folder, Aws("p", "us-east-1", fake), "terraform", fake)
+        tf.install()
+        with self.assertRaises(Stop):
+            tf.destroy("project", Changes(self.folder, "t"))
+        self.assertEqual(fake.ran("terraform", f"-chdir={tf.base / 'project'}", "apply"), [])
 
 
 if __name__ == "__main__":

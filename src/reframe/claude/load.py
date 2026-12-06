@@ -31,6 +31,8 @@ def should_load(ctx: Context) -> tuple[bool, str]:
         return True, "the run created this graph"
     if choice == "yes":
         return True, "the person said yes to loading Claude's graph into the existing cluster"
+    if (ctx.state.get("graph") or {}).get("from_run") and choice != "no":  # P1-31: a graph Reframe made for another run
+        return True, f"the graph is run {ctx.state['graph']['from_run']}'s, reused with --reuse; Claude's graph goes into a named graph of its own"
     if settings.get("mode") == "interactive" and choice is None:
         from reframe.claude.pipeline import ask
         reply = ask(ctx)("claude-graph-load", f"Load Claude's graph into the existing Neptune cluster {(ctx.state.get('graph') or {}).get('name')}? "

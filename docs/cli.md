@@ -21,13 +21,15 @@ Every command, its options and examples, as `reframe --help` and `reframe <comma
 | 7 | Open the comparison | `reframe compare --open` |
 | 8 | Reconcile the two assessments | `reframe reconcile` |
 | 9 | Open the reconciliation | `reframe reconcile --open` |
-| 10 | Design the modern application | `reframe design --open` |
-| 11 | Publish a run to AWS (optional) | `reframe publish --to aws` |
-| 12 | Published reports | `reframe reports` |
-| 13 | Event log | `reframe events` |
-| 14 | Tear down a run | `reframe teardown` |
-| 15 | Set up prerequisites and sign-in | `reframe setup` |
-| 16 | Help | `reframe --help` |
+| 10 | Design the modern application (a new round) | `reframe design --open` |
+| 11 | Open the design | `reframe design --view` |
+| 12 | Publish and open the full report | `reframe publish --open` |
+| 13 | Publish a run to AWS (optional) | `reframe publish --to aws` |
+| 14 | Published reports | `reframe reports` |
+| 15 | Event log | `reframe events` |
+| 16 | Tear down a run | `reframe teardown` |
+| 17 | Set up prerequisites and sign-in | `reframe setup` |
+| 18 | Help | `reframe --help` |
 | 0 | Exit | |
 
 ## `reframe --help`
@@ -98,19 +100,23 @@ Assess legacy source with Claude, and mainframe source with AWS Transform beside
 
 | Option | What it does |
 |---|---|
-| `--source <source>` | the legacy source: a local folder, a local .zip file, or a GitHub URL; given, nothing is asked and the prerequisites are assumed to be set up |
+| `--source <source>` | the legacy source: a local folder, a local .zip file, an S3 location (`s3://<bucket>/<key>.zip` or `s3://<bucket>/<prefix>/`, read with your AWS sign-in) or a GitHub URL; given, nothing is asked and the prerequisites are assumed to be set up |
 | `--profile <profile>` | the AWS CLI profile to sign in with (default: the one saved by the guided setup) |
 | `--ref <ref>` | for a Git checkout or URL: the branch, tag or commit to assess (default: HEAD) |
 | `--mode autonomous\|interactive` | autonomous: Reframe answers AWS and records why; interactive: answer each question with reframe answer |
 | `--region <region>` | AWS region (default: the one saved by the guided setup, then us-east-1) |
 | `--project <project>` | project name used in resource names (default: from the source's name) |
 | `--graph <graph>` | new, existing (choose from a list) or the name of an existing Neptune cluster (default: interactive mode asks; autonomous mode creates a new graph) |
+| `--reuse <run>` | reuse that run's AWS Transform workspace and connector, source bucket, Neptune graph and network; this run makes only its own job (its source goes under a key of its own in the shared bucket), and its teardown leaves the rest alone. Not with `--graph` or `--tools claude` |
 | `--terraform <terraform>` | the Terraform binary to use (default: REFRAME_TERRAFORM, then the one Reframe installed, then terraform on PATH) |
 | `--foreground` | run in this terminal instead of a background worker |
 | `--tools both\|claude\|aws` | both: AWS Transform and Claude, side by side (needs an AWS account); claude: Claude only, with no AWS at all; aws: AWS Transform only (reframe claude adds Claude later) |
 | `--legacy mainframe\|java\|dotnet\|web-script\|front-end\|native\|4gl\|mixed` | the codebase's family, overriding the stack profile Reframe works out after the snapshot (docs/any-legacy.md, section 4); AWS Transform is offered only for mainframe |
 | `--max-agents <max_agents>` | the agent limit for Claude's rule extraction (default 600; use 650 or more for CardDemo) |
 | `--auth subscription\|api-key\|bedrock` | how Claude signs in: your Claude subscription (default), an Anthropic API key in ANTHROPIC_API_KEY, or Amazon Bedrock (with --tools claude, --profile and --region are used for Bedrock only) |
+| `--aws-plan assess-and-reimagine` | AWS Transform's plan (the default): it assesses the source, then writes AWS's requirements and business rules for every business function. `--aws-plan assess`, an assessment alone, is not available yet: AWS's menu lists no such plan that Reframe has recorded, so a spike records what AWS offers first (P1-30) |
+| `--brief` | also run the plugin's brief after rule extraction: its phased plan for the target stack, which reads the results and builds nothing (off by default) |
+| `--stack <stack>` | the run's target stack, `"<front end>; <back end>; <data>"`, shared with reframe design; never chosen for you, so without it the brief uses the plugin's recommendation |
 
 ```bash
 reframe run                                             # guided: asks for everything it needs
@@ -120,6 +126,8 @@ reframe run --tools claude --auth api-key --source app.zip   # Claude only, bill
 reframe run --tools claude --auth bedrock --profile bedrock-dev --region us-west-2 --source app.zip   # Claude on Bedrock; no AWS resources
 reframe run --source ~/code/app --ref release-1         # a local Git checkout, at a branch, tag or commit
 reframe run --source app.zip --mode interactive         # a ZIP file; you answer AWS's questions with reframe answer
+reframe run --source s3://client-code/legacy/app.zip --profile p   # code a client put in S3, read with your AWS sign-in; never written to
+reframe run --tools claude --source app.zip --brief --stack "React; Java 21 with Spring Boot; PostgreSQL"   # with the plugin's brief for that stack
 ```
 
 ### `reframe setup`
@@ -214,11 +222,14 @@ The Claude assessment: assess the same snapshot with Claude's code-modernization
 | `--max-agents <max_agents>` | the agent limit for rule extraction (default: 600) |
 | `--mode autonomous\|interactive` | default: the run's mode |
 | `--graph-load yes\|no` | load Claude's graph into the cluster (default: yes on a graph the run created, no on an existing cluster) |
+| `--brief` | also run the plugin's brief after rule extraction: its phased plan for the target stack, which reads the results and builds nothing (off by default); on a finished assessment, runs just the brief |
+| `--stack <stack>` | the run's target stack, `"<front end>; <back end>; <data>"`, shared with reframe design; never chosen for you, so without it the brief uses the plugin's recommendation |
 | `--foreground` | run in this terminal instead of a background worker |
 
 ```bash
 reframe claude                   # start the Claude assessment on the latest run, now or as soon as its AWS resources exist
 reframe claude --max-agents 650  # a higher agent limit, so a larger estimate does not stop to ask
+reframe claude --brief           # add the plugin's brief; with no --stack, the plugin recommends one
 ```
 
 ### `reframe reconcile`
@@ -228,7 +239,7 @@ The reconciliation: decide every rule the two assessments do not agree on (with 
 | Option | What it does |
 |---|---|
 | `--run <run>` | the run to act on (default: the latest run) |
-| `--context <context>` | a folder of context: documents (Markdown, text, PDF, Word), review downloads (JSON or CSV, with sign-offs) and answered questions |
+| `--context <context>` | a folder of context: documents (Markdown, text, PDF, Word), review downloads (JSON or CSV, with sign-offs) and answered questions (a copy of the SME list). Kept for later rounds; without it, the run's `inputs/reconcile/` is read |
 | `--auth subscription\|api-key\|bedrock` | how Claude signs in (default: as for the Claude assessment) |
 | `--max-batches <max_batches>` | the limit for the decisions; Reframe stops and asks above it (default: 120) |
 | `--foreground` | run in this terminal instead of a background worker |
@@ -265,7 +276,7 @@ Write a run's results for other tools: the reconciled results as one Excel workb
 | `--run <run>` | the run to act on (default: the latest run) |
 | `--to xlsx\|jira\|azure-devops` | xlsx: an Excel workbook of the reconciled results; jira or azure-devops: that tool's CSV import file of the design's backlog |
 | `--out <out>` | the file or folder to write it to (default: in the run folder's outputs/) |
-| `--context <context>` | xlsx only: a folder of review downloads whose marks to add (default: the reconciliation's context folder) |
+| `--context <context>` | xlsx only: a folder of review downloads whose marks to add (default: the folder given to `reframe reconcile --context`; the run's `inputs/reconcile/` is not read here) |
 | `--open` | open the file when written |
 
 ```bash
@@ -291,7 +302,8 @@ The design (pipeline 4): legacy and modern screens, journeys, the clickable prot
 | `--package <folder>` | copy the latest package, cleaned, into an empty folder; runs nothing |
 | `--form kiro\|claude-code\|spec-kit\|all` | with `--package`: which form (default: all) |
 | `--check <copy>` | list the placeholders left in a copy of the package; runs nothing |
-| `--open` | open the design page when done |
+| `--open` | open the design page when the round is done |
+| `--view` | open the latest design page in the browser; runs nothing (no Claude step) |
 | `--auth subscription\|api-key\|bedrock` | how Claude signs in: subscription (default), api-key (ANTHROPIC_API_KEY) or bedrock |
 
 ```bash
@@ -325,12 +337,15 @@ Optional: copy a run's reports, cleaned of the AWS account's identifiers, into a
 | Option | What it does |
 |---|---|
 | `--run <run>` | the run to act on (default: the latest run) |
-| `--to <to>` | a folder to write the copy into (for example reports/carddemo); aws to upload the run (source/, results/ and the cleaned reports/) to the private Reframe bucket in your AWS account; or pages to publish the copy to a GitHub Pages site, which is public, after you type yes |
+| `--to <to>` | a folder to write the copy into (default: `~/reframe-reports/<project>`); aws to upload the run (source/, results/ and the cleaned reports/) to the private Reframe bucket in your AWS account; or pages to publish the copy to a GitHub Pages site, which is public, after you type yes |
 | `--repo <repo>` | for --to pages: the GitHub repository, <owner>/<name>; the copy goes on its gh-pages branch |
 | `--profile <profile>` | for --to aws: the AWS profile (default: the one saved by reframe setup) |
 | `--region <region>` | for --to aws: the AWS region (default: the saved one, then us-east-1) |
+| `--with-source` | include a page for every source file, with the rules marked on it (`code/`); this copies the whole source, so leave it out for code you may not share |
+| `--open` | open the copy's `index.html` when it is written to a folder: every review, the design and the prototype, linked by the bar at the top of each page |
 
 ```bash
+reframe publish --open                  # write the copy to ~/reframe-reports/<project> and open it
 reframe publish --to aws                # upload the run's source, results and reports to the private bucket in your AWS account
 reframe publish --to reports/my-system  # write the copy into a folder
 reframe publish --to pages --repo my-org/reports  # publish the copy to a public GitHub Pages site, after you type yes
@@ -375,7 +390,7 @@ reframe teardown  # list the latest run's AWS resources, then remove them after 
 |---|---|
 | `~/.reframe/config.json` | The saved profile, region and tool paths: the next run's defaults |
 | `<workspace>/.reframe/<project>/<run>/` | A run, in the folder you run Reframe from: its state, event log, change records, Terraform roots, downloads, `inputs/` (the context you add) and `outputs/` (the reports, the reconciliation and the design) |
-| `…/inputs/reconcile/`, `…/inputs/design/` | The context for the reconciliation and the design, read when `--context` is not given |
+| `…/inputs/reconcile/`, `…/inputs/design/` | The context for the reconciliation and the design, read unless `--context` was given: a folder given once is kept for later rounds |
 | `…/outputs/design/index.html` | The design page, with `prototype/` and `package/v<n>/` beside it |
 | `…/outputs/report/index.html` | AWS Transform's business review |
 | `…/outputs/claude/report/index.html` | Claude's business review |

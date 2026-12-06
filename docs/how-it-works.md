@@ -40,10 +40,10 @@ Every long step runs in the background, so the terminal is free. `reframe status
 
 ### 1. Start the run: `reframe run`
 
-**What happens.** The guided run asks three things: *AWS Transform and Claude, or Claude only?*, where the source is (a folder, a ZIP file or a GitHub URL), and a project name. With both tools it also asks for your AWS profile. Then, in the terminal:
+**What happens.** The guided run asks three things: *AWS Transform and Claude, or Claude only?*, where the source is (a folder, a ZIP file, an S3 location or a GitHub URL; an S3 source is read with your AWS profile, and the bucket may be in another account), and a project name. With both tools it also asks for your AWS profile. Then, in the terminal:
 
 1. **Preflight.** Reframe checks your AWS sign-in, Terraform, the source, and that AWS Transform answers. Anything missing is said at once, before anything is made.
-2. **The Neptune choice.** AWS Transform writes its knowledge graph to Amazon Neptune. Reframe lists the Neptune clusters already in your account and region, and you choose one, or a new graph for this run.
+2. **The Neptune choice.** AWS Transform writes its knowledge graph to Amazon Neptune. Reframe lists the Neptune clusters already in your account and region, and you choose one, or a new graph for this run. With `--reuse <run>`, the run uses another run's AWS Transform workspace and connector, source bucket, Neptune graph and network instead, and makes only its own job.
 
 Then a background worker takes over:
 
@@ -57,11 +57,13 @@ Then a background worker takes over:
 
 **What happens.** Reframe uploads the snapshot to the run's bucket, sets up an AWS Transform workspace and connector, and starts an *assess and reimagine* job.
 
-**How.** AWS Transform asks questions as the job goes: which plan, which business functions to cover, where the source is. In autonomous mode (the default) Reframe answers them by fixed rules: the plan *Assess and reimagine*, every business domain, English, and the uploaded snapshot's location. It recognises only question shapes recorded from live runs, never guesses an answer, and records each one. In interactive mode each question waits for you (`reframe answer`). When the job is done, Reframe downloads its results and builds AWS Transform's business review page.
+**How.** AWS Transform asks questions as the job goes: which plan, which business functions to cover, where the source is. In autonomous mode (the default) Reframe answers them by fixed rules: the plan *Assess and reimagine*, every business domain, English, and the uploaded snapshot's location. It answers the question shapes recorded from live runs with no model, and records each answer. A question it has not seen goes to a checked Claude step that may pick only one of a few safe replies (including "all of them", which Reframe writes from AWS's own list), which Reframe checks and records; anything that would cancel or leave part of the source out waits for you, and a safe reply the step was not sure of waits as option 1 of `reframe answer`, so `reframe answer 1` sends it. The job's 10-hour limit counts only AWS's working time, never time a question waits for you. In interactive mode each question waits for you (`reframe answer`). `reframe status` lists AWS's own plan steps as the job goes (Kickoff, Analyze code, Analyze data, Discover business functions, Discover data paths, Extract business logic, Generate requirements and Reimagine on CardDemo). When the job is done, Reframe downloads its results and builds AWS Transform's business review page.
 
 **What you get.** AWS Transform's business functions grouped in domains, each with its business rules, requirements and open questions, on one review page: `reframe report --open`.
 
 **In the Bank-of-Z run:** the job ran for 34 minutes, and pipeline 1 was done 44 minutes after the start. AWS Transform found 12 business functions in 5 domains (one of them for programs it placed in no domain) and wrote 679 requirements.
+
+**In the CardDemo run with `--reuse` (2 December 2026):** the run reused the workspace, connector, bucket, Neptune graph and network of a CardDemo run from the day before, so Terraform made nothing for the project and the job started about 80 seconds after the run. AWS Transform accepted a second job on the shared connector and kept its results apart: 12 business functions, 1,400 requirements and 877 business rules, against 15 functions and 868 rules for the earlier job on the same code. Its teardown took 2 minutes and left the other run's resources as they were.
 
 ### 3. Claude's assessment (pipeline 2)
 
@@ -97,7 +99,7 @@ Then a background worker takes over:
 
 **What happens.** People read the review pages and mark what they see. This can happen before the reconciliation, after it, or both.
 
-**How.** The review pages are single HTML files that open in a browser and need no server. Reviewers mark each requirement, rule or open question *Agree*, *Needs change* or *Question*, with a comment, and download their marks. The downloads go in `inputs/reconcile/` of the run's folder. How the marks are kept and read back is under [Reviews](#reviews-where-a-reviewers-marks-live-and-how-they-come-back) below.
+**How.** The review pages are single HTML files that open in a browser and need no server. Every program and citation on them opens that file's own page under **Source code**: the file in full, the rules that cite it marked on their lines, how much of a program the rules explain, and what it connects to, from Reframe's readers and AWS Transform's own analysis ([the code behind the review](code-pages.md)). Reviewers mark each requirement, rule or open question *Agree*, *Needs change* or *Question*, with a comment, and download their marks. The downloads go in `inputs/reconcile/` of the run's folder. How the marks are kept and read back is under [Reviews](#reviews-where-a-reviewers-marks-live-and-how-they-come-back) below.
 
 **In the Bank-of-Z run:** the first reconciliation round ran without reviews, to see what Reframe settles on its own.
 
@@ -123,7 +125,7 @@ Then a background worker takes over:
 
 **What happens.** Everything the run made in AWS is deleted. The reconciliation and the design need no AWS resources, so you can tear down as soon as both assessments are done.
 
-**How.** Reframe builds the list from its own records only (its receipts and Terraform's state, never names or guesses) and shows it all at once: the AWS Transform job, workspace and connector, and every Terraform resource. An existing Neptune cluster you chose is never on the list. It deletes only after you type `yes`, and only if the resources are still exactly the ones you consented to. The deleting runs in the background, so the terminal is free; `reframe status` shows its last step. Then it deletes in order: the AWS Transform job, workspace and connector; the graph loader, then a wait while AWS releases the loader's network interfaces; any network interface AWS Transform left in the run's VPC; and the rest of Terraform's resources. At the end it checks AWS again and says if anything is left. A Claude-only run made nothing in AWS, so it has nothing to remove.
+**How.** Reframe builds the list from its own records only (its receipts and Terraform's state, never names or guesses) and shows it all at once: the AWS Transform job, workspace and connector, and every Terraform resource. An existing Neptune cluster you chose is never on the list. It deletes only after you type `yes`, and only if the resources are still exactly the ones you consented to. The deleting runs in the background, so the terminal is free; `reframe status` shows its last step. Then it deletes in order: the AWS Transform job, workspace and connector; the graph loader, then a wait while AWS releases the loader's network interfaces; any network interface AWS Transform left in the run's VPC; and the rest of Terraform's resources. At the end it checks AWS again and says if anything is left. A Claude-only run made nothing in AWS, so it has nothing to remove. A run made with `--reuse` removes only its own job, Claude's named graph and loader, its own objects in the shared bucket and its state bucket; the run it reused cannot be torn down before it.
 
 **In the Bank-of-Z run:** teardown ran alongside the reconciliation and took 35 minutes, 32 minutes of it waiting for AWS to release the graph loader's network interfaces. Everything was deleted except the AWS Transform connector: AWS refused that one call for the account, so the connector is left, with its IAM role deleted so it can reach nothing.
 
@@ -167,8 +169,8 @@ A step can stop part-way: Claude's usage limit, an expired AWS sign-in, an estim
 
 | Why it stopped | What to do |
 |---|---|
-| Claude's usage limit | wait for it to reset, then `reframe resume` |
-| The AWS sign-in expired | `aws sso login`, then `reframe resume` (or `reframe teardown` again, for teardown) |
+| Claude's usage limit | nothing: the run tries again every 30 minutes for up to 6 hours, and continues; after that, `reframe resume` |
+| The AWS sign-in expired, or AWS Transform's connection could not be set up | `aws sso login` if the sign-in expired, then `reframe resume` (or `reframe teardown` again, for teardown). AWS's job goes on meanwhile |
 | The estimate is above the limit | read the estimate, then go ahead with a higher limit (`--max-agents`, `--max-batches`) |
 | A question waits for you | `reframe answer` |
 
@@ -213,8 +215,9 @@ Downloads made from a published copy name items by cleaned keys; Reframe reads t
 
 ```
 reframe run                                   # steps 1 to 4, guided; or: reframe run --tools claude --source <folder>
+reframe run --source <url> --reuse <run>      # the same, in another run's AWS resources
 reframe status                                # where it is and what to do next
-reframe resume                                # after a usage limit or an expired sign-in
+reframe resume                                # after an expired sign-in, or a usage limit that lasted over 6 hours
 reframe report --open                         # the business reviews (and reframe compare --open)
 reframe reconcile                             # step 6; reframe reconcile --open for the result
 reframe teardown                              # step 7, with both tools
@@ -235,5 +238,5 @@ Runs live in `.reframe/<project>/<run>/` of the folder you run from. Claude sign
 
 ## How far it is proven
 
-- **Mainframe:** end to end on AWS CardDemo with both tools, with an audited accuracy of 91% of sampled rules, and a public example of its output. End to end through the design on IBM's Bank-of-Z with both tools, as above.
+- **Mainframe:** end to end on AWS CardDemo with both tools, with an audited accuracy of 91% of sampled rules, and a public example of its output. End to end through the design on IBM's Bank-of-Z with both tools, as above. Both assessments of CardDemo again on 2 December 2026, in a run that reused another run's AWS resources (`--reuse`).
 - **Java, .NET and PHP:** offline on test fixtures; Java and .NET live, Claude only, on JPetStore 6 and eShopModernizing (the 1.1 acceptance runs).

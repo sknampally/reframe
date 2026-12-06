@@ -1,0 +1,428 @@
+{
+ "dataset": "TTRDM-C16-GD",
+ "capability": "TTRDM-C16",
+ "title": "Extract transaction types and categories to reference files",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "TTRDM-C16-GD-01",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-159",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-159",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
+   ],
+   "input": [
+    {
+     "field": "earlier return codes",
+     "value": "all 0",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction type file is rebuilt from the table.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "TTRDM-C16-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-02",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-159",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-159",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
+   ],
+   "input": [
+    {
+     "field": "category backup return code",
+     "value": "4",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction type extract is skipped.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "TTRDM-C16-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-03",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-161",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-161",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
+   ],
+   "input": [
+    {
+     "field": "highest earlier return code",
+     "value": "4",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The category extract runs.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "TTRDM-C16-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-04",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-161",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-161",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
+   ],
+   "input": [
+    {
+     "field": "highest earlier return code",
+     "value": "8",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The category extract is skipped.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "TTRDM-C16-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-05",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-163",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-163",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
+   ],
+   "input": [
+    {
+     "field": "step outcome",
+     "value": "abend",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "AWS.M2.CARDDEMO.TRANCATG.PS is deleted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "TTRDM-C16-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-06",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-156",
+   "rule_class": "design note",
+   "from": "decision table 1, row 1",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:29-38",
+    "app/jcl/DEFGDGD.jcl:27-31"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "None (first step)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Previous TRANTYPE.PS copied to new TRANTYPE.BKUP generation",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-07",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-157",
+   "rule_class": "design note",
+   "from": "decision table 1, row 2",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:40-49",
+    "app/jcl/DEFGDGD.jcl:50-54"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "Transaction type backup 0",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Previous TRANCATG.PS copied to new TRANCATG.PS.BKUP generation",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-08",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-158",
+   "rule_class": "design note",
+   "from": "decision table 1, row 3",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "Both backups 0",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Previous TRANTYPE.PS and TRANCATG.PS deleted",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-09",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-159",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:50-61",
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:63-91"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "Every earlier step, including the deletion, 0",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Transaction types written to new TRANTYPE.PS",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C16-GD-10",
+   "capability": "TTRDM-C16",
+   "rule": "TTRDM-BR-161",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "TRANEXTR",
+   "source": [
+    "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:95-122"
+   ],
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "No earlier step above 4",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Transaction categories written to new TRANCATG.PS",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "TRANEXTR"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "An earlier step ended with return code 1 to 4",
+     "kind": "status"
+    }
+   ],
+   "note": "The category extract (R38) still runs on return codes up to 4 while the type extract (R44) needs 0; confirm whether categories may be written when types were not."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Earlier steps' return codes",
+     "value": "A backup ended with a return code other than 0",
+     "kind": "status"
+    }
+   ],
+   "note": "The rules skip the deletion of previous files but do not say how the failure is reported."
+  }
+ ],
+ "counts": {
+  "cases": 10,
+  "edge": 1,
+  "from_examples": 5,
+  "from_tables": 5,
+  "uncovered": 2
+ }
+}

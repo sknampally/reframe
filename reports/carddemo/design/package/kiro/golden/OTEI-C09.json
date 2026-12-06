@@ -1,0 +1,515 @@
+{
+ "dataset": "OTEI-C09-GD",
+ "capability": "OTEI-C09",
+ "title": "Validate a date",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "OTEI-C09-GD-01",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-093",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of OTEI-BR-093",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:65",
+    "app/cbl/CSUTLDTC.cbl:116-124",
+    "app/cbl/CSUTLDTC.cbl:128-149",
+    "app/cbl/CSUTLDTC.cbl:97",
+    "app/cbl/COTRN02C.cbl:64-69",
+    "app/cbl/COTRN02C.cbl:397-407",
+    "app/cbl/CORPT00C.cbl:136"
+   ],
+   "input": [
+    {
+     "field": "date service feedback",
+     "value": "invalid era (X'000309CD59C3C5C5')",
+     "kind": "date"
+    },
+    {
+     "field": "date format",
+     "value": "YYYY-MM-DD",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "The result returned to the caller carries the text 'Invalid Era    '; the Add Transaction and Report screens never read this text and show their own message instead, such as 'Orig Date - Not a valid date...'.",
+    "literals": [
+     "Invalid Era    ",
+     "Orig Date - Not a valid date..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C09-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-02",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-094",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-094",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:66",
+    "app/cbl/CSUTLDTC.cbl:137-138"
+   ],
+   "input": [
+    {
+     "field": "date",
+     "value": "1500-01-01",
+     "kind": "date"
+    },
+    {
+     "field": "mask",
+     "value": "YYYY-MM-DD",
+     "kind": "text"
+    },
+    {
+     "field": "calendar service feedback",
+     "value": "X'000309D159C3C5C5' (unsupported range)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Result text is 'Unsupp. Range  ' with message number '2513'.",
+    "literals": [
+     "Unsupp. Range  ",
+     "2513"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C09-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-03",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-099",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-099",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:60-70",
+    "app/cbl/CSUTLDTC.cbl:128-149"
+   ],
+   "input": [
+    {
+     "field": "calendar service feedback",
+     "value": "any condition not in the recognised list",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Result text is 'Date is invalid'.",
+    "literals": [
+     "Date is invalid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C09-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-04",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-092",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:63",
+    "app/cbl/CSUTLDTC.cbl:131-132"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Insufficient data (X'000309CB59C3C5C5', message 2507)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Insufficient'",
+    "literals": [
+     "Insufficient"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-05",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-093",
+   "rule_class": "historical artifact",
+   "from": "decision table 1, row 2",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:65",
+    "app/cbl/CSUTLDTC.cbl:116-124",
+    "app/cbl/CSUTLDTC.cbl:128-149",
+    "app/cbl/CSUTLDTC.cbl:97",
+    "app/cbl/COTRN02C.cbl:64-69",
+    "app/cbl/COTRN02C.cbl:397-407",
+    "app/cbl/CORPT00C.cbl:136"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Invalid era (X'000309CD59C3C5C5')",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid Era    '",
+    "literals": [
+     "Invalid Era    "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-06",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-094",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:66",
+    "app/cbl/CSUTLDTC.cbl:137-138"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Unsupported range (X'000309D159C3C5C5', message 2513)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unsupp. Range  '",
+    "literals": [
+     "Unsupp. Range  "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-07",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-095",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:67",
+    "app/cbl/CSUTLDTC.cbl:139-140"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Invalid month (X'000309D559C3C5C5', message 2517)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Invalid month  '",
+    "literals": [
+     "Invalid month  "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-08",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-096",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:68",
+    "app/cbl/CSUTLDTC.cbl:141-142"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Bad mask (X'000309D659C3C5C5', message 2518)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Bad Pic String '",
+    "literals": [
+     "Bad Pic String "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-09",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-097",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:69",
+    "app/cbl/CSUTLDTC.cbl:143-144"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Non-numeric data (X'000309D859C3C5C5', message 2520)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Nonnumeric data'",
+    "literals": [
+     "Nonnumeric data"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-10",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-098",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:70",
+    "app/cbl/CSUTLDTC.cbl:145-146"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Year-in-era zero (X'000309D959C3C5C5', message 2521)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'YearInEra is 0 '",
+    "literals": [
+     "YearInEra is 0 "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C09-GD-11",
+   "capability": "OTEI-C09",
+   "rule": "OTEI-BR-099",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 8",
+   "program": "CSUTLDTC",
+   "source": [
+    "app/cbl/CSUTLDTC.cbl:60-70",
+    "app/cbl/CSUTLDTC.cbl:128-149"
+   ],
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "None of the recognised outcomes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Date is invalid'",
+    "literals": [
+     "Date is invalid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "OTEI-C09"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Valid",
+     "kind": "text"
+    }
+   ],
+   "note": "Recognised as an outcome, but no rule gives the result text reported for a valid date."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Calendar service feedback",
+     "value": "Bad date value",
+     "kind": "text"
+    }
+   ],
+   "note": "Recognised as an outcome, but no rule gives the result text or message number reported for a bad date value."
+  }
+ ],
+ "counts": {
+  "cases": 11,
+  "edge": 6,
+  "from_examples": 3,
+  "from_tables": 8,
+  "uncovered": 2
+ }
+}

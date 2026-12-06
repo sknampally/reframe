@@ -1,0 +1,449 @@
+{
+ "source": "carddemo-2026-12-05-b",
+ "variants": [
+  {
+   "texts": {
+    "id-f1365385c8": "The job is currently initializing. I'll let you know once initialization has completed successfully, so please hold on until then.",
+    "id-8c0b3cf8dc": "Let's get started. What would you like to accomplish on your mainframe modernization project today? Feel free to describe your objective in your own words, or pick one of these options:\n\n1. **Assess and reimagine** — Identify modernization boundaries to find business functions, then generate requirements to reimagine those business functions.\n\n2. **Reimagine** — If you already have a scoped application, generate requirements and reimagine that application.\n\n3. **Custom job plan** — View the full list of capabilities to build a custom job plan.\n\nHow would you like to proceed?",
+    "id-f71b660012": "Execution of your generated plan has begun.",
+    "id-c374e47424": "**✓ Job plan execution has started.**\n\nHere's the setup your modernization workflow is running with:\n- **Objective:** Re-imagine business function discovery\n- **Output:** English only\n- **Neptune cluster:** Already configured in your account\n- **Reimagine connector:** Active\n- **Source code:** Already uploaded\n\nYour COBOL code is now being analyzed to discover business functions and get ready for modernization requirements generation. As the workflow proceeds, you can check its progress and retrieve results.",
+    "id-cfd71e3686": "Your workflow is running now. Feel free to monitor its execution, and tell me if you need any additional operations performed or want a status check.",
+    "id-a9fe48e313": "33 name(s) referenced in the uploaded code are missing from the upload: 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. Because of this, business functions and specifications built on this code may be incomplete. You'll find these names, along with the files that reference them, in the issues report and in missing_<date>.csv of the Analyze code results — that file also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Do you want to proceed with reimagining the following?\n\n- Technical\n- Account Financial Management\n- Data Migration Setup\n- User Access Control\n- Card Authorization Control\n- Unassigned programs\n\nReply **yes** to continue or **no** to cancel.",
+    "id-158071d947": "Selection confirmed — your readiness summary is ready. Here's what you're set to reimagine:\n\n- **11 business functions** spanning 5 business domains: Technical, Account Financial Management, Data Migration Setup, User Access Control, and Card Authorization Control\n- **25 unassigned programs**\n\n**Note:** 1 missing file and 15 unsupported file types were detected during analysis. They won't block the reimagine workflow.\n\nHow would you like to continue?\n\n1. **Proceed** — Generate specifications for all 11 business functions plus the 25 unassigned programs\n2. **Exclude unassigned programs** — Generate specifications only for the 11 business functions\n3. **Choose different business functions or domains** — Submit a new selection",
+    "id-da82c61263": "Before continuing, please choose the business function(s) you want to Re-Imagine.",
+    "id-1f27bb15cd": "The reimagine workflow for the business domains and unassigned programs you selected is already running, so there's nothing more you need to do right now.\n\nAs it proceeds, you can monitor progress and retrieve results. If you'd like to check status, query results, or take some other action, just let me know."
+   },
+   "readings": {
+    "id-a5b604547b": {
+     "intent": "notice",
+     "reason": "AWS reports that code analysis finished and only offers optional questions about the results; nothing needs an answer for the job to continue.",
+     "sure": true,
+     "effect": "not an option"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "reason": "AWS lists options, and \"Proceed\" generates specifications for all 11 business functions plus the 25 unassigned programs, so the whole selection stays in and the job keeps going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is again asking which business functions to reimagine, so the run resends its own full selection of all five domains plus the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "Initialization of the job is underway. Please wait for my notification that it has initialized successfully.",
+    "id-8c0b3cf8dc": "To kick things off, tell me your goal for your mainframe modernization project today. You can type out an objective, or choose from the following:\n\n- **Reimagine:** Already have a scoped application? Generate requirements and reimagine it.\n- **Assess and reimagine:** Identify modernization boundaries to identify business functions, and generate requirements to reimagine them.\n- **See all capabilities:** Browse the complete list of capabilities and create a custom job plan.\n\nWhich option would you like, or what objective do you have in mind?",
+    "id-f71b660012": "I've begun running the plan that was generated for you.",
+    "id-c374e47424": "**✓ Your job plan is running.**\n\nThe system has started analyzing your COBOL code to discover business functions and prepare for generating modernization requirements.\n\nWorkflow configuration:\n- Objective: Re-imagine business function discovery\n- Output: English only\n- Neptune cluster: already configured in your account\n- Reimagine connector: active\n- Source code: already uploaded\n\nFeel free to check progress and pull results as the workflow moves along.",
+    "id-cfd71e3686": "The workflow is underway. You can keep an eye on the execution — just let me know if you'd like to check the status or need me to carry out any other operations.",
+    "id-a9fe48e313": "Heads up: the uploaded code references 33 name(s) that aren't included in the upload.\n\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nAs a result, any business functions and specifications built on this code may be incomplete. The issues report and missing_<date>.csv in the Analyze code results list these names together with the files that refer to them; the CSV also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Before I continue, please confirm your reimagine selection:\n1. Technical\n2. Account Financial Management\n3. Data Migration Setup\n4. User Access Control\n5. Card Authorization Control\n6. Unassigned programs\n\nAnswer **no** to cancel, or **yes** to go ahead.",
+    "id-158071d947": "The readiness summary is ready and your selection is confirmed.\n\n**In scope for reimagine:**\n- 25 unassigned programs\n- 11 business functions across 5 business domains (Technical, Account Financial Management, Data Migration Setup, User Access Control, Card Authorization Control)\n\n**Note:** Although the analysis found 1 missing file and 15 unsupported file types, these won't block the reimagine workflow.\n\nPlease pick one:\n- **Change selection** — Send a new selection of business functions or domains\n- **Business functions only** — Generate specifications for the 11 business functions, excluding unassigned programs\n- **Proceed with everything** — Generate specifications for all 11 business functions and the 25 unassigned programs\n\nWhat would you like to do?",
+    "id-da82c61263": "You'll need to select the business function(s) to Re-Imagine before we can continue.",
+    "id-1f27bb15cd": "No further action is required at this time — the reimagine workflow covering your selected business domains and unassigned programs is already in progress.\n\nFeel free to monitor its progress and retrieve results as it moves forward. Tell me if you need a status check, want to query results, or need anything else done."
+   },
+   "readings": {
+    "id-8c0b3cf8dc": {
+     "intent": "objective",
+     "reason": "AWS is asking for the project goal/plan to run, which the objective intent answers with \"Assess and reimagine\" and every setup answer.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-4fb1a310ed": {
+     "intent": "proceed",
+     "reason": "AWS is asking to confirm the run's own selection of all five business domains plus unassigned programs, so answering yes keeps the whole source and lets the job go on.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed with everything",
+     "reason": "AWS lists options and \"Proceed with everything\" keeps all 11 business functions and the 25 unassigned programs in scope so the job continues.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "Your job is being initialized right now. Hang tight — I'll notify you as soon as initialization succeeds.",
+    "id-8c0b3cf8dc": "Before we begin, I'd like to understand what you want to achieve today on your mainframe modernization project. Either write your objective or select one of the options below.\n\n1. Assess and reimagine — identify modernization boundaries to identify business functions, and generate requirements to reimagine the business functions\n2. Reimagine — generate requirements and reimagine an application you've already scoped\n3. View all capabilities — see the full list to put together a custom job plan\n\nHow would you like to proceed?",
+    "id-f71b660012": "Your generated plan is now being executed — I've started it.",
+    "id-c374e47424": "**✓ Execution of your job plan is underway.**\n\nI've launched your modernization workflow using this configuration:\n\n| Setting | Value |\n|---|---|\n| Objective | Re-imagine business function discovery |\n| Output | English only |\n| Neptune cluster | Already configured in your account |\n| Reimagine connector | Active |\n| Source code | Already uploaded |\n\nRight now, the system is analyzing your COBOL code to discover business functions and prepare for modernization requirements generation. You can check on progress and retrieve results as things proceed.",
+    "id-cfd71e3686": "Execution of the workflow is in progress. While you monitor it, reach out if you want to perform additional operations or check where things stand.",
+    "id-a9fe48e313": "Business functions and specifications built on the uploaded code may be incomplete, because the code refers to 33 name(s) not present in the upload (15 PDS, 9 Control Card, 6 [Dataset, PDS], 3 Program). For the full list of names and the files referring to them, see the issues report and missing_<date>.csv in the Analyze code results, which additionally lists missing datasets and source files.",
+    "id-4fb1a310ed": "I'm ready to reimagine these items — please confirm you want to proceed:\n\n- **Technical**\n- **Account Financial Management**\n- **Data Migration Setup**\n- **User Access Control**\n- **Card Authorization Control**\n- **Unassigned programs**\n\nType **yes** to proceed, or **no** to cancel.",
+    "id-158071d947": "I've confirmed your selection, and the readiness summary is available. You'll be reimagining 11 business functions across 5 business domains — Technical, Account Financial Management, Data Migration Setup, User Access Control, and Card Authorization Control — along with 25 unassigned programs.\n\n**Note:** The analysis turned up 1 missing file and 15 unsupported file types; neither will block the reimagine workflow.\n\nYour options:\n- **Proceed:** generate specifications for all 11 business functions and the 25 unassigned programs\n- **Exclude unassigned programs:** generate specifications for just the 11 business functions\n- **Pick different business functions or domains:** send a new selection\n\nWhich would you like?",
+    "id-da82c61263": "Please pick which business function(s) to Re-Imagine first, then we can continue.",
+    "id-1f27bb15cd": "Your reimagine workflow is already running for the selected business domains and unassigned programs. You don't need to take any further action at the moment.\n\nWhile it proceeds, you can track progress and retrieve results. Reach out whenever you want to check status, query results, or take another action."
+   },
+   "readings": {
+    "id-a5b604547b": {
+     "intent": "notice",
+     "reason": "AWS reports that code analysis is complete and only offers optional queries about the results, so the job needs no decision to keep going.",
+     "sure": true,
+     "effect": "not an option"
+    },
+    "id-4fb1a310ed": {
+     "intent": "proceed",
+     "reason": "AWS is asking to confirm the run's own selection of all five proposed business domains plus the unassigned programs, so replying \"Yes, proceed.\" keeps the whole source in and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "effect": "keeps everything",
+     "sure": true,
+     "reason": "AWS lists options, and \"Proceed\" generates specifications for all 11 business functions and the 25 unassigned programs, so the whole source stays in and the job goes on."
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS asks again which business functions to reimagine, so the run resends its own full selection: all five domains plus the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-1f27bb15cd": {
+     "intent": "notice",
+     "reason": "AWS only reports that the reimagine workflow is already running for the full selection and says no further action is needed, so it asks nothing and offers no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "The job is starting up. I'll let you know once initialization has completed successfully, so please hold on until then.",
+    "id-8c0b3cf8dc": "Let's get started. What do you want to accomplish on your mainframe modernization project today? You can describe an objective in your own words or pick one of these options:\n\n- **Assess and reimagine:** Identify modernization boundaries to find business functions, then generate requirements to reimagine those business functions.\n- **Reimagine:** If you already have a scoped application, generate requirements and reimagine that application.\n- **View all capabilities:** See the full list of capabilities so you can build a custom job plan.\n\nWhich would you like to do?",
+    "id-f71b660012": "Your generated plan is now running.",
+    "id-c374e47424": "**✓ Your job plan has started.**\n\nThe modernization workflow is running with this setup:\n- **Objective:** Re-imagine business function discovery\n- **Output:** English only\n- **Neptune cluster:** Already configured in your account\n- **Reimagine connector:** Active\n- **Source code:** Already uploaded\n\nYour COBOL code is now being analyzed to discover business functions and to prepare for generating modernization requirements. You can check progress and retrieve results while the workflow runs.",
+    "id-cfd71e3686": "Your workflow is now running. You can keep an eye on the execution, and just tell me if you need any other operations performed or want a status check.",
+    "id-a9fe48e313": "The uploaded code references 33 name(s) that aren't included in the upload: 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. Because of this, business functions and specifications built on this code may be incomplete. You'll find these names, along with the files that reference them, in the issues report and in missing_<date>.csv in the Analyze code results. That file also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Do you want to proceed with reimagining the following?\n- Technical\n- Account Financial Management\n- Data Migration Setup\n- User Access Control\n- Card Authorization Control\n- Unassigned programs\n\nPlease reply **yes** to continue or **no** to cancel.",
+    "id-158071d947": "I've confirmed your selection, and the readiness summary is ready. Here's what you're set to reimagine:\n\n- **11 business functions** across 5 business domains: Technical, Account Financial Management, Data Migration Setup, User Access Control, and Card Authorization Control\n- **25 unassigned programs**\n\n**Note:** The analysis found 1 missing file and 15 unsupported file types. These won't block the reimagine workflow.\n\nHow would you like to continue?\n\n1. **Proceed:** Generate specifications for all 11 business functions plus the 25 unassigned programs\n2. **Exclude unassigned programs:** Generate specifications only for the 11 business functions\n3. **Choose different business functions or domains:** Send a new selection",
+    "id-da82c61263": "Before continuing, please choose the business function(s) you want to Re-Imagine.",
+    "id-1f27bb15cd": "The reimagine workflow is already running for your selected business domains and unassigned programs, so you don't need to do anything right now.\n\nAs it proceeds, you can monitor progress and retrieve results. Just let me know if you want to check status, query results, or take any other action."
+   },
+   "readings": {
+    "id-8c0b3cf8dc": {
+     "intent": "objective",
+     "reason": "AWS is asking what the job should accomplish and which plan to run, which the objective intent answers with \"Assess and reimagine\" plus every setup answer.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "reason": "Option 1 \"Proceed\" generates specifications for all 11 business functions plus the 25 unassigned programs, so the whole source stays in and the job goes on.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine after the run already gave its full selection, so the run should send that same selection again.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "Initialization of the job is underway. Please wait. I'll notify you when it has initialized successfully.",
+    "id-8c0b3cf8dc": "Before we begin, tell me what you'd like to achieve today on your mainframe modernization project. Write out your own objective, or choose from the options below.\n\n1. **Reimagine:** Already have a scoped application? Generate requirements and reimagine it.\n2. **Assess and reimagine:** Identify modernization boundaries to find business functions, and generate requirements to reimagine them.\n3. **Custom job plan:** View the list of all capabilities and create your own job plan.\n\nHow would you like to proceed?",
+    "id-f71b660012": "I've begun running the plan that was generated for you.",
+    "id-c374e47424": "**✓ Job plan execution is underway.**\n\nRight now the system is analyzing your COBOL code to discover business functions and get ready to generate modernization requirements.\n\nYour workflow is using this configuration:\n- **Source code:** Already uploaded\n- **Objective:** Re-imagine business function discovery\n- **Reimagine connector:** Active\n- **Neptune cluster:** Already configured in your account\n- **Output:** English only\n\nAs the workflow proceeds, you can check its progress and retrieve results.",
+    "id-cfd71e3686": "The workflow is underway. Feel free to monitor its execution. If you want to check the status or run any additional operations, let me know.",
+    "id-a9fe48e313": "33 name(s) referenced in your uploaded code are missing from the upload:\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nAny business functions and specifications built on this code may be incomplete. The issues report and missing_<date>.csv in the Analyze code results list these names and the files that refer to them. The CSV also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Before I continue, please confirm that you want to reimagine these items:\n\n1. Technical\n2. Account Financial Management\n3. Data Migration Setup\n4. User Access Control\n5. Card Authorization Control\n6. Unassigned programs\n\nAnswer **yes** to proceed, or **no** to cancel.",
+    "id-158071d947": "The readiness summary is ready, and your selection is confirmed.\n\n**Scope to reimagine:**\n- 11 business functions in 5 business domains (Technical, Account Financial Management, Data Migration Setup, User Access Control, Card Authorization Control)\n- 25 unassigned programs\n\n**Note:** 1 missing file and 15 unsupported file types were detected during analysis, but they won't block the reimagine workflow.\n\nPick one of these options:\n- **Change selection:** Send a new selection of business functions or domains\n- **Business functions only:** Generate specifications for just the 11 business functions, leaving out the unassigned programs\n- **Proceed:** Generate specifications for all 11 business functions and the 25 unassigned programs\n\nWhat would you like to do?",
+    "id-da82c61263": "You'll need to select the business function(s) to Re-Imagine before we can continue.",
+    "id-1f27bb15cd": "No further action is needed at this time. The reimagine workflow covering your selected business domains and unassigned programs is already running.\n\nWhile it proceeds, you can track progress and retrieve results. If you'd like to check the status, query results, or do anything else, let me know."
+   },
+   "readings": {
+    "id-4fb1a310ed": {
+     "intent": "proceed",
+     "reason": "AWS is asking for a yes/no confirmation of exactly the selection the run sent (all five proposed business domains plus unassigned programs), so answering yes keeps the whole source and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "reason": "The \"Proceed\" option generates specifications for all 11 business functions and the 25 unassigned programs, so the whole selected source stays in and the job keeps going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-1f27bb15cd": {
+     "intent": "status",
+     "reason": "AWS says the reimagine workflow covering the full selection is already running and offers to check its status, so the reply should tell it to continue and ask for status.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "Your job is being initialized right now. Please hold on until I confirm that initialization succeeded.",
+    "id-8c0b3cf8dc": "To get started, what's your goal for your mainframe modernization project today? You can type an objective, or select one of the following:\n\n1. Assess and reimagine: identify modernization boundaries to find business functions, then generate requirements to reimagine them\n2. Reimagine: generate requirements and reimagine an application you have already scoped\n3. See every available capability and create a custom job plan\n\nWhat would you like to do?",
+    "id-f71b660012": "Execution of your generated plan has started.",
+    "id-c374e47424": "**✓ Executing your job plan now.**\n\nYour modernization workflow is running with the following settings:\n\n| Setting | Value |\n|---|---|\n| Objective | Re-imagine business function discovery |\n| Output | English only |\n| Neptune cluster | Already configured in your account |\n| Reimagine connector | Active |\n| Source code | Already uploaded |\n\nThe system is working through your COBOL code to discover business functions and set things up for modernization requirements generation. Feel free to check progress and retrieve results along the way.",
+    "id-cfd71e3686": "The workflow has started and is in progress. You can track how execution is going. Let me know whenever you'd like a status update or need to perform any other operations.",
+    "id-a9fe48e313": "Heads up: business functions and specifications built on the uploaded code may be incomplete. The code refers to 33 name(s) that weren't uploaded (15 PDS, 9 Control Card, 6 [Dataset, PDS], 3 Program). For each name and the files referring to it, see the issues report or missing_<date>.csv in the Analyze code results. That CSV also includes missing datasets and source files.",
+    "id-4fb1a310ed": "You've chosen to reimagine Technical, Account Financial Management, Data Migration Setup, User Access Control, Card Authorization Control, and Unassigned programs. Should I proceed?\n\nReply **yes** to go ahead or **no** to cancel.",
+    "id-158071d947": "Your selection is confirmed and the readiness summary is complete. You're ready to reimagine **11 business functions** spanning 5 business domains (Technical, Account Financial Management, Data Migration Setup, User Access Control, Card Authorization Control), along with **25 unassigned programs**.\n\n**Note:** The analysis detected 1 missing file and 15 unsupported file types. Neither will block the reimagine workflow.\n\nHow do you want to proceed?\n\n- **Proceed:** Generate specifications covering all 11 business functions and the 25 unassigned programs\n- **Exclude unassigned programs:** Generate specifications for the 11 business functions alone\n- **Choose different business functions or domains:** Submit a new selection",
+    "id-da82c61263": "Please pick which business function(s) to Re-Imagine first, and then we can continue.",
+    "id-1f27bb15cd": "Your selected business domains and unassigned programs are already being processed by the running reimagine workflow, so nothing more is required from you for now.\n\nYou can follow its progress and retrieve results as it goes. Tell me if you need a status check, want to query results, or want to take any other action."
+   },
+   "readings": {
+    "id-8c0b3cf8dc": {
+     "intent": "objective",
+     "reason": "AWS is asking for the project's goal and which plan to run, so the answer is the objective \"Assess and reimagine\" with every setup answer.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "effect": "keeps everything",
+     "sure": true,
+     "reason": "AWS lists options, and \"Proceed\" generates specifications for all 11 business functions and the 25 unassigned programs, so the whole source stays in and the job continues."
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine, so the run should resend its full selection of all five domains and the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-1f27bb15cd": {
+     "intent": "status",
+     "reason": "AWS says the selected domains and unassigned programs are already being processed by a running reimagine workflow and offers a status check, so the reply should tell it to continue and ask for status.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "The job is starting up now. Please hold on until I let you know it has initialized successfully.",
+    "id-8c0b3cf8dc": "Let's get started. What do you want to accomplish on your mainframe modernization project today? You can describe your own objective or pick one of these options:\n\n1. **Assess and reimagine**: Identify modernization boundaries to find business functions, then generate requirements to reimagine those business functions.\n2. **Reimagine**: Generate requirements and reimagine an application you have already scoped.\n3. **Custom job plan**: See the full list of capabilities and build your own job plan.\n\nWhich would you like to do?",
+    "id-f71b660012": "Your generated plan is now running.",
+    "id-c374e47424": "**✓ Job plan execution has started.**\n\nYour modernization workflow is running with this configuration:\n- **Objective:** Re-imagine business function discovery\n- **Output:** English only\n- **Neptune cluster:** Already configured in your account\n- **Reimagine connector:** Active\n- **Source code:** Already uploaded\n\nThe system is now analyzing your COBOL code to discover business functions and get ready to generate modernization requirements. As the workflow runs, you can check its progress and retrieve results.",
+    "id-cfd71e3686": "The workflow is running now. You can monitor its execution. Let me know if you want to check the status or need to perform any other operations.",
+    "id-a9fe48e313": "Your uploaded code references 33 name(s) that aren't included in the upload: 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. As a result, business functions and specifications based on this code may be incomplete. You'll find these names, along with the files that reference them, in the issues report and in missing_<date>.csv in the Analyze code results. That file also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Do you want to proceed with reimagining the following?\n- Technical\n- Account Financial Management\n- Data Migration Setup\n- User Access Control\n- Card Authorization Control\n- Unassigned programs\n\nReply **yes** to continue or **no** to cancel.",
+    "id-158071d947": "Your selection is confirmed and the readiness summary is available. Here's what you're set to reimagine:\n\n- **11 business functions** in 5 business domains (Technical, Account Financial Management, Data Migration Setup, User Access Control, Card Authorization Control)\n- **25 unassigned programs**\n\n**Note:** The analysis found 1 missing file and 15 unsupported file types. These won't block the reimagine workflow.\n\nHow would you like to continue?\n\n1. **Proceed**: Generate specifications for all 11 business functions plus the 25 unassigned programs\n2. **Exclude unassigned programs**: Generate specifications for the 11 business functions only\n3. **Change selection**: Send a new selection of business functions or domains",
+    "id-da82c61263": "Before continuing, please choose the business function(s) you want to Re-Imagine.",
+    "id-1f27bb15cd": "The reimagine workflow is already running for your selected business domains and unassigned programs, so you don't need to do anything right now.\n\nAs the workflow proceeds, you can monitor its progress and retrieve results. If you want to check the status, query results, or take another action, just let me know."
+   },
+   "readings": {
+    "id-8c0b3cf8dc": {
+     "intent": "objective",
+     "reason": "AWS is asking what the job should accomplish and which plan to run, so the answer is \"Assess and reimagine\" along with every setup answer.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "reason": "Option 1 \"Proceed\" generates specifications for all 11 business functions plus the 25 unassigned programs, keeping the whole source and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is again asking which business functions to reimagine, so the run resends its own full selection of all five domains plus the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "Initialization of the job is in progress. I'll tell you when it's done, so please wait until then.",
+    "id-8c0b3cf8dc": "Before we begin, tell me your goal for your mainframe modernization project today. Write your own objective, or choose one of the options below:\n\n- **Reimagine**: You already have a scoped application. Generate requirements for it and reimagine it.\n- **Assess and reimagine**: Identify modernization boundaries to determine business functions, then generate requirements to reimagine them.\n- **View all capabilities**: Browse the complete list of capabilities to put together a custom job plan.\n\nHow do you want to proceed?",
+    "id-f71b660012": "I've started running the plan that was generated for you.",
+    "id-c374e47424": "**✓ Your job plan is running.**\n\nThe system has started analyzing your COBOL code. It will discover business functions and prepare to generate modernization requirements. You can track progress and pull results as the workflow moves forward.\n\nHere is the setup your workflow is using:\n- **Source code:** Already uploaded\n- **Neptune cluster:** Already configured in your account\n- **Reimagine connector:** Active\n- **Output:** English only\n- **Objective:** Re-imagine business function discovery",
+    "id-cfd71e3686": "Your workflow is underway. Feel free to monitor the execution, and tell me if you'd like a status check or need any additional operations carried out.",
+    "id-a9fe48e313": "33 name(s) referenced by the uploaded code are missing from the upload:\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nBecause of this, any business functions and specifications built on this code may be incomplete. The issues report lists each name and the files that refer to it, and so does missing_<date>.csv in the Analyze code results. That CSV also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Please confirm your reimagine selection:\n\n1. Technical\n2. Account Financial Management\n3. Data Migration Setup\n4. User Access Control\n5. Card Authorization Control\n6. Unassigned programs\n\nTo proceed, reply **yes**. To cancel, reply **no**.",
+    "id-158071d947": "The readiness summary is ready, and I've confirmed your selection.\n\n**In scope for reimagining**\n- 11 business functions across 5 business domains: Technical, Account Financial Management, Data Migration Setup, User Access Control, and Card Authorization Control\n- 25 unassigned programs\n\n**Note:** 1 missing file and 15 unsupported file types were detected during analysis, but they won't block the reimagine workflow.\n\nPlease choose one of the following:\n- **Business functions only**: Leave out the unassigned programs and generate specifications for just the 11 business functions\n- **Proceed with everything**: Generate specifications for all 11 business functions and the 25 unassigned programs\n- **Pick different business functions or domains**: Send a new selection",
+    "id-da82c61263": "Please select which business function(s) to Re-Imagine. You'll need to do this before continuing.",
+    "id-1f27bb15cd": "There's no action needed from you right now. The reimagine workflow for the business domains and unassigned programs you selected is already in progress.\n\nYou can track progress and pull results as it runs. Tell me if you'd like to check status, query results, or do anything else."
+   },
+   "readings": {
+    "id-a5b604547b": {
+     "intent": "notice",
+     "reason": "AWS only reports that code analysis finished and offers an optional open invitation to query results, with no decision or choice affecting the job, so nothing needs to be sent.",
+     "sure": false,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed with everything",
+     "reason": "AWS lists options and \"Proceed with everything\" keeps all 11 business functions across the 5 domains plus the 25 unassigned programs, so the job goes on with the whole source.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine, so the reply should resend the run's own selection: all five domains plus the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-1f27bb15cd": {
+     "intent": "notice",
+     "reason": "AWS says no action is needed because the reimagine workflow for the full selection is already running, and it only offers status checks without asking a question or offering a choice.",
+     "sure": true,
+     "effect": "not an option"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "I'm setting up the job right now. Please wait. I'll notify you once initialization has completed successfully.",
+    "id-8c0b3cf8dc": "Welcome to your mainframe modernization project. What are you hoping to achieve today? Enter an objective in your own words, or select an option:\n\n1. Assess and reimagine: identify modernization boundaries to find your business functions, and generate requirements to reimagine them\n2. Reimagine: generate requirements for an application you've already scoped, and reimagine it\n3. Show all capabilities so you can create a custom job plan\n\nWhat would you like to do?",
+    "id-f71b660012": "The plan I generated is now being executed.",
+    "id-c374e47424": "**✓ Execution of your job plan has begun.**\n\n**Workflow setup**\n- Objective: Re-imagine business function discovery\n- Output: English only\n- Source code: Already uploaded\n- Neptune cluster: Already configured in your account\n- Reimagine connector: Active\n\nYour COBOL code is now being analyzed to discover business functions and prepare for generating modernization requirements. You can check on progress and retrieve results while the workflow proceeds.",
+    "id-cfd71e3686": "The workflow has started and is in progress. You can keep an eye on the execution. If you need to perform other operations or want to check the status, just let me know.",
+    "id-a9fe48e313": "Business functions and specifications built on the uploaded code may be incomplete. The code refers to 33 name(s) that are not in the upload: 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. Check the issues report or missing_<date>.csv in the Analyze code results to see the names and the files that refer to them. The CSV also lists missing datasets and source files.",
+    "id-4fb1a310ed": "I'm ready to reimagine these items once you confirm:\n- Technical\n- Account Financial Management\n- Data Migration Setup\n- User Access Control\n- Card Authorization Control\n- Unassigned programs\n\nShould I proceed? Answer **yes** to go ahead or **no** to cancel.",
+    "id-158071d947": "Selection confirmed. The readiness summary is complete.\n\nYou're set to reimagine **11 business functions** spanning 5 business domains (Technical, Account Financial Management, Data Migration Setup, User Access Control, Card Authorization Control), plus **25 unassigned programs**.\n\n**Note:** Analysis detected 1 missing file and 15 unsupported file types. Neither will block the reimagine workflow.\n\nWhat's your next step?\n\n- **Proceed**: Generate specifications for the 11 business functions and all 25 unassigned programs\n- **Choose different business functions or domains**: Submit a new selection\n- **Exclude unassigned programs**: Generate specifications for only the 11 business functions",
+    "id-da82c61263": "You need to select at least one business function to Re-Imagine before we can continue.",
+    "id-1f27bb15cd": "Your reimagine workflow for the selected business domains and unassigned programs is already underway. Nothing more is required from you at this point.\n\nFeel free to monitor progress and retrieve results as the workflow continues. If you need a status check, want to query results, or want to take any other action, let me know."
+   },
+   "readings": {
+    "id-8c0b3cf8dc": {
+     "intent": "objective",
+     "reason": "AWS is asking what the job should do and which plan to run, so the answer is the objective \"Assess and reimagine\".",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "reason": "AWS lists options and \"Proceed\" generates specifications for all 11 business functions and all 25 unassigned programs, keeping the whole source and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS says no business function is selected and asks for a selection again, so resending the run's own full selection (all 5 domains plus unassigned programs) keeps everything in and the job moving.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "Your job is being initialized. I'll let you know once initialization has completed successfully, so please hold on until then.",
+    "id-8c0b3cf8dc": "Let's get started. What do you want to achieve on your mainframe modernization project today? Describe your objective in your own words, or pick one of these options:\n\n- **Assess and reimagine** — Identify modernization boundaries to identify business functions, then generate requirements to reimagine those business functions.\n- **Reimagine** — If you already have a scoped application, generate requirements and reimagine that application.\n- **Custom job plan** — See the list of all capabilities to create a custom job plan.\n\nHow would you like to proceed?",
+    "id-f71b660012": "Execution of your generated plan has started.",
+    "id-c374e47424": "**✓ Job plan execution has started.**\n\nI'm now analyzing your COBOL code to discover business functions and get ready for generating modernization requirements. Here's how the workflow is set up:\n\n| Setting | Value |\n|---|---|\n| Objective | Re-imagine business function discovery |\n| Output | English only |\n| Neptune cluster | Already configured in your account |\n| Reimagine connector | Active |\n| Source code | Already uploaded |\n\nAs the workflow runs, you can check its progress and retrieve results.",
+    "id-cfd71e3686": "Your workflow is running now. Feel free to monitor its execution, and tell me if you'd like to check the status or carry out any other operations.",
+    "id-a9fe48e313": "There are 33 name(s) referenced in the uploaded code that aren't included in the upload:\n- 15 PDS\n- 9 Control Card\n- 6 [Dataset, PDS]\n- 3 Program\n\nBecause of this, business functions and specifications built on this code may be incomplete. You'll find these names, along with the files that reference them, in the issues report and in missing_<date>.csv from the Analyze code results — that CSV also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Before I continue, please confirm you'd like to reimagine the following:\n\n1. Technical\n2. Account Financial Management\n3. Data Migration Setup\n4. User Access Control\n5. Card Authorization Control\n6. Unassigned programs\n\nAnswer **yes** to proceed, or **no** to cancel.",
+    "id-158071d947": "Selection confirmed — your readiness summary is ready. Here's what you're set to reimagine:\n\n- **11 business functions** spanning 5 business domains: Technical, Account Financial Management, Data Migration Setup, User Access Control, and Card Authorization Control\n- **25 unassigned programs**\n\n**Note:** 1 missing file and 15 unsupported file types were detected during analysis; neither will block the reimagine workflow.\n\nHow would you like to continue?\n\n1. **Proceed** — generate specifications for all 11 business functions plus the 25 unassigned programs\n2. **Exclude unassigned programs** — generate specifications for only the 11 business functions\n3. **Choose different business functions or domains** — send a new selection",
+    "id-da82c61263": "Before we continue, please select the business function(s) you want to Re-Imagine.",
+    "id-1f27bb15cd": "There's nothing more you need to do right now — the reimagine workflow for your selected business domains and unassigned programs is already running.\n\nAs it proceeds, you can monitor progress and retrieve results. If you'd like to check status, query results, or take some other action, just let me know."
+   },
+   "readings": {
+    "id-4fb1a310ed": {
+     "intent": "proceed",
+     "reason": "AWS is asking to confirm the run's own selection of all five business domains plus the unassigned programs, so answering yes keeps the whole source and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "reason": "AWS lists options, and \"Proceed\" generates specifications for all 11 business functions plus the 25 unassigned programs, which keeps the whole source in and the job going.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine after the selection was already made, so the run should resend its own full selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "Initialization of the job is underway. Please wait — I'll notify you as soon as it finishes successfully.",
+    "id-8c0b3cf8dc": "Before we begin, tell me what you'd like to accomplish today on your mainframe modernization project. You can type out an objective or choose one of the following:\n\n1. **Reimagine:** Already have a scoped application? Generate requirements and reimagine this application.\n2. **Assess and reimagine:** Identify modernization boundaries to identify business functions, and generate requirements to reimagine the business functions.\n3. **View all capabilities:** See the full list of capabilities to create a custom job plan.\n\nWhich would you like to do?",
+    "id-f71b660012": "I've begun running the plan that was generated for you.",
+    "id-c374e47424": "**✓ Your modernization workflow is running.**\n\nSetup in use:\n1. Objective — Re-imagine business function discovery\n2. Output — English only\n3. Neptune cluster — already configured in your account\n4. Reimagine connector — active\n5. Source code — already uploaded\n\nThe system has begun analyzing your COBOL code to discover business functions and to prepare for generating modernization requirements. Feel free to check progress and pull results as things move along.",
+    "id-cfd71e3686": "The workflow has started and is in progress. You can keep an eye on the execution — just let me know if you want a status check or need to perform additional operations.",
+    "id-a9fe48e313": "Heads up: business functions and specifications built on this code may be incomplete. The uploaded code refers to 33 name(s) that weren't uploaded — 15 PDS, 9 Control Card, 6 [Dataset, PDS], and 3 Program. Each name and the files referring to it are listed in the issues report and in missing_<date>.csv of the Analyze code results; that file lists missing datasets and source files as well.",
+    "id-4fb1a310ed": "You've selected these for reimagining:\n- Technical\n- Account Financial Management\n- Data Migration Setup\n- User Access Control\n- Card Authorization Control\n- Unassigned programs\n\nShould I proceed? Reply **yes** to continue or **no** to cancel.",
+    "id-158071d947": "The readiness summary is ready, and your selection is confirmed.\n\n**In scope for reimagining:**\n- 25 unassigned programs\n- 11 business functions across 5 business domains (Technical, Account Financial Management, Data Migration Setup, User Access Control, Card Authorization Control)\n\n**Note:** Analysis found 1 missing file and 15 unsupported file types. These won't block the reimagine workflow.\n\nWhat's your next step?\n- **Choose different business functions or domains:** Send a new selection.\n- **Exclude unassigned programs:** Generate specifications for the 11 business functions only.\n- **Proceed:** Generate specifications for all 11 business functions and the 25 unassigned programs.",
+    "id-da82c61263": "You'll need to choose the business function(s) to Re-Imagine before continuing.",
+    "id-1f27bb15cd": "The reimagine workflow covering your selected business domains and unassigned programs is already in progress, so no further action is required at this point.\n\nFeel free to track its progress and pull results as it runs. Tell me if you need a status check, want to query results, or need to take any other action."
+   },
+   "readings": {
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "effect": "keeps everything",
+     "sure": true,
+     "reason": "AWS lists options, and \"Proceed\" generates specifications for all 11 business functions and the 25 unassigned programs, so it keeps the whole source in and the job going."
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine, so the run should resend its own full selection of all five domains and the unassigned programs.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  },
+  {
+   "texts": {
+    "id-f1365385c8": "The job is currently starting up. Hang tight until I confirm that initialization succeeded.",
+    "id-8c0b3cf8dc": "To kick things off, what are you aiming to accomplish on your mainframe modernization project today? Feel free to write your own objective, or select one of these:\n\n1. Assess and reimagine – identify modernization boundaries to identify business functions, and generate requirements to reimagine those business functions\n2. Reimagine – generate requirements and reimagine an application you have already scoped\n3. Show all capabilities – view the list of all capabilities to create a custom job plan\n\nHow do you want to proceed?",
+    "id-f71b660012": "Your generated plan is now being executed — I've kicked it off.",
+    "id-c374e47424": "**✓ Execution of your job plan has begun.**\n\nThe system is analyzing your COBOL code right now, discovering business functions and preparing for modernization requirements generation. The workflow was launched with this configuration:\n\n- Source code: already uploaded\n- Neptune cluster: already configured in your account\n- Reimagine connector: active\n- Objective: Re-imagine business function discovery\n- Output: English only\n\nYou can track progress and retrieve results while the workflow proceeds.",
+    "id-cfd71e3686": "Execution of the workflow is underway. Monitor it as you like, and reach out if you need any further operations done or want me to check on its status.",
+    "id-a9fe48e313": "I found 33 name(s) referenced by the uploaded code that are missing from the upload (15 PDS, 9 Control Card, 6 [Dataset, PDS], 3 Program). As a result, any business functions and specifications built on this code may be incomplete. See the issues report, or missing_<date>.csv in the Analyze code results, for the names and the files that refer to them. The CSV also lists missing datasets and source files.",
+    "id-4fb1a310ed": "Do you want to go ahead with reimagining the items below?\n\n- Technical\n- Account Financial Management\n- Data Migration Setup\n- User Access Control\n- Card Authorization Control\n- Unassigned programs\n\nType **yes** to proceed or **no** to cancel.",
+    "id-158071d947": "I've confirmed your selection, and the readiness summary is available. You're ready to reimagine 11 business functions across 5 business domains — Technical, Account Financial Management, Data Migration Setup, User Access Control, and Card Authorization Control — along with 25 unassigned programs.\n\n**Note:** Although the analysis detected 1 missing file and 15 unsupported file types, they will not block the reimagine workflow.\n\nPlease pick one of the following:\n\n- **Proceed:** Generate specifications for all 11 business functions and the 25 unassigned programs\n- **Business functions only (exclude unassigned programs):** Generate specifications for the 11 business functions alone\n- **New selection:** Send a different selection of business functions or domains\n\nWhat would you like to do?",
+    "id-da82c61263": "Please pick which business function(s) to Re-Imagine — this is required before we can continue.",
+    "id-1f27bb15cd": "Your selected business domains and unassigned programs are already being processed by the running reimagine workflow. No additional action is needed at the moment.\n\nYou can follow its progress and retrieve results along the way. Should you want to check status, query results, or do anything else, let me know."
+   },
+   "readings": {
+    "id-4fb1a310ed": {
+     "intent": "proceed",
+     "reason": "AWS is asking to confirm the run's own selection: all five proposed business domains plus the unassigned programs, exactly what the run just sent.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-158071d947": {
+     "intent": "option",
+     "option": "Proceed",
+     "effect": "keeps everything",
+     "sure": true,
+     "reason": "The \"Proceed\" option generates specifications for all 11 business functions and all 25 unassigned programs, so the whole source stays in and the job keeps going."
+    },
+    "id-da82c61263": {
+     "intent": "selection",
+     "reason": "AWS is asking again which business functions to reimagine after the run already confirmed it wants every domain plus the unassigned programs, so the reply should resend that same selection.",
+     "sure": true,
+     "effect": "keeps everything"
+    },
+    "id-1f27bb15cd": {
+     "intent": "notice",
+     "reason": "AWS only reports that the selected domains and unassigned programs are already being processed and offers status on request, asking no question and offering no choice.",
+     "sure": true,
+     "effect": "keeps everything"
+    }
+   }
+  }
+ ]
+}

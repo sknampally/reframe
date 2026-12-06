@@ -1,0 +1,131 @@
+# Card Authorization and Pending Authorization Management - Batch Job Discovery
+# Generated: 2026-12-05T22:06:39Z
+# Source: TransformKG (Python discovery)
+
+function: CardAuthorizationandPendingAuthorizationManagement
+jobs:
+  migrate:
+  - id: BAT-001
+    name: CBPAUP0J
+    description: ''
+    programs:
+    - CBPAUP0C
+    - DFSRRC00
+    data_stores_read:
+    - IMS.SDFSRESL
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-002
+    name: DBPAUTP0
+    description: ''
+    programs:
+    - DFSRRC00
+    - IEFBR14
+    data_stores_read:
+    - OEM.IMS.IMSP.PAUTHDB
+    - OEM.IMS.IMSP.PAUTHDBX
+    - OEM.IMS.IMSP.RECON1
+    - OEM.IMS.IMSP.RECON2
+    - OEM.IMS.IMSP.RECON3
+    data_stores_write:
+    - AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-003
+    name: LOADPADB
+    description: ''
+    programs:
+    - DFSRRC00
+    - PAUDBLOD
+    data_stores_read:
+    - AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO
+    - AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-004
+    name: UNLDGSAM
+    description: ''
+    programs:
+    - DBUNLDGS
+    - DFSRRC00
+    data_stores_read:
+    - AWS.M2.CARDDEMO.PAUTDB.CHILD.GSAM
+    - AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM
+    - OEM.IMS.IMSP.PAUTHDB
+    - OEM.IMS.IMSP.PAUTHDBX
+    data_stores_write: []
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-005
+    name: UNLDPADB
+    description: ''
+    programs:
+    - DFSRRC00
+    - IEFBR14
+    - PAUDBUNL
+    data_stores_read:
+    - OEM.IMS.IMSP.PAUTHDB
+    - OEM.IMS.IMSP.PAUTHDBX
+    data_stores_write:
+    - AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO
+    - AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  interface: []
+  setup: []
+  skip: []
+  inferred_dependencies:
+  - predecessor: UNLDPADB
+    successor: LOADPADB
+    shared_dataset: AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO
+    evidence: '[INFERRED] UNLDPADB writes, LOADPADB reads'
+  - predecessor: UNLDPADB
+    successor: LOADPADB
+    shared_dataset: AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO
+    evidence: '[INFERRED] UNLDPADB writes, LOADPADB reads'
+  unresolved_data_sources:
+  - dataset: IMS.SDFSRESL
+    consumed_by: CBPAUP0J
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.PAUTHDB
+    consumed_by: DBPAUTP0
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.PAUTHDBX
+    consumed_by: DBPAUTP0
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.RECON1
+    consumed_by: DBPAUTP0
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.RECON2
+    consumed_by: DBPAUTP0
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.RECON3
+    consumed_by: DBPAUTP0
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.PAUTDB.CHILD.GSAM
+    consumed_by: UNLDGSAM
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM
+    consumed_by: UNLDGSAM
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.PAUTHDB
+    consumed_by: UNLDGSAM
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.PAUTHDBX
+    consumed_by: UNLDGSAM
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.PAUTHDB
+    consumed_by: UNLDPADB
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: OEM.IMS.IMSP.PAUTHDBX
+    consumed_by: UNLDPADB
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'

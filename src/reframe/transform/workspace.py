@@ -42,7 +42,10 @@ def connector_status(client: TransformClient, workspace_id: str, connector_id: s
 
 
 def set_up(client: TransformClient, folder: RunFolder, changes: Changes, *, workspace_name: str, connector_name: str,
-           connector: dict[str, Any], account: str, project: str, sleep: Callable[[float], None] = time.sleep) -> dict[str, str]:
+           connector: dict[str, Any], account: str, project: str, sleep: Callable[[float], None] = time.sleep,
+           workspace_id: str | None = None, connector_id: str | None = None) -> dict[str, str]:
+    """The workspace and the reimagine connector in it: created, or another run's when their IDs are given (P1-31). Another
+    run's connector is used only when AWS reports it active; Reframe neither accepts nor changes it."""
     configuration = dict(connector["configuration"])
     missing = [key for key in CONFIGURATION_KEYS if not configuration.get(key)]
     if missing:
@@ -52,11 +55,14 @@ def set_up(client: TransformClient, folder: RunFolder, changes: Changes, *, work
         match = [w for w in _items(client.call("list_resources", {"resource": "workspaces"})) if w.get("name") == workspace_name]
         return match[0] if match else None
 
-    receipt = changes.apply("workspace", "create_workspace", {"name": workspace_name},
-                            lambda: client.change("create_workspace", {"name": workspace_name,
-                                                                       "description": f"Reframe assessment of {project}"}),
-                            find_workspace)
-    workspace_id = _id(receipt, "workspaceId", "id")
+    if connector_id is not None and workspace_id is not None:
+        return _lent(client, folder, workspace_id, connector_id)
+    if workspace_id is None:
+        receipt = changes.apply("workspace", "create_workspace", {"name": workspace_name},
+                                lambda: client.change("create_workspace", {"name": workspace_name,
+                                                                           "description": f"Reframe assessment of {project}"}),
+                                find_workspace)
+        workspace_id = _id(receipt, "workspaceId", "id")
     if not workspace_id:
         raise Stop(Outcome.UNCERTAIN, "the workspace receipt names no workspace; check AWS Transform for " + workspace_name)
 
@@ -93,4 +99,19 @@ def set_up(client: TransformClient, folder: RunFolder, changes: Changes, *, work
     ids = {"workspace_id": workspace_id, "connector_id": connector_id}
     folder.update(transform={**(folder.state.get("transform") or {}), **ids})  # keeps the job id on resume
     folder.event("transform_ready", connector_status=status)
+    return ids
+
+
+def _lent(client: TransformClient, folder: RunFolder, workspace_id: str, connector_id: str) -> dict[str, str]:
+    """Another run's workspace and connector (reframe run --reuse): checked, never created, accepted or changed."""
+    record, status = connector_status(client, workspace_id, connector_id)
+    folder.save("transform/connector-readiness.json", record)
+    if record.get("connectorType") not in (None, CONNECTOR_TYPE):
+        raise Stop(Outcome.FAILED, f"AWS reports the reused connector as type {record.get('connectorType')!r}")
+    if status != "ACTIVE":
+        raise Stop(Outcome.REFUSED, f"the reused run's reimagine connector is {status or 'not active'}; this run uses it only as it is. "
+                                    "Start without --reuse for a connector of the run's own")
+    ids = {"workspace_id": workspace_id, "connector_id": connector_id}
+    folder.update(transform={**(folder.state.get("transform") or {}), **ids})
+    folder.event("transform_ready", connector_status=status, reused=True)
     return ids

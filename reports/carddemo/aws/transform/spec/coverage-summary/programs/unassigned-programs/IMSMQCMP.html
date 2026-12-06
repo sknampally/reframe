@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMSMQCMP — Unassigned-Programs · AWS Transform for mainframe</title>
+<link rel="stylesheet" href="../../assets/dispositions.css">
+<link rel="stylesheet" href="../../assets/program.css">
+</head>
+<body><nav class="rf-crumbs" aria-label="Where you are" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding:7px 16px;border-bottom:1px solid rgba(128,128,128,.35)"><span><a href="../../../../../../index.html">Overview</a> › <a href="../../../../../../aws/index.html">AWS Transform&#x27;s review</a> › <a href="../../../../../../aws/transform/spec/coverage-summary/coverage-report.html">AWS Transform&#x27;s coverage report</a> › <b aria-current="page">IMSMQCMP — Unassigned-Programs · AWS Transform for mainframe</b></span><span><b>AWS Transform&#x27;s review</b> · <a href="../../../../../../aws/transform/catalog/index.html">AWS Transform&#x27;s catalog</a> · <b>AWS Transform&#x27;s coverage report</b> · <a href="../../../../../../claude/index.html">Claude&#x27;s review</a> · <a href="../../../../../../claude/plugin/REPORT.html">The plugin&#x27;s report</a> · <a href="../../../../../../comparison/index.html">Compared</a> · <a href="../../../../../../reconciled/index.html">Reconciled review</a> · <a href="../../../../../../design/index.html">The design</a> · <a href="../../../../../../design/prototype/index.html">Prototype</a> · <a href="../../../../../../code/index.html">Source code</a></span></nav>
+<main class="layout">
+<nav class="crumbs" id="crumbs" aria-label="Breadcrumbs"></nav>
+<div class="head">
+  <div>
+    <h1 id="title"></h1>
+    <p class="page-sub" id="sub"></p>
+  </div>
+</div>
+<div class="fn-switch" id="fnSwitch"></div>
+<div class="summary">
+  <div class="c-header"><h2>Summary</h2></div>
+  <div class="summary-row">
+    <div class="summary-row-label">Program</div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="summary-row">
+    <div class="summary-row-label">Disposition</div>
+    <div class="bars">
+      <div class="bar-label">By line</div><div class="stackbar" id="barLines"></div>
+      <div class="bar-label">By rule</div><div class="stackbar" id="barRules"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</div>
+<div class="filterbar" id="filterbar">
+  <span class="fb-label">Show</span>
+  <div class="fb-group" id="dispFilter" role="group" aria-label="Disposition"></div>
+  <span class="fb-div"></span>
+  <input id="q" type="search" placeholder="Search rules, requirement IDs, code…" title="Searches rule names and text, requirement IDs and text, rule IDs and source code" aria-label="Search">
+  <div class="fb-meta"><span id="fbCount"></span><button id="resetF" disabled>Reset</button></div>
+</div>
+<div class="workspace">
+  <div class="pane src-pane">
+    <div class="pane-head">
+      <span id="srcTitle"></span><span class="sub" id="srcSub"></span>
+    </div>
+    <div class="src-body">
+      <div class="code-wrap">
+        <div class="code" id="code"></div>
+        <div class="minimap" id="minimap" title="Disposition map: click to jump"></div>
+      </div>
+    </div>
+    <div class="statusbar" id="status">Click a line to see its disposition and the rules that cite it.</div>
+  </div>
+  <div class="pane rules-pane">
+    <div class="pane-head">
+      <span class="pane-title">Rules &amp; lines by disposition</span>
+      <span class="spacer"></span>
+      <span class="pane-links"><a id="expandAll">Expand all</a> &middot; <a id="collapseAll">Collapse all</a></span>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+</main>
+<script id="data" type="application/json">{"program": "IMSMQCMP", "function": "Unassigned-Programs", "sourcePath": "samples/jcl/IMSMQCMP.jcl", "programType": "JCL", "reportHref": "../../coverage-report.html", "backHref": "../../coverage-report.html#fn-unassigned-programs", "lines": ["//IMSMQCMP JOB ACTINFO1,'Compile CICS IMS MQ',CLASS=A,NOTIFY=&SYSUID", "//*", "//*********************************************************************", "//* Copyright Amazon.com, Inc. or its affiliates.", "//* All Rights Reserved.", "//*", "//* Licensed under the Apache License, Version 2.0 (the \"License\").", "//* You may not use this file except in compliance with the License.", "//* You may obtain a copy of the License at", "//*", "//*    http://www.apache.org/licenses/LICENSE-2.0", "//*", "//* Unless required by applicable law or agreed to in writing,", "//* software distributed under the License is distributed on an", "//* \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,", "//* either express or implied. See the License for the specific", "//* language governing permissions and limitations under the License", "//*********************************************************************", "//****  Sample IMS MQ CICS COBOL Compile JCL                     ******", "//****  Check with your Administrator for                        ******", "//****  JCL suitable to your environment                         ******", "//*********************************************************************", "//   SET HLQ=AWS.M2", "//   SET CICSHLQ=CICSTS", "//   SET IMSHLQ=IMS", "//   SET MQHLQ=MQ", "//*", "//TRN    EXEC PGM=DFHECP1$,PARM='CICS,DLI,COBOL3'", "//STEPLIB  DD DSN=&CICSHLQ..CICS.SDFHLOAD,DISP=SHR", "//SYSIN    DD DSN=&HLQ..COBOL.SRC(IMSMQPGM),DISP=SHR", "//SYSPRINT DD SYSOUT=*", "//SYSPUNCH DD DSN=&&SYSCIN,", "//            DISP=(,PASS),UNIT=SYSDA,", "//            DCB=BLKSIZE=400,", "//            SPACE=(400,(400,100))", "//*", "//COBOL  EXEC PGM=IGYCRCTL,REGION=0M,COND=(4,LT),", "//            PARM='NODYNAM,OBJECT,RENT,APOST,MAP,XREF'", "//STEPLIB  DD DSNAME=IGY.SIGYCOMP.V63,DISP=SHR", "//         DD DSNAME=CEE.SCEERUN,DISP=SHR", "//         DD DSNAME=CEE.SCEERUN2,DISP=SHR", "//SYSPRINT DD SYSOUT=*", "//SYSLIN   DD DSNAME=&&LOADSET,UNIT=VIO,", "//            DISP=(MOD,PASS),SPACE=(TRK,(3,3)),", "//            DCB=(BLKSIZE=3200)", "//SYSUT1   DD UNIT=VIO,SPACE=(CYL,(1,1))", "//SYSUT2   DD UNIT=VIO,SPACE=(CYL,(1,1))", "//SYSUT3   DD UNIT=VIO,SPACE=(CYL,(1,1))", "//SYSUT4   DD UNIT=VIO,SPACE=(CYL,(1,1))", "//SYSUT5   DD UNIT=VIO,SPACE=(CYL,(1,1))", "//SYSUT6   DD UNIT=VIO,SPACE=(CYL,(1,1))", "//SYSUT7   DD UNIT=VIO,SPACE=(CYL,(1,1))", "//SYSUT8   DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSUT9   DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSUT10  DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSUT11  DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSUT12  DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSUT13  DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSUT14  DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSUT15  DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSMDECK DD UNIT=SYSDA,SPACE=(CYL,(1,2))", "//SYSLIB   DD DSN=CEE.SCEESAMP,DISP=SHR", "//         DD DSN=&CICSHLQ..CICS.SDFHCOB,DISP=SHR", "//         DD DSN=&MQHLQ..SCSQCOBC,DISP=SHR", "//         DD DSN=&HLQ..COBCOPY,DISP=SHR", "//SYSIN    DD  DSN=&&SYSCIN,DISP=(OLD,DELETE)", "//*", "//*  *********************************", "//*        COPY LINK STEP", "//*  *********************************", "//COPYIMS  EXEC PGM=IEBGENER,REGION=0M,COND=(4,LT)", "//SYSPRINT DD SYSOUT=*", "//SYSUT1   DD *", "   ENTRY IMSMQPGM", "   NAME IMSMQPGM(R)", "//SYSUT2   DD DSN=&&COPYIMS,DISP=(NEW,PASS),", "//            DCB=(LRECL=80,BLKSIZE=400,RECFM=FB),", "//            UNIT=3390,SPACE=(400,(20,20))", "//SYSPRINT DD SYSOUT=*", "//SYSIN    DD DUMMY", "//*", "//COPYLINK EXEC PGM=IEBGENER,COND=(4,LT)", "//SYSUT1   DD *", "  INCLUDE SYSLIB(DFHELII)", "//SYSUT2   DD DSN=&&COPYLINK,DISP=(NEW,PASS),", "//            DCB=(LRECL=80,BLKSIZE=400,RECFM=FB),", "//            UNIT=3390,SPACE=(400,(20,20))", "//SYSPRINT DD SYSOUT=*", "//SYSIN    DD DUMMY", "//*", "//COPYMQ   EXEC PGM=IEBGENER,COND=(4,LT)", "//SYSUT1   DD *", " INCLUDE CSQSTUB(CSQCSTUB)", "//SYSUT2   DD DSN=&&COPYMQ,DISP=(NEW,PASS),", "//            DCB=(LRECL=80,BLKSIZE=400,RECFM=FB),", "//            UNIT=3390,SPACE=(400,(20,20))", "//SYSPRINT DD SYSOUT=*", "//SYSIN    DD DUMMY", "//*", "//LKED   EXEC PGM=IEWL,REGION=0M,PARM='LIST,XREF',COND=(4,LT)", "//SYSLIB   DD DSN=&MQHLQ..SCSQLOAD,DISP=SHR", "//         DD DSN=SYS1.LINKLIB,DISP=SHR", "//         DD DSN=CEE.SCEELKED,DISP=SHR", "//         DD DSN=&CICSHLQ..CICS.SDFHLOAD,DISP=SHR", "//         DD DSN=&IMSHLQ..SDFSRESL,DISP=SHR", "//CSQSTUB  DD DSN=&MQHLQ..SCSQLOAD,DISP=SHR", "//SYSLIN   DD DSN=&&COPYLINK,DISP=(OLD,DELETE)", "//         DD DSN=&&COPYMQ,DISP=(OLD,DELETE)", "//         DD DSN=&&LOADSET,DISP=(OLD,DELETE)", "//         DD DSN=&&COPYIMS,DISP=(OLD,DELETE)", "//SYSPRINT DD SYSOUT=*", "//SYSLMOD  DD DSNAME=&HLQ..CICSLOAD(IMSMQPGM),", "//            DISP=SHR", "//SYSUT1   DD UNIT=VIO,SPACE=(TRK,(10,10))"], "dispRuns": [["technical", 114]], "noteTable": [""], "noteRuns": [[0, 114]], "rules": [{"id": "id-43975d574c", "name": "Translate the online program source", "text": "THE Online Program Build SHALL run the command translator (`DFHECP1$`) with parameter 'CICS,DLI,COBOL3' against the program source (`AWS.M2.COBOL.SRC(IMSMQPGM)`), producing a temporary translated source (`&&SYSCIN`) that is passed to the next step (physical stores: `SYSIN`, `SYSPUNCH`)", "reason": "[Pre-classified] Technical rule", "disp": "technical", "reqs": [], "lines": [28, 29, 30, 31, 32, 33, 34, 35], "home": null, "elsewhere": []}, {"id": "id-8691d64202", "name": "Compile the translated program", "text": "WHEN no earlier step that ran ended with a return code above 4, THE Online Program Build SHALL run the compiler (`IGYCRCTL`) with parameter 'NODYNAM,OBJECT,RENT,APOST,MAP,XREF' on the translated source (`&&SYSCIN`), using the copy libraries `CEE.SCEESAMP`, `CICSTS.CICS.SDFHCOB`, `MQ.SCSQCOBC` and `AWS.M2.COBCOPY`; add the object output to the temporary object file (`&&LOADSET`) and pass it on; delete the translated source (physical stores: `SYSIN`, `SYSLIB`, `SYSLIN`)", "reason": "[Pre-classified] Technical rule", "disp": "technical", "reqs": [], "lines": [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66], "home": null, "elsewhere": []}, {"id": "id-e735c67801", "name": "Write module entry and name cards", "text": "WHEN no earlier step that ran ended with a return code above 4, THE Online Program Build SHALL copy the control cards 'ENTRY IMSMQPGM' and 'NAME IMSMQPGM(R)' into a new temporary file of fixed-length 80-byte records (`&&COPYIMS`) and pass it to the link-edit (physical store: `SYSUT2`)", "reason": "[Pre-classified] Technical rule", "disp": "technical", "reqs": [], "lines": [71, 72, 73, 74, 75, 76, 77, 78, 79, 80], "home": null, "elsewhere": []}, {"id": "id-fdadac8fce", "name": "Write online interface stub include card", "text": "WHEN no earlier step that ran ended with a return code above 4, THE Online Program Build SHALL copy the control card 'INCLUDE SYSLIB(DFHELII)' into a new temporary file of fixed-length 80-byte records (`&&COPYLINK`) and pass it to the link-edit (physical store: `SYSUT2`)", "reason": "[Pre-classified] Technical rule", "disp": "technical", "reqs": [], "lines": [82, 83, 84, 85, 86, 87, 88, 89], "home": null, "elsewhere": []}, {"id": "id-d2c0ddcf6c", "name": "Write message queue stub include card", "text": "WHEN no earlier step that ran ended with a return code above 4, THE Online Program Build SHALL copy the control card 'INCLUDE CSQSTUB(CSQCSTUB)' into a new temporary file of fixed-length 80-byte records (`&&COPYMQ`) and pass it to the link-edit (physical store: `SYSUT2`)", "reason": "[Pre-classified] Technical rule", "disp": "technical", "reqs": [], "lines": [91, 92, 93, 94, 95, 96, 97, 98], "home": null, "elsewhere": []}, {"id": "id-fa4a7a8c47", "name": "Link-edit program into online load library", "text": "WHEN no earlier step that ran ended with a return code above 4, THE Online Program Build SHALL run the linkage editor (`IEWL`) with parameter 'LIST,XREF' over the interface-stub cards (`&&COPYLINK`), message-queue stub cards (`&&COPYMQ`), compiled object (`&&LOADSET`) and entry/name cards (`&&COPYIMS`); resolve modules from `MQ.SCSQLOAD`, `SYS1.LINKLIB`, `CEE.SCEELKED`, `CICSTS.CICS.SDFHLOAD` and `IMS.SDFSRESL`; write the module to the online load library (`AWS.M2.CICSLOAD(IMSMQPGM)`); delete the temporary inputs (physical stores: `CSQSTUB`, `SYSLIB`, `SYSLIN`, `SYSLMOD`)", "reason": "[Pre-classified] Technical rule", "disp": "technical", "reqs": [], "lines": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114], "home": null, "elsewhere": []}], "requirements": {}, "functions": [{"name": "Unassigned-Programs", "href": "../../programs/unassigned-programs/IMSMQCMP.html", "lines": {"technical": 114}, "rules": 6, "requirements": 0}]}</script>
+<script src="../../assets/dispositions.js"></script>
+<script src="../../assets/program.js"></script>
+</body>
+</html>

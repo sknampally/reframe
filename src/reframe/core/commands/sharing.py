@@ -14,23 +14,33 @@ def publish(args) -> int:
     from reframe.report.publish import publish as make
     try:
         folder = commands.find_run(args.run)
-        if args.to == "pages":
-            return _publish_pages(folder, getattr(args, "repo", None))
-        if args.to != "aws":
-            manifest = make(folder, Path(args.to).expanduser().resolve())
-            target = Path(args.to).expanduser()
-            commands.say(f"Published {len(manifest['files'])} pages to {target}; open index.html there.\n")
+        source = bool(getattr(args, "with_source", False))
+        to = getattr(args, "to", None) or default_folder(folder)
+        opening = bool(getattr(args, "open", False))
+        if opening and to in ("aws", "pages"):
+            raise Stop(Outcome.REFUSED, "--open opens a copy written to a folder; for the bucket, reframe reports open <project> opens the "
+                                        "latest copy with your AWS sign-in")
+        if to == "pages":
+            return _publish_pages(folder, getattr(args, "repo", None), source)
+        if to != "aws":
+            manifest = make(folder, Path(to).expanduser().resolve(), source)
+            target = Path(to).expanduser()
+            index = target.resolve() / "index.html"
+            commands.say(f"Published {len(manifest['files'])} pages to {target}" + ("; opening index.html.\n" if opening else "; open index.html there.\n"))
             from reframe.core import ui
             from reframe.report.publish import protected_warning
             if warning := protected_warning(target):
                 ui.warn(warning)
+            if opening:
+                from reframe.report.store import open_in_browser
+                open_in_browser(index)
             return 0
         import tempfile
         from reframe.report.store import Store, signed_in
         store = Store(signed_in(getattr(args, "profile", None), getattr(args, "region", None)))
         with tempfile.TemporaryDirectory() as scratch:
             copy = Path(scratch) / "copy"
-            manifest = make(folder, copy)
+            manifest = make(folder, copy, source)
             prefix = store.upload(copy, str(manifest["project"]), str(manifest["run"]), folder)
     except Stop as stop:
         return commands._fail(stop)
@@ -47,7 +57,13 @@ def publish(args) -> int:
     return 0
 
 
-def _publish_pages(folder: RunFolder, repo: str | None) -> int:
+def default_folder(folder: RunFolder) -> str:
+    """Where a copy goes when --to is not given: ~/reframe-reports/<project>, outside the folders macOS keeps private, so
+    the browser opens every page the index links to."""
+    return str(Path("~/reframe-reports") / str(folder.state.get("project") or folder.root.parent.name))
+
+
+def _publish_pages(folder: RunFolder, repo: str | None, source: bool = False) -> int:
     """S-16 (docs/release-1.md, section 3): the cleaned copy on the repository's gh-pages branch, after a typed yes."""
     import tempfile
     from reframe.report.pages import Pages
@@ -60,9 +76,11 @@ def _publish_pages(folder: RunFolder, repo: str | None) -> int:
     pages.signed_in()
     with tempfile.TemporaryDirectory() as scratch:
         copy = Path(scratch) / "copy"
-        manifest = make(folder, copy)
+        manifest = make(folder, copy, source)
         project, run = str(manifest["project"]), str(manifest["run"])
         commands.say(pages.warning(project, run))
+        if source:
+            commands.say("The site includes every source file of the snapshot, in full (--with-source).\n")
         if commands._prompt("Type yes to publish this public site, or anything else to stop: ").strip() != "yes":
             commands.say("Nothing was published.\n")
             return 0

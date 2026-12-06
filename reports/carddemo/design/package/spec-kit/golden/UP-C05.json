@@ -1,0 +1,499 @@
+{
+ "dataset": "UP-C05-GD",
+ "capability": "UP-C05",
+ "title": "Verify daily transactions against card and account",
+ "status": "draft",
+ "runs_as": "service",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "UP-C05-GD-01",
+   "capability": "UP-C05",
+   "rule": "UP-BR-022",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of UP-BR-022",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:157-162",
+    "app/cbl/CBTRN01C.cbl:188-193",
+    "app/cbl/CBTRN01C.cbl:252-467",
+    "app/cbl/CBTRN01C.cbl:469-489"
+   ],
+   "input": [
+    {
+     "field": "Daily transaction file",
+     "value": "any records",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The customer, card and transaction files are opened and closed, but no record is read from or written to them",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [
+    "UP-C05-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-02",
+   "capability": "UP-C05",
+   "rule": "UP-BR-023",
+   "rule_class": "formatting",
+   "from": "worked example 1 of UP-BR-023",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:155-197",
+    "app/cbl/CBTRN01C.cbl:202-225",
+    "app/cbl/CBTRN01C.cbl:469-489"
+   ],
+   "input": [
+    {
+     "field": "Daily transaction ID",
+     "value": "0000000000000123",
+     "kind": "id"
+    },
+    {
+     "field": "Amount",
+     "value": "25.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The whole 350-character record, starting with 0000000000000123, is written to the job log",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [
+    "UP-C05-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-03",
+   "capability": "UP-C05",
+   "rule": "UP-BR-031",
+   "rule_class": "error handling",
+   "from": "worked example 1 of UP-BR-031",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:157-162",
+    "app/cbl/CBTRN01C.cbl:188-193",
+    "app/cbl/CBTRN01C.cbl:252-467",
+    "app/cbl/CBTRN01C.cbl:469-489"
+   ],
+   "input": [
+    {
+     "field": "Cross-reference file open status",
+     "value": "'93'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'ERROR OPENING CROSS REF FILE' is displayed with the status and the job abends with code 999",
+    "literals": [
+     "ERROR OPENING CROSS REF FILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [
+    "UP-C05-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-04",
+   "capability": "UP-C05",
+   "rule": "UP-BR-026",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:164-186",
+    "app/cbl/CBTRN01C.cbl:227-239",
+    "app/cpy/CVTRA06Y.cpy:4-17",
+    "app/cpy/CVACT03Y.cpy:4-8"
+   ],
+   "input": [
+    {
+     "field": "Card number in card cross-reference",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Not checked",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'INVALID CARD NUMBER FOR XREF' and 'CARD NUMBER <card number> COULD NOT BE VERIFIED. SKIPPING TRANSACTION ID-<transaction id>'; continue with next record",
+    "literals": [
+     "INVALID CARD NUMBER FOR XREF",
+     "CARD NUMBER <card number> COULD NOT BE VERIFIED. SKIPPING TRANSACTION ID-<transaction id>"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-05",
+   "capability": "UP-C05",
+   "rule": "UP-BR-027",
+   "rule_class": "design note",
+   "from": "decision table 1, row 2",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:173-179",
+    "app/cbl/CBTRN01C.cbl:241-250",
+    "app/cpy/CVACT01Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Card number in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'SUCCESSFUL READ OF XREF' with card number, account ID and customer ID, then 'SUCCESSFUL READ OF ACCOUNT FILE'",
+    "literals": [
+     "SUCCESSFUL READ OF XREF",
+     "SUCCESSFUL READ OF ACCOUNT FILE"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-06",
+   "capability": "UP-C05",
+   "rule": "UP-BR-028",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:173-179",
+    "app/cbl/CBTRN01C.cbl:241-250",
+    "app/cpy/CVACT01Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Card number in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Account in account master",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'INVALID ACCOUNT NUMBER FOUND' and 'ACCOUNT <11-digit account number> NOT FOUND'; continue with next record",
+    "literals": [
+     "INVALID ACCOUNT NUMBER FOUND",
+     "ACCOUNT <11-digit account number> NOT FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-07",
+   "capability": "UP-C05",
+   "rule": "UP-BR-031",
+   "rule_class": "error handling",
+   "from": "decision table 2, row 1",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:157-162",
+    "app/cbl/CBTRN01C.cbl:188-193",
+    "app/cbl/CBTRN01C.cbl:252-467",
+    "app/cbl/CBTRN01C.cbl:469-489"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Open (any of the six files)",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "Not '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR OPENING ...', the file status and 'ABENDING PROGRAM'; abend with code 999 before processing any transaction",
+    "literals": [
+     "ERROR OPENING ...",
+     "ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-08",
+   "capability": "UP-C05",
+   "rule": "UP-BR-029",
+   "rule_class": "design note",
+   "from": "decision table 2, row 2",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:155-197",
+    "app/cbl/CBTRN01C.cbl:202-225",
+    "app/cbl/CBTRN01C.cbl:469-489"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Read daily transaction file",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "'10' (end of file)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Check last record once more, close all six files, display 'END OF EXECUTION OF PROGRAM CBTRN01C' and end normally",
+    "literals": [
+     "END OF EXECUTION OF PROGRAM CBTRN01C"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-09",
+   "capability": "UP-C05",
+   "rule": "UP-BR-032",
+   "rule_class": "error handling",
+   "from": "decision table 2, row 3",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:155-197",
+    "app/cbl/CBTRN01C.cbl:202-225",
+    "app/cbl/CBTRN01C.cbl:469-489"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Read daily transaction file",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "Other than '00' or '10'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR READING DAILY TRANSACTION FILE', the file status and 'ABENDING PROGRAM'; abend with code 999",
+    "literals": [
+     "ERROR READING DAILY TRANSACTION FILE",
+     "ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "UP-C05-GD-10",
+   "capability": "UP-C05",
+   "rule": "UP-BR-033",
+   "rule_class": "error handling",
+   "from": "decision table 2, row 4",
+   "program": "CBTRN01C",
+   "source": [
+    "app/cbl/CBTRN01C.cbl:157-162",
+    "app/cbl/CBTRN01C.cbl:188-193",
+    "app/cbl/CBTRN01C.cbl:252-467",
+    "app/cbl/CBTRN01C.cbl:469-489"
+   ],
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Close (any of the six files)",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "Not '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR CLOSING ...', the file status and 'ABENDING PROGRAM'; abend with code 999",
+    "literals": [
+     "ERROR CLOSING ...",
+     "ABENDING PROGRAM"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "UP-C05"
+    ],
+    "runs_as": "service"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 2,
+   "input": [
+    {
+     "field": "File operation",
+     "value": "Read cross-reference or account file",
+     "kind": "text"
+    },
+    {
+     "field": "File status",
+     "value": "Other than found or not found",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when a cross-reference or account lookup fails for a reason other than the record not being found."
+  }
+ ],
+ "counts": {
+  "cases": 10,
+  "edge": 6,
+  "from_examples": 3,
+  "from_tables": 7,
+  "uncovered": 1
+ }
+}

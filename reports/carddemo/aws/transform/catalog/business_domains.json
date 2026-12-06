@@ -1,0 +1,13 @@
+{
+  "document_version": 1,
+  "domains": [
+    {
+      "name": "Account Administration",
+      "description": "Manage the full lifecycle of account data including setup, payment configuration, data loading, branch migration, and reporting extraction."
+    },
+    {
+      "name": "Transaction Processing",
+      "description": "Handle all aspects of transaction activity including authorization, daily processing, interest posting, online entry, and reference data maintenance."
+    }
+  ]
+}

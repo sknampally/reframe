@@ -1,0 +1,143 @@
+# Daily Transaction Processing and Interest Posting - Batch Job Discovery
+# Generated: 2026-12-05T22:06:23Z
+# Source: TransformKG (Python discovery)
+
+function: DailyTransactionProcessingandInterestPosting
+jobs:
+  migrate:
+  - id: BAT-001
+    name: COMBTRAN
+    description: ''
+    programs:
+    - IDCAMS
+    - SORT
+    data_stores_read:
+    - AWS.M2.CARDDEMO.SYSTRAN
+    - AWS.M2.CARDDEMO.TRANSACT.BKUP
+    - AWS.M2.CARDDEMO.TRANSACT.COMBINED
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.TRANSACT.COMBINED
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-002
+    name: DISCGRP
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read:
+    - AWS.M2.CARDDEMO.DISCGRP.PS
+    - AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-003
+    name: INTCALC
+    description: ''
+    programs:
+    - CBACT04C
+    data_stores_read:
+    - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    - AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+    - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.SYSTRAN
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-004
+    name: POSTTRAN
+    description: ''
+    programs:
+    - CBTRN02C
+    data_stores_read:
+    - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+    - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    - AWS.M2.CARDDEMO.DALYTRAN.PS
+    - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.DALYREJS
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  - id: BAT-005
+    name: TCATBALF
+    description: ''
+    programs:
+    - IDCAMS
+    data_stores_read:
+    - AWS.M2.CARDDEMO.TCATBALF.PS
+    - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    classification_rationale: '[INFERRED: Classification uncertain — defaulting to
+      migrate]'
+  - id: BAT-006
+    name: TRANFILE
+    description: ''
+    programs:
+    - IDCAMS
+    - SDSF
+    data_stores_read:
+    - AWS.M2.CARDDEMO.DALYTRAN.PS.INIT
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    data_stores_write:
+    - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    classification_rationale: Invokes custom program(s) with business logic (migrate)
+  interface: []
+  setup: []
+  skip: []
+  inferred_dependencies:
+  - predecessor: COMBTRAN
+    successor: POSTTRAN
+    shared_dataset: AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    evidence: '[INFERRED] COMBTRAN writes, POSTTRAN reads'
+  - predecessor: DISCGRP
+    successor: INTCALC
+    shared_dataset: AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+    evidence: '[INFERRED] DISCGRP writes, INTCALC reads'
+  - predecessor: INTCALC
+    successor: COMBTRAN
+    shared_dataset: AWS.M2.CARDDEMO.SYSTRAN
+    evidence: '[INFERRED] INTCALC writes, COMBTRAN reads'
+  - predecessor: TCATBALF
+    successor: INTCALC
+    shared_dataset: AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    evidence: '[INFERRED] TCATBALF writes, INTCALC reads'
+  - predecessor: TCATBALF
+    successor: POSTTRAN
+    shared_dataset: AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+    evidence: '[INFERRED] TCATBALF writes, POSTTRAN reads'
+  - predecessor: TRANFILE
+    successor: POSTTRAN
+    shared_dataset: AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+    evidence: '[INFERRED] TRANFILE writes, POSTTRAN reads'
+  unresolved_data_sources:
+  - dataset: AWS.M2.CARDDEMO.TRANSACT.BKUP
+    consumed_by: COMBTRAN
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.DISCGRP.PS
+    consumed_by: DISCGRP
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    consumed_by: INTCALC
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+    consumed_by: POSTTRAN
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.DALYTRAN.PS
+    consumed_by: POSTTRAN
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.TCATBALF.PS
+    consumed_by: TCATBALF
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'
+  - dataset: AWS.M2.CARDDEMO.DALYTRAN.PS.INIT
+    consumed_by: TRANFILE
+    status: '[No producer found in this function — written by another capability or
+      externally provisioned]'

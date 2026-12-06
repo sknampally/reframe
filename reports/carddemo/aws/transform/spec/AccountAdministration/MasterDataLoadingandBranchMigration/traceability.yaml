@@ -1,0 +1,1460 @@
+function: MasterDataLoadingandBranchMigration
+generated_at: '2026-12-05T22:06:07Z'
+summary:
+  total_rules: 49
+  captured: 28
+  not_applicable: 21
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 49
+    written: 49
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 49
+      staged: 49
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 46
+    backed: 46
+    ungrounded: 0
+rules:
+- rule_id: id-521564a60d
+  program: ACCTFILE
+  disposition: captured
+  rule_name: Load account master from flat file
+  rule_text: 'THE Account Master Load SHALL copy every account record from the account
+    flat file (`AWS.M2.CARDDEMO.ACCTDATA.PS`) into the existing keyed account master
+    (`AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS`), using both datasets with shared access
+    (physical stores: `ACCTVSAM`)'
+  traceability_lines:
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  req_ids:
+  - REQ-F-001
+  - REQ-F-002
+  - REQ-F-003
+  - REQ-N-001
+- rule_id: id-b4929f2cc7
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Capture import errors in a separate file
+  rule_text: THE Customer Data Import SHALL create a new import error file (`AWS.M2.CARDDEMO.IMPORT.ERRORS`)
+    of fixed-length 132-byte records for the import run, cataloged when the step ends
+    and deleted if it fails
+  traceability_lines:
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+- rule_id: id-59831787ca
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Route run messages to job output
+  rule_text: THE Customer Data Import SHALL direct the import run's system and print
+    messages to the job's printed output
+  traceability_lines:
+  - 64
+  - 65
+- rule_id: id-193e6b69b5
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Run import setup then export processing
+  rule_text: THE Export Import Run SHALL perform run setup by opening the files, then
+    process the entire export file
+  traceability_lines:
+  - 165
+  - 167
+  - 168
+  - 174
+  - 190
+- rule_id: id-ba85a9bbda
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Process export records until end
+  rule_text: 'WHILE records remain in the export input file (`EXPORT-INPUT`) and the
+    end of file (`WS-EXPORT-EOF`) has not been reached, THE Export Record Processing
+    Loop SHALL process the current export record and read the next one, abending the
+    run if a read fails for any reason other than end of file (physical store: `EXPORT-INPUT`)'
+  traceability_lines:
+  - 248
+  - 250
+  - 252
+  - 254
+  - 255
+  - 256
+  - 259
+  - 261
+  - 263
+  - 266
+  - 267
+- rule_id: id-1af201aca6
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open export extract for reading
+  rule_text: IF the export extract cannot be opened successfully, THEN THE Data Import
+    File Preparation SHALL abend the run before opening any output files (`EXPORT-INPUT`)
+  traceability_lines:
+  - 196
+  - 198
+  - 199
+  - 202
+  - 203
+- rule_id: id-a53e208e64
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open business data output files
+  rule_text: 'IF any customer, account, card cross-reference, transaction or card
+    output file cannot be opened successfully, THEN THE Data Import File Preparation
+    SHALL abend the run at the failing file without opening the remaining files (physical
+    stores: `ACCOUNT-OUTPUT`, `CARD-OUTPUT`, `CUSTOMER-OUTPUT`, `TRANSACTION-OUTPUT`,
+    `XREF-OUTPUT`)'
+  traceability_lines:
+  - 205
+  - 206
+  - 209
+  - 210
+  - 212
+  - 213
+  - 216
+  - 217
+  - 219
+  - 220
+  - 223
+  - 224
+  - 226
+  - 227
+  - 230
+  - 231
+  - 233
+  - 234
+  - 237
+  - 238
+- rule_id: id-e0a6020248
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open error report file
+  rule_text: IF the error report file cannot be opened successfully, THEN THE Data
+    Import File Preparation SHALL abend the run before export record (`ERROR-OUTPUT`)
+    processing begins
+  traceability_lines:
+  - 240
+  - 241
+  - 244
+  - 245
+- rule_id: id-fefc695254
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Run import initialization then export processing
+  rule_text: THE Export Import Run SHALL prepare the run by opening all files, then
+    process every record of the export file
+  traceability_lines:
+  - 165
+  - 167
+  - 168
+- rule_id: id-c128bba512
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open import files or abend
+  rule_text: 'IF any import file fails to open, or a general error has been recorded,
+    THEN THE Import File Setup SHALL open the export input file and the customer,
+    account, cross-reference, transaction and card output files, and terminate the
+    run abnormally if any open is unsuccessful or the general error status (`WS-ERROR-STATUS`)
+    is not `''00''` (physical stores: `ACCOUNT-OUTPUT`, `CARD-OUTPUT`, `CUSTOMER-OUTPUT`,
+    `EXPORT-INPUT`, `TRANSACTION-OUTPUT`, `XREF-OUTPUT`)'
+  traceability_lines:
+  - 174
+  - 190
+  - 196
+  - 198
+  - 199
+  - 202
+  - 203
+  - 205
+  - 206
+  - 209
+  - 210
+  - 212
+  - 213
+  - 216
+  - 217
+  - 219
+  - 220
+  - 223
+  - 224
+  - 226
+  - 227
+  - 230
+  - 231
+  - 233
+  - 234
+  - 237
+  - 238
+  - 241
+  - 244
+  - 245
+- rule_id: id-9501a026f1
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on failed non-card output status
+  rule_text: IF the customer, account, cross-reference or transaction output status
+    is not successful while handling that record type, THEN THE Export Record Handlers
+    SHALL terminate the run abnormally
+  traceability_lines:
+  - 288
+  - 314
+  - 317
+  - 318
+  - 323
+  - 343
+  - 346
+  - 347
+  - 352
+  - 363
+  - 366
+  - 367
+  - 372
+  - 393
+  - 396
+  - 397
+- rule_id: id-f444dbce57
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open and verify import files
+  rule_text: 'IF any of the export, customer, account, cross-reference, transaction,
+    card or error files is not successfully opened, THEN THE Import File Preparation
+    SHALL open the export input for reading and the customer, account and cross-reference
+    outputs for writing, and abend the run if any file check fails (physical stores:
+    `ACCOUNT-OUTPUT`, `CUSTOMER-OUTPUT`, `EXPORT-INPUT`, `XREF-OUTPUT`)'
+  traceability_lines:
+  - 196
+  - 198
+  - 199
+  - 202
+  - 203
+  - 205
+  - 206
+  - 209
+  - 210
+  - 212
+  - 213
+  - 216
+  - 217
+  - 219
+  - 220
+  - 223
+  - 224
+  - 227
+  - 230
+  - 231
+  - 234
+  - 237
+  - 238
+  - 241
+  - 244
+  - 245
+- rule_id: id-1a68e675de
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on non-xref output failure
+  rule_text: IF the customer, account, transaction or card output file status is not
+    successful during processing, THEN THE Export Record Processing SHALL abend the
+    import run
+  traceability_lines:
+  - 288
+  - 314
+  - 317
+  - 318
+  - 323
+  - 343
+  - 346
+  - 347
+  - 372
+  - 393
+  - 396
+  - 397
+  - 402
+  - 416
+  - 419
+  - 420
+- rule_id: id-917ec41d5d
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open import files or abend
+  rule_text: IF any import file fails to open successfully, THEN THE Import File Setup
+    SHALL open the export input (`EXPORT-INPUT`), customer output (`CUSTOMER-OUTPUT`)
+    and account output (`ACCOUNT-OUTPUT`) files, and abend the run if the export,
+    customer, account, cross-reference, transaction, card or error file status is
+    not successful
+  traceability_lines:
+  - 196
+  - 198
+  - 199
+  - 202
+  - 203
+  - 205
+  - 206
+  - 209
+  - 210
+  - 212
+  - 213
+  - 216
+  - 217
+  - 220
+  - 223
+  - 224
+  - 227
+  - 230
+  - 231
+  - 234
+  - 237
+  - 238
+  - 241
+  - 244
+  - 245
+- rule_id: id-8300fafc1c
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abend on non-account output status failure
+  rule_text: IF the customer, cross-reference, transaction or card file status is
+    not successful while its record type is processed, THEN THE Record Type Handlers
+    SHALL abend the import run
+  traceability_lines:
+  - 288
+  - 314
+  - 317
+  - 318
+  - 352
+  - 363
+  - 366
+  - 367
+  - 372
+  - 393
+  - 396
+  - 397
+  - 402
+  - 416
+  - 419
+  - 420
+- rule_id: id-77e2ac72d5
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open export input and target output files
+  rule_text: 'IF any input or output file fails to open successfully, or the card
+    status (`WS-CARD-OK`) or error status (`WS-ERROR-OK`) is not successful, THEN
+    THE Export Import File Preparation SHALL open the export input file for reading
+    and the customer, account, cross-reference and transaction output files for writing,
+    and end the run abnormally on the first check that is not successful (physical
+    stores: `ACCOUNT-OUTPUT`, `CUSTOMER-OUTPUT`, `EXPORT-INPUT`, `TRANSACTION-OUTPUT`,
+    `XREF-OUTPUT`)'
+  traceability_lines:
+  - 174
+  - 190
+  - 196
+  - 198
+  - 199
+  - 202
+  - 203
+  - 205
+  - 206
+  - 209
+  - 210
+  - 212
+  - 213
+  - 216
+  - 217
+  - 219
+  - 220
+  - 223
+  - 224
+  - 226
+  - 227
+  - 230
+  - 231
+  - 234
+  - 237
+  - 238
+  - 241
+  - 244
+  - 245
+- rule_id: id-185535c917
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Process export records until end of file
+  rule_text: 'WHILE the export file (`EXPORT-INPUT`) has not reached end of file (`WS-EXPORT-EOF`
+    = `''10''`), THE Export File Processing SHALL read each export record in sequence
+    and route it for handling by record type, ending the run abnormally if a read
+    neither succeeds nor reaches end of file (physical store: `EXPORT-INPUT`)'
+  traceability_lines:
+  - 165
+  - 167
+  - 168
+  - 248
+  - 250
+  - 252
+  - 254
+  - 255
+  - 256
+  - 259
+  - 261
+  - 263
+  - 266
+  - 267
+- rule_id: id-db988bedcc
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abort on non-transaction output failures
+  rule_text: IF the customer, account, cross-reference or card output status is not
+    successful while handling that record type, THEN THE Export Record Output Handling
+    SHALL end the run abnormally
+  traceability_lines:
+  - 288
+  - 314
+  - 317
+  - 318
+  - 323
+  - 343
+  - 346
+  - 347
+  - 352
+  - 363
+  - 366
+  - 367
+  - 402
+  - 416
+  - 419
+  - 420
+- rule_id: id-d4e61496b3
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open import files and verify readiness
+  rule_text: IF the export file, the customer output file, or any of the account,
+    cross-reference, transaction, card or error file statuses is not successful ('00')
+    after opening, THEN THE Import File Setup SHALL open the export file (`EXPORT-INPUT`)
+    for reading and the customer output file (`CUSTOMER-OUTPUT`) for writing, and
+    abnormally end the run on any unsuccessful file status
+  traceability_lines:
+  - 196
+  - 198
+  - 199
+  - 202
+  - 203
+  - 205
+  - 206
+  - 209
+  - 210
+  - 213
+  - 216
+  - 217
+  - 220
+  - 223
+  - 224
+  - 227
+  - 230
+  - 231
+  - 234
+  - 237
+  - 238
+  - 241
+  - 244
+  - 245
+- rule_id: id-447144b9c4
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next export record
+  rule_text: IF an export record read is neither successful nor end of file, THEN
+    THE Export Record Reader SHALL read the next export record from the export file
+    (`EXPORT-INPUT`) and abnormally end the run when the read fails
+  traceability_lines:
+  - 259
+  - 261
+  - 263
+  - 266
+  - 267
+- rule_id: id-d1a34c1dc8
+  program: CBIMPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Abort on non-customer record status failure
+  rule_text: IF the account, cross-reference, transaction or card file status is not
+    successful ('00') during processing of that record type, THEN THE Non-Customer
+    Record Processing SHALL abnormally end the run
+  traceability_lines:
+  - 323
+  - 343
+  - 346
+  - 347
+  - 352
+  - 363
+  - 366
+  - 367
+  - 372
+  - 393
+  - 396
+  - 397
+  - 402
+  - 416
+  - 419
+  - 420
+- rule_id: id-1503408162
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Write imported account record
+  rule_text: WHEN an account export record (type 'A') is processed, THE Account Import
+    SHALL copy all account attributes from the export record into a cleared account
+    record, write it to the account output file (`ACCOUNT-OUTPUT`), and abend the
+    run if the write fails
+  traceability_lines:
+  - 323
+  - 325
+  - 328
+  - 329
+  - 330
+  - 331
+  - 332
+  - 333
+  - 334
+  - 335
+  - 336
+  - 337
+  - 338
+  - 339
+  - 341
+  - 343
+  - 346
+  - 347
+  req_id: REQ-F-028
+- rule_id: id-d76349f50f
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Write card cross-reference record
+  rule_text: WHEN a card cross-reference export record (type `'X'`) is processed,
+    THE Card Cross-Reference Import SHALL build the cross-reference record linking
+    the card number to its customer and account identifiers, write it to the cross-reference
+    output (`XREF-OUTPUT`), and abend the run if the write fails
+  traceability_lines:
+  - 352
+  - 354
+  - 357
+  - 358
+  - 359
+  - 361
+  - 363
+  - 366
+  - 367
+  req_id: REQ-F-029
+- rule_id: id-82eacc1df8
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Import card record to card file
+  rule_text: WHEN a card data export record (type `'D'`) is processed, THE Card Record
+    Import SHALL map the export card number, account id, verification code, embossed
+    name, expiration date and active status into a new card record, write it to the
+    card output file (`CARD-OUTPUT`), and terminate the run abnormally if the write
+    is unsuccessful
+  traceability_lines:
+  - 402
+  - 404
+  - 407
+  - 408
+  - 409
+  - 410
+  - 411
+  - 412
+  - 414
+  - 416
+  - 419
+  - 420
+  req_ids:
+  - REQ-F-031
+  - REQ-F-032
+- rule_id: id-e1b2a5240c
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Split export data into normalized import files
+  rule_text: 'THE Customer Data Import SHALL run the import program (`CBIMPORT`) reading
+    the shared export data file (`AWS.M2.CARDDEMO.EXPORT.DATA`) and writing new customer
+    (`AWS.M2.CARDDEMO.CUSTDATA.IMPORT`, fixed-length 500-byte records), account (`AWS.M2.CARDDEMO.ACCTDATA.IMPORT`,
+    fixed-length 300-byte records), card cross-reference (`AWS.M2.CARDDEMO.CARDXREF.IMPORT`,
+    fixed-length 50-byte records) and transaction (`AWS.M2.CARDDEMO.TRANSACT.IMPORT`,
+    fixed-length 350-byte records) import files, each cataloged when the step ends
+    and deleted if it fails (physical stores: `ACCTOUT`, `CUSTOUT`, `ERROUT`, `EXPFILE`,
+    `TRNXOUT`, `XREFOUT`)'
+  traceability_lines:
+  - 22
+  - 23
+  - 24
+  - 28
+  - 29
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  req_ids:
+  - REQ-F-023
+  - REQ-N-003
+  - REQ-N-004
+- rule_id: id-237cab62c6
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Route export record by record type
+  rule_text: WHEN an export record of type 'C', 'A', 'X', 'T' or 'D' is read, THE
+    Export Record Router SHALL route customer ('C'), account ('A'), cross-reference
+    ('X'), transaction ('T') and card ('D') records to their respective processing
+    steps
+  traceability_lines:
+  - 270
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 279
+  - 280
+  - 281
+  - 282
+  - 285
+  req_id: REQ-F-025
+- rule_id: id-7eb5fdd903
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Process every export record until end
+  rule_text: WHILE export records remain to be read (end of export file `WS-EXPORT-EOF`
+    '10' not yet reached), THE Export Record Processing SHALL process each export
+    record by type and read the next record until the export file is exhausted
+  traceability_lines:
+  - 248
+  - 250
+  - 252
+  - 254
+  - 255
+  - 256
+  req_id: REQ-F-024
+- rule_id: id-2e9f54af2f
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Build and write customer record
+  rule_text: WHEN a customer export record (type 'C') is processed, THE Customer Record
+    Import SHALL map the exported customer identity, name, address, phone, identification,
+    birth date, funds-transfer account, card-holder indicator and credit score fields
+    into a customer record, write it to the customer output file (`CUSTOMER-OUTPUT`),
+    and abnormally end the run if the write fails
+  traceability_lines:
+  - 288
+  - 290
+  - 293
+  - 294
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 300
+  - 301
+  - 302
+  - 303
+  - 304
+  - 305
+  - 306
+  - 307
+  - 308
+  - 309
+  - 310
+  - 312
+  - 314
+  - 317
+  - 318
+  req_id: REQ-F-027
+- rule_id: id-749020eb8b
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Route customer export records
+  rule_text: WHEN an export record with record type (`EXPORT-REC-TYPE`) `'C'` (customer)
+    is processed, THE Export Record Routing SHALL route the record to customer record
+    processing, and abend the run if the customer output file status (`WS-CUSTOMER-STATUS`)
+    is not successful (`'00'`)
+  traceability_lines:
+  - 270
+  - 272
+  - 273
+  - 274
+  - 288
+  - 314
+  - 317
+  - 318
+  req_ids:
+  - REQ-F-025
+  - REQ-F-026
+- rule_id: id-4fda84540b
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Route account export records
+  rule_text: WHEN an export record with record type (`EXPORT-REC-TYPE`) `'A'` (account)
+    is processed, THE Export Record Routing SHALL route the record to account record
+    processing, and abend the run if the account output file status (`WS-ACCOUNT-STATUS`)
+    is not successful (`'00'`)
+  traceability_lines:
+  - 275
+  - 276
+  - 323
+  - 343
+  - 346
+  - 347
+  req_ids:
+  - REQ-F-025
+  - REQ-F-026
+- rule_id: id-7be913db6b
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Route card cross-reference export records
+  rule_text: WHEN an export record with record type (`EXPORT-REC-TYPE`) `'X'` (card
+    cross-reference) is processed, THE Export Record Routing SHALL route the record
+    to cross-reference record processing, and abend the run if the cross-reference
+    output file status (`WS-XREF-STATUS`) is not successful (`'00'`)
+  traceability_lines:
+  - 277
+  - 278
+  - 352
+  - 363
+  - 366
+  - 367
+  req_ids:
+  - REQ-F-025
+  - REQ-F-026
+- rule_id: id-8d89cb43a6
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Route transaction export records
+  rule_text: WHEN an export record with record type (`EXPORT-REC-TYPE`) `'T'` (transaction)
+    is processed, THE Export Record Routing SHALL route the record to transaction
+    record processing, and abend the run if the transaction output file status (`WS-TRANSACTION-STATUS`)
+    is not successful (`'00'`)
+  traceability_lines:
+  - 279
+  - 280
+  - 372
+  - 393
+  - 396
+  - 397
+  req_ids:
+  - REQ-F-025
+  - REQ-F-026
+- rule_id: id-766d0beca0
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Route card export records
+  rule_text: WHEN an export record with record type (`EXPORT-REC-TYPE`) `'D'` (card)
+    is processed, THE Export Record Routing SHALL route the record to card record
+    processing, and abend the run if the card output file status (`WS-CARD-STATUS`)
+    is not successful (`'00'`)
+  traceability_lines:
+  - 281
+  - 282
+  - 402
+  - 416
+  - 419
+  - 420
+  req_ids:
+  - REQ-F-025
+  - REQ-F-026
+- rule_id: id-5c4bbaf87a
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Report unknown export record type
+  rule_text: IF an export record's type is not 'C', 'A', 'X', 'T' or 'D', THEN THE
+    Export Record Router SHALL write an error line with the current timestamp, the
+    record type, the sequence number and the message 'Unknown record type encountered'
+    to the error report file (`ERROR-OUTPUT`)
+  traceability_lines:
+  - 283
+  - 284
+  - 285
+  - 425
+  - 429
+  - 430
+  - 431
+  - 432
+  - 434
+  - 437
+  - 439
+  req_id: REQ-F-033
+- rule_id: id-3a92111384
+  program: CBIMPORT
+  disposition: captured
+  rule_name: Write transaction record from export data
+  rule_text: WHEN an export record of transaction type ('T') is processed, THE Transaction
+    Import SHALL build a transaction record from the export transaction fields and
+    write it to the transaction output file (`TRANSACTION-OUTPUT`), ending the run
+    abnormally if the write fails
+  traceability_lines:
+  - 372
+  - 374
+  - 377
+  - 378
+  - 379
+  - 380
+  - 381
+  - 382
+  - 383
+  - 384
+  - 385
+  - 386
+  - 387
+  - 388
+  - 389
+  - 391
+  - 393
+  - 396
+  - 397
+  req_id: REQ-F-030
+- rule_id: id-13a151e8dc
+  program: XREFFILE
+  disposition: captured
+  rule_name: Load card cross-reference into keyed store
+  rule_text: 'THE Card Cross-Reference Load SHALL copy all card cross-reference records
+    from the flat file (`AWS.M2.CARDDEMO.CARDXREF.PS`) into the keyed card cross-reference
+    file (`AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS`), using both datasets in shared mode
+    (physical stores: `XREFDATA`, `XREFVSAM`)'
+  traceability_lines:
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  req_ids:
+  - REQ-F-037
+  - REQ-F-038
+  - REQ-F-040
+  - REQ-N-006
+- rule_id: id-f4e5f3db69
+  program: XREFFILE
+  disposition: captured
+  rule_name: Build alternate index for cross-reference
+  rule_text: WHEN the keyed card cross-reference file has been loaded from the flat
+    file, THE Card Cross-Reference Indexing SHALL build the alternate index (`AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX`)
+    from the records of the keyed card cross-reference file (`AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS`)
+  traceability_lines:
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  req_ids:
+  - REQ-F-039
+  - REQ-F-040
+- rule_id: id-e7fe0c329d
+  program: CARDFILE
+  disposition: captured
+  rule_name: Load card master from flat file
+  rule_text: 'THE Card Master Load SHALL copy every card record from the card flat
+    file (`AWS.M2.CARDDEMO.CARDDATA.PS`) into the keyed card master file (`AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS`),
+    using both existing data sets in shared mode (physical stores: `CARDVSAM`)'
+  traceability_lines:
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  req_ids:
+  - REQ-F-004
+  - REQ-F-005
+- rule_id: id-f5b822a616
+  program: CARDFILE
+  disposition: captured
+  rule_name: Build card alternate index
+  rule_text: WHEN the card master has been loaded from the card flat file, THE Card
+    Master Indexing SHALL build the alternate index (`AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX`)
+    from the records of the card master file (`AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS`),
+    providing a secondary keyed access path to card records
+  traceability_lines:
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  req_id: REQ-F-006
+- rule_id: id-385e970d17
+  program: CUSTFILE
+  disposition: captured
+  rule_name: Load customer master from flat file
+  rule_text: THE Customer Master Load SHALL copy every customer record from the customer
+    flat file (`CUSTDATA`, `AWS.M2.CARDDEMO.CUSTDATA.PS`) into the keyed customer
+    master (`CUSTVSAM`, `AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS`), using both existing
+    datasets in shared mode
+  traceability_lines:
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  req_ids:
+  - REQ-F-034
+  - REQ-F-035
+  - REQ-F-036
+  - REQ-N-005
+- rule_id: id-1a2c2ee37b
+  program: CBEXPORT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open source and export files
+  rule_text: 'IF any source file or the export file fails to open, THEN THE Export
+    File Handler SHALL abend the export run; otherwise open all five source files
+    for reading and the export file for writing (physical stores: `ACCOUNT-INPUT`,
+    `CARD-INPUT`, `CUSTOMER-INPUT`, `EXPORT-OUTPUT`, `TRANSACTION-INPUT`, `XREF-INPUT`)'
+  traceability_lines:
+  - 198
+  - 200
+  - 201
+  - 204
+  - 205
+  - 207
+  - 208
+  - 211
+  - 212
+  - 214
+  - 215
+  - 218
+  - 219
+  - 221
+  - 222
+  - 225
+  - 226
+  - 228
+  - 229
+  - 232
+  - 233
+  - 235
+  - 236
+  - 239
+  - 240
+- rule_id: id-30073acdf1
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Run the five-entity export in order
+  rule_text: THE Portfolio Data Export SHALL prepare the run, then export customers,
+    accounts, card cross-references, transactions and cards in that order
+  traceability_lines:
+  - 149
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  req_ids:
+  - REQ-F-008
+  - REQ-F-009
+- rule_id: id-38b98ce7bc
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Generate the export run timestamp
+  rule_text: THE Export Run Preparation SHALL build a single run timestamp in the
+    form YYYY-MM-DD HH:MM:SS followed by '.00' from the current date and time, for
+    use on all export records
+  traceability_lines:
+  - 161
+  - 165
+  - 166
+  - 172
+  - 175
+  - 176
+  - 179
+  - 180
+  - 181
+  - 182
+  - 185
+  - 186
+  - 187
+  - 188
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  req_ids:
+  - REQ-F-008
+  - REQ-F-010
+- rule_id: id-8071df2b3a
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Export each customer record
+  rule_text: 'WHILE customer records remain in the customer file, THE Customer Export
+    SHALL write one export record of type ''C'' per customer, carrying the run timestamp,
+    the next sequence number, branch ''0001'', region ''NORTH'' and all customer fields,
+    and abend on a read or write failure (physical stores: `CUSTOMER-INPUT`, `EXPORT-OUTPUT`)'
+  traceability_lines:
+  - 243
+  - 247
+  - 249
+  - 250
+  - 251
+  - 252
+  - 258
+  - 260
+  - 262
+  - 265
+  - 266
+  - 269
+  - 271
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 279
+  - 282
+  - 283
+  - 284
+  - 285
+  - 286
+  - 287
+  - 288
+  - 289
+  - 290
+  - 291
+  - 292
+  - 293
+  - 294
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 301
+  - 303
+  - 306
+  - 307
+  req_id: REQ-F-014
+- rule_id: id-3492ecd8a0
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Export each account record
+  rule_text: 'WHILE account records remain in the account file, THE Account Export
+    SHALL write one export record of type ''A'' per account, carrying the run timestamp,
+    the next sequence number, branch ''0001'', region ''NORTH'' and all account fields,
+    and abend on a read or write failure (physical stores: `ACCOUNT-INPUT`, `EXPORT-OUTPUT`)'
+  traceability_lines:
+  - 312
+  - 316
+  - 318
+  - 319
+  - 320
+  - 321
+  - 327
+  - 329
+  - 331
+  - 334
+  - 335
+  - 338
+  - 340
+  - 343
+  - 344
+  - 345
+  - 346
+  - 347
+  - 348
+  - 351
+  - 352
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  - 358
+  - 359
+  - 360
+  - 361
+  - 362
+  - 364
+  - 366
+  - 369
+  - 370
+  req_ids:
+  - REQ-F-015
+  - REQ-F-020
+- rule_id: id-1c300fef7c
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Export each card cross-reference record
+  rule_text: 'WHILE cross-reference records remain in the cross-reference file, THE
+    Card Cross-Reference Export SHALL write one export record of type ''X'' per cross-reference
+    linking card, customer and account, with the run timestamp, the next sequence
+    number, branch ''0001'' and region ''NORTH'', and abend on a read or write failure
+    (physical stores: `EXPORT-OUTPUT`, `XREF-INPUT`)'
+  traceability_lines:
+  - 376
+  - 380
+  - 382
+  - 383
+  - 384
+  - 385
+  - 391
+  - 393
+  - 395
+  - 398
+  - 399
+  - 402
+  - 404
+  - 407
+  - 408
+  - 409
+  - 410
+  - 411
+  - 412
+  - 415
+  - 416
+  - 417
+  - 419
+  - 421
+  - 424
+  - 425
+  req_ids:
+  - REQ-F-012
+  - REQ-F-013
+  - REQ-F-016
+  - REQ-F-019
+  - REQ-F-020
+- rule_id: id-4696944309
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Export each transaction record
+  rule_text: 'WHILE transaction records remain in the transaction file, THE Transaction
+    Export SHALL write one export record of type ''T'' per transaction, carrying the
+    run timestamp, the next sequence number, branch ''0001'', region ''NORTH'' and
+    all transaction and merchant fields, and abend on a read or write failure (physical
+    stores: `EXPORT-OUTPUT`, `TRANSACTION-INPUT`)'
+  traceability_lines:
+  - 431
+  - 435
+  - 437
+  - 438
+  - 439
+  - 440
+  - 446
+  - 448
+  - 450
+  - 453
+  - 454
+  - 457
+  - 459
+  - 462
+  - 463
+  - 464
+  - 465
+  - 466
+  - 467
+  - 470
+  - 471
+  - 472
+  - 473
+  - 474
+  - 475
+  - 476
+  - 477
+  - 478
+  - 479
+  - 480
+  - 481
+  - 482
+  - 484
+  - 486
+  - 489
+  - 490
+  req_ids:
+  - REQ-F-012
+  - REQ-F-017
+  - REQ-F-020
+- rule_id: id-0842b702db
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Export each payment card record
+  rule_text: 'WHILE card records remain in the card file, THE Card Export SHALL write
+    one export record of type ''D'' per card, carrying the run timestamp, the next
+    sequence number, branch ''0001'', region ''NORTH'' and all card fields including
+    the CVV, and abend on a read or write failure (physical stores: `CARD-INPUT`,
+    `EXPORT-OUTPUT`)'
+  traceability_lines:
+  - 496
+  - 500
+  - 502
+  - 503
+  - 504
+  - 505
+  - 511
+  - 513
+  - 515
+  - 518
+  - 519
+  - 522
+  - 524
+  - 527
+  - 528
+  - 529
+  - 530
+  - 531
+  - 532
+  - 535
+  - 536
+  - 537
+  - 538
+  - 539
+  - 540
+  - 542
+  - 544
+  - 547
+  - 548
+  req_ids:
+  - REQ-F-011
+  - REQ-F-012
+  - REQ-F-013
+  - REQ-F-018
+  - REQ-F-019
+  - REQ-F-020
+  - REQ-F-021
+- rule_id: id-9424121812
+  program: CBEXPORT
+  disposition: captured
+  rule_name: Run the card data export
+  rule_text: THE Card Data Export SHALL run the export program (`CBEXPORT`) with the
+    customer master (`CUSTFILE`), account master (`ACCTFILE`), card cross-reference
+    (`XREFFILE`), transaction master (`TRANSACT`) and card master (`CARDFILE`) as
+    inputs and the export file (`EXPFILE`) as its documented output, all shared (`SHR`)
+    with other users, and direct its messages to the job's printed output
+  traceability_lines:
+  - 43
+  - 44
+  - 45
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 62
+  - 63
+  - 67
+  - 68
+  req_ids:
+  - REQ-F-007
+  - REQ-F-022
+  - REQ-N-002
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-521564a60d
+- req_id: REQ-F-002
+  rule_ids:
+  - id-521564a60d
+- req_id: REQ-F-003
+  rule_ids:
+  - id-521564a60d
+- req_id: REQ-F-004
+  rule_ids:
+  - id-e7fe0c329d
+- req_id: REQ-F-005
+  rule_ids:
+  - id-e7fe0c329d
+- req_id: REQ-F-006
+  rule_ids:
+  - id-f5b822a616
+- req_id: REQ-F-007
+  rule_ids:
+  - id-9424121812
+- req_id: REQ-F-008
+  rule_ids:
+  - id-30073acdf1
+  - id-38b98ce7bc
+- req_id: REQ-F-009
+  rule_ids:
+  - id-30073acdf1
+- req_id: REQ-F-010
+  rule_ids:
+  - id-38b98ce7bc
+- req_id: REQ-F-011
+  rule_ids:
+  - id-0842b702db
+- req_id: REQ-F-012
+  rule_ids:
+  - id-1c300fef7c
+  - id-4696944309
+  - id-0842b702db
+- req_id: REQ-F-013
+  rule_ids:
+  - id-1c300fef7c
+  - id-0842b702db
+- req_id: REQ-F-014
+  rule_ids:
+  - id-8071df2b3a
+- req_id: REQ-F-015
+  rule_ids:
+  - id-3492ecd8a0
+- req_id: REQ-F-016
+  rule_ids:
+  - id-1c300fef7c
+- req_id: REQ-F-017
+  rule_ids:
+  - id-4696944309
+- req_id: REQ-F-018
+  rule_ids:
+  - id-0842b702db
+- req_id: REQ-F-019
+  rule_ids:
+  - id-1c300fef7c
+  - id-0842b702db
+- req_id: REQ-F-020
+  rule_ids:
+  - id-3492ecd8a0
+  - id-1c300fef7c
+  - id-4696944309
+  - id-0842b702db
+- req_id: REQ-F-021
+  rule_ids:
+  - id-0842b702db
+- req_id: REQ-F-022
+  rule_ids:
+  - id-9424121812
+- req_id: REQ-F-023
+  rule_ids:
+  - id-e1b2a5240c
+- req_id: REQ-F-024
+  rule_ids:
+  - id-7eb5fdd903
+- req_id: REQ-F-025
+  rule_ids:
+  - id-237cab62c6
+  - id-749020eb8b
+  - id-4fda84540b
+  - id-7be913db6b
+  - id-8d89cb43a6
+  - id-766d0beca0
+- req_id: REQ-F-026
+  rule_ids:
+  - id-749020eb8b
+  - id-4fda84540b
+  - id-7be913db6b
+  - id-8d89cb43a6
+  - id-766d0beca0
+- req_id: REQ-F-027
+  rule_ids:
+  - id-2e9f54af2f
+- req_id: REQ-F-028
+  rule_ids:
+  - id-1503408162
+- req_id: REQ-F-029
+  rule_ids:
+  - id-d76349f50f
+- req_id: REQ-F-030
+  rule_ids:
+  - id-3a92111384
+- req_id: REQ-F-031
+  rule_ids:
+  - id-82eacc1df8
+- req_id: REQ-F-032
+  rule_ids:
+  - id-82eacc1df8
+- req_id: REQ-F-033
+  rule_ids:
+  - id-5c4bbaf87a
+- req_id: REQ-F-034
+  rule_ids:
+  - id-385e970d17
+- req_id: REQ-F-035
+  rule_ids:
+  - id-385e970d17
+- req_id: REQ-F-036
+  rule_ids:
+  - id-385e970d17
+- req_id: REQ-F-037
+  rule_ids:
+  - id-13a151e8dc
+- req_id: REQ-F-038
+  rule_ids:
+  - id-13a151e8dc
+- req_id: REQ-F-039
+  rule_ids:
+  - id-f4e5f3db69
+- req_id: REQ-F-040
+  rule_ids:
+  - id-13a151e8dc
+  - id-f4e5f3db69
+- req_id: REQ-N-001
+  rule_ids:
+  - id-521564a60d
+- req_id: REQ-N-002
+  rule_ids:
+  - id-9424121812
+- req_id: REQ-N-003
+  rule_ids:
+  - id-e1b2a5240c
+- req_id: REQ-N-004
+  rule_ids:
+  - id-e1b2a5240c
+- req_id: REQ-N-005
+  rule_ids:
+  - id-385e970d17
+- req_id: REQ-N-006
+  rule_ids:
+  - id-13a151e8dc

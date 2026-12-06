@@ -61,11 +61,13 @@ STACK = "React with TypeScript; Java 21 with Spring Boot; PostgreSQL"
 
 
 def written(data):
-    """What the step writes: a summary each, a criterion for each requirement that needs one, a note for each technical rule."""
+    """What the step writes: a summary each, the business need its requirements serve (P4-15), a criterion for each
+    requirement that needs one, a note for each technical rule."""
     found = []
     for c in data["capabilities"]:
         rules = {q["code"]: q["rules"] for q in c["requirements"]}
         found.append({"key": c["key"], "summary": f"{c['title']}, for the people who need it.",
+                      "needs": [{"text": f"The system shall let people {c['title'].lower()}.", "requirements": list(rules)}],
                       "acceptance": [{"requirement": code, "rules": rules[code], "given": "a user ADMIN001 exists", "when": "they sign on",
                                       "then": "the user is looked up by ID"} for code in c["needs_criteria"]],
                       "design_notes": [{"rule": k, "note": "A keyed lookup of the user by ID."} for k in c["technical_rules"]]})

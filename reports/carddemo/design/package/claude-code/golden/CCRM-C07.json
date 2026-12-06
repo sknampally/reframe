@@ -1,0 +1,1616 @@
+{
+ "dataset": "CCRM-C07-GD",
+ "capability": "CCRM-C07",
+ "title": "Find a card to update",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CCRM-C07-GD-01",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-072",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-072",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:388-394",
+    "app/cbl/COCRDUPC.cbl:502-511",
+    "app/cbl/COCRDUPC.cbl:1084-1085",
+    "app/cbl/COCRDUPC.cbl:1140-1142",
+    "app/cbl/COCRDUPC.cbl:162-163"
+   ],
+   "input": [
+    {
+     "field": "Arrived from",
+     "value": "main menu option 5 'Credit Card Update' (COMEN01C)",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "ENTER",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The empty card update screen is shown with 'Please enter Account and Card Number'; no card data is read.",
+    "literals": [
+     "Please enter Account and Card Number"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-02",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-072",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-072",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:388-394",
+    "app/cbl/COCRDUPC.cbl:502-511",
+    "app/cbl/COCRDUPC.cbl:1084-1085",
+    "app/cbl/COCRDUPC.cbl:1140-1142",
+    "app/cbl/COCRDUPC.cbl:162-163"
+   ],
+   "input": [
+    {
+     "field": "Started by",
+     "value": "transaction CCUP with no prior data",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The empty search screen is shown and the program waits for account and card number.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-03",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-073",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-073",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1138-1142",
+    "app/cbl/COCRDUPC.cbl:162-163",
+    "app/cbl/COCRDUPC.cbl:517-525"
+   ],
+   "input": [
+    {
+     "field": "Arrived from",
+     "value": "main menu",
+     "kind": "text"
+    },
+    {
+     "field": "Entry",
+     "value": "first entry",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Please enter Account and Card Number' is shown.",
+    "literals": [
+     "Please enter Account and Card Number"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-04",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-073",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-073",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1138-1142",
+    "app/cbl/COCRDUPC.cbl:162-163",
+    "app/cbl/COCRDUPC.cbl:517-525"
+   ],
+   "input": [
+    {
+     "field": "Previous update result",
+     "value": "'Changes committed to database'",
+     "kind": "status"
+    },
+    {
+     "field": "Key pressed",
+     "value": "ENTER",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The search keys are cleared and 'Please enter Account and Card Number' is shown.",
+    "literals": [
+     "Please enter Account and Card Number"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-05",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-074",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-074",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1139-1144",
+    "app/cbl/COCRDUPC.cbl:162-163",
+    "app/cbl/COCRDUPC.cbl:278-280",
+    "app/cbl/COCRDUPC.cbl:502-527"
+   ],
+   "input": [
+    {
+     "field": "entry",
+     "value": "from main menu",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen shows 'Please enter Account and Card Number'",
+    "literals": [
+     "Please enter Account and Card Number"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-06",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-074",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-074",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1139-1144",
+    "app/cbl/COCRDUPC.cbl:162-163",
+    "app/cbl/COCRDUPC.cbl:278-280",
+    "app/cbl/COCRDUPC.cbl:502-527"
+   ],
+   "input": [
+    {
+     "field": "account",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen shows 'Please enter Account and Card Number' with the error for the missing account",
+    "literals": [
+     "Please enter Account and Card Number"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-07",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-078",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-078",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1084-1086",
+    "app/cbl/COCRDUPC.cbl:1099-1106"
+   ],
+   "input": [
+    {
+     "field": "update state",
+     "value": "no card fetched",
+     "kind": "status"
+    },
+    {
+     "field": "account entered",
+     "value": "abc (invalid)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen comes back with the name, status and expiry fields empty.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-08",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-079",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-079",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1084-1097"
+   ],
+   "input": [
+    {
+     "field": "account",
+     "value": "00000000011",
+     "kind": "id"
+    },
+    {
+     "field": "card number",
+     "value": "0",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The account shows 00000000011 and the card number field is empty.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-09",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-080",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-080",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1168-1208",
+    "app/cbl/COCRDUPC.cbl:276-290",
+    "app/cbl/COCRDUPC.cbl:988-1001"
+   ],
+   "input": [
+    {
+     "field": "entry",
+     "value": "from main menu",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Account and card number are editable; card fields are protected",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-10",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-083",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-083",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:185-186"
+   ],
+   "input": [
+    {
+     "field": "Card details fetched",
+     "value": "no",
+     "kind": "id"
+    },
+    {
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "Card name",
+     "value": "J0HN",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Only the account and card numbers are checked; the card name is ignored and not checked.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-16"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-11",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-084",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-084",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "Card name typed",
+     "value": "JANE DOE",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Only the two search keys are checked; the typed name is discarded.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-17"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-12",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-085",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-085",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:645-651",
+    "app/cbl/COCRDUPC.cbl:721-756",
+    "app/cbl/COCRDUPC.cbl:177-178",
+    "app/cbl/COCRDUPC.cbl:589-596"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000000",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; message 'Account number not provided'.",
+    "literals": [
+     "Account number not provided"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-18"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-13",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-085",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-085",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:645-651",
+    "app/cbl/COCRDUPC.cbl:721-756",
+    "app/cbl/COCRDUPC.cbl:177-178",
+    "app/cbl/COCRDUPC.cbl:589-596"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; message 'Account number not provided'.",
+    "literals": [
+     "Account number not provided"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-19"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-14",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-086",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-086",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:645-651",
+    "app/cbl/COCRDUPC.cbl:721-756",
+    "app/cbl/COCRDUPC.cbl:177-178",
+    "app/cbl/COCRDUPC.cbl:589-596"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "1234ABC8901",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; message 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'.",
+    "literals": [
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-20"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-15",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-087",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-087",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:645-651",
+    "app/cbl/COCRDUPC.cbl:721-756",
+    "app/cbl/COCRDUPC.cbl:177-178",
+    "app/cbl/COCRDUPC.cbl:589-596"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000001",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The account number is accepted and used for the card lookup.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-21"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-16",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-088",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-088",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "0000000000000000",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; message 'Card number not provided'.",
+    "literals": [
+     "Card number not provided"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-22"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-17",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-088",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-088",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "*",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; the card message is not shown because the account message was set first.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-23"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-18",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-089",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-089",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "41111111111111X1",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; message 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'.",
+    "literals": [
+     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-24"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-19",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-089",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-089",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; same message, because the short entry is padded with spaces and is not numeric.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-25"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-20",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-091",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-091",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:185-186"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; message 'No input received'.",
+    "literals": [
+     "No input received"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-27"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-21",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-092",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-092",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'No input received'.",
+    "literals": [
+     "No input received"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-28"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-22",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-093",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-093",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "41111111111111X1",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No card file read; the error message is shown.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-29"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-23",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-094",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-094",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1343-1372",
+    "app/cbl/COCRDUPC.cbl:1376-1413",
+    "app/cbl/COCRDUPC.cbl:130-149",
+    "app/cbl/COCRDUPC.cbl:160-161",
+    "app/cbl/COCRDUPC.cbl:202-203",
+    "app/cbl/COCRDUPC.cbl:954-966"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000099999",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (belongs to account 00000012345)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The card is found and its details are shown for update; the mismatched account is not reported.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-30"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-24",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-095",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-095",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1343-1372",
+    "app/cbl/COCRDUPC.cbl:1376-1413",
+    "app/cbl/COCRDUPC.cbl:130-149",
+    "app/cbl/COCRDUPC.cbl:160-161",
+    "app/cbl/COCRDUPC.cbl:202-203",
+    "app/cbl/COCRDUPC.cbl:954-966"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4999999999999999 (not on file)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; both search fields flagged; message 'Did not find cards for this search condition'.",
+    "literals": [
+     "Did not find cards for this search condition"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C07-AC-31"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-25",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-092",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number entered",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "blank",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'No input received' in place of any other message",
+    "literals": [
+     "No input received"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-26",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-085",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:645-651",
+    "app/cbl/COCRDUPC.cbl:721-756",
+    "app/cbl/COCRDUPC.cbl:177-178",
+    "app/cbl/COCRDUPC.cbl:589-596"
+   ],
+   "input": [
+    {
+     "field": "Account number entered",
+     "value": "blank, '*' or all zeros",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; show 'Account number not provided'",
+    "literals": [
+     "Account number not provided"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-27",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-086",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:645-651",
+    "app/cbl/COCRDUPC.cbl:721-756",
+    "app/cbl/COCRDUPC.cbl:177-178",
+    "app/cbl/COCRDUPC.cbl:589-596"
+   ],
+   "input": [
+    {
+     "field": "Account number entered",
+     "value": "not all digits",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; show 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'",
+    "literals": [
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-28",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-088",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number entered",
+     "value": "11-digit non-zero number",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "blank, '*' or all zeros",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; show 'Card number not provided'",
+    "literals": [
+     "Card number not provided"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-29",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-089",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number entered",
+     "value": "11-digit non-zero number",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "not exactly 16 digits",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; show 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'",
+    "literals": [
+     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-30",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-093",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:598-605",
+    "app/cbl/COCRDUPC.cbl:641-665",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:178-186",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cpy/CVCRD01Y.cpy:37-39"
+   ],
+   "input": [
+    {
+     "field": "Account number entered",
+     "value": "11-digit non-zero number",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "16 digits, not all zeros",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Both keys valid; read the card by card number",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-31",
+   "capability": "CCRM-C07",
+   "rule": "rec/group:claude/RULE-109/2",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 1",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Both search keys valid",
+     "value": "yes",
+     "kind": "status"
+    },
+    {
+     "field": "Card read result",
+     "value": "found",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Details of selected card shown above' and keep the original values",
+    "literals": [
+     "Details of selected card shown above"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-32",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-095",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 2",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1343-1372",
+    "app/cbl/COCRDUPC.cbl:1376-1413",
+    "app/cbl/COCRDUPC.cbl:130-149",
+    "app/cbl/COCRDUPC.cbl:160-161",
+    "app/cbl/COCRDUPC.cbl:202-203",
+    "app/cbl/COCRDUPC.cbl:954-966"
+   ],
+   "input": [
+    {
+     "field": "Both search keys valid",
+     "value": "yes",
+     "kind": "status"
+    },
+    {
+     "field": "Card read result",
+     "value": "not found",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; mark both keys invalid; show 'Did not find cards for this search condition'",
+    "literals": [
+     "Did not find cards for this search condition"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C07-GD-33",
+   "capability": "CCRM-C07",
+   "rule": "CCRM-BR-096",
+   "rule_class": "error handling",
+   "from": "decision table 2, row 3",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:1343-1372",
+    "app/cbl/COCRDUPC.cbl:1376-1413",
+    "app/cbl/COCRDUPC.cbl:130-149",
+    "app/cbl/COCRDUPC.cbl:160-161",
+    "app/cbl/COCRDUPC.cbl:202-203",
+    "app/cbl/COCRDUPC.cbl:954-966"
+   ],
+   "input": [
+    {
+     "field": "Both search keys valid",
+     "value": "yes",
+     "kind": "status"
+    },
+    {
+     "field": "Card read result",
+     "value": "other failure",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Input error; show 'File Error: READ on CARDDAT returned RESP n,RESP2 m'",
+    "literals": [
+     "File Error: READ on CARDDAT returned RESP n,RESP2 m"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Account number entered",
+     "value": "'*' or all zeros",
+     "kind": "id"
+    },
+    {
+     "field": "Card number entered",
+     "value": "'*' or all zeros",
+     "kind": "id"
+    }
+   ],
+   "note": "On the card update screen 'No input received' is given only when both keys are blank; no rule says whether it also applies when both are '*' or zeros (the card detail screen does so, R1)."
+  }
+ ],
+ "counts": {
+  "cases": 33,
+  "edge": 25,
+  "from_examples": 24,
+  "from_tables": 9,
+  "uncovered": 1
+ }
+}

@@ -13,6 +13,7 @@ A chat question is recognised by its closing line, because AWS puts it at the en
 | "Do you want to proceed?" after it     | spike 1, 21 November 2026        | "Yes, proceed."                                      |
 | the readiness menu after it            | 23 November 2026                 | its one numbered choice that starts with "Proceed"   |
 | a name that is a domain and a function | 25 November 2026                 | the domain, as AWS asks for it                       |
+| what "unassigned programs" means       | 1 December 2026                  | both readings: the owner's decision (P1-28)          |
 | the source-location form               | 17, 20 and 21 November 2026      | the uploaded snapshot's S3 location                  |
 
 Interactive mode turns each of these into a Question for reframe answer; the source-location form is
@@ -46,6 +47,10 @@ RESELECT = re.compile(r"\bselect the business functions?(\(s\))? to re-?imagine\
 OPEN_OFFER = re.compile(r"^(what would you like to do next\?|is there anything (else )?you'?d like)|\bfeel free to\b"
                         r"|\byou can (now )?monitor\b|\bask me for (status|progress)( updates)?\b|\byou'?ll be notified\b"
                         r"|\bno further action is needed\b|\byou can check on (the )?results\b")
+# How AWS ends a notice that asks nothing (run d97e64, 4 December 2026): "Reimagine workflow initiated ... Let me know if you
+# have any questions or need to check on progress." and "Plan execution resumed ... You'll receive updates as each phase
+# completes. Let me know if you need anything else." Read as a notice only when the message has no question mark anywhere.
+NOTICE_CLOSE = re.compile(r"\blet me know if you (need anything|have any (other |more |further )?questions)\b|\byou'?ll receive updates\b")
 # A confirmation worded as a statement: "Please confirm to proceed with the reimagine workflow for ..."
 PLEASE_CONFIRM = re.compile(r"^please confirm\b")
 # The readiness menu after the selection (live run, 23 November 2026): numbered choices ("Proceed with reimagining all
@@ -58,6 +63,15 @@ REPLY_CHOICE = re.compile(r"^(please )?reply with (your|the|one) (choice|option|
 # function", and asks which was meant ("Which did you intend?", "Which would you prefer?", or "Please reply with either
 # "domain" or "function""). Recognised by those two options, not by the closing line.
 CLASH_OPTION = re.compile(r"^\s*(?:[-*\u2022]|\d+\.)\s+(domain|function)\s+(.+?)\s*(?:\u2014|\u2013|\s-\s|:|$)", re.I | re.M)
+# What "unassigned programs" means (the CardDemo run of 1 December 2026): after the selection AWS asked whether it meant
+# "Programs not in any business function" or "Business functions in the "No domain" / "Unclassified" group", closing
+# "Which did you intend?". The owner's decision: both, so the whole source is assessed. Recognised by the two readings.
+# AWS words them differently from run to run ("Programs that are not in any business function", "Business functions placed
+# in the "No domain" group", 3 December 2026): a few words may come between
+UNASSIGNED_READINGS = (re.compile(r"programs?\b(?:\W+\w+){0,4}?\W+not in any business function", re.I),
+                       re.compile(r'business functions?\b(?:\W+\w+){0,5}?\W+(?:no domain|unclassified)', re.I))
+UNASSIGNED_BOTH = ("Both: the programs not in any business function, and the business functions in the No domain group, "
+                   "so the whole source is assessed.")
 BARE_WORD = re.compile(r'\breply with either\s+"?domain"?\s+or\s+"?function"?', re.I)
 
 
@@ -93,7 +107,9 @@ def needs_answer(text: str) -> bool:
 
 
 def menu_options(text: str) -> tuple[tuple[str, str], ...]:
-    options = tuple((number, label.strip()) for number, label in MENU_OPTION.findall(text))
+    # a label ends at a colon or at a dash before its description: "1. **Assess and reimagine** — Identify ..." (P1-35)
+    options = tuple((number, re.split(r"\s+[\u2013\u2014-]\s+", plain(label), maxsplit=1)[0].strip())
+                    for number, label in MENU_OPTION.findall(text))
     return options if len(options) >= 2 else ()
 
 
@@ -117,6 +133,18 @@ def name_clashes(text: str) -> list[str]:
     return [names[key] for key, seen in readings.items() if seen == {"domain", "function"}]
 
 
+SETUP_END = "These are all my choices: please generate the job plan now and proceed with it."
+
+
+def objective_reply(text: str) -> str | None:
+    """P1-35: the run's one objective, "Assess and reimagine", with every setup answer, however AWS words its question about
+    what the job should do: the numbered option that names the plan when AWS numbers its options, else the plan by name."""
+    for number, label in menu_options(plain(text)):
+        if label.lower().startswith(PLAN.lower()):
+            return setup_message(f"{number}. {label}")
+    return setup_message(PLAN) if PLAN.lower() in normalize(text) else None
+
+
 def setup_message(choice: str) -> str:
     """One reply with every setup answer, so AWS has nothing left to ask before it builds the plan. It names no
     workspace, job, connector or archive: AWS refuses identifiers in its chat."""
@@ -124,7 +152,7 @@ def setup_message(choice: str) -> str:
                      "The Amazon Neptune cluster is already configured in this account, and this workspace already has an active "
                      "reimagine connector to it.",
                      "The source code archive is already uploaded; its location is given in the resource-location task.",
-                     "These are all my choices: please generate the job plan now and proceed with it."])
+                     SETUP_END])
 
 
 @dataclass(frozen=True)
@@ -142,7 +170,7 @@ class Question:
 
     id: str
     kind: str
-    """plan, catalog, reselect, confirm, choice, clash, select, chat or form"""
+    """plan, catalog, reselect, confirm, choice, clash, unassigned, select, chat or form"""
     text: str
     options: tuple[str, ...] = ()
     replies: tuple[str, ...] = ()
@@ -182,8 +210,12 @@ def everything_reply(text: str) -> str | None:
     if not domains:
         return None
     reply = "Reimagine " + ", ".join(f'business domain "{name}"' for name in domains)
+    # P1-35 step 2: "unassigned programs" alone drew "which do you mean?" on every run of 5 December 2026; naming what it
+    # means here leaves AWS nothing to ask. The "No domain" group is named only when the catalog has one.
+    if re.search(r'"?\b(no domain|unclassified)\b"?\s+group', normalize(text)):
+        reply += ', the business functions in the "No domain" group'
     if "unassigned programs" in normalize(text):
-        reply += ", and unassigned programs"
+        reply += ", and the unassigned programs (the programs not in any business function)"
     return reply
 
 
@@ -209,6 +241,10 @@ def chat_question(message: dict[str, Any], awaiting: bool = False) -> Question |
         if everything:
             labels, replies = [EVERYTHING, *labels], [everything, *replies]
         return Question(message_id, kind, text, tuple(labels), tuple(replies), interaction_origin_id=message_id)
+    if "unassigned programs" in normalize(text) and all(r.search(plain(text)) for r in UNASSIGNED_READINGS):
+        return Question(message_id, "unassigned", text, ("Both, so the whole source is assessed", "The programs not in any business function",
+                                                         'The business functions in the "No domain" group'),
+                        (UNASSIGNED_BOTH, "The programs not in any business function.", 'The business functions in the "No domain" group.'))
     clashes = name_clashes(text)
     if clashes:
         bare = BARE_WORD.search(plain(text)) and len(clashes) == 1
@@ -242,6 +278,8 @@ def chat_question(message: dict[str, Any], awaiting: bool = False) -> Question |
         return Question(message_id, "confirm", text, ("Yes, proceed", "No"), ("Yes, proceed.", "No."))
     if OPEN_OFFER.search(closing):
         return None
+    if NOTICE_CLOSE.search(closing) and "?" not in text:
+        return None
     if needs_answer(text) or (awaiting and "please wait" not in normalize(text)):
         return Question(message_id, "chat", text)
     return None
@@ -268,6 +306,9 @@ def autonomous(question: Question) -> Answer | None:
     if question.kind == "clash":
         return Answer(question.replies[0], "a name that is both a business domain and a business function: Reframe's selection names "
                                            "business domains only, so it meant the domain")
+    if question.kind == "unassigned":
+        return Answer(question.replies[0], 'what "unassigned programs" means: both readings, the owner\'s decision of 1 December 2026, '
+                                           "so the whole source is assessed")
     if question.kind == "select":
         return None  # AWS marks no default on the SELECT interactions recorded so far
     return None

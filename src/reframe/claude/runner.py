@@ -117,13 +117,14 @@ def summarize(name: str, lines: list[dict[str, Any]], seconds: float, returncode
 
 
 class ClaudeCode:
-    def __init__(self, workspace: Path, policy: Path, plugin: Path, logs: Path, env: dict[str, str], model: str | None = None,
+    def __init__(self, workspace: Path, policy: Path, plugin: Path | None, logs: Path, env: dict[str, str], model: str | None = None,
                  popen: Callable[..., Any] = subprocess.Popen) -> None:
         self.workspace, self.policy, self.plugin, self.logs, self.env, self.model, self.popen = workspace, policy, plugin, logs, env, model, popen
 
     def argv(self, prompt: str, resume: str | None = None, schema: dict | None = None) -> list[str]:
-        argv = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--settings", str(self.policy),
-                "--plugin-dir", str(self.plugin)]
+        argv = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--settings", str(self.policy)]
+        if self.plugin is not None:  # a step with no plugin (P1-29's fallback) loads none
+            argv += ["--plugin-dir", str(self.plugin)]
         if resume:
             argv += ["--resume", resume]
         if schema is not None:

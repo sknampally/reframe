@@ -1,0 +1,148 @@
+# System Operations and Application Administration - Program Discovery
+# Generated: 2026-12-05T22:06:33Z
+# Source: TransformKG (Python discovery)
+
+function: SystemOperationsandApplicationAdministration
+programs:
+- name: CBADMCDJ
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - OEM.CICSTS.DFHCSD
+  calls:
+  - DFHCSDUP
+  invokes: DFHCSDUP
+- name: COADM01C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CA00
+  transaction_ids:
+  - CA00
+  screens:
+  - COADM01.bms
+  calls:
+  - COSGN00C
+  - COTRTLIC
+  - COTRTUPC
+  - COUSR00C
+  - COUSR01C
+  - COUSR02C
+  - COUSR03C
+  includes:
+  - COADM01
+  - COADM02Y
+  - COCOM01Y
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSUSR01Y
+  - DFHAID
+  - DFHBMSCA
+- name: COMEN01C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CM00
+  transaction_ids:
+  - CM00
+  screens:
+  - COMEN01.bms
+  calls:
+  - COACTUPC
+  - COACTVWC
+  - COBIL00C
+  - COCRDLIC
+  - COCRDSLC
+  - COCRDUPC
+  - COPAUS0C
+  - CORPT00C
+  - COSGN00C
+  - COTRN00C
+  - COTRN01C
+  - COTRN02C
+  includes:
+  - COCOM01Y
+  - COMEN01
+  - COMEN02Y
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CSUSR01Y
+  - DFHAID
+  - DFHBMSCA
+- name: CORPT00C
+  type: COBOL
+  execution: online
+  description: ''
+  transaction_id: CR00
+  transaction_ids:
+  - CR00
+  screens:
+  - CORPT00.bms
+  calls:
+  - COMEN01C
+  - COSGN00C
+  - CSUTLDTC
+  includes:
+  - COCOM01Y
+  - CORPT00
+  - COTTL01Y
+  - CSDAT01Y
+  - CSMSG01Y
+  - CVTRA05Y
+  - DFHAID
+  - DFHBMSCA
+- name: CSUTLDTC
+  type: COBOL
+  execution: subroutine
+  description: ''
+  transaction_id: null
+  calls:
+  - CEEDAYS
+- name: FTPJCL
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  calls:
+  - FTP
+  invokes: FTP
+- name: INTRDRJ1
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.JCL(INTRDRJ2)
+  - AWS.M2.CARDEMO.FTP.TEST
+  - AWS.M2.CARDEMO.FTP.TEST.BKUP
+  data_stores_write:
+  - AWS.M2.CARDEMO.FTP.TEST.BKUP
+  calls:
+  - IDCAMS
+  - IEBGENER
+  invokes: IDCAMS, IEBGENER
+- name: INTRDRJ2
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDEMO.FTP.TEST.BKUP
+  - AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR
+  data_stores_write:
+  - AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: RACFCMDS
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  calls:
+  - IKJEFT01
+  invokes: IKJEFT01

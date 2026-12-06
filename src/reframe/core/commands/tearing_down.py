@@ -39,6 +39,9 @@ def teardown(args) -> int:
             folder.unlock()
     except Stop as stop:
         return commands._fail(stop)
+    except NotSent as error:  # an expired AWS sign-in: said plainly, never as a traceback (3 December 2026)
+        profile = folder.state.get("profile") or "<profile>"
+        return commands._fail(Stop(Outcome.WAITING_SIGNIN, f"{error}. Sign in with aws sso login --profile {profile}, then run reframe teardown again"))
     if consented is None:
         return 0
     consent = folder.load("teardown/consents.json", [])[-1]

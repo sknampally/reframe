@@ -1,0 +1,151 @@
+{
+ "dataset": "APPA-C02-GD",
+ "capability": "APPA-C02",
+ "title": "Keep fetched details as the change baseline",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C02-GD-01",
+   "capability": "APPA-C02",
+   "rule": "APPA-BR-009",
+   "rule_class": "error handling",
+   "from": "worked example 1 of APPA-BR-009",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:3947-3948,3950-3952,4109,4115,4117,4119,4121,4123,4125,4127-4129,4131-4133,4135-4137,4139-4145,4152-4179,4181-4191",
+    "app/cbl/COACTUPC.cbl:4109-4195"
+   ],
+   "input": [
+    {
+     "field": "Account credit limit when the account was shown",
+     "value": "5000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Account credit limit on file when PF5 confirms the save",
+     "value": "6000.00 (changed by another user)",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The save stops without writing; the screen shows 'Record changed by some one else. Please review' and shows the details again",
+    "literals": [
+     "Record changed by some one else. Please review"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C02-GD-02",
+   "capability": "APPA-C02",
+   "rule": "APPA-BR-009",
+   "rule_class": "error handling",
+   "from": "worked example 2 of APPA-BR-009",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:3947-3948,3950-3952,4109,4115,4117,4119,4121,4123,4125,4127-4129,4131-4133,4135-4137,4139-4145,4152-4179,4181-4191",
+    "app/cbl/COACTUPC.cbl:4109-4195"
+   ],
+   "input": [
+    {
+     "field": "Customer first name when the account was shown",
+     "value": "JOHN",
+     "kind": "text"
+    },
+    {
+     "field": "Customer first name on file when PF5 confirms the save",
+     "value": "john",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Not treated as a change (names are compared ignoring case); the save goes ahead",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C02-GD-03",
+   "capability": "APPA-C02",
+   "rule": "APPA-BR-009",
+   "rule_class": "error handling",
+   "from": "worked example 3 of APPA-BR-009",
+   "program": "COACTUPC",
+   "source": [
+    "app/cbl/COACTUPC.cbl:3947-3948,3950-3952,4109,4115,4117,4119,4121,4123,4125,4127-4129,4131-4133,4135-4137,4139-4145,4152-4179,4181-4191",
+    "app/cbl/COACTUPC.cbl:4109-4195"
+   ],
+   "input": [
+    {
+     "field": "Account and customer values on file when PF5 confirms the save",
+     "value": "same as when shown",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "No message; the account and customer records are updated",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-ACCOUNT-UPDATE"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 3,
+  "edge": 3,
+  "from_examples": 3,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

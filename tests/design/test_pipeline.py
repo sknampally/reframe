@@ -122,6 +122,29 @@ class RoundsTest(SpecsTest):
         for name, key in (("design/modern.json", "domains"), ("design/specs.json", "batches")):
             self.assertTrue(all(p.get("parts") for p in json.loads(self.folder.path(name).read_text())[key].values()), name)
 
+    def test_a_plan_before_the_first_round_says_every_stage_runs(self):
+        # on CardDemo run fa69d0 (2 December 2026), reframe design --plan refused a run with no design yet, asking for the
+        # screen inventory and flow, which only a round makes
+        for name in ("screens", "flow", "journeys", "modern"):
+            self.folder.path(f"design/{name}.json").unlink(missing_ok=True)
+        before, state = len(self.claude.other_calls), self.folder.state.get("design")
+        plan = pipeline.run(self.folder, self.claude, plan_only=True)
+        self.assertEqual(len(self.claude.other_calls), before)
+        self.assertEqual({k for k, v in plan["stages"].items() if v.get("not_made")}, {"journeys", "screens", "specs"})
+        self.assertEqual(plan["note"], "This run has no design yet, so a round runs every stage in full.")
+        self.assertEqual(self.folder.state.get("design"), state)  # a plan changes nothing
+        self.assertFalse(self.folder.path("design/screens.json").exists())
+
+    def test_a_plan_after_a_round_that_stopped_before_the_journeys_plans_what_it_can(self):
+        pipeline.run(self.folder, self.claude)
+        for name in ("journeys", "modern"):
+            self.folder.path(f"design/{name}.json").unlink()
+        plan = pipeline.run(self.folder, self.claude, plan_only=True)
+        self.assertFalse(plan["stages"]["journeys"].get("not_made"))
+        self.assertTrue(plan["stages"]["journeys"]["redone"])  # the journeys were taken away, so they are redone
+        self.assertTrue(plan["stages"]["screens"]["not_made"] and plan["stages"]["specs"]["not_made"])
+        self.assertTrue(plan["note"].startswith("A stage with nothing made yet runs in full."))
+
     def test_decisions_and_marks(self):
         found = pipeline.decisions_of("Intro line\n# One\nUse S-A.\n### Two\nKeep COSGN0A.\n")
         self.assertEqual([d["title"] for d in found], ["Decision", "One", "Two"])

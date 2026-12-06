@@ -1,0 +1,853 @@
+{
+ "dataset": "SOAA-C02-GD",
+ "capability": "SOAA-C02",
+ "title": "Main menu routing",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "SOAA-C02-GD-01",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-011",
+   "rule_class": "formatting",
+   "from": "worked example 1 of SOAA-BR-011",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:75-110",
+    "app/cbl/COMEN01C.cbl:196-203",
+    "app/cpy/COCOM01Y.cpy:29-31",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "arriving from",
+     "value": "sign-on as a regular user (type 'U')",
+     "kind": "text"
+    },
+    {
+     "field": "program context",
+     "value": "0",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The main menu is shown with no message; the next key press is handled by transaction CM00 with context 1.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "SOAA-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-02",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-017",
+   "rule_class": "business rule",
+   "from": "worked example 1 of SOAA-BR-017",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:127-134",
+    "app/cbl/COMEN01C.cbl:115-134"
+   ],
+   "input": [
+    {
+     "field": "User type",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "Option entered",
+     "value": "12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The main menu is shown again with 'Please enter a valid option number...' and no program is started.",
+    "literals": [
+     "Please enter a valid option number..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "SOAA-C02-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-03",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-017",
+   "rule_class": "business rule",
+   "from": "worked example 2 of SOAA-BR-017",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:127-134",
+    "app/cbl/COMEN01C.cbl:115-134"
+   ],
+   "input": [
+    {
+     "field": "User type",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "Option entered",
+     "value": "0",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The main menu is shown again with 'Please enter a valid option number...'.",
+    "literals": [
+     "Please enter a valid option number..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "SOAA-C02-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-04",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-018",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of SOAA-BR-018",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:136-138,140-143",
+    "app/cbl/COMEN01C.cbl:136-143"
+   ],
+   "input": [
+    {
+     "field": "User type",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "Option user type in menu table",
+     "value": "A (no such option exists today)",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The menu would be shown again with 'No access - Admin Only option... ' and no program would be started.",
+    "literals": [
+     "No access - Admin Only option... "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "SOAA-C02-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-05",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-019",
+   "rule_class": "business rule",
+   "from": "worked example 1 of SOAA-BR-019",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:145-146",
+    "app/cbl/COMEN01C.cbl:177-188",
+    "app/cpy/COMEN02Y.cpy:55-59"
+   ],
+   "input": [
+    {
+     "field": "option",
+     "value": "6",
+     "kind": "status"
+    },
+    {
+     "field": "user type",
+     "value": "U",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The Transaction List program COTRN00C starts as a first entry (context 0), with origin CM00 / COMEN01C.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "SOAA-C02-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-06",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-019",
+   "rule_class": "business rule",
+   "from": "worked example 2 of SOAA-BR-019",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:145-146",
+    "app/cbl/COMEN01C.cbl:177-188",
+    "app/cpy/COMEN02Y.cpy:55-59"
+   ],
+   "input": [
+    {
+     "field": "option",
+     "value": "1",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The Account View program COACTVWC starts.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "SOAA-C02-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-07",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-020",
+   "rule_class": "business rule",
+   "from": "worked example 1 of SOAA-BR-020",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:145-168",
+    "app/cbl/COMEN01C.cbl:190",
+    "app/cpy/COMEN02Y.cpy:86-90"
+   ],
+   "input": [
+    {
+     "field": "option",
+     "value": "11",
+     "kind": "status"
+    },
+    {
+     "field": "COPAUS0C installed",
+     "value": "yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The Pending Authorization View screen is shown.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "SOAA-C02-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-08",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-017",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:127-134",
+    "app/cbl/COMEN01C.cbl:115-134"
+   ],
+   "input": [
+    {
+     "field": "Option valid (numeric, 1 to 11)",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Regular user ('U') selecting an option of user type 'A'",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Option is 11 'Pending Authorization View'",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "COPAUS0C installed",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Option program is a placeholder",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Flag error, redisplay with 'Please enter a valid option number...'",
+    "literals": [
+     "Please enter a valid option number..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-09",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-018",
+   "rule_class": "historical artifact",
+   "from": "decision table 1, row 2",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:136-138,140-143",
+    "app/cbl/COMEN01C.cbl:136-143"
+   ],
+   "input": [
+    {
+     "field": "Option valid (numeric, 1 to 11)",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Regular user ('U') selecting an option of user type 'A'",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Option is 11 'Pending Authorization View'",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "COPAUS0C installed",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Option program is a placeholder",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Deny access, redisplay with 'No access - Admin Only option... '",
+    "literals": [
+     "No access - Admin Only option... "
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-10",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-019",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:145-146",
+    "app/cbl/COMEN01C.cbl:177-188",
+    "app/cpy/COMEN02Y.cpy:55-59"
+   ],
+   "input": [
+    {
+     "field": "Option valid (numeric, 1 to 11)",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Regular user ('U') selecting an option of user type 'A'",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Option is 11 'Pending Authorization View'",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "COPAUS0C installed",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Option program is a placeholder",
+     "value": "No",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Record origin CM00/COMEN01C, program context 0, transfer to the option's program",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-11",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-020",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:145-168",
+    "app/cbl/COMEN01C.cbl:190",
+    "app/cpy/COMEN02Y.cpy:86-90"
+   ],
+   "input": [
+    {
+     "field": "Option valid (numeric, 1 to 11)",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Regular user ('U') selecting an option of user type 'A'",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Option is 11 'Pending Authorization View'",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "COPAUS0C installed",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Option program is a placeholder",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Transfer to Pending Authorization View with origin CM00/COMEN01C",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-12",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-021",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:145-168",
+    "app/cbl/COMEN01C.cbl:190",
+    "app/cpy/COMEN02Y.cpy:86-90"
+   ],
+   "input": [
+    {
+     "field": "Option valid (numeric, 1 to 11)",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Regular user ('U') selecting an option of user type 'A'",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Option is 11 'Pending Authorization View'",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "COPAUS0C installed",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Option program is a placeholder",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Stay on menu, show in red 'This option Pending Authorization View is not installed...'",
+    "literals": [
+     "This option Pending Authorization View is not installed..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-13",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-010",
+   "rule_class": "legacy interaction",
+   "from": "decision table 2, row 1",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:75-110",
+    "app/cbl/COMEN01C.cbl:196-203",
+    "app/cpy/COCOM01Y.cpy:29-31",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Session context present",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Transfer to sign-on screen (COSGN00C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-14",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-013",
+   "rule_class": "legacy interaction",
+   "from": "decision table 2, row 2",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:75-110",
+    "app/cbl/COMEN01C.cbl:196-203",
+    "app/cpy/COCOM01Y.cpy:29-31",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Session context present",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Process the option number entered",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-15",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-015",
+   "rule_class": "legacy interaction",
+   "from": "decision table 2, row 3",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:75-110",
+    "app/cbl/COMEN01C.cbl:196-203",
+    "app/cpy/COCOM01Y.cpy:29-31",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Session context present",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Return to sign-on screen (COSGN00C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "SOAA-C02-GD-16",
+   "capability": "SOAA-C02",
+   "rule": "SOAA-BR-016",
+   "rule_class": "legacy interaction",
+   "from": "decision table 2, row 4",
+   "program": "COMEN01C",
+   "source": [
+    "app/cbl/COMEN01C.cbl:75-110",
+    "app/cbl/COMEN01C.cbl:196-203",
+    "app/cpy/COCOM01Y.cpy:29-31",
+    "app/cpy/CSMSG01Y.cpy:20-21"
+   ],
+   "input": [
+    {
+     "field": "Session context present",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "Any other key",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Redisplay menu with 'Invalid key pressed. Please see below...'",
+    "literals": [
+     "Invalid key pressed. Please see below..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-HOME"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Option valid (numeric, 1 to 11)",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Regular user ('U') selecting an option of user type 'A'",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Option is 11 'Pending Authorization View'",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "COPAUS0C installed",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Option program is a placeholder",
+     "value": "Yes",
+     "kind": "status"
+    }
+   ],
+   "note": "R13 excludes placeholder programs but no rule says what the Main Menu shows when a valid option's program is a placeholder."
+  }
+ ],
+ "counts": {
+  "cases": 16,
+  "edge": 4,
+  "from_examples": 7,
+  "from_tables": 9,
+  "uncovered": 1
+ }
+}

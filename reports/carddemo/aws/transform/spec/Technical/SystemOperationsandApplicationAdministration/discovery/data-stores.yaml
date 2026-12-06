@@ -1,0 +1,30 @@
+offset_convention: 1-based
+data_stores:
+- name: AWS.M2.CARDDEMO.JCL(INTRDRJ2)
+  type: Non VSAM
+  internal_readers:
+  - INTRDRJ1
+  internal_writers: []
+- name: AWS.M2.CARDEMO.FTP.TEST
+  type: Dataset
+  internal_readers:
+  - INTRDRJ1
+  internal_writers: []
+- name: AWS.M2.CARDEMO.FTP.TEST.BKUP
+  type: Dataset
+  internal_readers:
+  - INTRDRJ1
+  - INTRDRJ2
+  internal_writers:
+  - INTRDRJ1
+- name: AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR
+  type: Dataset
+  internal_readers:
+  - INTRDRJ2
+  internal_writers:
+  - INTRDRJ2
+- name: OEM.CICSTS.DFHCSD
+  type: Dataset
+  internal_readers:
+  - CBADMCDJ
+  internal_writers: []

@@ -1,0 +1,440 @@
+{
+ "dataset": "APPA-C26-GD",
+ "capability": "APPA-C26",
+ "title": "Post a full-balance bill payment",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "APPA-C26-GD-01",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-192",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-192",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:173-177",
+    "app/cbl/COBIL00C.cbl:197-206",
+    "app/cbl/COBIL00C.cbl:223-235"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Current balance",
+     "value": "1,250.75",
+     "kind": "money"
+    },
+    {
+     "field": "Confirm",
+     "value": "'Y'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "A payment transaction of 1,250.75 described 'BILL PAYMENT - ONLINE' is written and the account balance is rewritten as 0.00.",
+    "literals": [
+     "BILL PAYMENT - ONLINE"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C26-GD-02",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-193",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-193",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:218-233",
+    "app/cbl/COBIL00C.cbl:218-232"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "'Y'",
+     "kind": "text"
+    },
+    {
+     "field": "ACCT-CURR-BAL",
+     "value": "250.00",
+     "kind": "money"
+    },
+    {
+     "field": "Highest existing TRAN-ID",
+     "value": "0000000000000100",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "A transaction 0000000000000101 is written with type '02', category 2, source 'POS TERM', description 'BILL PAYMENT - ONLINE', amount 250.00, merchant 999999999 'BILL PAYMENT', city and zip 'N/A', and original and processed timestamps set to now",
+    "literals": [
+     "02",
+     "POS TERM",
+     "BILL PAYMENT - ONLINE",
+     "BILL PAYMENT",
+     "N/A"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C26-GD-03",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-193",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-193",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:218-233",
+    "app/cbl/COBIL00C.cbl:218-232"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "blank",
+     "kind": "text"
+    },
+    {
+     "field": "ACCT-CURR-BAL",
+     "value": "250.00",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "No transaction is written; the screen shows 'Confirm to make a bill payment...'",
+    "literals": [
+     "Confirm to make a bill payment..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C26-GD-04",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-194",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-194",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-235",
+    "app/cbl/COBIL00C.cbl:377-403",
+    "app/cbl/COBIL00C.cbl:408-436",
+    "app/cbl/COBIL00C.cbl:441-496",
+    "app/cbl/COBIL00C.cbl:510-547"
+   ],
+   "input": [
+    {
+     "field": "Current balance",
+     "value": "1250.75",
+     "kind": "money"
+    },
+    {
+     "field": "Confirm",
+     "value": "Y",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "A transaction of 1250.75 'BILL PAYMENT - ONLINE' is written and the account balance becomes 0.00",
+    "literals": [
+     "BILL PAYMENT - ONLINE"
+    ],
+    "values": [
+     {
+      "field": "written and the account balance",
+      "value": "0.00",
+      "kind": "money"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C26-GD-05",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-195",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-195",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-219",
+    "app/cbl/COBIL00C.cbl:225",
+    "app/cbl/COBIL00C.cbl:408-418",
+    "app/cbl/COBIL00C.cbl:441-449",
+    "app/cbl/COBIL00C.cbl:472-488",
+    "app/cbl/COBIL00C.cbl:510-532",
+    "app/cbl/COBIL00C.cbl:552-566",
+    "app/cpy/CVTRA05Y.cpy:5",
+    "app/cbl/COBIL00C.cbl:56"
+   ],
+   "input": [
+    {
+     "field": "Highest transaction ID on file",
+     "value": "0000000000004521",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "Y",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The payment transaction is written with ID 0000000000004522",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C26-GD-06",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-196",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-196",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:212-219",
+    "app/cbl/COBIL00C.cbl:484-488"
+   ],
+   "input": [
+    {
+     "field": "Transaction file",
+     "value": "no earlier transactions (end of file reached)",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "'Y'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The payment is written with transaction ID 0000000000000001.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C26-GD-07",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-196",
+   "rule_class": "business rule",
+   "from": "worked example 2 of APPA-BR-196",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:212-219",
+    "app/cbl/COBIL00C.cbl:484-488"
+   ],
+   "input": [
+    {
+     "field": "Last transaction ID on file",
+     "value": "0000000000000457",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "'Y'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The payment is written with transaction ID 0000000000000458.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "APPA-C26-GD-08",
+   "capability": "APPA-C26",
+   "rule": "APPA-BR-198",
+   "rule_class": "business rule",
+   "from": "worked example 1 of APPA-BR-198",
+   "program": "COBIL00C",
+   "source": [
+    "app/cbl/COBIL00C.cbl:208-219",
+    "app/cbl/COBIL00C.cbl:225",
+    "app/cbl/COBIL00C.cbl:408-418",
+    "app/cbl/COBIL00C.cbl:441-449",
+    "app/cbl/COBIL00C.cbl:472-488",
+    "app/cbl/COBIL00C.cbl:510-532",
+    "app/cbl/COBIL00C.cbl:552-566",
+    "app/cpy/CVTRA05Y.cpy:5",
+    "app/cbl/COBIL00C.cbl:56"
+   ],
+   "input": [
+    {
+     "field": "Account ID",
+     "value": "00000012345",
+     "kind": "id"
+    },
+    {
+     "field": "Card linked in cross-reference",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "Confirm",
+     "value": "Y",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The payment transaction carries card number 4111111111111111",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-BILL-PAYMENT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "APPA-C26-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 8,
+  "edge": 0,
+  "from_examples": 8,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

@@ -1,0 +1,559 @@
+{
+ "dataset": "USPM-C08-GD",
+ "capability": "USPM-C08",
+ "title": "Navigate the Update User screen",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "USPM-C08-GD-01",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-080",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-080",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key",
+     "value": "PF4",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "User ID, names, password and user type are cleared, cursor on User ID",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C08-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-02",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-080",
+   "rule_class": "business rule",
+   "from": "worked example 2 of USPM-BR-080",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key",
+     "value": "PF5",
+     "kind": "status"
+    },
+    {
+     "field": "Last Name",
+     "value": "changed",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The user is saved and the screen stays with the confirmation message",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C08-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-03",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-083",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-083",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "First Name",
+     "value": "changed",
+     "kind": "text"
+    },
+    {
+     "field": "Password",
+     "value": "blank",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "PF3",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Password can NOT be empty...' is never seen; the screen exits and the change is lost",
+    "literals": [
+     "Password can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C08-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-04",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-080",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Look up the entered user",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-05",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-080",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF4",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Clear all fields",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-06",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-081",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 3",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF5",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Save changes and stay on the screen",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-07",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-082",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 4",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "Yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Save, then return to the calling screen",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-08",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-082",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "Yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Save, then return to Admin menu (COADM01C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-09",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-083",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 6",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/cbl/COUSR02C.cbl:177-245",
+    "app/cbl/COUSR02C.cbl:250-261",
+    "app/cbl/COUSR02C.cbl:395-411",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Return to the calling screen; changes not saved, error not seen",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C08-GD-10",
+   "capability": "USPM-C08",
+   "rule": "USPM-BR-084",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 7",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:106-126",
+    "app/bms/COUSR02.bms:163-164"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF12",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Return to Admin menu (COADM01C) without saving",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Any other key",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "note": "No rule says what the Update User screen does when a key other than Enter, PF3, PF4, PF5 or PF12 is pressed."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Calling screen recorded",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Save accepted",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "note": "R13 names only the calling screen; no rule states where a refused PF3 save goes when no calling screen is recorded."
+  }
+ ],
+ "counts": {
+  "cases": 10,
+  "edge": 2,
+  "from_examples": 3,
+  "from_tables": 7,
+  "uncovered": 2
+ }
+}

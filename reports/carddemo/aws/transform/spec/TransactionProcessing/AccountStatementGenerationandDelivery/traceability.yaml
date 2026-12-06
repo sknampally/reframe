@@ -1,0 +1,1212 @@
+function: AccountStatementGenerationandDelivery
+generated_at: '2026-12-05T22:05:43Z'
+summary:
+  total_rules: 37
+  captured: 17
+  not_applicable: 20
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 37
+    written: 37
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 37
+      staged: 37
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 32
+    backed: 32
+    ungrounded: 0
+rules:
+- rule_id: id-ffc2f723fe
+  program: TXT2PDF1
+  disposition: captured
+  rule_name: Convert statements text to PDF document
+  rule_text: WHEN every earlier step of the job ended with return code 0, THE Statement
+    PDF Publishing SHALL run the text-to-PDF converter (`TXT2PDF`) with an empty parameter
+    and browse option `Y`, reading the statement text file (`AWS.M2.CARDDEMO.STATEMNT.PS`)
+    (`INDD`) in shared mode and writing the PDF output to `AWS.M2.CARDDEMO.STATEMNT.PS.PDF`;
+    skip the conversion when any earlier step ended with a return code other than
+    0
+  traceability_lines:
+  - 24
+  - 25
+  - 26
+  - 28
+  - 29
+  - 31
+  - 33
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  req_ids:
+  - REQ-F-026
+  - REQ-F-027
+  - REQ-F-028
+  - REQ-N-004
+- rule_id: id-d069e30914
+  program: CREASTMT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Run opening store preparation step
+  rule_text: THE Card Statement Production SHALL run the opening dataset-maintenance
+    step whose control statements are not shown in this slice
+  traceability_lines:
+  - 22
+  - 23
+  - 24
+- rule_id: id-f8becf072a
+  program: CREASTMT
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Remove previous run's statement reports
+  rule_text: 'WHEN every earlier step of the job ended with return code 0, THE Card
+    Statement Production SHALL delete the previous HTML statement report (`AWS.M2.CARDDEMO.STATEMNT.HTML`)
+    and the previous plain-text statement report (`AWS.M2.CARDDEMO.STATEMNT.PS`) if
+    they exist, and skip the deletion when any earlier step ended with a non-zero
+    return code (physical stores: `HTMLFILE`, `STMTFILE`)'
+  traceability_lines:
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+- rule_id: id-98432b8c00
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open card cross-reference source
+  rule_text: WHEN the processing stage is `'XREFFILE'`, THE Cross-Reference Source
+    Setup SHALL delegate to the file-access service (`CBSTM03B`) to open (`'O'`) the
+    cross-reference source, abend unless the result is `'00'` or `'04'`, and set the
+    stage to `'CUSTFILE'`
+  traceability_lines:
+  - 765
+  - 766
+  - 767
+  - 768
+  - 769
+  - 771
+  - 772
+  - 773
+  - 776
+  - 777
+  - 779
+- rule_id: id-db90d56374
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open customer source
+  rule_text: WHEN the processing stage is `'CUSTFILE'`, THE Customer Source Setup
+    SHALL delegate to the file-access service (`CBSTM03B`) to open (`'O'`) the customer
+    source, abend unless the result is `'00'` or `'04'`, and set the stage to `'ACCTFILE'`
+  traceability_lines:
+  - 783
+  - 784
+  - 785
+  - 786
+  - 787
+  - 789
+  - 790
+  - 791
+  - 794
+  - 795
+  - 797
+- rule_id: id-702f97cad5
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open account source
+  rule_text: WHEN the processing stage is `'ACCTFILE'`, THE Account Source Setup SHALL
+    delegate to the file-access service (`CBSTM03B`) to open (`'O'`) the account source
+    and abend unless the result is `'00'` or `'04'`
+  traceability_lines:
+  - 801
+  - 802
+  - 803
+  - 804
+  - 805
+  - 807
+  - 808
+  - 809
+  - 812
+  - 813
+- rule_id: id-eebe86fd61
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open statement outputs and clear card table
+  rule_text: THE Statement Output Setup SHALL open the statement output (`STMT-FILE`)
+    and HTML statement output (`HTML-FILE`) for writing and clear the card transaction
+    table (`WS-TRNX-TABLE`) and per-card counters (`WS-TRN-TBL-CNTR`)
+  traceability_lines:
+  - 262
+  - 293
+  - 294
+  - 296
+- rule_id: id-ce189bb238
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Route processing to next setup stage
+  rule_text: WHEN the processing stage indicator (`WS-FL-DD`) is `'TRNXFILE'`, `'XREFFILE'`,
+    `'CUSTFILE'`, `'ACCTFILE'` or `'READTRNX'`, THE Statement Run Sequencer SHALL
+    route to the transaction open, cross-reference open, customer open, account open
+    or transaction-loading step respectively, defaulting to the transaction open step
+  traceability_lines:
+  - 298
+  - 299
+  - 300
+  - 301
+  - 302
+  - 303
+  - 304
+  - 305
+  - 306
+  - 307
+  - 308
+  - 309
+  - 310
+  - 311
+  - 312
+  - 726
+  - 727
+  - 728
+  - 780
+  - 798
+- rule_id: id-add7f25d32
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next transaction for loading
+  rule_text: WHEN a transaction has been stored in the card table, THE Transaction
+    Loading SHALL delegate to the file-access service (`CBSTM03B`) for a sequential
+    read (`'R'`) of the transaction source (`'TRNXFILE'`); on success load the record
+    and repeat grouping, at end of data finish loading
+  traceability_lines:
+  - 832
+  - 833
+  - 834
+  - 835
+  - 837
+  - 838
+  - 839
+  - 840
+  - 841
+  - 842
+  - 847
+  - 852
+- rule_id: id-d533d2e6ec
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next card cross-reference
+  rule_text: WHEN the next statement is to be built, THE Cross-Reference Retrieval
+    SHALL delegate to the file-access service (`CBSTM03B`) for a sequential read (`'R'`)
+    of the cross-reference source (`'XREFFILE'`); continue on success, set the end-of-file
+    flag to `'Y'` at end of data, and abend on any other outcome
+  traceability_lines:
+  - 345
+  - 347
+  - 348
+  - 349
+  - 350
+  - 351
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  - 358
+  - 361
+  - 362
+  - 364
+- rule_id: id-078e81078c
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Retrieve customer by customer id
+  rule_text: WHEN a card cross-reference record has been read, THE Customer Retrieval
+    SHALL delegate to the file-access service (`CBSTM03B`) for a keyed read (`'K'`)
+    of the customer source (`'CUSTFILE'`) by customer id (`XREF-CUST-ID`), load the
+    customer record on success and abend otherwise
+  traceability_lines:
+  - 368
+  - 370
+  - 371
+  - 372
+  - 374
+  - 375
+  - 376
+  - 377
+  - 379
+  - 380
+  - 381
+  - 382
+  - 385
+  - 386
+  - 388
+- rule_id: id-de511f0b4b
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Retrieve account by account id
+  rule_text: WHEN the customer for the current cross-reference has been retrieved,
+    THE Account Retrieval SHALL delegate to the file-access service (`CBSTM03B`) for
+    a keyed read (`'K'`) of the account source (`'ACCTFILE'`) by account id (`XREF-ACCT-ID`),
+    load the account record on success and abend otherwise
+  traceability_lines:
+  - 392
+  - 394
+  - 395
+  - 396
+  - 398
+  - 399
+  - 400
+  - 401
+  - 403
+  - 404
+  - 405
+  - 406
+  - 409
+  - 410
+  - 412
+- rule_id: id-17ca50fb85
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open transaction source and read first
+  rule_text: WHEN the processing stage is the transaction open step, THE Transaction
+    Source Setup SHALL delegate to the file-access service (`CBSTM03B`) to open (`'O'`)
+    and read (`'R'`) the transaction source, abend unless the result is `'00'` or
+    `'04'`, then start grouping at card slot 1 with count 0 and set the stage to `'READTRNX'`
+  traceability_lines:
+  - 730
+  - 731
+  - 732
+  - 733
+  - 734
+  - 736
+  - 737
+  - 738
+  - 741
+  - 742
+  - 744
+  - 745
+  - 746
+  - 748
+  - 749
+  - 750
+  - 753
+  - 754
+  - 756
+  - 757
+  - 758
+  - 759
+  - 760
+- rule_id: id-aef4b5abd1
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Write end-of-statement footer
+  rule_text: WHEN all transactions of the statement card have been listed, THE Statement
+    Footer Output SHALL write the 'End of Statement' heading row and close the statement
+    table, body and document in the HTML statement output (`HTML-FILE`)
+  traceability_lines:
+  - 439
+  - 440
+  - 441
+  - 442
+  - 443
+  - 444
+  - 445
+  - 446
+  - 447
+  - 448
+  - 449
+  - 450
+  - 451
+  - 452
+  - 453
+  - 454
+- rule_id: id-caf9d29681
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Write transaction summary column headings
+  rule_text: 'WHEN the basic details section has been written, THE Transaction Summary
+    Layout SHALL write the Transaction Summary header and the Tran ID, Tran Details
+    and Amount column headings (physical store: `HTML-FILE`)'
+  traceability_lines:
+  - 634
+  - 635
+  - 636
+  - 637
+  - 638
+  - 639
+  - 640
+  - 641
+  - 642
+  - 643
+  - 644
+  - 645
+  - 646
+  - 647
+  - 648
+  - 649
+  - 650
+  - 651
+  - 652
+  - 653
+  - 654
+  - 655
+  - 656
+  - 657
+  - 658
+  - 659
+  - 660
+  - 661
+  - 662
+  - 663
+  - 664
+  - 665
+  - 666
+  - 667
+  - 668
+  - 669
+- rule_id: id-0b836d2d9a
+  program: CBSTM03A
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open cross-reference, customer and account data
+  rule_text: WHEN the setup stage is the cross-reference, customer or account open
+    step, THE Reference Data Preparation SHALL delegate an open (`'O'`) of the cross-reference
+    (`'XREFFILE'`), customer (`'CUSTFILE'`) or account (`'ACCTFILE'`) data to the
+    file-access service (`CBSTM03B`), accepting `'00'` or `'04'`, abending otherwise,
+    and advancing the stage to the next data set
+  traceability_lines:
+  - 765
+  - 766
+  - 767
+  - 768
+  - 769
+  - 771
+  - 772
+  - 773
+  - 776
+  - 777
+  - 779
+  - 783
+  - 784
+  - 785
+  - 786
+  - 787
+  - 789
+  - 790
+  - 791
+  - 794
+  - 795
+  - 797
+  - 801
+  - 802
+  - 803
+  - 804
+  - 805
+  - 807
+  - 808
+  - 809
+  - 812
+  - 813
+- rule_id: id-e401a5498e
+  program: CBSTM03B
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Route file request by dataset name
+  rule_text: 'WHEN a caller submits a file access request whose dataset name (`LK-M03B-DD`)
+    is ''TRNXFILE'', ''XREFFILE'', ''CUSTFILE'' or ''ACCTFILE'', THE Statement File
+    Access Router SHALL route the request to the matching handler: the transaction
+    file for ''TRNXFILE'', the cross-reference file for ''XREFFILE'', the customer
+    file for ''CUSTFILE'', and the account file for ''ACCTFILE'''
+  traceability_lines:
+  - 116
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+- rule_id: id-db0b29e72c
+  program: CBSTM03B
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Serve transaction file open, read, close
+  rule_text: 'WHEN a transaction file request arrives with operation code (`LK-M03B-OPER`)
+    ''O'' (open), ''R'' (sequential read) or ''C'' (close), THE Transaction File Access
+    SHALL open the transaction file for input for ''O'', return the next transaction
+    record in the caller''s field data for ''R'', close the file for ''C'', and in
+    every case return the transaction file status as the return code (physical store:
+    `TRNX-FILE`)'
+  traceability_lines:
+  - 133
+  - 135
+  - 136
+  - 137
+  - 138
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 146
+  - 147
+  - 148
+  - 149
+  - 151
+  - 152
+- rule_id: id-f605ead17d
+  program: CBSTM03B
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Serve cross-reference file open, read, close
+  rule_text: 'WHEN a cross-reference file request arrives with operation code (`LK-M03B-OPER`)
+    ''O'', ''R'' or ''C'', THE Cross-Reference File Access SHALL open the cross-reference
+    file for input for ''O'', return the next cross-reference record in the field
+    data for ''R'', close the file for ''C'', and in every case return the cross-reference
+    file status as the return code (physical store: `XREF-FILE`)'
+  traceability_lines:
+  - 157
+  - 159
+  - 160
+  - 161
+  - 162
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 170
+  - 171
+  - 172
+  - 173
+  - 175
+  - 176
+- rule_id: id-53ef644871
+  program: CBSTM03B
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Serve customer file keyed access
+  rule_text: 'WHEN a customer file request arrives with operation code (`LK-M03B-OPER`)
+    ''O'', ''K'' (keyed read) or ''C'', THE Customer File Access SHALL open the customer
+    file for input for ''O'', retrieve the customer whose identifier is the first
+    key-length characters of the supplied key for ''K'', close the file for ''C'',
+    and in every case return the customer file status as the return code (physical
+    store: `CUST-FILE`)'
+  traceability_lines:
+  - 181
+  - 183
+  - 184
+  - 185
+  - 186
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  - 193
+  - 195
+  - 196
+  - 197
+  - 198
+  - 200
+  - 201
+- rule_id: id-73b018b16a
+  program: CBSTM03B
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Serve account file keyed access
+  rule_text: 'WHEN an account file request arrives with operation code (`LK-M03B-OPER`)
+    ''O'', ''K'' (keyed read) or ''C'', THE Account File Access SHALL open the account
+    file for input for ''O'', retrieve the account whose identifier is the first key-length
+    characters of the supplied key for ''K'', close the file for ''C'', and in every
+    case return the account file status as the return code (physical store: `ACCT-FILE`)'
+  traceability_lines:
+  - 206
+  - 208
+  - 209
+  - 210
+  - 211
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 220
+  - 221
+  - 222
+  - 223
+  - 225
+  - 226
+- rule_id: id-4df86485d0
+  program: CREASTMT
+  disposition: captured
+  rule_name: Sort transactions by card and transaction
+  rule_text: 'THE Card Statement Production SHALL sort the transaction master (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`)
+    ascending by card number and then by transaction ID, move the card number to the
+    front of each record ahead of the transaction ID, and write a new card-ordered
+    sequential work file (`AWS.M2.CARDDEMO.TRXFL.SEQ`) of fixed-length 350-byte records,
+    cataloged on success and deleted on failure (physical stores: `SORTIN`, `SORTOUT`)'
+  traceability_lines:
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  req_ids:
+  - REQ-F-001
+  - REQ-F-002
+  - REQ-F-003
+  - REQ-F-004
+  - REQ-N-001
+  - REQ-N-003
+- rule_id: id-9de61e902f
+  program: CREASTMT
+  disposition: captured
+  rule_name: Load card-keyed transaction store
+  rule_text: 'WHEN every earlier step of the job ended with return code 0, THE Card
+    Statement Production SHALL copy all records of the card-ordered work file (`AWS.M2.CARDDEMO.TRXFL.SEQ`)
+    into the keyed transaction-by-card store (`AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS`),
+    and skip the load when any earlier step ended with a non-zero return code (physical
+    stores: `INFILE`, `OUTFILE`)'
+  traceability_lines:
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  req_ids:
+  - REQ-F-005
+  - REQ-F-006
+- rule_id: id-4754cfdeab
+  program: CREASTMT
+  disposition: captured
+  rule_name: Produce text and HTML card statements
+  rule_text: 'WHEN every earlier step of the job ended with return code 0, THE Card
+    Statement Production SHALL run the statement program (`CBSTM03A`) with the card-keyed
+    transactions (`AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS`), card cross-reference (`AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS`),
+    account master (`AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS`) and customer master (`AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS`)
+    as inputs, and a new plain-text statement report (`AWS.M2.CARDDEMO.STATEMNT.PS`)
+    of 80-byte records and a new HTML statement report (`AWS.M2.CARDDEMO.STATEMNT.HTML`)
+    of 100-byte records as outputs, both cataloged on success and deleted on failure
+    (physical stores: `ACCTFILE`, `CUSTFILE`, `HTMLFILE`, `STMTFILE`, `TRNXFILE`,
+    `XREFFILE`)'
+  traceability_lines:
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  req_ids:
+  - REQ-F-007
+  - REQ-F-008
+  - REQ-N-002
+- rule_id: id-580933f8bf
+  program: CBSTM03A
+  disposition: captured
+  rule_name: List card transactions and accumulate total
+  rule_text: WHILE card slots remain whose card number is not greater than the statement's
+    card number (`XREF-CARD-NUM`), THE Statement Transaction Summary SHALL for the
+    matching card, write one detail line per stored transaction and add each transaction
+    amount (`TRNX-AMT`) to the statement total (`WS-TOTAL-AMT`)
+  traceability_lines:
+  - 416
+  - 417
+  - 418
+  - 419
+  - 420
+  - 422
+  - 423
+  - 424
+  - 425
+  - 426
+  - 427
+  - 428
+  - 429
+  - 430
+  - 431
+  - 432
+  req_ids:
+  - REQ-F-018
+  - REQ-F-019
+- rule_id: id-9ef1216315
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Write total expenses and statement end
+  rule_text: WHEN all transactions for the statement's card have been listed, THE
+    Statement Totals SHALL write a separator, the total-expenses line showing the
+    accumulated total (`WS-TOTAL-AMT`), and the end-of-statement banner to the statement
+    file (`STMT-FILE`)
+  traceability_lines:
+  - 433
+  - 434
+  - 435
+  - 436
+  - 437
+  req_id: REQ-F-021
+- rule_id: id-01c5437be2
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Write statement header and account details
+  rule_text: WHEN the customer and account for a card cross-reference have been retrieved,
+    THE Statement Header Builder SHALL write the start banner, the customer name and
+    address, the account id, current balance and FICO score, and the transaction summary
+    headings to the statement file (`STMT-FILE`)
+  traceability_lines:
+  - 458
+  - 459
+  - 460
+  - 462
+  - 463
+  - 464
+  - 465
+  - 466
+  - 467
+  - 468
+  - 469
+  - 470
+  - 471
+  - 472
+  - 473
+  - 474
+  - 475
+  - 476
+  - 477
+  - 478
+  - 479
+  - 480
+  - 481
+  - 483
+  - 484
+  - 485
+  - 488
+  - 489
+  - 490
+  - 491
+  - 492
+  - 493
+  - 494
+  - 495
+  - 496
+  - 497
+  - 498
+  - 499
+  - 500
+  - 501
+  - 502
+  req_ids:
+  - REQ-F-015
+  - REQ-F-016
+  - REQ-F-017
+- rule_id: id-ecb2c19714
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Write one transaction detail line
+  rule_text: WHEN a transaction of the statement's card is being listed, THE Statement
+    Transaction Summary SHALL write a detail line with the transaction id, description
+    and amount to the statement file (`STMT-FILE`)
+  traceability_lines:
+  - 675
+  - 676
+  - 677
+  - 678
+  - 679
+  req_id: REQ-F-020
+- rule_id: id-0426de9fb8
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Generate one statement per cross-reference
+  rule_text: WHILE card cross-references remain (end-of-file flag `END-OF-FILE` is
+    `'N'`), THE Statement Generation SHALL read the next cross-reference and, if one
+    was found, retrieve the customer and account, write the statement header, reset
+    the total to zero and write the card's transactions and total
+  traceability_lines:
+  - 316
+  - 317
+  - 318
+  - 319
+  - 320
+  - 321
+  - 322
+  - 323
+  - 325
+  - 326
+  - 327
+  - 328
+  - 329
+  req_ids:
+  - REQ-F-013
+  - REQ-F-014
+- rule_id: id-36d8d5e4ce
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Group transactions by card number
+  rule_text: WHILE transactions are being loaded into the card table, WHEN a transaction
+    is read whose card number (`TRNX-CARD-NUM`) equals or differs from the saved card
+    number (`WS-SAVE-CARD`), THE Card Transaction Grouping SHALL for the same card,
+    add one to the current card's transaction count; for a new card, record the previous
+    card's count, move to the next card slot and restart the count at 1; then store
+    the transaction id and details under the card's slot and save the card number
+  traceability_lines:
+  - 818
+  - 819
+  - 820
+  - 821
+  - 822
+  - 823
+  - 824
+  - 825
+  - 827
+  - 828
+  - 829
+  - 830
+  req_ids:
+  - REQ-F-009
+  - REQ-F-010
+  - REQ-F-011
+- rule_id: id-dfe1df139a
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Finalize last card count after loading
+  rule_text: WHEN the transaction source reaches end of data during loading, THE Card
+    Transaction Grouping SHALL record the last card's transaction count in its per-card
+    counter and set the processing stage to `'XREFFILE'`
+  traceability_lines:
+  - 849
+  - 850
+  - 851
+  req_id: REQ-F-012
+- rule_id: id-ed497e2587
+  program: CBSTM03A
+  disposition: captured
+  rule_name: List the card's transactions on the statement
+  rule_text: WHILE card slots remain to be scanned and the slot card number is not
+    greater than the statement card number (`XREF-CARD-NUM`), WHEN a slot's card number
+    (`WS-CARD-NUM`) equals the statement card number, THE Statement Transaction Listing
+    SHALL write one statement transaction row for each stored transaction of that
+    card, up to its transaction count (`WS-TRCT`)
+  traceability_lines:
+  - 416
+  - 417
+  - 418
+  - 419
+  - 420
+  - 422
+  - 423
+  - 424
+  - 425
+  - 426
+  - 427
+  - 428
+  - 430
+  - 431
+  - 432
+  req_ids:
+  - REQ-F-018
+  - REQ-F-019
+- rule_id: id-591a2876cc
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Assemble statement holder and account details
+  rule_text: WHEN the customer and account of a card have been retrieved, THE Statement
+    Content Assembly SHALL build the holder name from first, middle and last name,
+    build the address lines with line 3 joined to state, country and ZIP, place the
+    account ID, current balance and FICO score into the statement, and write the header
+    and detail sections
+  traceability_lines:
+  - 458
+  - 459
+  - 461
+  - 462
+  - 463
+  - 464
+  - 465
+  - 466
+  - 467
+  - 468
+  - 469
+  - 470
+  - 471
+  - 472
+  - 473
+  - 474
+  - 475
+  - 476
+  - 477
+  - 478
+  - 479
+  - 480
+  - 481
+  - 483
+  - 484
+  - 485
+  - 486
+  req_ids:
+  - REQ-F-015
+  - REQ-F-016
+  - REQ-F-017
+- rule_id: id-918aa1ac64
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Write statement header with bank identity
+  rule_text: 'WHEN a new statement is started for a card, THE Statement Header Output
+    SHALL write the document header, the ''Statement for Account Number'' heading
+    with the account ID (`ACCT-ID`), and the bank identity ''Bank of XYZ'', ''410
+    Terry Ave N'', ''Seattle WA 99999'' (physical store: `HTML-FILE`)'
+  traceability_lines:
+  - 506
+  - 508
+  - 509
+  - 510
+  - 511
+  - 512
+  - 513
+  - 514
+  - 515
+  - 516
+  - 517
+  - 518
+  - 519
+  - 520
+  - 521
+  - 522
+  - 523
+  - 524
+  - 525
+  - 526
+  - 527
+  - 529
+  - 530
+  - 531
+  - 532
+  - 533
+  - 534
+  - 535
+  - 536
+  - 537
+  - 538
+  - 539
+  - 540
+  - 541
+  - 542
+  - 543
+  - 544
+  - 545
+  - 546
+  - 547
+  - 548
+  - 549
+  - 550
+  - 551
+  - 552
+  req_id: REQ-F-022
+- rule_id: id-e28e838267
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Write holder name, address and basic details
+  rule_text: 'WHEN the statement header has been written and the holder details are
+    assembled, THE Statement Holder Details Output SHALL write the holder name, the
+    three address lines, and the Basic Details section showing the account ID (`ST-ACCT-ID`),
+    current balance (`ST-CURR-BAL`) and FICO score (`ST-FICO-SCORE`) (physical store:
+    `HTML-FILE`)'
+  traceability_lines:
+  - 558
+  - 560
+  - 561
+  - 562
+  - 563
+  - 564
+  - 565
+  - 566
+  - 567
+  - 568
+  - 569
+  - 570
+  - 571
+  - 572
+  - 573
+  - 574
+  - 575
+  - 576
+  - 577
+  - 578
+  - 579
+  - 580
+  - 581
+  - 582
+  - 583
+  - 584
+  - 585
+  - 586
+  - 587
+  - 588
+  - 589
+  - 590
+  - 591
+  - 592
+  - 594
+  - 595
+  - 596
+  - 597
+  - 598
+  - 599
+  - 600
+  - 601
+  - 602
+  - 603
+  - 604
+  - 605
+  - 606
+  - 607
+  - 608
+  - 609
+  - 610
+  - 611
+  - 613
+  - 614
+  - 615
+  - 616
+  - 617
+  - 618
+  - 619
+  - 620
+  - 621
+  - 622
+  - 623
+  - 624
+  - 625
+  - 626
+  - 627
+  - 628
+  - 629
+  - 630
+  - 631
+  - 632
+  - 633
+  req_ids:
+  - REQ-F-023
+  - REQ-F-024
+- rule_id: id-92a7f909e4
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Write one transaction row
+  rule_text: 'WHEN a transaction of the statement card is listed, THE Statement Transaction
+    Row Output SHALL write a row showing the transaction ID (`ST-TRANID`), description
+    (`ST-TRANDT`) and amount (`ST-TRANAMT`) (physical store: `HTML-FILE`)'
+  traceability_lines:
+  - 675
+  - 676
+  - 677
+  - 678
+  - 681
+  - 682
+  - 684
+  - 685
+  - 686
+  - 687
+  - 688
+  - 689
+  - 690
+  - 691
+  - 692
+  - 693
+  - 694
+  - 696
+  - 697
+  - 698
+  - 699
+  - 700
+  - 701
+  - 702
+  - 703
+  - 704
+  - 705
+  - 706
+  - 708
+  - 709
+  - 710
+  - 711
+  - 712
+  - 713
+  - 714
+  - 715
+  - 716
+  - 717
+  - 718
+  - 720
+  - 721
+  req_id: REQ-F-025
+- rule_id: id-b1a61a3d05
+  program: CBSTM03A
+  disposition: captured
+  rule_name: Produce one statement per card
+  rule_text: WHILE cross-reference records remain (`END-OF-FILE` is `'N'`), THE Statement
+    Production Cycle SHALL for each card cross-reference, retrieve the customer and
+    account, write the statement details, then list the card's transactions and the
+    footer; stop when the flag becomes `'Y'`
+  traceability_lines:
+  - 316
+  - 317
+  - 318
+  - 319
+  - 320
+  - 321
+  - 322
+  - 323
+  - 326
+  - 327
+  - 328
+  - 329
+  req_ids:
+  - REQ-F-013
+  - REQ-F-014
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-4df86485d0
+- req_id: REQ-F-002
+  rule_ids:
+  - id-4df86485d0
+- req_id: REQ-F-003
+  rule_ids:
+  - id-4df86485d0
+- req_id: REQ-F-004
+  rule_ids:
+  - id-4df86485d0
+- req_id: REQ-F-005
+  rule_ids:
+  - id-9de61e902f
+- req_id: REQ-F-006
+  rule_ids:
+  - id-9de61e902f
+- req_id: REQ-F-007
+  rule_ids:
+  - id-4754cfdeab
+- req_id: REQ-F-008
+  rule_ids:
+  - id-4754cfdeab
+- req_id: REQ-F-009
+  rule_ids:
+  - id-36d8d5e4ce
+- req_id: REQ-F-010
+  rule_ids:
+  - id-36d8d5e4ce
+- req_id: REQ-F-011
+  rule_ids:
+  - id-36d8d5e4ce
+- req_id: REQ-F-012
+  rule_ids:
+  - id-dfe1df139a
+- req_id: REQ-F-013
+  rule_ids:
+  - id-0426de9fb8
+  - id-b1a61a3d05
+- req_id: REQ-F-014
+  rule_ids:
+  - id-0426de9fb8
+  - id-b1a61a3d05
+- req_id: REQ-F-015
+  rule_ids:
+  - id-01c5437be2
+  - id-591a2876cc
+- req_id: REQ-F-016
+  rule_ids:
+  - id-01c5437be2
+  - id-591a2876cc
+- req_id: REQ-F-017
+  rule_ids:
+  - id-01c5437be2
+  - id-591a2876cc
+- req_id: REQ-F-018
+  rule_ids:
+  - id-580933f8bf
+  - id-ed497e2587
+- req_id: REQ-F-019
+  rule_ids:
+  - id-580933f8bf
+  - id-ed497e2587
+- req_id: REQ-F-020
+  rule_ids:
+  - id-ecb2c19714
+- req_id: REQ-F-021
+  rule_ids:
+  - id-9ef1216315
+- req_id: REQ-F-022
+  rule_ids:
+  - id-918aa1ac64
+- req_id: REQ-F-023
+  rule_ids:
+  - id-e28e838267
+- req_id: REQ-F-024
+  rule_ids:
+  - id-e28e838267
+- req_id: REQ-F-025
+  rule_ids:
+  - id-92a7f909e4
+- req_id: REQ-F-026
+  rule_ids:
+  - id-ffc2f723fe
+- req_id: REQ-F-027
+  rule_ids:
+  - id-ffc2f723fe
+- req_id: REQ-F-028
+  rule_ids:
+  - id-ffc2f723fe
+- req_id: REQ-N-001
+  rule_ids:
+  - id-4df86485d0
+- req_id: REQ-N-002
+  rule_ids:
+  - id-4754cfdeab
+- req_id: REQ-N-003
+  rule_ids:
+  - id-4df86485d0
+- req_id: REQ-N-004
+  rule_ids:
+  - id-ffc2f723fe

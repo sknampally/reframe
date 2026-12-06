@@ -1,0 +1,621 @@
+{
+  "schema_version": "3",
+  "run_id": "237bb54339f9",
+  "business_functions": [
+    {
+      "bf_id": "BF-master-data-loading-and-branch-migration-e6a716cd",
+      "name": "Master Data Loading and Branch Migration",
+      "description": "Loads account, customer, card, and cross-reference master records from source files into core data stores, and exports or imports complete customer profiles for branch-to-branch migration.",
+      "business_domain_id": "BD-account-administration-8e26c897",
+      "business_domain_placement": "margin",
+      "quality_summary": {
+        "proven": 0,
+        "structural": 6,
+        "incomplete": 0,
+        "paths_with_notes": 6
+      },
+      "data_paths": [
+        {
+          "path_id": "DP-ACCTFILE-c7d9ca70",
+          "display_name": "Account Master File Population",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/ACCTFILE.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/ACCTFILE.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+          "terminal_type": "DD:ACCTVSAM",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 9,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/ACCTFILE.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.ACCTDATA.PS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_fcc04e0e454f_915231dfbf9a",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+                    "type": "DD:ACCTVSAM",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-CARDFILE-c6496014",
+          "display_name": "Credit Card Data File Loading",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/CARDFILE.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/CARDFILE.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+          "terminal_type": "DD:CARDVSAM",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 16,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/CARDFILE.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.CARDDATA.PS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_6fbb07421fd3_bae9aea47d6a",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+                    "type": "DD:CARDVSAM",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-CBEXPORT-edf87467",
+          "display_name": "Customer Profile Branch Migration Export",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/CBEXPORT.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/CBEXPORT.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.EXPORT.DATA",
+          "terminal_type": "file",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.EXPORT.DATA",
+              "display": "AWS.M2.CARDDEMO.EXPORT.DATA",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 232,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.6818181818181818,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 2,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/CBEXPORT.cbl",
+            "app/jcl/CBEXPORT.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.EXPORT.DATA"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "0b0997bb5edb7e33": {
+                "expression": "!(WS-ACCOUNT-EOF)",
+                "variables": [
+                  "WS-ACCOUNT-EOF"
+                ]
+              },
+              "46051f5c44b301a6": {
+                "expression": "!(WS-CARD-EOF)",
+                "variables": [
+                  "WS-CARD-EOF"
+                ]
+              },
+              "5680f407f1906c1b": {
+                "expression": "!(WS-XREF-EOF)",
+                "variables": [
+                  "WS-XREF-EOF"
+                ]
+              },
+              "8e3716f13a666f12": {
+                "expression": "!(WS-TRANSACTION-EOF)",
+                "variables": [
+                  "WS-TRANSACTION-EOF"
+                ]
+              },
+              "bc137717887b3016": {
+                "expression": "!(WS-CUSTOMER-EOF)",
+                "variables": [
+                  "WS-CUSTOMER-EOF"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_381f69582dac_034ced8acb07",
+                "sinks": []
+              },
+              {
+                "key": "EPID_da1614ca80f4_dd9a267b9b8b",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.EXPORT.DATA",
+                    "type": "file",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "0b0997bb5edb7e33",
+                        "46051f5c44b301a6",
+                        "5680f407f1906c1b",
+                        "8e3716f13a666f12",
+                        "bc137717887b3016"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-CBIMPORT-b634fe16",
+          "display_name": "Branch Migration Customer Data Import",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/CBIMPORT.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/CBIMPORT.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+          "terminal_type": "file",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+              "display": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+              "display": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+              "display": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+              "display": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+              "display": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            },
+            {
+              "id": "CARD-RECORD",
+              "display": "CARD-RECORD",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 6,
+          "program_count": 1,
+          "loc": 155,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 0.5,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 2,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/cbl/CBIMPORT.cbl",
+            "app/jcl/CBIMPORT.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.EXPORT.DATA"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+            "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+            "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+            "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+            "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+            "CARD-RECORD"
+          ],
+          "evidence": {
+            "guard_catalog": {
+              "196590857705b62d": {
+                "expression": "EXPORT-REC-TYPE == \"T\"",
+                "variables": [
+                  "EXPORT-REC-TYPE"
+                ]
+              },
+              "423b82a184a66cbc": {
+                "expression": "EXPORT-REC-TYPE == \"A\"",
+                "variables": [
+                  "EXPORT-REC-TYPE"
+                ]
+              },
+              "4be095b0a933a51b": {
+                "expression": "EXPORT-REC-TYPE == \"D\"",
+                "variables": [
+                  "EXPORT-REC-TYPE"
+                ]
+              },
+              "62dc7a311a82824d": {
+                "expression": "EXPORT-REC-TYPE == \"C\"",
+                "variables": [
+                  "EXPORT-REC-TYPE"
+                ]
+              },
+              "64f155cc792e4c8f": {
+                "expression": "EXPORT-REC-TYPE == \"X\"",
+                "variables": [
+                  "EXPORT-REC-TYPE"
+                ]
+              },
+              "b4e78432a1eb4a75": {
+                "expression": "NOT (EXPORT-REC-TYPE == \"D\")",
+                "variables": [
+                  "EXPORT-REC-TYPE"
+                ]
+              }
+            },
+            "slices": [
+              {
+                "key": "EPID_56eaf280aaf8_197ad2cdf92e",
+                "sinks": []
+              },
+              {
+                "key": "EPID_e4602df7a0ed_23a9326f1a81",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "b4e78432a1eb4a75"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_e4602df7a0ed_40cc4e580203",
+                "sinks": [
+                  {
+                    "datastore": "CARD-RECORD",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "4be095b0a933a51b"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_e4602df7a0ed_5324ca14a0d9",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "64f155cc792e4c8f"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_e4602df7a0ed_6c27f4ee8fff",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "423b82a184a66cbc"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_e4602df7a0ed_e86a65ccda32",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+                    "type": "file",
+                    "guard_sets": [
+                      [
+                        "196590857705b62d"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "EPID_e4602df7a0ed_e8f82884b416",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+                    "type": "file",
+                    "terminal": true,
+                    "guard_sets": [
+                      [
+                        "62dc7a311a82824d"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-CUSTFILE-a177e2a7",
+          "display_name": "Customer Master File Loading",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/CUSTFILE.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/CUSTFILE.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+          "terminal_type": "DD:CUSTVSAM",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 9,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/CUSTFILE.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.CUSTDATA.PS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_0fcd62b3c469_4bd6c3559bde",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+                    "type": "DD:CUSTVSAM",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path_id": "DP-XREFFILE-3d674c1c",
+          "display_name": "Card Cross-Reference File Loading",
+          "confidence_tier": "structural",
+          "trigger": {
+            "category": "batch",
+            "mechanism_label": "jcl",
+            "launcher_id": "app/jcl/XREFFILE.jcl",
+            "launcher_resolved": true,
+            "reason": "launch evidence: mechanism=jcl, launcher=app/jcl/XREFFILE.jcl"
+          },
+          "terminal_datastore": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+          "terminal_type": "DD:XREFVSAM",
+          "exits": [
+            {
+              "id": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+              "display": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+              "category": "DATASTORE",
+              "type": "",
+              "resolution": "resolved"
+            }
+          ],
+          "exit_count": 1,
+          "program_count": 1,
+          "loc": 16,
+          "classification_status": "classified",
+          "quality": {
+            "trace_completeness": 1.0,
+            "trigger_resolved": true,
+            "output_resolved": true,
+            "note_counts": {
+              "info": 1,
+              "warning": 1,
+              "error": 0
+            }
+          },
+          "programs": [
+            "app/jcl/XREFFILE.jcl"
+          ],
+          "reads": [
+            "AWS.M2.CARDDEMO.CARDXREF.PS"
+          ],
+          "writes": [
+            "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS"
+          ],
+          "evidence": {
+            "guard_catalog": {},
+            "slices": [
+              {
+                "key": "EPID_d6597b962ea5_47ee1973b209",
+                "sinks": [
+                  {
+                    "datastore": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+                    "type": "DD:XREFVSAM",
+                    "terminal": true,
+                    "guard_sets": [
+                      []
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "readiness": {
+        "missing_programs": 0,
+        "missing_entry_points": 0,
+        "missing_other": 0,
+        "missing_file_names": [],
+        "unsupported_file_count": 0,
+        "unsupported_file_names": [],
+        "total_files": 7,
+        "sources": {
+          "evidence_deps": true,
+          "missing_manifest": true,
+          "classification_errors": true,
+          "file_catalog": true,
+          "bi_graph": true
+        }
+      }
+    }
+  ]
+}

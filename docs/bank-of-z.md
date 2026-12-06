@@ -93,8 +93,8 @@ AWS refused `DeleteConnector` for the account: the sign-in's role was not allowe
 
 ### 5. Gaps the run measured (new stories)
 
-- **The web front end is not designed (MP-09).** Bank-of-Z has a browser front end beside its BMS screens: 10 HTML pages and their scripts, which call the programs through z/OS Connect. Claude's map read them. On a mainframe codebase the design reads only the BMS maps, so the modern screens cover the 3270 screens and not the browser's pages.
-- **The DB2 tables come from copybooks only (MP-10).** The `CREATE TABLE` statements are in two JCL templates (`.j2`), which the design's data contracts do not read. The 28 contracts come from copybooks, including the DB2 host-variable copybooks, so the tables' keys and SQL types are not in the package.
+- **The web front end is not designed (MP-09).** Bank-of-Z has a browser front end beside its BMS screens: 10 HTML pages and their scripts, which call the programs through z/OS Connect. Claude's map read them. On a mainframe codebase the design reads only the BMS maps, so the modern screens cover the 3270 screens and not the browser's pages. *Fixed in MP-09: the pages are read beside the maps, and each page's calls are followed through z/OS Connect to the programs they reach ([pipeline-4.md](pipeline-4.md), D1).*
+- **The DB2 tables come from copybooks only (MP-10).** The `CREATE TABLE` statements are in two JCL templates (`.j2`), which the design's data contracts do not read. The 28 contracts come from copybooks, including the DB2 host-variable copybooks, so the tables' keys and SQL types are not in the package. *Fixed in MP-10: the four tables are read from the templates with their keys (unique indexes) and SQL types, matched to their host-variable copybooks, with the differences named ([pipeline-4.md](pipeline-4.md), D6).*
 
 ## What was not tried
 

@@ -1,0 +1,811 @@
+{
+ "dataset": "MDLBM-C09-GD",
+ "capability": "MDLBM-C09",
+ "title": "Import the branch export into entity files by record type",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "MDLBM-C09-GD-01",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-031",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-031",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'A'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Record goes to account processing and is written to the account import file.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C09-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-02",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-031",
+   "rule_class": "business rule",
+   "from": "worked example 2 of MDLBM-BR-031",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'D'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Record goes to card processing and is written to the card output file.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C09-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-03",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-032",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-032",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:270-274",
+    "app/cbl/CBIMPORT.cbl:312-318"
+   ],
+   "input": [
+    {
+     "field": "record type",
+     "value": "'C'",
+     "kind": "status"
+    },
+    {
+     "field": "customer file status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The customer record is written and counted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C09-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-04",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-043",
+   "rule_class": "side effect",
+   "from": "worked example 1 of MDLBM-BR-043",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:288-320",
+    "app/cbl/CBIMPORT.cbl:323-349",
+    "app/cbl/CBIMPORT.cbl:352-369",
+    "app/cbl/CBIMPORT.cbl:372-399",
+    "app/cbl/CBIMPORT.cbl:402-422",
+    "app/cbl/CBIMPORT.cbl:481-484"
+   ],
+   "input": [
+    {
+     "field": "record type",
+     "value": "'T'",
+     "kind": "status"
+    },
+    {
+     "field": "transactions imported so far",
+     "value": "49",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Transactions imported becomes 50.",
+    "literals": [],
+    "values": [
+     {
+      "field": "Transactions imported",
+      "value": "50",
+      "kind": "count"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C09-AC-18"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-05",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-044",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-044",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:288-320",
+    "app/cbl/CBIMPORT.cbl:323-349",
+    "app/cbl/CBIMPORT.cbl:352-369",
+    "app/cbl/CBIMPORT.cbl:372-399",
+    "app/cbl/CBIMPORT.cbl:402-422",
+    "app/cbl/CBIMPORT.cbl:481-484"
+   ],
+   "input": [
+    {
+     "field": "current balance",
+     "value": "1,250.00",
+     "kind": "money"
+    },
+    {
+     "field": "credit limit",
+     "value": "1,000.00",
+     "kind": "money"
+    },
+    {
+     "field": "active status",
+     "value": "'X'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The account record is written with exactly these values; nothing is rejected.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C09-AC-19"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-06",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-045",
+   "rule_class": "business rule",
+   "from": "worked example 1 of MDLBM-BR-045",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:283-285,425,429-432,434,437,439",
+    "app/jcl/CBIMPORT.jcl:283-285,425,429-432,434,437,439",
+    "app/cbl/CBIMPORT.cbl:425-446"
+   ],
+   "input": [
+    {
+     "field": "export record type",
+     "value": "'A'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The record is imported as an account record; no error line is written.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "MDLBM-C09-AC-20"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-07",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-034",
+   "rule_class": "design note",
+   "from": "decision table 1, row 1",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'C'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Customer record written to customer import file; customer count +1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-08",
+   "capability": "MDLBM-C09",
+   "rule": "rec/group:claude/RULE-166/3",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'C'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Writing customer record, Status: '; abend the run",
+    "literals": [
+     "ERROR: Writing customer record, Status: "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-09",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-036",
+   "rule_class": "design note",
+   "from": "decision table 1, row 3",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'A'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Account record written to account import file; account count +1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-10",
+   "capability": "MDLBM-C09",
+   "rule": "rec/group:claude/RULE-166/4",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'A'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Writing account record, Status: '; abend the run",
+    "literals": [
+     "ERROR: Writing account record, Status: "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-11",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-038",
+   "rule_class": "design note",
+   "from": "decision table 1, row 5",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'X'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Cross-reference record written to cross-reference import file; cross-reference count +1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-12",
+   "capability": "MDLBM-C09",
+   "rule": "rec/group:claude/RULE-166/5",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'X'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Writing xref record, Status: '; abend the run",
+    "literals": [
+     "ERROR: Writing xref record, Status: "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-13",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-040",
+   "rule_class": "design note",
+   "from": "decision table 1, row 7",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'T'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Transaction record written to transaction import file; transaction count +1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-14",
+   "capability": "MDLBM-C09",
+   "rule": "rec/group:claude/RULE-166/6",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 8",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'T'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Writing transaction record, Status: '; abend the run",
+    "literals": [
+     "ERROR: Writing transaction record, Status: "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-15",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-042",
+   "rule_class": "design note",
+   "from": "decision table 1, row 9",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'D'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Card record written to card output file (CARDOUT); card count +1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-16",
+   "capability": "MDLBM-C09",
+   "rule": "rec/group:claude/RULE-166/7",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 10",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "'D'",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Display 'ERROR: Writing card record, Status: '; abend the run",
+    "literals": [
+     "ERROR: Writing card record, Status: "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "MDLBM-C09-GD-17",
+   "capability": "MDLBM-C09",
+   "rule": "MDLBM-BR-046",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 11",
+   "program": "CBIMPORT",
+   "source": [
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cbl/CBIMPORT.cbl:248-256",
+    "app/cbl/CBIMPORT.cbl:270-285",
+    "app/cbl/CBIMPORT.cbl:288-422",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:455-478",
+    "app/jcl/CBIMPORT.jcl:22-60"
+   ],
+   "input": [
+    {
+     "field": "Record type",
+     "value": "any other type",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "'00'",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Error line 'Unknown record type encountered' written to error file; unknown type count and errors written +1",
+    "literals": [
+     "Unknown record type encountered"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBIMPORT"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Record type",
+     "value": "any other type",
+     "kind": "status"
+    },
+    {
+     "field": "Write status",
+     "value": "other than '00'",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what happens when writing the unknown-record-type error line to the error file fails."
+  }
+ ],
+ "counts": {
+  "cases": 17,
+  "edge": 8,
+  "from_examples": 6,
+  "from_tables": 11,
+  "uncovered": 1
+ }
+}

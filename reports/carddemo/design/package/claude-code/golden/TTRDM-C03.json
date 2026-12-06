@@ -1,0 +1,1768 @@
+{
+ "dataset": "TTRDM-C03-GD",
+ "capability": "TTRDM-C03",
+ "title": "Update or delete a transaction type from the list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "TTRDM-C03-GD-01",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-042",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-042",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Row 1 action",
+     "value": "D",
+     "kind": "status"
+    },
+    {
+     "field": "Type code filter",
+     "value": "changed from blank to 05",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The selection on row 1 is dropped and no action is checked or carried out.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-02",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-043",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-043",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:498-502",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:960-976",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1125-1137",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1165-1175",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:397-410",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1427-1428",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1646-1647",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:111-116"
+   ],
+   "input": [
+    {
+     "field": "Action code on line 3",
+     "value": "D",
+     "kind": "status"
+    },
+    {
+     "field": "Type code filter",
+     "value": "changed from (blank) to 02",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The list is re-read with filter 02; 'D' still shows on line 3 next to whatever type is now there, and the message 'Delete HIGHLIGHTED row ? Press F10 to confirm' is not shown.",
+    "literals": [
+     "D",
+     "Delete HIGHLIGHTED row ? Press F10 to confirm"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-03",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-046",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-046",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Row 2 action",
+     "value": "X",
+     "kind": "status"
+    },
+    {
+     "field": "Other rows",
+     "value": "blank",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Action code selected is invalid' is shown, row 2 is red, nothing changes.",
+    "literals": [
+     "Action code selected is invalid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-04",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-047",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-047",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Row 1 action",
+     "value": "D",
+     "kind": "status"
+    },
+    {
+     "field": "Row 4 action",
+     "value": "U",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Please select only 1 action' is shown, rows 1 and 4 are red, nothing is deleted or updated.",
+    "literals": [
+     "Please select only 1 action"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-05",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-047",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-047",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Row 1 action",
+     "value": "D",
+     "kind": "status"
+    },
+    {
+     "field": "Row 2 action",
+     "value": "X",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Please select only 1 action' is shown and rows 1 and 2 are red.",
+    "literals": [
+     "Please select only 1 action"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-06",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-048",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-048",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Row 3 action",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "Row 3 description",
+     "value": "unchanged from the database",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'No change detected with respect to database values.' is set.",
+    "literals": [
+     "No change detected with respect to database values."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-07",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-049",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-049",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "Row 01 action",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "New description",
+     "value": "Purchase Retail",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The description is checked and passes; the row is highlighted for saving with F10",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-12"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-08",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-049",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-049",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "Row 01 action",
+     "value": "D",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "No description check is made for the row",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-13"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-09",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-050",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-050",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "Stored description",
+     "value": "Purchase",
+     "kind": "text"
+    },
+    {
+     "field": "New description",
+     "value": "PURCHASE",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'No change detected with respect to database values.'",
+    "literals": [
+     "No change detected with respect to database values."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-14"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-10",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-050",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-050",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "Stored description",
+     "value": "Purchase",
+     "kind": "text"
+    },
+    {
+     "field": "New description",
+     "value": "Purchase Retail",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Treated as a change; the other description checks run",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-15"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-11",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-052",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-052",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "New description",
+     "value": "Purchase Retail 2",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Accepted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-16"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-12",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-054",
+   "rule_class": "formatting",
+   "from": "worked example 1 of TTRDM-BR-054",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Row selection",
+     "value": "U on one row",
+     "kind": "text"
+    },
+    {
+     "field": "Filters",
+     "value": "unchanged",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen shows 'Update HIGHLIGHTED row. Press F10 to save'.",
+    "literals": [
+     "Update HIGHLIGHTED row. Press F10 to save"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-17"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-13",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-054",
+   "rule_class": "formatting",
+   "from": "worked example 2 of TTRDM-BR-054",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Row selection",
+     "value": "U on one row",
+     "kind": "text"
+    },
+    {
+     "field": "Type filter",
+     "value": "changed from blank to 05",
+     "kind": "status"
+    },
+    {
+     "field": "Key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The update prompt is not shown.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-18"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-14",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-056",
+   "rule_class": "formatting",
+   "from": "worked example 1 of TTRDM-BR-056",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1425",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076"
+   ],
+   "input": [
+    {
+     "field": "Row 1 action",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "Row 2 action",
+     "value": "D",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "More than one action is selected, so each row shows its stored description.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-19"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-15",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-057",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-057",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Pending confirmation",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen is processed as Enter; nothing is deleted or updated.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-20"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-16",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-058",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-058",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Pending confirmation",
+     "value": "delete on line 3",
+     "kind": "text"
+    },
+    {
+     "field": "Action code",
+     "value": "'D' moved to line 5",
+     "kind": "status"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "No delete occurs; the request is processed as Enter.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-21"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-17",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-058",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-058",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Pending confirmation",
+     "value": "delete on line 3",
+     "kind": "text"
+    },
+    {
+     "field": "Filters and selected line",
+     "value": "unchanged",
+     "kind": "text"
+    },
+    {
+     "field": "Key pressed",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The delete is carried out.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-22"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-18",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-059",
+   "rule_class": "formatting",
+   "from": "worked example 1 of TTRDM-BR-059",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Action code",
+     "value": "'D' on line 5",
+     "kind": "status"
+    },
+    {
+     "field": "Filters",
+     "value": "unchanged",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Line 5 is highlighted with the message 'Delete HIGHLIGHTED row ? Press F10 to confirm'.",
+    "literals": [
+     "Delete HIGHLIGHTED row ? Press F10 to confirm"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-23"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-19",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-059",
+   "rule_class": "formatting",
+   "from": "worked example 2 of TTRDM-BR-059",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Action code",
+     "value": "'U' on line 5",
+     "kind": "status"
+    },
+    {
+     "field": "Filters",
+     "value": "unchanged",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The message 'Update HIGHLIGHTED row. Press F10 to save' is shown.",
+    "literals": [
+     "Update HIGHLIGHTED row. Press F10 to save"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-24"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-20",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-060",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-060",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1914-1915,1917-1923,1925",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1907-1935"
+   ],
+   "input": [
+    {
+     "field": "Selected transaction type",
+     "value": "'01' with rows in TRANSACTION_TYPE_CATEGORY",
+     "kind": "status"
+    },
+    {
+     "field": "Action",
+     "value": "'D', then PF10 to confirm",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Db2 refuses the delete (SQLCODE -532). The row stays marked for delete and the screen shows 'Please delete associated child records first:' followed by the SQLCODE and the Db2 message.",
+    "literals": [
+     "Please delete associated child records first:"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-25"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-21",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-060",
+   "rule_class": "error handling",
+   "from": "worked example 2 of TTRDM-BR-060",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1914-1915,1917-1923,1925",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1907-1935"
+   ],
+   "input": [
+    {
+     "field": "Selected transaction type",
+     "value": "'09' with no category rows",
+     "kind": "status"
+    },
+    {
+     "field": "Action",
+     "value": "'D', then PF10 to confirm",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The delete succeeds and is committed (SYNCPOINT), and the delete-success message is shown.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C03-AC-26"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-22",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-042",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Filters changed",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Invalid action code on any row",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Rows carrying an action code",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Clear all row action selections without checking them",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-23",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-043",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:498-502",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:960-976",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1125-1137",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1165-1175",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:397-410",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1427-1428",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1646-1647",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:111-116"
+   ],
+   "input": [
+    {
+     "field": "Filters changed",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Invalid action code on any row",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Rows carrying an action code",
+     "value": "1 ('D' or 'U')",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Keep action code on the same screen line of the newly read list; no confirmation message",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-24",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-046",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Filters changed",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Invalid action code on any row",
+     "value": "Yes",
+     "kind": "status"
+    },
+    {
+     "field": "Rows carrying an action code",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with 'Action code selected is invalid'; row highlighted red; no delete or update",
+    "literals": [
+     "Action code selected is invalid"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-25",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-047",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:982-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:180-207",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:257-260",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1076",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1339-1346",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-720"
+   ],
+   "input": [
+    {
+     "field": "Filters changed",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Invalid action code on any row",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Rows carrying an action code",
+     "value": "2 to 7",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with 'Please select only 1 action'; rows highlighted red; no delete or update",
+    "literals": [
+     "Please select only 1 action"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-26",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-054",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 5",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-677",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:838-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:882-892",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:243-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1411",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1841-1893"
+   ],
+   "input": [
+    {
+     "field": "Filters changed",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Invalid action code on any row",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Rows carrying an action code",
+     "value": "1 ('U')",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Redisplay page with description open for editing, update pending; show 'Update HIGHLIGHTED row. Press F10 to save'",
+    "literals": [
+     "Update HIGHLIGHTED row. Press F10 to save"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-27",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-050",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 1",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "Equals stored description (ignoring case and surrounding spaces)",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Blank or '*'",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Only letters, digits and spaces",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'No change detected with respect to database values.'; no other checks",
+    "literals": [
+     "No change detected with respect to database values."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-28",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-051",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 2",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "Equals stored description (ignoring case and surrounding spaces)",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Blank or '*'",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Only letters, digits and spaces",
+     "value": "-",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with 'Transaction Desc must be supplied.' unless an earlier message is set",
+    "literals": [
+     "Transaction Desc must be supplied."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-29",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-052",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 3",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:991-994",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1017-1040",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:940-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1060-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1181-1234",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:65-72",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:249-262",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:698-700"
+   ],
+   "input": [
+    {
+     "field": "Equals stored description (ignoring case and surrounding spaces)",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Blank or '*'",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Only letters, digits and spaces",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with 'Transaction Desc can have numbers or alphabets only.' unless an earlier message is set",
+    "literals": [
+     "Transaction Desc can have numbers or alphabets only."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-30",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-057",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 1",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Delete or update awaiting confirmation",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Filters or selected row changed since prompt",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Filters unchanged and action moved to another row",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Treat F10 as Enter",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-31",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-058",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 2",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Delete or update awaiting confirmation",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters or selected row changed since prompt",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters unchanged and action moved to another row",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Treat F10 as Enter; apply no delete or update",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C03-GD-32",
+   "capability": "TTRDM-C03",
+   "rule": "TTRDM-BR-059",
+   "rule_class": "formatting",
+   "from": "decision table 3, row 3",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1042-1047",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:794-806",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1514-1531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:241-244"
+   ],
+   "input": [
+    {
+     "field": "Delete or update awaiting confirmation",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters or selected row changed since prompt",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters unchanged and action moved to another row",
+     "value": "Yes",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Ask for confirmation of the action on the newly selected row",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Filters changed",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Invalid action code on any row",
+     "value": "No",
+     "kind": "status"
+    },
+    {
+     "field": "Rows carrying an action code",
+     "value": "1 ('D')",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says what the list shows or prompts when exactly one row is marked 'D' with unchanged filters."
+  },
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Filters changed",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Invalid action code on any row",
+     "value": "-",
+     "kind": "status"
+    },
+    {
+     "field": "Rows carrying an action code",
+     "value": "1 ('D' or 'U')",
+     "kind": "status"
+    }
+   ],
+   "note": "R37 clears all row action selections while R58 keeps the action code on the same screen line; an expert should confirm which applies."
+  },
+  {
+   "table": 2,
+   "input": [
+    {
+     "field": "Equals stored description (ignoring case and surrounding spaces)",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Blank or '*'",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Only letters, digits and spaces",
+     "value": "Yes",
+     "kind": "text"
+    }
+   ],
+   "note": "No rule states that a changed, letters-and-digits description passes the check; only the confirmation prompt for a valid update (R60) implies it."
+  },
+  {
+   "table": 3,
+   "input": [
+    {
+     "field": "Delete or update awaiting confirmation",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Filters or selected row changed since prompt",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Filters unchanged and action moved to another row",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "note": "No rule says that the pending update or delete is saved, or what message follows, when F10 is pressed and nothing changed since the prompt (apart from a delete with child records being kept pending, R13)."
+  }
+ ],
+ "counts": {
+  "cases": 32,
+  "edge": 15,
+  "from_examples": 21,
+  "from_tables": 11,
+  "uncovered": 4
+ }
+}

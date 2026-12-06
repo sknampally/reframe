@@ -15,6 +15,13 @@ from reframe.source.profile import FAMILIES
 
 # how Claude signs in; the same as reframe.claude.preflight.AUTHS, kept here so the CLI starts without loading it
 AUTHS = ("subscription", "api-key", "bedrock")
+# AWS Transform's plan for a run (P1-30): the first is the default and the only one Reframe can choose until the spike records
+# what AWS offers for an assessment alone (its menu lists "Assess and reimagine", "Reimagine" and a custom plan)
+AWS_PLANS = ("assess-and-reimagine", "assess")
+BRIEF_HELP = ("also run the plugin's brief after rule extraction: its phased plan for the target stack, which reads the results and "
+              "builds nothing (off by default)")
+STACK_HELP = ('the run\'s target stack, "<front end>; <back end>; <data>", shared with reframe design; never chosen for you, so '
+              "without it the brief uses the plugin's recommendation")
 
 HANDLERS = {
     "run": "reframe.core.commands:run",
@@ -52,7 +59,8 @@ def parser() -> argparse.ArgumentParser:
 
     run = command("run", "Assess legacy source with Claude, and mainframe source with AWS Transform beside it (--tools claude: Claude only, no AWS): with no "
                               "options, a guided run that checks and sets up everything first; the AWS resources stay until reframe teardown")
-    run.add_argument("--source", help="the legacy source: a local folder, a local .zip file, or a GitHub URL; given, nothing is asked "
+    run.add_argument("--source", help="the legacy source: a local folder, a local .zip file, an S3 location (s3://<bucket>/<key>.zip or "
+                     "s3://<bucket>/<prefix>/, read with your AWS sign-in) or a GitHub URL; given, nothing is asked "
                      "and the prerequisites are assumed to be set up")
     run.add_argument("--profile", help="the AWS CLI profile to sign in with (default: the one saved by the guided setup)")
     run.add_argument("--ref", help="for a Git checkout or URL: the branch, tag or commit to assess (default: HEAD)")
@@ -62,6 +70,9 @@ def parser() -> argparse.ArgumentParser:
     run.add_argument("--project", help="project name used in resource names (default: from the source's name)")
     run.add_argument("--graph", default=None, help="new, existing (choose from a list) or the name of an existing Neptune cluster "
                      "(default: interactive mode asks; autonomous mode creates a new graph)")
+    run.add_argument("--reuse", metavar="RUN", default=None, help="reuse another run's AWS Transform workspace and connector, "
+                     "source bucket, Neptune graph and network; this run makes only its own job (its source goes under a key of its "
+                     "own), and its teardown leaves the rest alone")
     run.add_argument("--terraform", help="the Terraform binary to use (default: REFRAME_TERRAFORM, then the one Reframe installed, then terraform on PATH)")
     run.add_argument("--foreground", action="store_true", help="run in this terminal instead of a background worker")
     run.add_argument("--tools", choices=("both", "claude", "aws"), default="both",
@@ -74,6 +85,11 @@ def parser() -> argparse.ArgumentParser:
     run.add_argument("--auth", choices=AUTHS, default=None,
                      help="how Claude signs in: your Claude subscription (default), an Anthropic API key in ANTHROPIC_API_KEY, or Amazon Bedrock "
                           "(with --tools claude, --profile and --region are used for Bedrock only)")
+    run.add_argument("--aws-plan", choices=AWS_PLANS, default=AWS_PLANS[0],
+                     help="AWS Transform's plan: assess-and-reimagine (the default) assesses and writes AWS's requirements and business "
+                          "rules; assess is not available yet (P1-30: a spike first records what AWS offers)")
+    run.add_argument("--brief", action="store_true", help=BRIEF_HELP)
+    run.add_argument("--stack", help=STACK_HELP)
 
     setup = command("setup", "Check and set up the prerequisites and the AWS sign-in, without starting a run")
     setup.add_argument("--tools", choices=("both", "claude"), default="both",
@@ -109,6 +125,8 @@ def parser() -> argparse.ArgumentParser:
     claude.add_argument("--mode", choices=("autonomous", "interactive"), default=None, help="default: the run's mode")
     claude.add_argument("--graph-load", choices=("yes", "no"), default=None,
                         help="load Claude's graph into the cluster (default: yes on a graph the run created, no on an existing cluster)")
+    claude.add_argument("--brief", action="store_true", help=BRIEF_HELP + "; on a finished assessment, runs just the brief")
+    claude.add_argument("--stack", help=STACK_HELP)
     claude.add_argument("--foreground", action="store_true", help="run in this terminal instead of a background worker")
 
     reconcile = command("reconcile", "The reconciliation: decide every rule the two assessments do not agree on (with Claude only, every rule) "
@@ -145,7 +163,8 @@ def parser() -> argparse.ArgumentParser:
     design.add_argument("--package", metavar="FOLDER", help="copy the latest package, cleaned, into an empty folder; runs nothing")
     design.add_argument("--form", choices=("kiro", "claude-code", "spec-kit", "all"), default="all", help="with --package: which form (default: all)")
     design.add_argument("--check", metavar="COPY", help="list the placeholders left in a copy of the package; runs nothing")
-    design.add_argument("--open", action="store_true", help="open the design page when done")
+    design.add_argument("--open", action="store_true", help="open the design page when the round is done")
+    design.add_argument("--view", action="store_true", help="open the latest design page in the browser; runs nothing (no Claude step)")
     design.add_argument("--foreground", action="store_true", help="run in this terminal instead of a background worker")
     design.add_argument("--auth", choices=AUTHS, default="subscription",
                         help="how Claude signs in: subscription (default), api-key (ANTHROPIC_API_KEY) or bedrock")
@@ -157,10 +176,14 @@ def parser() -> argparse.ArgumentParser:
     publish = command("publish", "Optional: copy a run's reports, cleaned of the AWS account's identifiers, into a folder others can open, upload the run's "
                                  "source, results and reports to your account's private bucket, or publish the copy to a GitHub Pages site")
     _run_option(publish)
-    publish.add_argument("--to", required=True, help="a folder to write the copy into (for example reports/carddemo); aws to upload it to "
+    publish.add_argument("--to", default=None, help="a folder to write the copy into (default: ~/reframe-reports/<project>); aws to upload it to "
                          "the private Reframe bucket in your AWS account, with the run's source and results; or pages to publish it to a GitHub "
                          "Pages site, which is public, after you type yes")
+    publish.add_argument("--open", action="store_true", help="open the copy's index.html in the browser when it is written to a folder: "
+                         "every review, the design and the prototype, linked by the bar at the top of each page")
     publish.add_argument("--repo", help="for --to pages: the GitHub repository, <owner>/<name>; the copy goes on its gh-pages branch")
+    publish.add_argument("--with-source", action="store_true", help="include a page for every source file, with the rules marked on it; "
+                         "this copies the whole source, so leave it out for code you may not share")
     publish.add_argument("--profile", help="for --to aws: the AWS profile (default: the one saved by reframe setup)")
     publish.add_argument("--region", help="for --to aws: the AWS region (default: the saved one, then us-east-1)")
 

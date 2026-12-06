@@ -1,0 +1,1 @@
+DVS.load("fld/comp-be48603c51b45fa9", {"DP-CBADMCDJ-3d09ad8b":{"datastore_access":[{"target":"OEM.CICSTS.DFHCSD","role":"consumer","consumed":[{"io_id":"8460459684bd40a640332aa901b305fc30a89ef144ff297752bf78a9a5004020","channel":"DD:DFHCSD","program_path":"app/jcl/CBADMCDJ.jcl","fields":[{"name":"DFHCSD"}],"reason":"root_unresolved"}],"consumed_grain":"record"}]}});

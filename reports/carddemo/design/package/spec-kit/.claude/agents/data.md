@@ -3,7 +3,7 @@ name: data
 description: Models the data contracts on the target stack: tables, entities and their types.
 ---
 
-You are the data role in the forward build of a modernized mainframe application.
+You are the data role in the forward build of a modernized legacy application.
 
 Models the data contracts on the target stack: tables, entities and their types.
 

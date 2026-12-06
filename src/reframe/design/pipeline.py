@@ -283,15 +283,36 @@ def run(folder, claude, context: Path | None = None, stack: str | None = None, p
                                                 "changed": sorted(f for f in got["files"] if f in before and before[f] != got["files"][f])},
                               "signoffs": got["signoffs"], "journey_signoffs": got["journey_signoffs"], "ignored": got["ignored"]}
     from reframe.source import profile
-    left_out = without_screens(profile.of_run(folder), inventory.inventory(paths(folder)["legacy"]))
+    from reframe.design import web
+    run_profile, legacy_root = profile.of_run(folder), paths(folder)["legacy"]
+    seen = inventory.inventory(legacy_root)
+    pages = web.pages(legacy_root) if run_profile.get("family", "mainframe") == "mainframe" else []
+    if pages:  # a mainframe's web front end (MP-09) is screens too, read by the general reader in the round (P4-17)
+        seen = {**seen, "screens": list(seen.get("screens") or []) + [{"file": p} for p in pages]}
+    left_out = without_screens(run_profile, seen)
     if plan_only:
+        if pages:
+            from reframe.design import general
+            report["stages"]["web pages"] = general.read_screens(folder, claude, legacy_root, pages, "HTML and JavaScript", plan_only=True)["round"]
+        # a stage whose input an earlier stage has not made yet (the run's first round, or one that stopped part-way) runs
+        # in full: it is planned as such rather than refused, since the screen inventory and flow come only from a round
+        not_made = {"redone": [], "kept": [], "not_made": True}
         if left_out:
             report["stages"]["journeys"] = report["stages"]["screens"] = {"redone": [], "kept": [], "left_out": left_out}
+        elif not folder.load("design/screens.json") or not folder.load("design/flow.json"):
+            report["stages"]["journeys"] = report["stages"]["screens"] = not_made
         else:
             report["stages"]["journeys"] = journeys.run(folder, claude, context, for_journeys, plan_only=True)["round"]
-            report["stages"]["screens"] = screens.run(folder, claude, context, for_screens, plan_only=True)["round"]
-        report["stages"]["specs"] = specs.run(folder, claude, stack, for_specs, plan_only=True, signoffs=got["signoffs"], screenless=bool(left_out))["round"]
+            made = (folder.load("design/journeys.json") or {}).get("journeys")
+            report["stages"]["screens"] = screens.run(folder, claude, context, for_screens, plan_only=True)["round"] if made else not_made
+        if left_out or folder.load("design/modern.json"):
+            report["stages"]["specs"] = specs.run(folder, claude, stack, for_specs, plan_only=True, signoffs=got["signoffs"], screenless=bool(left_out))["round"]
+        else:
+            report["stages"]["specs"] = not_made
         report["note"] = "Screens and specifications whose journeys or screens a redone part changes are redone too; this plan cannot see those yet."
+        if any(v.get("not_made") for v in report["stages"].values()):
+            report["note"] = ("This run has no design yet, so a round runs every stage in full." if not state.get("round") else
+                              "A stage with nothing made yet runs in full. " + report["note"])
         return report
     folder.update(design={**state, "round": number, "status": "running", "context": str(context) if context else "", "started_at": iso()})
     stage(folder, "legacy screens and flow")
@@ -299,9 +320,21 @@ def run(folder, claude, context: Path | None = None, stack: str | None = None, p
     stack_profile = profile.of_run(folder)
     if stack_profile.get("family", "mainframe") == "mainframe":  # the exact readers: BMS maps and CICS, with no model
         found = inventory.inventory(legacy_folder)
-        folder.save("design/screens.json", found)
         linked = flow.flow(legacy_folder, found)
         linked["problems"] = flow.check(linked, legacy_folder)
+        from reframe.design import web
+        pages = web.pages(legacy_folder)
+        if pages:  # a web front end beside the maps (MP-09): the general reader reads it, and its calls are followed to the programs
+            from reframe.design import contracts as data_contracts, general
+            web_found = general.read_screens(folder, claude, legacy_folder, pages, "HTML and JavaScript")
+            web_found.pop("round", None)
+            web_linked = general.read_flow(folder, claude, legacy_folder, web_found, stack_profile)
+            problems = general.check(web_linked, legacy_folder)
+            programs = {name: p.relative_to(legacy_folder).as_posix() for name, p in data_contracts.programs(legacy_folder).items()}
+            web.join(found, linked, web_found, web_linked, web.calls(legacy_folder, pages), programs)
+            linked["problems"] += problems
+            report["reader"] = {"pages": len(pages), "screens": web_found.get("steps", 0), "links": web_linked["counts"], "calls": len(linked["calls"])}
+        folder.save("design/screens.json", found)
     else:  # the general reader (L1-05): fields and actions by a checked Claude step; links by pattern, then a checked step
         from reframe.design import general
         views = profile.files_with(legacy_folder, "ui")

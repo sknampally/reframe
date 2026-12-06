@@ -59,7 +59,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 .datatable{table-layout:fixed;width:100%;min-width:760px}.datatable th{position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--line)}
 .datatable td{overflow-wrap:anywhere}.datatable td.id{white-space:nowrap;overflow-wrap:normal}.datatable td.id a{text-decoration:none}
 .datatable tbody tr:hover{background:var(--accent-soft)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
-.decision{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:var(--accent-soft)}.decision .tag{margin-right:6px}.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sides h4{margin:8px 0 4px}.orig{font-size:13px;margin-bottom:8px}@media (max-width:720px){.sides{grid-template-columns:1fr}}pre.code{font-size:12px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:0}pre.code .ln{display:inline-block;width:42px;color:var(--muted);user-select:none}.tools input{flex:1;min-width:220px}.tools select{max-width:260px}.tools select:disabled{opacity:.55}.doc h2{font-size:18px}.doc h3,.doc h4{font-size:15px}
+.decision{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:var(--accent-soft)}.decision .tag{margin-right:6px}.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sides h4{margin:8px 0 4px}.orig{font-size:13px;margin-bottom:8px}@media (max-width:720px){.sides{grid-template-columns:1fr}}pre.code{font-size:12px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:0}pre.code .ln{display:inline-block;width:42px;color:var(--muted);user-select:none}.where{margin:6px 0 0}.where code{font-size:12px}a.cite{text-decoration:none}a.cite code{color:var(--accent)}a.cite:hover code{text-decoration:underline}.tools input{flex:1;min-width:220px}.tools select{max-width:260px}.tools select:disabled{opacity:.55}.doc h2{font-size:18px}.doc h3,.doc h4{font-size:15px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--muted);font-size:14px}.tabs a.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:520px;width:92vw;padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.35)}dialog label{display:block;font-size:14px;margin:10px 0 4px}dialog input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
@@ -175,10 +175,11 @@ function agreedTag(x){ return x && x.agreed_by && x.agreed_by.length ? '<span cl
 function ruleCard(key){
   const r = ruleByKey[key]; if (!r) return '';
   const extra = (r.priority ? '<span class="tag' + (r.priority === 'P0' ? ' warn' : '') + '">' + esc(r.priority) + '</span>' : '') + (r.category ? '<span class="tag grey">' + esc(r.category) + '</span>' : '') +
-    (r.confidence ? '<span class="tag ' + (r.decision && r.confidence !== 'high' ? 'warn' : 'grey') + '"' + (r.confidence_why ? ' title="' + esc(r.confidence_why) + '"' : '') + '>Confidence: ' + esc(r.confidence) + '</span>' : '') + (r.source ? '<code>' + esc(r.source) + '</code>' : '');
+    (r.confidence ? '<span class="tag ' + (r.decision && r.confidence !== 'high' ? 'warn' : 'grey') + '"' + (r.confidence_why ? ' title="' + esc(r.confidence_why) + '"' : '') + '>Confidence: ' + esc(r.confidence) + '</span>' : '');
   return '<div class="item ' + ((marks[key] || {}).status || '') + '" id="' + anchor(key) + '"><div class="head"><span class="tag grey">' + esc(r.kind ? KIND[r.kind] || r.kind : 'Business rule') + '</span>' + (r.id && TOOL.key !== 'aws' ? '<code>' + esc(r.id) + '</code>' : '') +
-    '<span>' + esc(r.program) + '</span>' + extra + agreedTag(r) + '</div>' +
+    '<span>' + programLink(r.program) + '</span>' + extra + agreedTag(r) + '</div>' +
     '<div class="text"><b>' + prose(r.name) + '</b>' + (r.plain ? '<br>' + prose(r.plain) : '') + '<br>' + prose(r.text).replace(/\n/g, '<br>') + '</div>' +
+    (r.decision ? '' : whereLine([], ruleCites(r))) +
     (r.examples && r.examples.length ? '<div class="small" style="margin:6px 0 0"><b>For example</b><ul style="margin:2px 0 0 18px;padding:0">' + r.examples.map(x =>
       '<li>' + (x.given.length ? x.given.map(g => esc(g.field) + ' ' + prose(g.value)).join(', ') + ' → ' : '') + prose(x.then) + '</li>').join('') + '</ul></div>' : '') +
     (r.decision ? decisionBlock(r) : '') +
@@ -195,23 +196,57 @@ function defectBlock(r){
 // Pipeline 3: how a recommended rule was decided, the rules it came from and the source lines behind it.
 const DECISION = {agreed: 'Agreed by both tools', merged: 'Merged from both tools', aws: 'AWS Transform was right', claude: "Claude's plugin was right",
   rewritten: 'Rewritten from the code', kept: 'Kept: the code supports it', rejected: 'Rejected: the code does not support it', needs_sme: 'Waiting for an SME'};
+// The source behind a rule: a citation or a program links to its file's page in the run's code pages (RV-01); without them,
+// it stays plain text and the quoted lines are the evidence. Nothing links to a code host.
+const PROGRAM_FILES = D.source.programs || {}, CODE = D.source.code || '';
+const CODE_FILES = new Set(D.source.code_files || []);  // the files that have a code page
+const CITE = /^(.+?):(\d+)(?:-(\d+))?$/;
+function sourceHref(path, start, end){
+  if (!CODE || !CODE_FILES.has(path)) return '';
+  return CODE + path.split('/').map(encodeURIComponent).join('/') + '.html' + (start ? '#L' + start + (end && end !== start ? '-L' + end : '') : '');
+}
+function citeLink(cite){
+  const m = CITE.exec(String(cite).trim()), href = m ? sourceHref(m[1], m[2], m[3]) : '';
+  return href ? '<a class="cite" href="' + esc(href) + '" target="_blank" rel="noopener" title="Open the whole file at these lines"><code>' + esc(cite) + '</code></a>' : '<code>' + esc(cite) + '</code>';
+}
+function programLink(p){
+  const path = PROGRAM_FILES[String(p || '').toUpperCase()], href = path ? sourceHref(path) : '';
+  return href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener" title="' + esc(path) + '">' + esc(p) + '</a>' : path ? '<span title="' + esc(path) + '">' + esc(p) + '</span>' : esc(p);
+}
+// A rule's citations, with a range left out when another range of the same file already holds it.
+// A citation as its file and ranges: "a.cbl:136-143", or several ranges as a model may write them, "a.cbl:136-138,140-143".
+function citeRanges(c){
+  const m = /^(.+?):(\d+(?:-\d+)?(?:\s*,\s*\d+(?:-\d+)?)*)$/.exec(String(c).trim());
+  return m ? [m[1], m[2].split(',').map(x => { const [a, b] = x.trim().split('-').map(Number); return [a, b || a]; })] : null;
+}
+const covers = (a, b) => a[0] === b[0] && b[1].every(([s, e]) => a[1].some(([s2, e2]) => s2 <= s && e2 >= e));
+function ruleCites(r){
+  const all = (r.evidence && r.evidence.length ? r.evidence : r.source ? [r.source] : []).map(String);
+  const parsed = all.map(citeRanges);
+  return all.filter((c, i) => !parsed[i] || !parsed.some((o, j) => o && j !== i && covers(o, parsed[i]) && (!covers(parsed[i], o) || j < i)));
+}
+function whereLine(programs, cites){
+  if (!programs.length && !cites.length) return '';
+  return '<div class="small muted where">' + (programs.length ? (programs.length > 1 ? 'Programs: ' : 'Program: ') + programs.map(programLink).join(', ') : '') +
+    (programs.length && cites.length ? ' · ' : '') + (cites.length ? 'Source: ' + cites.slice(0, 3).map(citeLink).join(', ') + (cites.length > 3 ? ' and ' + (cites.length - 3) + ' more' : '') : '') + '</div>';
+}
 function excerpt(cite){
   const e = (D.evidence || {})[cite];
-  if (!e) return '<p><code>' + esc(cite) + '</code></p>';
-  return '<p class="small" style="margin:8px 0 2px"><code>' + esc(cite) + '</code></p><pre class="code">' + e.lines.map((l, i) => '<span class="ln">' + (e.start + i) + '</span>' + esc(l)).join('\n') +
+  if (!e) return '<p>' + citeLink(cite) + '</p>';
+  return '<p class="small" style="margin:8px 0 2px">' + citeLink(cite) + '</p><pre class="code">' + e.lines.map((l, i) => '<span class="ln">' + (e.start + i) + '</span>' + esc(l)).join('\n') +
     (e.cut ? '\n<span class="muted">… ' + (e.end - e.start + 1 - e.lines.length) + ' more lines</span>' : '') + '</pre>';
 }
 function decisionBlock(r){
   const side = tool => r.originals.filter(o => o.tool === tool).map(o => '<div class="orig"><b>' + (o.link ? '<a href="' + esc(o.link) + '">' + prose(o.name || o.id) + '</a>' : prose(o.name || o.id)) +
-    '</b> <span class="small muted">' + esc(o.program) + '</span><br>' + prose(o.text).replace(/\n/g, '<br>') + '</div>').join('') || '<p class="small muted">None</p>';
+    '</b> <span class="small muted">' + programLink(o.program) + '</span><br>' + prose(o.text).replace(/\n/g, '<br>') + '</div>').join('') || '<p class="small muted">None</p>';
   return '<div class="decision"><span class="tag">' + esc(DECISION[r.decision] || r.decision) + '</span>' + (r.changed && r.decision === 'kept' ? '<span class="tag grey">Corrected</span>' : '') +
     '<span class="small muted">Round ' + esc(r.round || 0) + '</span><p class="small" style="margin:6px 0 0">' + prose(r.why) + '</p>' +
     (r.confidence_why ? '<p class="small muted" style="margin:4px 0 0">Confidence ' + esc(r.confidence) + ': ' + esc(r.confidence_why) + '</p>' : '') +
     (r.depends ? '<p class="small muted" style="margin:4px 0 0">Depends on: ' + prose(r.depends) + '</p>' : '') +
     (r.context && r.context.length ? '<p class="small muted" style="margin:4px 0 0">Context used: ' + r.context.map(esc).join('; ') + '</p>' : '') +
-    '<details><summary>' + plural(r.originals.length, 'original rule') + ' and ' + plural(r.evidence.length, 'cited source range') + '</summary>' +
+    (r.evidence.length ? '<h4>Evidence in the source</h4>' + ruleCites(r).map(excerpt).join('') : '') +
+    '<details><summary>' + plural(r.originals.length, 'original rule') + (r.reachable ? ' and how the code is reached' : '') + '</summary>' +
     '<div class="sides"><div><h4>AWS Transform</h4>' + side('aws') + '</div><div><h4>Claude\'s plugin</h4>' + side('claude') + '</div></div>' +
-    '<h4>Evidence in the source</h4>' + r.evidence.map(excerpt).join('') +
     (r.reachable ? '<h4>' + esc({yes: 'How the code is reached', no: 'The code never runs', unknown: 'Whether the code runs is not shown'}[r.reachable] || '') + '</h4>' +
       (r.entry || []).map(excerpt).join('') : '') + '</details></div>';
 }
@@ -220,7 +255,8 @@ function requirementCard(key){
   const rules = (r.rules || []).filter(k => ruleByKey[k] && ruleByKey[k].disposition === 'captured');
   const kind = r.kind === 'N' ? 'Non-functional' : 'Functional';
   return '<div class="item ' + ((marks[key] || {}).status || '') + '" id="' + anchor(key) + '"><div class="head"><code>' + esc(r.code) + '</code>' + GEN + '<span class="tag">' + esc(PATTERN[r.pattern] || r.pattern || kind) + '</span>' +
-    (r.kind === 'N' ? '<span class="tag grey">Non-functional</span>' : '') + agreedTag(r) + '</div><div class="text">' + prose(r.text) + '</div>' + markControls(key) +
+    (r.kind === 'N' ? '<span class="tag grey">Non-functional</span>' : '') + agreedTag(r) + '</div><div class="text">' + prose(r.text) + '</div>' +
+    whereLine(r.programs && r.programs.length ? r.programs : [...new Set(rules.map(k => ruleByKey[k].program).filter(Boolean))], [...new Set(rules.flatMap(k => ruleCites(ruleByKey[k])))]) + markControls(key) +
     (rules.length ? '<details><summary>' + plural(rules.length, 'business rule') + ' behind it</summary><div class="rules">' + byKind(rules).map(ruleCard).join('') + '</div></details>' : '') + '</div>';
 }
 function questionCard(key){
@@ -343,7 +379,7 @@ function functionPage(f){
   if (notes.length) h += '<h3>Notes for the whole function</h3>' + notes.map(n => '<details class="panel doc"><summary>' + esc(n.heading) + '</summary>' + n.html + '</details>').join('');
   if (f.other_rules.length) h += '<h3>Other business rules</h3><p class="small muted">Rules ' + esc(TOOL.name) + ' kept for this function that no requirement cites.</p>' + byKind(f.other_rules).map(ruleCard).join('');
   if (f.set_aside.length) h += '<details class="panel"><summary>' + plural(f.set_aside.length, 'technical step') + ' AWS set aside</summary><p class="small muted">AWS judged these not to be business rules (for example opening a file). They are not part of the review.</p>' +
-    f.set_aside.map(k => { const r = ruleByKey[k]; return '<p><b>' + prose(r.name) + '</b> <span class="muted small">' + esc(r.program) + ' · ' + esc(r.reason) + '</span><br>' + prose(r.text) + '</p>'; }).join('') + '</details>';
+    f.set_aside.map(k => { const r = ruleByKey[k]; return '<p><b>' + prose(r.name) + '</b> <span class="muted small">' + programLink(r.program) + ' · ' + esc(r.reason) + '</span><br>' + prose(r.text) + '</p>'; }).join('') + '</details>';
   const t = f.technical, chips = (label, xs) => xs.length ? '<p><b>' + label + ':</b> ' + xs.map(x => '<span class="tag grey">' + esc(x) + '</span> ').join('') + '</p>' : '';
   h += '<details class="panel"><summary>Programs, jobs, screens and data stores</summary>' + chips('Programs', t.programs.map(p => p.name + (p.execution ? ' (' + p.execution + ')' : ''))) +
     chips('Batch jobs', t.jobs) + chips('Screens', t.screens) + chips('Data stores', t.data_stores) + '</details>';
@@ -481,7 +517,7 @@ function techPage(tab){
       ['kind', 'Functional and non-functional', r => r.kind, () => [['F', 'Functional'], ['N', 'Non-functional']]]],
     cols: [['ID', '112px'], ['Function and capability', '22%'], ['When', '112px'], ['Requirement', ''], ['Programs', '104px']],
     render: r => '<tr><td class="id">' + idLink(r.code, r.capability, r.key) + '</td><td>' + place(r.function, r.capability) + '</td><td>' + esc(PATTERN[r.pattern] || r.pattern) +
-      (r.kind === 'N' ? '<br><span class="tag grey">Non-functional</span>' : '') + '</td><td>' + prose(r.text) + '</td><td>' + esc(r.programs.join(', ')) + '</td></tr>'});
+      (r.kind === 'N' ? '<br><span class="tag grey">Non-functional</span>' : '') + '</td><td>' + prose(r.text) + '</td><td>' + r.programs.map(programLink).join(', ') + '</td></tr>'});
   if (tab === 'rules') h += filtered('rules', D.rules, {
     text: r => r.name + ' ' + r.text + ' ' + r.program + ' ' + r.requirements.join(' '),
     selects: [byFunction, byCapability(r => capOfRule(r.key)),
@@ -489,7 +525,7 @@ function techPage(tab){
       ['program', 'All programs', r => r.program, rows => [...new Set(rows.map(r => r.program).filter(Boolean))].sort().map(p => [p, p])]]
       .concat(D.rules.some(r => r.kind) ? [['rkind', 'Every kind of rule', r => r.kind || '', () => KIND_ORDER.map(k => [k, KIND[k]])]] : []),
     cols: [['Function and capability', '22%'], ['Program', '100px'], ['Rule', ''], [TOOL.short + ' kept it as', '140px'], ['Backs', '112px']],
-    render: r => '<tr><td>' + place(r.function, capOfRule(r.key)) + '</td><td>' + esc(r.program) + '</td><td>' + (r.id && TOOL.key !== 'aws' ? '<code>' + esc(r.id) + '</code> ' : '') + '<b>' + prose(r.name) + '</b><br>' + prose(r.text).replace(/\n/g, '<br>') + '</td><td>' +
+    render: r => '<tr><td>' + place(r.function, capOfRule(r.key)) + '</td><td>' + programLink(r.program) + '</td><td>' + (r.id && TOOL.key !== 'aws' ? '<code>' + esc(r.id) + '</code> ' : '') + '<b>' + prose(r.name) + '</b><br>' + prose(r.text).replace(/\n/g, '<br>') + whereLine([], ruleCites(r)) + '</td><td>' +
       (r.decision ? esc(DECISION[r.decision] || r.decision) + '<br><span class="small muted">' + (r.kind ? esc(KIND[r.kind] || r.kind) + ' · ' : '') + 'Round ' + esc(r.round || 0) + (r.confidence ? ' · confidence ' + esc(r.confidence) : '') + '</span>' :
        r.disposition === 'captured' ? 'Business rule' + (r.priority ? ' · ' + esc(r.priority) : '') + (r.confidence ? '<br><span class="small muted">Confidence ' + esc(r.confidence) + '</span>' : '') : esc(r.disposition.replace(/_/g, ' ')) + (r.reason ? '<br><span class="small muted">' + esc(r.reason) + '</span>' : '')) + '</td><td>' +
       r.requirements.map(code => idLink(code, (reqByKey[r.function + '/' + code] || {}).capability, r.function + '/' + code)).join(' ') + '</td></tr>'});
@@ -510,7 +546,7 @@ function techPage(tab){
     cols: [['ID', '90px'], ['Question', ''], ['Holds up', '28%'], ['Status', '150px']],
     render: x => '<tr><td class="id"><code>' + esc(x.id) + '</code></td><td>' + prose(x.question) + '<br><span class="small muted">From: ' + esc((x.from || []).join('; ')) + ' · For: ' + esc(x.owner) + '</span>' +
       ((x.evidence || []).length ? '<details><summary class="small">Evidence</summary>' + x.evidence.map(excerpt).join('') + '</details>' : '') + '</td><td class="small">' +
-      x.holds_up.map(o => (o.link ? '<a href="' + esc(o.link) + '">' + prose(o.name) + '</a>' : prose(o.name)) + ' <span class="muted">(' + esc(o.tool === 'aws' ? 'AWS' : 'Claude') + ', ' + esc(o.program) + ')</span>').join('<br>') +
+      x.holds_up.map(o => (o.link ? '<a href="' + esc(o.link) + '">' + prose(o.name) + '</a>' : prose(o.name)) + ' <span class="muted">(' + esc(o.tool === 'aws' ? 'AWS' : 'Claude') + ', ' + programLink(o.program) + ')</span>').join('<br>') +
       (x.rules.length > x.holds_up.length ? '<br><span class="muted">and ' + (x.rules.length - x.holds_up.length) + ' more</span>' : '') + '</td><td>' +
       esc({open: 'Open', settled: 'Settled', answered: 'Answered'}[x.status] || x.status) + (x.settled_by ? '<br><span class="small muted">By ' + esc(x.settled_by) + ': ' + prose(x.settled_answer) + '</span>' : '') +
       (x.answer ? '<br><span class="small muted">' + prose(x.answer) + '</span>' : '') + '</td></tr>'});

@@ -218,7 +218,7 @@ def token_style(tokens: dict[str, Any] | None) -> str:
 def draw(folder, data: dict[str, Any], tokens: dict[str, Any] | None = None) -> Path:
     data = {**data, "source": {"sha256": (folder.load("snapshot.json") or {}).get("sha256", "")}, "run": folder.root.name}
     template = (Path(__file__).with_name("prototype.html")).read_text()
-    page = template.replace("/*DATA*/", json.dumps(data, default=str).replace("</", "<\\/")).replace("{{title}}", html.escape(f"{data['app']} prototype"))
+    page = template.replace("{{title}}", html.escape(f"{data['app']} prototype")).replace("/*DATA*/", json.dumps(data, default=str).replace("<", "\\u003c"))
     page = page.replace("</head>", token_style(tokens) + "</head>", 1)
     target = folder.path(PAGE)
     target.parent.mkdir(parents=True, exist_ok=True)

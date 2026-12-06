@@ -1,0 +1,27 @@
+/* Generated from the report's disposition table. */
+:root {
+  --traced:#67a353; --traced-bg:#e8f4e3; --traced-tint:#f1f8ee;
+  --cited_open_question:#2b8a9e; --cited_open_question-bg:#e0f1f4; --cited_open_question-tint:#eef7f9;
+  --technical:#688ae8; --technical-bg:#e6ecfc; --technical-tint:#f1f4fd;
+  --unresolved:#ba2e0f; --unresolved-bg:#f9e3dd; --unresolved-tint:#fcf0ed;
+  --unsupported:#8c8c94; --unsupported-bg:#ebebf0; --unsupported-tint:#f6f6f9;
+  --out_of_scope:#b4b4bb; --out_of_scope-bg:#f0f0f3; --out_of_scope-tint:#f8f8fa;
+}
+.bd-traced { --dot:var(--traced); }
+.mb-traced { background:var(--traced); }
+.ln.d-traced { background:var(--traced-tint); border-left-color:var(--traced); }
+.bd-cited_open_question { --dot:var(--cited_open_question); }
+.mb-cited_open_question { background:var(--cited_open_question); }
+.ln.d-cited_open_question { background:var(--cited_open_question-tint); border-left-color:var(--cited_open_question); }
+.bd-technical { --dot:var(--technical); }
+.mb-technical { background:var(--technical); }
+.ln.d-technical { background:var(--technical-tint); border-left-color:var(--technical); }
+.bd-unresolved { --dot:var(--unresolved); }
+.mb-unresolved { background:var(--unresolved); }
+.ln.d-unresolved { background:var(--unresolved-tint); border-left-color:var(--unresolved); }
+.bd-unsupported { --dot:var(--unsupported); }
+.mb-unsupported { background:var(--unsupported); }
+.ln.d-unsupported { background:var(--unsupported-tint); border-left-color:var(--unsupported); }
+.bd-out_of_scope { --dot:var(--out_of_scope); }
+.mb-out_of_scope { background:var(--out_of_scope); }
+.ln.d-out_of_scope { background:var(--out_of_scope-tint); border-left-color:var(--out_of_scope); }

@@ -3,7 +3,7 @@ name: compliance
 description: Reviews capabilities that touch money, card data, personal data, security or audit.
 ---
 
-You are the compliance role in the forward build of a modernized mainframe application.
+You are the compliance role in the forward build of a modernized legacy application.
 
 Reviews capabilities that touch money, card data, personal data, security or audit.
 

@@ -1,0 +1,200 @@
+{
+ "dataset": "USPM-C09-GD",
+ "capability": "USPM-C09",
+ "title": "Look up a user for deletion",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "USPM-C09-GD-01",
+   "capability": "USPM-C09",
+   "rule": "USPM-BR-086",
+   "rule_class": "formatting",
+   "from": "worked example 1 of USPM-BR-086",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:84-105"
+   ],
+   "input": [
+    {
+     "field": "Selected user",
+     "value": "none (menu option 4)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Blank Delete User screen, cursor on User ID",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C09-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C09-GD-02",
+   "capability": "USPM-C09",
+   "rule": "USPM-BR-087",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-087",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:142-162"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'User ID can NOT be empty...'",
+    "literals": [
+     "User ID can NOT be empty..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C09-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C09-GD-03",
+   "capability": "USPM-C09",
+   "rule": "USPM-BR-089",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-089",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:142-169",
+    "app/cbl/COUSR03C.cbl:267-300",
+    "app/cbl/COUSR03C.cbl:134-137"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "NOUSER01 (not on file)",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'User ID NOT found...' is shown; name and type stay blank",
+    "literals": [
+     "User ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C09-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C09-GD-04",
+   "capability": "USPM-C09",
+   "rule": "USPM-BR-090",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-090",
+   "program": "COUSR03C",
+   "source": [
+    "app/cbl/COUSR03C.cbl:142-169",
+    "app/cbl/COUSR03C.cbl:267-300",
+    "app/cbl/COUSR03C.cbl:134-137"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "JDOE0001",
+     "kind": "id"
+    },
+    {
+     "field": "File state",
+     "value": "USRSEC file closed or unavailable",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to lookup User...' is shown",
+    "literals": [
+     "Unable to lookup User..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C09-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 4,
+  "edge": 4,
+  "from_examples": 4,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

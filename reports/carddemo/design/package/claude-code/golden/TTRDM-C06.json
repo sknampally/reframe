@@ -1,0 +1,704 @@
+{
+ "dataset": "TTRDM-C06-GD",
+ "capability": "TTRDM-C06",
+ "title": "Delete a transaction type from the list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "TTRDM-C06-GD-01",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-076",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-076",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Row 3 type code",
+     "value": "07",
+     "kind": "status"
+    },
+    {
+     "field": "Row 3 action",
+     "value": "D",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Row 3 is highlighted, type 07 is still in the table, and the delete waits for F10.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C06-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-02",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-077",
+   "rule_class": "formatting",
+   "from": "worked example 1 of TTRDM-BR-077",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Row 3 action",
+     "value": "D",
+     "kind": "status"
+    },
+    {
+     "field": "Filters",
+     "value": "unchanged",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'Delete HIGHLIGHTED row ? Press F10 to confirm' is shown.",
+    "literals": [
+     "Delete HIGHLIGHTED row ? Press F10 to confirm"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C06-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-03",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-078",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-078",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Pending delete",
+     "value": "type 07 on row 3",
+     "kind": "text"
+    },
+    {
+     "field": "Type filter",
+     "value": "changed to 05",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Nothing is deleted; the screen is processed as if Enter was pressed.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C06-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-04",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-078",
+   "rule_class": "business rule",
+   "from": "worked example 2 of TTRDM-BR-078",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Pending delete",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Treated as Enter; nothing is deleted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C06-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-05",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-079",
+   "rule_class": "business rule",
+   "from": "worked example 1 of TTRDM-BR-079",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Pending delete",
+     "value": "type 07",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Type 07 is removed and committed; message 'HIGHLIGHTED row deleted.Hit Enter to continue' is shown.",
+    "literals": [
+     "HIGHLIGHTED row deleted.Hit Enter to continue"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C06-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-06",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-081",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-081",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Pending delete",
+     "value": "type 01, still used by transaction category records",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Type 01 is kept; message starts 'Please delete associated child records first:'.",
+    "literals": [
+     "Please delete associated child records first:"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C06-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-07",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-082",
+   "rule_class": "error handling",
+   "from": "worked example 1 of TTRDM-BR-082",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Pending delete",
+     "value": "type 07",
+     "kind": "text"
+    },
+    {
+     "field": "Database result",
+     "value": "row already removed by another user or other error",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "F10",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Message starts 'Delete failed with message:'; no success message.",
+    "literals": [
+     "Delete failed with message:"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "TTRDM-C06-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-08",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-078",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Delete pending",
+     "value": "no",
+     "kind": "text"
+    },
+    {
+     "field": "Type filter, description filter and selected row unchanged since marked",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Delete result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Key treated as Enter; nothing deleted",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-09",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-078",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Delete pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Type filter, description filter and selected row unchanged since marked",
+     "value": "no",
+     "kind": "text"
+    },
+    {
+     "field": "Delete result",
+     "value": "-",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Key treated as Enter; nothing deleted",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-10",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-079",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Delete pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Type filter, description filter and selected row unchanged since marked",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Delete result",
+     "value": "deleted",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Type deleted and committed; 'HIGHLIGHTED row deleted.Hit Enter to continue'",
+    "literals": [
+     "HIGHLIGHTED row deleted.Hit Enter to continue"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-11",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-081",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 4",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Delete pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Type filter, description filter and selected row unchanged since marked",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Delete result",
+     "value": "refused: other records refer to the type",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Please delete associated child records first:' with error details; nothing deleted; delete kept pending",
+    "literals": [
+     "Please delete associated child records first:"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "TTRDM-C06-GD-12",
+   "capability": "TTRDM-C06",
+   "rule": "TTRDM-BR-082",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COTRTLIC",
+   "source": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:663-679",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:791-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:996-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1348-1354",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1388-1399",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1522",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900-1944",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:236-248",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:411-414"
+   ],
+   "input": [
+    {
+     "field": "Delete pending",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Type filter, description filter and selected row unchanged since marked",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Delete result",
+     "value": "other database error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Delete failed with message:' with error details; row not reported as deleted",
+    "literals": [
+     "Delete failed with message:"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRAN-TYPE-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 12,
+  "edge": 6,
+  "from_examples": 7,
+  "from_tables": 5,
+  "uncovered": 0
+ }
+}

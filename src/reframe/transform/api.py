@@ -19,6 +19,10 @@ from reframe.core.shell import Runner, SigninExpired, base_environment, run_subp
 from reframe.transform.client import ServerConfig
 
 REFUSED = re.compile(r"HTTP 4\d\d|not authorized|AccessDenied|ValidationException|ResourceNotFound|ConflictException", re.I)
+# The server failing at its start (P1-28): "Not configured. Call configure first." or "Not connected to AWS Transform",
+# before anything is sent. It passes within a minute (client.py), so a read is tried again, as load_instructions is.
+NOT_CONFIGURED = re.compile(r"not configured|not_configured|not connected to aws transform", re.I)
+RETRY_WAITS = (5, 15, 30)
 
 
 class TransformApi:
@@ -26,6 +30,18 @@ class TransformApi:
         self.config, self.runner = config, runner
 
     def _call(self, request: dict[str, Any], changes: bool) -> Any:
+        """One helper call; a read the server's start refused as not configured is tried again a few times."""
+        import time
+        for wait in (*(() if changes else RETRY_WAITS), None):
+            try:
+                return self._call_once(request, changes)
+            except (NotSent, Rejected) as error:
+                if wait is None or not NOT_CONFIGURED.search(str(error)):
+                    raise
+                getattr(self, "sleep", time.sleep)(wait)
+        raise AssertionError("unreachable")
+
+    def _call_once(self, request: dict[str, Any], changes: bool) -> Any:
         helper = resources.files("reframe.transform") / "api_helper.py"
         with resources.as_file(helper) as path:
             argv = ["uvx", "--offline", "--from", MCP_SERVER, "python", "-I", str(path)]

@@ -23,6 +23,12 @@ def args(**values):
 
 class ClaudeOnlyTest(unittest.TestCase):
     def setUp(self):
+        signin = mock.patch.object(commands, "claude_signin", return_value=None)  # P2-17: as signed in, whatever this machine is
+        signin.start()
+        self.addCleanup(signin.stop)
+        aws = mock.patch.object(commands, "aws_signin", return_value=None)  # P2-18: the same for the AWS profile
+        aws.start()
+        self.addCleanup(aws.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.env = mock.patch.dict(os.environ, {"REFRAME_HOME": self.tmp.name})
         self.env.start()

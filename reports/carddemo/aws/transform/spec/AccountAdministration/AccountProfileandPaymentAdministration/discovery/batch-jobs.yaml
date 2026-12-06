@@ -1,0 +1,10 @@
+# Account Profile and Payment Administration - Batch Job Discovery
+# Generated: 2026-12-05T22:09:11Z
+# Source: TransformKG (Python discovery)
+
+function: AccountProfileandPaymentAdministration
+jobs:
+  migrate: []
+  interface: []
+  setup: []
+  skip: []

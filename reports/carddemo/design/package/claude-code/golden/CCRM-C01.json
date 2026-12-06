@@ -1,0 +1,1443 @@
+{
+ "dataset": "CCRM-C01-GD",
+ "capability": "CCRM-C01",
+ "title": "Browse and filter the credit card list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CCRM-C01-GD-01",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-001",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-001",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1411",
+    "app/cbl/COCRDLIC.cbl:121-122",
+    "app/cbl/COCRDLIC.cbl:177-178"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card filter",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Cards on file",
+     "value": "10",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Cards 1 to 7 are shown on page 1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-02",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-001",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-001",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1411",
+    "app/cbl/COCRDLIC.cbl:121-122",
+    "app/cbl/COCRDLIC.cbl:177-178"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "00000000011",
+     "kind": "id"
+    },
+    {
+     "field": "Cards on file for that account",
+     "value": "2 of 10",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Only the 2 cards of account 00000000011 are shown",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-03",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-002",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-002",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1382-1383,1385-1394,1396-1405",
+    "app/cbl/COCRDLIC.cbl:1382-1411"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card record account",
+     "value": "00000000002",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The card is left off the list",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-04",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-002",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-002",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1382-1383,1385-1394,1396-1405",
+    "app/cbl/COCRDLIC.cbl:1382-1411"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "Card record",
+     "value": "account 00000000001, card 4111111111111111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The card is shown on the list",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-05",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-002",
+   "rule_class": "formatting",
+   "from": "worked example 3 of CCRM-BR-002",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1382-1383,1385-1394,1396-1405",
+    "app/cbl/COCRDLIC.cbl:1382-1411"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter",
+     "value": "blank",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Every card read is shown, up to the page size",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-06",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-003",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-003",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:315-325",
+    "app/cbl/COCRDLIC.cbl:1382-1409",
+    "app/cbl/COCRDLIC.cbl:1159-1163",
+    "app/cpy/CSUSR01Y.cpy:1-8",
+    "app/cbl/COCRDLIC.cbl:4-7"
+   ],
+   "input": [
+    {
+     "field": "signed-on user type",
+     "value": "U (regular user)",
+     "kind": "status"
+    },
+    {
+     "field": "account filter",
+     "value": "blank",
+     "kind": "id"
+    },
+    {
+     "field": "card filter",
+     "value": "blank",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Cards of all accounts in the card file are listed, 7 per page",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-07",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-003",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-003",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:315-325",
+    "app/cbl/COCRDLIC.cbl:1382-1409",
+    "app/cbl/COCRDLIC.cbl:1159-1163",
+    "app/cpy/CSUSR01Y.cpy:1-8",
+    "app/cbl/COCRDLIC.cbl:4-7"
+   ],
+   "input": [
+    {
+     "field": "signed-on user type",
+     "value": "U",
+     "kind": "status"
+    },
+    {
+     "field": "account filter",
+     "value": "00000000005",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Only cards of account 00000000005 are listed",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-08",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-004",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-004",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:315-325",
+    "app/cbl/COCRDLIC.cbl:1382-1409",
+    "app/cbl/COCRDLIC.cbl:1159-1163",
+    "app/cpy/CSUSR01Y.cpy:1-8",
+    "app/cbl/COCRDLIC.cbl:4-7"
+   ],
+   "input": [
+    {
+     "field": "session data passed",
+     "value": "none",
+     "kind": "text"
+    },
+    {
+     "field": "transaction",
+     "value": "CCLI",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "User type is set to 'U' and all cards are listed",
+    "literals": [
+     "U"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-09",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-005",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-005",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No error; the list is not restricted by account.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-10",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-005",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-005",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "00000000000",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Treated as not supplied; no error.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-11",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-006",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-006",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "0000012345A",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER'; filter red; row selections protected.",
+    "literals": [
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-12",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-006",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-006",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "12345",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected with the same message, because the remaining positions are blank.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-12"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-13",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-007",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-007",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "00000012345",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Filter accepted; account 00000012345 is carried as the selected account.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-13"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-14",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-008",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-008",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Card filter",
+     "value": "(blank)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No error; the list is not restricted by card number.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-14"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-15",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-008",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-008",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Card filter",
+     "value": "0000000000000000",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Treated as not supplied; no error.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-15"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-16",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-009",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Card filter",
+     "value": "41111111111111X1",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Message 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'; card filter red; rows protected.",
+    "literals": [
+     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-16"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-17",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-009",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Account filter",
+     "value": "0000012345A",
+     "kind": "id"
+    },
+    {
+     "field": "Card filter",
+     "value": "41111111111111X1",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Both filters red, but only 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER' is shown.",
+    "literals": [
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-17"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-18",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-010",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-010",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Card filter",
+     "value": "4111111111111111",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Filter accepted; card 4111111111111111 is carried as the selected card number.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-18"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-19",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-012",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-012",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:669-670",
+    "app/cbl/COCRDLIC.cbl:112-122",
+    "app/cbl/COCRDLIC.cbl:1238-1245",
+    "app/cbl/COCRDLIC.cbl:487-497",
+    "app/cbl/COCRDLIC.cbl:572-583"
+   ],
+   "input": [
+    {
+     "field": "account filter",
+     "value": "12AB",
+     "kind": "id"
+    },
+    {
+     "field": "key pressed",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The screen shows 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER' and no 'TYPE S FOR DETAIL, U TO UPDATE ANY RECORD' hint",
+    "literals": [
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER",
+     "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-19"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-20",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-016",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-016",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1411",
+    "app/cbl/COCRDLIC.cbl:121-122",
+    "app/cbl/COCRDLIC.cbl:177-178"
+   ],
+   "input": [
+    {
+     "field": "Card filter",
+     "value": "9999999999999999",
+     "kind": "id"
+    },
+    {
+     "field": "Matching cards",
+     "value": "none",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Empty list with 'NO RECORDS FOUND FOR THIS SEARCH CONDITION.'",
+    "literals": [
+     "NO RECORDS FOUND FOR THIS SEARCH CONDITION."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-23"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-21",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-017",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-017",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:669-670",
+    "app/cbl/COCRDLIC.cbl:112-122",
+    "app/cbl/COCRDLIC.cbl:1238-1245",
+    "app/cbl/COCRDLIC.cbl:487-497",
+    "app/cbl/COCRDLIC.cbl:572-583"
+   ],
+   "input": [
+    {
+     "field": "key pressed",
+     "value": "Enter",
+     "kind": "status"
+    },
+    {
+     "field": "cards matching filter",
+     "value": "12",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The first 7 cards are listed with the hint 'TYPE S FOR DETAIL, U TO UPDATE ANY RECORD'",
+    "literals": [
+     "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-24"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-22",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-017",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-017",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:669-670",
+    "app/cbl/COCRDLIC.cbl:112-122",
+    "app/cbl/COCRDLIC.cbl:1238-1245",
+    "app/cbl/COCRDLIC.cbl:487-497",
+    "app/cbl/COCRDLIC.cbl:572-583"
+   ],
+   "input": [
+    {
+     "field": "account filter",
+     "value": "99999999999",
+     "kind": "id"
+    },
+    {
+     "field": "cards matching filter",
+     "value": "0",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'NO RECORDS FOUND FOR THIS SEARCH CONDITION.' is shown and no hint",
+    "literals": [
+     "NO RECORDS FOUND FOR THIS SEARCH CONDITION."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-25"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-23",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-018",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-018",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-513",
+    "app/cbl/COCRDLIC.cbl:237-244",
+    "app/cbl/COCRDLIC.cbl:1191-1214",
+    "app/cbl/COCRDLIC.cbl:898-904",
+    "app/cbl/COCRDLIC.cbl:667"
+   ],
+   "input": [
+    {
+     "field": "Page",
+     "value": "4",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number 4 is displayed",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C01-AC-26"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-24",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-005",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter entered",
+     "value": "blank, spaces or all zeros",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter entered",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No account restriction applied (stored account set to zero)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-25",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-007",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter entered",
+     "value": "11-digit number",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter entered",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Account accepted and kept as the session's account filter",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-26",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-006",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1003-1030",
+    "app/cbl/COCRDLIC.cbl:969",
+    "app/cpy/CVCRD01Y.cpy:34-36",
+    "app/cbl/COCRDLIC.cbl:870-879",
+    "app/cbl/COCRDLIC.cbl:751-753",
+    "app/bms/COCRDLI.bms:89-92"
+   ],
+   "input": [
+    {
+     "field": "Account filter entered",
+     "value": "not entirely numeric (including fewer than 11 digits)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter entered",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected with 'ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER', filter in red with cursor, row selection locked, stored account cleared",
+    "literals": [
+     "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-27",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-008",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Account filter entered",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter entered",
+     "value": "blank, spaces or all zeros",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No card number restriction applied (stored card number set to zero)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-28",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-010",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Account filter entered",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter entered",
+     "value": "16-digit number",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Card number accepted and kept as the session's card filter",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-29",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-009",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Account filter entered",
+     "value": "not in error",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter entered",
+     "value": "not entirely numeric (including fewer than 16 digits)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected with 'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER', filter in red with cursor, row selection locked, stored card number cleared",
+    "literals": [
+     "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C01-GD-30",
+   "capability": "CCRM-C01",
+   "rule": "CCRM-BR-009",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1036-1067",
+    "app/cbl/COCRDLIC.cbl:970",
+    "app/cpy/CVCRD01Y.cpy:37-39",
+    "app/cbl/COCRDLIC.cbl:876-879",
+    "app/bms/COCRDLI.bms:101-104"
+   ],
+   "input": [
+    {
+     "field": "Account filter entered",
+     "value": "not entirely numeric (including fewer than 11 digits)",
+     "kind": "id"
+    },
+    {
+     "field": "Card number filter entered",
+     "value": "not entirely numeric (including fewer than 16 digits)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Both filters in red; only the account filter message is shown",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 30,
+  "edge": 14,
+  "from_examples": 23,
+  "from_tables": 7,
+  "uncovered": 0
+ }
+}

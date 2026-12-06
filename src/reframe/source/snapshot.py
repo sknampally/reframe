@@ -6,6 +6,11 @@
 | a local folder, not Git        | a ZIP of every file, in name order with fixed timestamps (same files, same bytes) |
 | a local ZIP file               | the file itself, after checking it                                          |
 | a GitHub (or other Git) URL    | cloned into the run folder at --ref, then git archive of that commit       |
+| s3://bucket/key.zip            | the object, read with the run's AWS sign-in, after checking it              |
+| s3://bucket/prefix/            | every object under the prefix, read with the run's AWS sign-in, then zipped as a folder is |
+
+An S3 source is for code a client has put in a bucket (the owner's decision, 3 December 2026): the run's profile must be
+able to read it; the bucket may be in another account. It is read once, into the run folder, and is never written to.
 
 Every archive is checked the same way before it is used: it opens, has no absolute or ".." paths and no
 links, and unpacks to at most 2 GB. Then the package check (reframe.source.package_check, MP-03) records what AWS
@@ -29,6 +34,7 @@ from reframe.core.runfolder import RunFolder
 from reframe.core.shell import Runner, base_environment, run_subprocess
 
 URL = re.compile(r"^(https?|ssh|git)://|^git@")
+S3 = re.compile(r"^s3://(?P<bucket>[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9])(?:/(?P<key>.*))?$")
 MAX_UNPACKED = 2 * 1024 ** 3
 MAX_MEMBERS = 200_000
 SKIPPED = frozenset({".git", ".DS_Store", "__MACOSX", ".svn", ".hg", "Thumbs.db"})
@@ -38,12 +44,39 @@ FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 def kind(source: str) -> str:
     if URL.match(source):
         return "git-url"
+    if source.startswith("s3://"):
+        if not S3.match(source):
+            raise Stop(Outcome.REFUSED, f"the source {source!r} is not an S3 location: use s3://<bucket>/<key>.zip or s3://<bucket>/<prefix>/")
+        return "s3"
     path = Path(source).expanduser()
     if path.is_file():
         return "zip"
     if path.is_dir():
         return "folder"
-    raise Stop(Outcome.REFUSED, f"the source {source!r} is not a folder, a ZIP file or a Git URL")
+    raise Stop(Outcome.REFUSED, f"the source {source!r} is not a folder, a ZIP file, an S3 location or a Git URL")
+
+
+def from_s3(aws: Any, source: str, archive: Path, scratch: Path) -> str:
+    """An S3 source into the run's archive: a ZIP object as it is, or every object under a prefix zipped as a folder is.
+    Returns the snapshot's form. Nothing is written to the bucket."""
+    m = S3.match(source)
+    assert m is not None
+    bucket, key = m["bucket"], m["key"] or ""
+    if key.lower().endswith(".zip"):
+        aws.read("s3api", "get-object", "--bucket", bucket, "--key", key, str(archive), timeout=1800)
+        return "s3-zip"
+    prefix = key if not key or key.endswith("/") else key + "/"
+    if scratch.exists():
+        shutil.rmtree(scratch)
+    scratch.mkdir(parents=True, mode=0o700)
+    aws.read("s3", "cp", f"s3://{bucket}/{prefix}", str(scratch), "--recursive", "--only-show-errors", timeout=3600)
+    try:
+        if not any(p.is_file() for p in scratch.rglob("*")):
+            raise Stop(Outcome.REFUSED, f"there are no files under {source}; give the prefix that holds the source, or the ZIP's key")
+        zip_folder(scratch, archive)
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+    return "s3-folder"
 
 
 def sha256_hex(data: bytes) -> str:
@@ -108,7 +141,7 @@ def zip_folder(source: Path, target: Path) -> int:
     return len(paths)
 
 
-def take(folder: RunFolder, source: str, ref: str | None, runner: Runner = run_subprocess) -> dict[str, Any]:
+def take(folder: RunFolder, source: str, ref: str | None, runner: Runner = run_subprocess, aws: Any = None) -> dict[str, Any]:
     recorded = folder.load("snapshot.json")
     if recorded is not None:
         if (recorded["source"], recorded.get("ref")) != (source, ref):
@@ -126,6 +159,12 @@ def take(folder: RunFolder, source: str, ref: str | None, runner: Runner = run_s
             _git(runner, "-C", str(target), "fetch", "--quiet", "origin", ref, timeout=3600)
         commit = _git(runner, "-C", str(target), "rev-parse", "--verify", f"{'FETCH_HEAD' if ref else 'HEAD'}^{{commit}}").strip()
         _git(runner, "-C", str(target), "archive", "--format=zip", "-o", str(archive), commit)
+    elif form == "s3":
+        if ref:
+            raise Stop(Outcome.REFUSED, "--ref needs a Git checkout or URL, not an S3 location")
+        if aws is None:
+            raise Stop(Outcome.REFUSED, "an S3 source is read with the run's AWS sign-in: give --profile")
+        form = from_s3(aws, source, archive, folder.path("source/s3"))
     elif form == "folder" and is_git_toplevel(Path(source).expanduser(), runner):
         checkout = str(Path(source).expanduser())
         commit = _git(runner, "-C", checkout, "rev-parse", "--verify", f"{ref or 'HEAD'}^{{commit}}").strip()

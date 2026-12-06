@@ -1,0 +1,1237 @@
+{
+ "dataset": "DTPIP-C01-GD",
+ "capability": "DTPIP-C01",
+ "title": "Validate daily transactions",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "DTPIP-C01-GD-01",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-001",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-001",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:176-182",
+    "app/cbl/CBTRN02C.cbl:202-233",
+    "app/cbl/CBTRN02C.cbl:424-465",
+    "app/cbl/CBTRN02C.cbl:562-579"
+   ],
+   "input": [
+    {
+     "field": "daily transaction card number",
+     "value": "on the card cross-reference, account found, within limit and not expired",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction is counted as processed and posted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-02",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-001",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-001",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:176-182",
+    "app/cbl/CBTRN02C.cbl:202-233",
+    "app/cbl/CBTRN02C.cbl:424-465",
+    "app/cbl/CBTRN02C.cbl:562-579"
+   ],
+   "input": [
+    {
+     "field": "daily transaction card number",
+     "value": "not on the card cross-reference",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction is counted as processed and is not posted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-03",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-002",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-002",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:207-216",
+    "app/cbl/CBTRN02C.cbl:370-391",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "card number",
+     "value": "4111000000001234",
+     "kind": "id"
+    },
+    {
+     "field": "card cross-reference record",
+     "value": "none",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected with reason 100 'INVALID CARD NUMBER FOUND'; the account is not checked; the transaction goes to the daily rejects file and is not posted.",
+    "literals": [
+     "INVALID CARD NUMBER FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-04",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-003",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-003",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:207-216",
+    "app/cbl/CBTRN02C.cbl:370-391",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "card number",
+     "value": "4111000000005678",
+     "kind": "id"
+    },
+    {
+     "field": "card cross-reference account",
+     "value": "00000000002",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The batch reads account 00000000002 to continue validation.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-05",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-004",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-004",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:393-397",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (found in the card cross-reference file)",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account id",
+     "value": "00000000099",
+     "kind": "id"
+    },
+    {
+     "field": "Account file",
+     "value": "no record for account 00000000099",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The transaction fails validation with reason 101 and description 'ACCOUNT RECORD NOT FOUND'; it is not posted, the reject count goes up by 1 and the transaction is written to the daily rejects file.",
+    "literals": [
+     "ACCOUNT RECORD NOT FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-06",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-004",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-004",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:393-397",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (found in the card cross-reference file)",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account id",
+     "value": "00000000011",
+     "kind": "id"
+    },
+    {
+     "field": "Account file",
+     "value": "record exists for account 00000000011",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No reason 101 is set; the transaction goes on to the credit limit and expiration checks.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-07",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-005",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-005",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:393-399",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "4111111111111111 (found in the card cross-reference file)",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account id",
+     "value": "00000000099",
+     "kind": "id"
+    },
+    {
+     "field": "Account file",
+     "value": "no record for account 00000000099",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Failure reason 101 with description 'ACCOUNT RECORD NOT FOUND'; the transaction is written to the daily rejects file instead of being posted.",
+    "literals": [
+     "ACCOUNT RECORD NOT FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-08",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-005",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-005",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:393-399",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "Card number",
+     "value": "5555000011112222 (not in the card cross-reference file)",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The account is never looked up; the transaction fails with reason 100 'INVALID CARD NUMBER FOUND', not 101.",
+    "literals": [
+     "INVALID CARD NUMBER FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-09",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-006",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-006",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:400,403-405,407-413",
+    "app/cbl/CBTRN02C.cbl:403-413"
+   ],
+   "input": [
+    {
+     "field": "Credit limit",
+     "value": "2000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle credit",
+     "value": "1500.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle debit",
+     "value": "0.00",
+     "kind": "money"
+    },
+    {
+     "field": "Transaction amount",
+     "value": "750.00",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date",
+     "value": "2027-06-30",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-02",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "1500.00 \u2212 0.00 + 750.00 = 2250.00 exceeds 2000.00: failure reason 102 with description 'OVERLIMIT TRANSACTION'; the transaction is written to the daily rejects file.",
+    "literals": [
+     "OVERLIMIT TRANSACTION"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-10",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-006",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-006",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:400,403-405,407-413",
+    "app/cbl/CBTRN02C.cbl:403-413"
+   ],
+   "input": [
+    {
+     "field": "Credit limit",
+     "value": "2000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle credit",
+     "value": "1500.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle debit",
+     "value": "500.00",
+     "kind": "money"
+    },
+    {
+     "field": "Transaction amount",
+     "value": "750.00",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date",
+     "value": "2027-06-30",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-02",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "1500.00 \u2212 500.00 + 750.00 = 1750.00 is within 2000.00: no failure, the transaction is posted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-11",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-007",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-007",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:400,403-405,407-410,413",
+    "app/cbl/CBTRN02C.cbl:403-413"
+   ],
+   "input": [
+    {
+     "field": "Credit limit",
+     "value": "5000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle credit",
+     "value": "1000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle debit",
+     "value": "200.00",
+     "kind": "money"
+    },
+    {
+     "field": "Transaction amount",
+     "value": "4300.00",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date",
+     "value": "2027-12-31",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-01",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "1000.00 \u2212 200.00 + 4300.00 = 5100.00 exceeds 5000.00, so failure reason 102 'OVERLIMIT TRANSACTION' is set and the transaction is rejected.",
+    "literals": [
+     "OVERLIMIT TRANSACTION"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-12",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-007",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-007",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:400,403-405,407-410,413",
+    "app/cbl/CBTRN02C.cbl:403-413"
+   ],
+   "input": [
+    {
+     "field": "Credit limit",
+     "value": "5000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle credit",
+     "value": "1000.00",
+     "kind": "money"
+    },
+    {
+     "field": "Current cycle debit",
+     "value": "200.00",
+     "kind": "money"
+    },
+    {
+     "field": "Transaction amount",
+     "value": "4200.00",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date",
+     "value": "2027-12-31",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-01",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "1000.00 \u2212 200.00 + 4200.00 = 5000.00 is equal to the limit, so it passes and the transaction is posted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-12"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-13",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-008",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-008",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:414-421",
+    "app/cbl/CBTRN02C.cbl:414-420"
+   ],
+   "input": [
+    {
+     "field": "Account expiration date",
+     "value": "2025-08-31",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-03",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Failure reason 103 with description 'TRANSACTION RECEIVED AFTER ACCT EXPIRATION'; the transaction is counted as rejected and written to the daily rejects file.",
+    "literals": [
+     "TRANSACTION RECEIVED AFTER ACCT EXPIRATION"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-13"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-14",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-008",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-008",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:414-421",
+    "app/cbl/CBTRN02C.cbl:414-420"
+   ],
+   "input": [
+    {
+     "field": "Account expiration date",
+     "value": "2028-01-31",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-03",
+     "kind": "date"
+    },
+    {
+     "field": "Within credit limit",
+     "value": "yes",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "No expiration failure; the transaction is posted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-14"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-15",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 1 of DTPIP-BR-009",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:414-417,420-421",
+    "app/cbl/CBTRN02C.cbl:414-420"
+   ],
+   "input": [
+    {
+     "field": "Account expiration date",
+     "value": "2026-11-30",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-01",
+     "kind": "date"
+    },
+    {
+     "field": "Within credit limit",
+     "value": "yes",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Failure reason 103 'TRANSACTION RECEIVED AFTER ACCT EXPIRATION'; the transaction is rejected.",
+    "literals": [
+     "TRANSACTION RECEIVED AFTER ACCT EXPIRATION"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-15"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-16",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 2 of DTPIP-BR-009",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:414-417,420-421",
+    "app/cbl/CBTRN02C.cbl:414-420"
+   ],
+   "input": [
+    {
+     "field": "Account expiration date",
+     "value": "2026-11-30",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-01",
+     "kind": "date"
+    },
+    {
+     "field": "Within credit limit",
+     "value": "no (would give 102 'OVERLIMIT TRANSACTION')",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "The over-limit reason is replaced: the reject shows only reason 103 'TRANSACTION RECEIVED AFTER ACCT EXPIRATION'.",
+    "literals": [
+     "TRANSACTION RECEIVED AFTER ACCT EXPIRATION"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-16"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-17",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 3 of DTPIP-BR-009",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:414-417,420-421",
+    "app/cbl/CBTRN02C.cbl:414-420"
+   ],
+   "input": [
+    {
+     "field": "Account expiration date",
+     "value": "2026-12-01",
+     "kind": "date"
+    },
+    {
+     "field": "Transaction original date",
+     "value": "2026-12-01",
+     "kind": "date"
+    },
+    {
+     "field": "Within credit limit",
+     "value": "yes",
+     "kind": "money"
+    }
+   ],
+   "expected": {
+    "outcome": "Same day as expiration is allowed: no failure, the transaction is posted.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "DTPIP-C01-AC-17"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-18",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-002",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:207-216",
+    "app/cbl/CBTRN02C.cbl:370-391",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "Card in card cross-reference",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account found",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "Credit limit less than cycle credit minus cycle debit plus amount",
+     "value": "-",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date earlier than transaction original date",
+     "value": "-",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with reason 100 'INVALID CARD NUMBER FOUND'; account not checked",
+    "literals": [
+     "INVALID CARD NUMBER FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-19",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-005",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:393-399",
+    "app/cbl/CBTRN02C.cbl:393-399"
+   ],
+   "input": [
+    {
+     "field": "Card in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account found",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "Credit limit less than cycle credit minus cycle debit plus amount",
+     "value": "-",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date earlier than transaction original date",
+     "value": "-",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with reason 101 'ACCOUNT RECORD NOT FOUND'",
+    "literals": [
+     "ACCOUNT RECORD NOT FOUND"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-20",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-006",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:400,403-405,407-413",
+    "app/cbl/CBTRN02C.cbl:403-413"
+   ],
+   "input": [
+    {
+     "field": "Card in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account found",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Credit limit less than cycle credit minus cycle debit plus amount",
+     "value": "Yes",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date earlier than transaction original date",
+     "value": "No",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with reason 102 'OVERLIMIT TRANSACTION'",
+    "literals": [
+     "OVERLIMIT TRANSACTION"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-21",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-008",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:414-421",
+    "app/cbl/CBTRN02C.cbl:414-420"
+   ],
+   "input": [
+    {
+     "field": "Card in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account found",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Credit limit less than cycle credit minus cycle debit plus amount",
+     "value": "No",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date earlier than transaction original date",
+     "value": "Yes",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with reason 103 'TRANSACTION RECEIVED AFTER ACCT EXPIRATION'",
+    "literals": [
+     "TRANSACTION RECEIVED AFTER ACCT EXPIRATION"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-22",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-009",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:414-417,420-421",
+    "app/cbl/CBTRN02C.cbl:414-420"
+   ],
+   "input": [
+    {
+     "field": "Card in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account found",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Credit limit less than cycle credit minus cycle debit plus amount",
+     "value": "Yes",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date earlier than transaction original date",
+     "value": "Yes",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "Reject with reason 103, overriding reason 102",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "DTPIP-C01-GD-23",
+   "capability": "DTPIP-C01",
+   "rule": "DTPIP-BR-001",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 6",
+   "program": "CBTRN02C",
+   "source": [
+    "app/cbl/CBTRN02C.cbl:176-182",
+    "app/cbl/CBTRN02C.cbl:202-233",
+    "app/cbl/CBTRN02C.cbl:424-465",
+    "app/cbl/CBTRN02C.cbl:562-579"
+   ],
+   "input": [
+    {
+     "field": "Card in card cross-reference",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Linked account found",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "Credit limit less than cycle credit minus cycle debit plus amount",
+     "value": "No",
+     "kind": "money"
+    },
+    {
+     "field": "Account expiration date earlier than transaction original date",
+     "value": "No",
+     "kind": "date"
+    }
+   ],
+   "expected": {
+    "outcome": "No failure reason set; transaction is posted",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "job",
+    "names": [
+     "CBTRN02C"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 23,
+  "edge": 20,
+  "from_examples": 17,
+  "from_tables": 6,
+  "uncovered": 0
+ }
+}

@@ -1,0 +1,196 @@
+# Daily Transaction Processing and Interest Posting - Program Discovery
+# Generated: 2026-12-05T22:06:23Z
+# Source: TransformKG (Python discovery)
+
+function: DailyTransactionProcessingandInterestPosting
+programs:
+- name: CBACT04C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - INTCALC
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.SYSTRAN
+  data_stores_accessed:
+  - ACCOUNT-FILE
+  - ACCT-FILE
+  - ACCTFILE-FILE
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH
+  - DISCGRP-FILE
+  - TCATBAL-FILE
+  - TRANSACT
+  - TRANSACT-FILE
+  - XREF-FILE
+  calls:
+  - CEE3ABD
+  includes:
+  - CVACT01Y
+  - CVACT03Y
+  - CVTRA01Y
+  - CVTRA02Y
+  - CVTRA05Y
+- name: CBTRN02C
+  type: COBOL
+  execution: batch
+  description: ''
+  transaction_id: null
+  invoked_by:
+  - POSTTRAN
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.DALYTRAN.PS
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.DALYREJS
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_accessed:
+  - ACCOUNT-FILE
+  - ACCT-FILE
+  - ACCTFILE-FILE
+  - DALYREJS-FILE
+  - DALYTRAN
+  - DALYTRAN-FILE
+  - TCATBAL-FILE
+  - TRANSACT-FILE
+  - XREF-FILE
+  calls:
+  - CEE3ABD
+  includes:
+  - CVACT01Y
+  - CVACT03Y
+  - CVTRA01Y
+  - CVTRA05Y
+  - CVTRA06Y
+- name: COMBTRAN
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.SYSTRAN
+  - AWS.M2.CARDDEMO.TRANSACT.BKUP
+  - AWS.M2.CARDDEMO.TRANSACT.COMBINED
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANSACT.COMBINED
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_accessed:
+  - TRANSACT-FILE
+  - TRANSACTION-INPUT
+  calls:
+  - IDCAMS
+  - SORT
+  invokes: IDCAMS, SORT
+- name: DISCGRP
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.DISCGRP.PS
+  - AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+  data_stores_accessed:
+  - DISCGRP-FILE
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: INTCALC
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.SYSTRAN
+  data_stores_accessed:
+  - ACCOUNT-FILE
+  - ACCOUNT-INPUT
+  - ACCT-FILE
+  - ACCTFILE-FILE
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH
+  - DISCGRP-FILE
+  - TCATBAL-FILE
+  - TRANSACT-FILE
+  - TRANSACTION-INPUT
+  - XREF-FILE
+  - XREF-INPUT
+  - XREFFILE-FILE
+  calls:
+  - CBACT04C
+  invokes: CBACT04C
+- name: POSTTRAN
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+  - AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.DALYTRAN.PS
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.DALYREJS
+  data_stores_accessed:
+  - ACCOUNT-FILE
+  - ACCOUNT-INPUT
+  - ACCT-FILE
+  - ACCTFILE-FILE
+  - DALYREJS-FILE
+  - DALYTRAN-FILE
+  - TCATBAL-FILE
+  - TRANSACT-FILE
+  - XREF-FILE
+  - XREF-INPUT
+  - XREFFILE-FILE
+  calls:
+  - CBTRN02C
+  invokes: CBTRN02C
+- name: TCATBALF
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.TCATBALF.PS
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS
+  calls:
+  - IDCAMS
+  invokes: IDCAMS
+- name: TRANFILE
+  type: JCL
+  execution: batch
+  description: ''
+  transaction_id: null
+  data_stores_read:
+  - AWS.M2.CARDDEMO.DALYTRAN.PS.INIT
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_write:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+  data_stores_accessed:
+  - AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX
+  - TRANSACT-FILE
+  - TRANSACTION-INPUT
+  calls:
+  - IDCAMS
+  - SDSF
+  invokes: IDCAMS, SDSF

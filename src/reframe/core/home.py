@@ -29,7 +29,9 @@ MENU = [  # (title, needs a run, the command line)
     ("Open the comparison", True, ["compare", "--open"]),
     ("Reconcile the two assessments", True, ["reconcile"]),
     ("Open the reconciliation", True, ["reconcile", "--open"]),
-    ("Design the modern application", True, ["design", "--open"]),
+    ("Design the modern application (a new round)", True, ["design", "--open"]),
+    ("Open the design", True, ["design", "--view"]),
+    ("Publish and open the full report", True, ["publish", "--open"]),
     ("Publish a run to AWS (optional)", True, ["publish", "--to", "aws"]),
     ("Published reports", False, ["reports"]),
     ("Event log", True, ["events"]),
@@ -89,6 +91,9 @@ def next_step(latest: Run | None) -> str:
     status = str(latest.state.get("status"))
     if latest.working:
         return f"run {latest.id} is working; choose {number('status')} to see where it is"
+    if (latest.state.get("design") or {}).get("status") == "done":  # the design needs no AWS resources, so a torn-down run has it too
+        return (f"choose {number('design', '--view')} to open the design of run {latest.id}; choose {number('publish', '--open')} to "
+                "publish and open every review with the design together")
     if latest.state.get("torn_down"):
         return f"choose {number('run')} to start another run"
     claude = latest.state.get("claude") or {}
@@ -171,20 +176,28 @@ def pick(all_runs: list[Run]) -> Run | None:
     if len(all_runs) == 1:
         return all_runs[0]
     shown = all_runs[:SHOWN]
-    chosen = ui.choose("Which run?", [(f"{r.id}  {r.state.get('project')}", f"{r.state.get('status')} · {r.state.get('stage')}") for r in shown])
-    return shown[chosen - 1]
+    chosen = ui.choose("Which run?", [(f"{r.id}  {r.state.get('project')}", f"{r.state.get('status')} · {r.state.get('stage')}") for r in shown],
+                       back="Back to the menu")
+    return shown[chosen - 1] if chosen else None
 
 
 def main() -> int:
     from reframe.core.cli import main as command_line
     from reframe.core.cli import parser
     from reframe.core.helptext import show
+
+    def entry(value: str) -> str | None:
+        return None if value.isdigit() and 0 <= int(value) <= len(MENU) else f"Choose a number from 0 to {len(MENU)}."
+
+    chosen: str | None = None  # a number typed after a command, run without showing the menu again
     while True:
         all_runs = runs()
         try:
-            dashboard(all_runs)
-            value = ui.ask("Choose", "1" if not all_runs else None, check=lambda v: None if v.isdigit() and 0 <= int(v) <= len(MENU)
-                           else f"Choose a number from 0 to {len(MENU)}.")
+            if chosen is None:
+                dashboard(all_runs)
+                value = ui.ask("Choose", "1" if not all_runs else None, check=entry)
+            else:
+                value, chosen = chosen, None
             if value == "0":
                 return 0
             title, needs_run, argv = MENU[int(value) - 1]
@@ -192,11 +205,13 @@ def main() -> int:
                 show(parser())
             else:
                 run = pick(all_runs) if needs_run else None
+                if needs_run and run is None and all_runs:
+                    continue  # back to the menu from "Which run?"
                 if not needs_run or run:
                     ui.section(title)
                     command_line(argv + (["--run", run.id] if run else []))
             ui.console.print()
-            ui.ask("Press Enter for the menu")
+            chosen = ui.ask("Press Enter for the menu, or choose a number", check=lambda v: None if v == "" else entry(v)) or None
         except KeyboardInterrupt:
             ui.console.print()
             ui.hint("Cancelled; back to the menu.")

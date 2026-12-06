@@ -1,0 +1,725 @@
+function: DailyTransactionReportingandBackup
+generated_at: '2026-12-05T22:06:18Z'
+summary:
+  total_rules: 24
+  captured: 12
+  not_applicable: 12
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 24
+    written: 24
+    shortfall: 0
+    no_disposition: 0
+    ingest:
+      raw_total: 24
+      staged: 24
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 31
+    backed: 31
+    ungrounded: 0
+rules:
+- rule_id: id-edf58818d2
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open transaction history for reading
+  rule_text: WHEN the daily transaction report run starts, THE Transaction Report
+    Preparation SHALL open the transaction history (`TRANSACT-FILE`) for reading,
+    continue when the open succeeds (`APPL-AOK` = 0), and abend the run otherwise
+  traceability_lines:
+  - 161
+  - 376
+  - 378
+  - 384
+  - 385
+  - 386
+  - 390
+  - 391
+- rule_id: id-3e6912baea
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open report output for writing
+  rule_text: WHEN the daily transaction report run starts, THE Transaction Report
+    Preparation SHALL open the report output (`REPORT-FILE`) for writing, continue
+    when the open succeeds (`APPL-AOK` = 0), and abend the run otherwise
+  traceability_lines:
+  - 162
+  - 394
+  - 396
+  - 402
+  - 403
+  - 404
+  - 408
+  - 409
+- rule_id: id-2413e42713
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open card cross-reference for lookup
+  rule_text: WHEN the daily transaction report run starts, THE Transaction Report
+    Preparation SHALL open the card cross-reference (`XREF-FILE`) for reading, continue
+    when the open succeeds (`APPL-AOK` = 0), and abend the run otherwise
+  traceability_lines:
+  - 163
+  - 412
+  - 414
+  - 420
+  - 421
+  - 422
+  - 426
+  - 427
+- rule_id: id-2e79a7727b
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open transaction type reference
+  rule_text: WHEN the daily transaction report run starts, THE Transaction Report
+    Preparation SHALL open the transaction type reference (`TRANTYPE-FILE`) for reading,
+    continue when the open succeeds (`APPL-AOK` = 0), and abend the run otherwise
+  traceability_lines:
+  - 164
+  - 430
+  - 432
+  - 438
+  - 439
+  - 440
+  - 444
+  - 445
+- rule_id: id-766f2138ec
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open transaction category reference
+  rule_text: WHEN the daily transaction report run starts, THE Transaction Report
+    Preparation SHALL open the transaction category reference (`TRANCATG-FILE`) for
+    reading, continue when the open succeeds (`APPL-AOK` = 0), and abend the run otherwise
+  traceability_lines:
+  - 165
+  - 448
+  - 450
+  - 456
+  - 457
+  - 458
+  - 462
+  - 463
+- rule_id: id-f1c47e0362
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Open reporting date-range parameters
+  rule_text: WHEN the daily transaction report run starts, THE Transaction Report
+    Preparation SHALL open the date-range parameters (`DATE-PARMS-FILE`) for reading,
+    continue when the open succeeds (`APPL-AOK` = 0), and abend the run otherwise
+  traceability_lines:
+  - 166
+  - 466
+  - 468
+  - 474
+  - 475
+  - 476
+  - 480
+  - 481
+- rule_id: id-cdbebae001
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read the report date range
+  rule_text: WHEN the report run needs its reporting period, THE Daily Transaction
+    Report SHALL read the start and end dates of the reporting period, mark input
+    as exhausted (`'Y'`) when no date record (`DATE-PARMS-FILE`) exists, and abend
+    the run on any other read failure
+  traceability_lines:
+  - 168
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+  - 231
+  - 234
+  - 235
+  - 236
+  - 237
+  - 241
+  - 242
+- rule_id: id-6988719b1c
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Read next transaction record
+  rule_text: 'WHEN the next transaction is requested, THE Transaction Reader SHALL
+    retrieve the next transaction, mark input as exhausted (`''Y''`) at end of data,
+    and abend the run on any other read failure (physical store: `TRANSACT-FILE`)'
+  traceability_lines:
+  - 248
+  - 249
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+  - 256
+  - 257
+  - 258
+  - 260
+  - 261
+  - 262
+  - 263
+  - 264
+  - 265
+  - 269
+  - 270
+  - 271
+- rule_id: id-e213b4d30a
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Write report headers on first transaction
+  rule_text: WHEN the first transaction of the report is about to be printed (`WS-FIRST-TIME`
+    = `'Y'`), THE Daily Transaction Report SHALL mark headers as written, stamp the
+    report date range into the header, and write the report name, blank, column heading
+    and separator lines, counting each line
+  traceability_lines:
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 279
+  - 280
+  - 324
+  - 325
+  - 326
+  - 327
+  - 329
+  - 330
+  - 331
+  - 333
+  - 334
+  - 335
+  - 337
+  - 338
+  - 339
+- rule_id: id-7f43f51fd8
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Break page every twenty lines
+  rule_text: WHEN the line count is an exact multiple of the page size of 20, THE
+    Daily Transaction Report SHALL write the page totals and print the header block
+    again before the next detail line
+  traceability_lines:
+  - 282
+  - 283
+  - 284
+  - 285
+- rule_id: id-919265889e
+  program: CBTRN03C
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Write report line and abend on failure
+  rule_text: WHEN a report line is ready to be printed, THE Report Writer SHALL write
+    the line to the report file (`REPORT-FILE`) and abend the run if the write is
+    not successful
+  traceability_lines:
+  - 343
+  - 345
+  - 351
+  - 352
+  - 353
+  - 357
+  - 358
+- rule_id: id-99c4c03370
+  program: CBTRN03C
+  disposition: captured
+  rule_name: Process transactions within the report date range
+  rule_text: WHILE transaction input remains (`END-OF-FILE` = `'N'`), THE Daily Transaction
+    Report SHALL read the next transaction and continue reporting it when its processing
+    date is on or between the report start and end dates, otherwise end the transaction
+    processing loop
+  traceability_lines:
+  - 159
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+  - 175
+  - 176
+  - 177
+  - 178
+  - 205
+  - 206
+  req_ids:
+  - REQ-F-012
+  - REQ-F-013
+- rule_id: id-914ca2f9fd
+  program: CBTRN03C
+  disposition: captured
+  rule_name: Close account on card number change
+  rule_text: WHILE transaction input remains (`END-OF-FILE` = `'N'`), WHEN the transaction's
+    card number differs from the card currently being reported, THE Daily Transaction
+    Report SHALL write the account totals for the previous card when this is not the
+    first transaction (`WS-FIRST-TIME` = `'N'`), then make the transaction's card
+    number the current card
+  traceability_lines:
+  - 179
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  req_ids:
+  - REQ-F-014
+  - REQ-F-015
+- rule_id: id-62b6164aa3
+  program: CBTRN03C
+  disposition: captured
+  rule_name: Look up account, type and category details
+  rule_text: 'WHEN a transaction within the date range is to be reported, THE Transaction
+    Enrichment SHALL retrieve the account for a newly encountered card number, the
+    transaction type description by type code, and the category description by type
+    and category code, abending the run if any reference record is not found (physical
+    stores: `TRANCATG-FILE`, `TRANTYPE-FILE`, `XREF-FILE`)'
+  traceability_lines:
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  - 484
+  - 485
+  - 486
+  - 490
+  - 491
+  - 494
+  - 495
+  - 496
+  - 500
+  - 501
+  - 504
+  - 505
+  - 506
+  - 510
+  - 511
+  req_ids:
+  - REQ-F-016
+  - REQ-F-017
+  - REQ-F-018
+  - REQ-F-019
+- rule_id: id-c066ca2832
+  program: CBTRN03C
+  disposition: captured
+  rule_name: Accumulate amount and print transaction detail
+  rule_text: WHEN a transaction within the date range is reported, THE Daily Transaction
+    Report SHALL add the transaction amount to the page and account totals and write
+    a detail line with transaction ID, account ID, type code and description, category
+    code and description, source and amount
+  traceability_lines:
+  - 196
+  - 287
+  - 288
+  - 289
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  - 367
+  - 368
+  - 369
+  - 370
+  - 371
+  - 372
+  - 373
+  req_ids:
+  - REQ-F-020
+  - REQ-F-021
+- rule_id: id-117b6e5c46
+  program: CBTRN03C
+  disposition: captured
+  rule_name: Write page totals and roll into grand total
+  rule_text: WHEN a page break occurs or the end of input is reached, THE Daily Transaction
+    Report SHALL write the page total line, add the page total to the grand total,
+    reset the page total to zero and write a separator line
+  traceability_lines:
+  - 293
+  - 294
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 300
+  - 301
+  - 302
+  req_id: REQ-F-022
+- rule_id: id-42d3698197
+  program: CBTRN03C
+  disposition: captured
+  rule_name: Write account totals and reset
+  rule_text: WHEN the card number changes after the first transaction, THE Daily Transaction
+    Report SHALL write the account total line for the previous card, reset the account
+    total to zero and write a separator line
+  traceability_lines:
+  - 306
+  - 307
+  - 308
+  - 309
+  - 310
+  - 311
+  - 312
+  - 313
+  - 314
+  req_id: REQ-F-023
+- rule_id: id-1c40bb22ad
+  program: CBTRN03C
+  disposition: captured
+  rule_name: Finish report at end of input
+  rule_text: WHEN end of transaction input is reached during a reporting pass, THE
+    Daily Transaction Report SHALL add the held transaction amount to the page and
+    account totals, write the final page total, and write the grand total line
+  traceability_lines:
+  - 197
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 318
+  - 319
+  - 320
+  - 321
+  req_id: REQ-F-024
+- rule_id: id-60222b8c45
+  program: TRANREPT
+  disposition: captured
+  rule_name: Back up the transaction master
+  rule_text: 'THE Transaction Master Backup SHALL copy all records of the processed
+    transaction master (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`) into a new generation
+    of the transaction backup (`AWS.M2.CARDDEMO.TRANSACT.BKUP`) of fixed-length 350-byte
+    records; catalog the generation on success and delete it if the step fails (physical
+    stores: `FILEIN`, `FILEOUT`)'
+  traceability_lines:
+  - file: ''
+    lines:
+    - 23
+    - 24
+    - 26
+    - 27
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+  - file: app/app-transaction-type-db2/ctl/REPROCT.ctl
+    lines:
+    - 15
+  - file: app/proc/REPROC.prc
+    lines:
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+  req_ids:
+  - REQ-F-008
+  - REQ-N-006
+  - REQ-N-007
+- rule_id: id-548fccefb9
+  program: TRANREPT
+  disposition: captured
+  rule_name: Select period transactions sorted by card
+  rule_text: 'WHEN a new transaction backup generation exists, THE Daily Transaction
+    Selection SHALL keep only transactions whose processing date (`TRAN-PROC-DT`)
+    is on or after `''2022-01-01''` and on or before `''2022-07-06''`, order them
+    by card number (`TRAN-CARD-NUM`) ascending, and write them to a new daily transaction
+    generation (`AWS.M2.CARDDEMO.TRANSACT.DALY`) with the backup''s record format;
+    catalog it on success and delete it on failure (physical stores: `SORTIN`, `SORTOUT`)'
+  traceability_lines:
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  req_ids:
+  - REQ-F-009
+  - REQ-F-010
+  - REQ-N-006
+- rule_id: id-cdb69e87f9
+  program: TRANREPT
+  disposition: captured
+  rule_name: Produce the processed transaction report
+  rule_text: 'WHEN the daily transaction generation has been produced, THE Transaction
+    Reporting Run SHALL run the transaction report program (`CBTRN03C`) with the daily
+    transactions, card cross-reference, transaction type, transaction category and
+    date parameter files as inputs, writing a new transaction report generation (`AWS.M2.CARDDEMO.TRANREPT`)
+    of fixed-length 133-byte records; catalog it on success and delete it on failure
+    (physical stores: `CARDXREF`, `DATEPARM`, `TRANCATG`, `TRANFILE`, `TRANTYPE`)'
+  traceability_lines:
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  req_ids:
+  - REQ-F-011
+  - REQ-N-007
+- rule_id: id-6b8daa1119
+  program: SORTTEST
+  disposition: captured
+  rule_name: Extract one day's transactions sorted by card
+  rule_text: 'THE Daily Transaction Extract SHALL select from the current generation
+    of the transaction backup (`AWS.M2.CARDDEMO.TRANSACT.BKUP`) only the transactions
+    whose processing date (`TRAN-PROC-DT`) equals the selection date (`PARM-DATE`)
+    `''2022-06-02''`, order them ascending by card number (`TRAN-CARD-NUM`), and write
+    them to a new generation of the daily transaction file (`AWS.M2.CARDDEMO.TRANSACT.DALY`)
+    with the same record format as the backup; catalog the new generation on success
+    and delete it if the step fails (physical stores: `SORTIN`, `SORTOUT`)'
+  traceability_lines:
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  req_ids:
+  - REQ-F-004
+  - REQ-F-005
+  - REQ-F-006
+  - REQ-F-007
+  - REQ-N-003
+  - REQ-N-004
+  - REQ-N-005
+- rule_id: id-6313248e7f
+  program: REPRTEST
+  disposition: captured
+  rule_name: Back up transaction master to new generation
+  rule_text: THE Transaction History Backup SHALL copy every record of the transaction
+    master (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`, via `FILEIN`), read in shared mode,
+    into a new generation of the transaction backup (`AWS.M2.CARDDEMO.TRANSACT.BKUP`,
+    via `FILEOUT`) of fixed-length 350-byte records. The copy is driven by the control
+    member `REPROCT` of `AWS.M2.CARDDEMO.CNTL` through the copy procedure (`REPROC`).
+    The new generation is cataloged when the step ends and deleted if the step fails.
+  traceability_lines:
+  - file: ''
+    lines:
+    - 23
+    - 24
+    - 26
+    - 27
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+  - file: app/app-transaction-type-db2/ctl/REPROCT.ctl
+    lines:
+    - 15
+  - file: app/proc/REPROC.prc
+    lines:
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+  req_ids:
+  - REQ-F-001
+  - REQ-F-002
+  - REQ-F-003
+  - REQ-N-001
+  - REQ-N-002
+- rule_id: id-16c56f0301
+  program: TRANBKP
+  disposition: not_applicable
+  reason: '[Pre-classified] Technical rule'
+  rule_name: Back up transaction master to new generation
+  rule_text: 'THE Transaction History Backup SHALL copy every record of the transaction
+    master (`AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS`), read in shared mode, into a new
+    generation of the transaction backup (`AWS.M2.CARDDEMO.TRANSACT.BKUP`) of fixed-length
+    350-byte records; catalog the new generation when the copy completes and delete
+    it if the step fails (physical stores: `FILEIN`, `FILEOUT`)'
+  traceability_lines:
+  - file: ''
+    lines:
+    - 23
+    - 24
+    - 26
+    - 27
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+  - file: app/app-transaction-type-db2/ctl/REPROCT.ctl
+    lines:
+    - 15
+  - file: app/proc/REPROC.prc
+    lines:
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - id-6313248e7f
+- req_id: REQ-F-002
+  rule_ids:
+  - id-6313248e7f
+- req_id: REQ-F-003
+  rule_ids:
+  - id-6313248e7f
+- req_id: REQ-F-004
+  rule_ids:
+  - id-6b8daa1119
+- req_id: REQ-F-005
+  rule_ids:
+  - id-6b8daa1119
+- req_id: REQ-F-006
+  rule_ids:
+  - id-6b8daa1119
+- req_id: REQ-F-007
+  rule_ids:
+  - id-6b8daa1119
+- req_id: REQ-F-008
+  rule_ids:
+  - id-60222b8c45
+- req_id: REQ-F-009
+  rule_ids:
+  - id-548fccefb9
+- req_id: REQ-F-010
+  rule_ids:
+  - id-548fccefb9
+- req_id: REQ-F-011
+  rule_ids:
+  - id-cdb69e87f9
+- req_id: REQ-F-012
+  rule_ids:
+  - id-99c4c03370
+- req_id: REQ-F-013
+  rule_ids:
+  - id-99c4c03370
+- req_id: REQ-F-014
+  rule_ids:
+  - id-914ca2f9fd
+- req_id: REQ-F-015
+  rule_ids:
+  - id-914ca2f9fd
+- req_id: REQ-F-016
+  rule_ids:
+  - id-62b6164aa3
+- req_id: REQ-F-017
+  rule_ids:
+  - id-62b6164aa3
+- req_id: REQ-F-018
+  rule_ids:
+  - id-62b6164aa3
+- req_id: REQ-F-019
+  rule_ids:
+  - id-62b6164aa3
+- req_id: REQ-F-020
+  rule_ids:
+  - id-c066ca2832
+- req_id: REQ-F-021
+  rule_ids:
+  - id-c066ca2832
+- req_id: REQ-F-022
+  rule_ids:
+  - id-117b6e5c46
+- req_id: REQ-F-023
+  rule_ids:
+  - id-42d3698197
+- req_id: REQ-F-024
+  rule_ids:
+  - id-1c40bb22ad
+- req_id: REQ-N-001
+  rule_ids:
+  - id-6313248e7f
+- req_id: REQ-N-002
+  rule_ids:
+  - id-6313248e7f
+- req_id: REQ-N-003
+  rule_ids:
+  - id-6b8daa1119
+- req_id: REQ-N-004
+  rule_ids:
+  - id-6b8daa1119
+- req_id: REQ-N-005
+  rule_ids:
+  - id-6b8daa1119
+- req_id: REQ-N-006
+  rule_ids:
+  - id-60222b8c45
+  - id-548fccefb9
+- req_id: REQ-N-007
+  rule_ids:
+  - id-60222b8c45
+  - id-cdb69e87f9

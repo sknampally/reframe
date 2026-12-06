@@ -16,6 +16,10 @@ from reframe.core.runfolder import Changes, new_run
 class FakeTerraform:
     def __init__(self, calls):
         self.calls = calls
+        self.state: list[dict] = []  # what the project's Terraform state holds
+
+    def inventory(self, root, backend=None):
+        return self.state if root == "project" else []
 
     def install(self):
         self.calls.append("terraform install")
@@ -55,7 +59,7 @@ class AwsDriverTest(unittest.TestCase):
             mock.patch.object(pipeline.Context, "terraform", return_value=self.tf),
             mock.patch.object(pipeline.Context, "client", return_value=mock.Mock()),
             mock.patch.object(pipeline.Context, "api", return_value=mock.Mock()),
-            mock.patch("reframe.source.snapshot.take", side_effect=lambda *a: calls.append("snapshot") or {"sha256": "abc"}),
+            mock.patch("reframe.source.snapshot.take", side_effect=lambda *a, **k: calls.append("snapshot") or {"sha256": "abc"}),
             mock.patch("reframe.source.snapshot.archive_bytes", return_value=b"zip"),
             mock.patch("reframe.source.s3.Bucket", side_effect=lambda name, account: ("bucket", name, account)),
             mock.patch("reframe.source.s3.upload", side_effect=lambda *a: calls.append("upload") or {"uri": "s3://reframe-demo-x-src/source.zip"}),
@@ -68,6 +72,23 @@ class AwsDriverTest(unittest.TestCase):
         for p in patches:
             stack.enter_context(p)
         return stack
+
+    def test_room_for_the_vpc_is_checked_before_the_apply_until_it_is_made(self):  # P1-27 (#549)
+        driver_class = mock.Mock()
+        driver_class.return_value.run.side_effect = lambda: self.folder.save("job.json", {"job_id": "job-1"})
+        full = Stop(Outcome.REFUSED, "the region us-east-1 already holds 5 VPCs, and its limit is 5")
+        with self.fakes(driver_class), mock.patch("reframe.infrastructure.network.need_a_vpc", side_effect=full), self.assertRaises(Stop):
+            pipeline.work(self.ctx)
+        self.assertIn("variables project", self.calls)
+        self.assertNotIn("apply project", self.calls)  # refused before the apply, not part-way through it
+        # a record names the VPC whether or not the apply made it (P1-32), so the state decides
+        self.folder.save("terraform/project/created.json", ["module.neptune_graph[0].aws_vpc.graph"])
+        with self.fakes(driver_class), mock.patch("reframe.infrastructure.network.need_a_vpc", side_effect=full), self.assertRaises(Stop):
+            pipeline.work(self.ctx)
+        self.tf.state = [{"type": "aws_vpc", "id": "vpc-1"}]
+        with self.fakes(driver_class), mock.patch("reframe.infrastructure.network.need_a_vpc", side_effect=full) as checked:
+            self.assertEqual(pipeline.work(self.ctx), Outcome.DONE)  # the VPC is made already: nothing to check
+        checked.assert_not_called()
 
     def test_the_stages_run_in_order_and_hand_on_what_they_made(self):
         driver_class = mock.Mock()
@@ -126,6 +147,16 @@ class PrepareTest(unittest.TestCase):
                 mock.patch("reframe.infrastructure.neptune.terraform_variables", side_effect=lambda c: {"existing": c.name} if c else {}):
             pipeline.prepare(self.ctx, prompt=None, say=lambda text: None)
         return require, listed
+
+    def test_a_new_graph_in_a_region_with_no_room_is_refused_before_it_is_recorded(self):  # P1-27 (#549)
+        full = Stop(Outcome.REFUSED, "the region us-east-1 already holds 5 VPCs, and its limit is 5")
+        with mock.patch("reframe.infrastructure.network.need_a_vpc", side_effect=full) as checked, self.assertRaises(Stop):
+            self.prepare([], None)
+        checked.assert_called_once_with(self.ctx.aws, "us-east-1")
+        self.assertIsNone(self.folder.state.get("graph"))  # nothing chosen, so reframe resume asks again
+        with mock.patch("reframe.infrastructure.network.need_a_vpc") as checked:
+            self.prepare([], mock.Mock(name="existing"))
+        checked.assert_not_called()  # an existing cluster brings its own VPC
 
     def test_with_no_usable_cluster_the_run_makes_a_new_graph(self):
         require, listed = self.prepare([], None)

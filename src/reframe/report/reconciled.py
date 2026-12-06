@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from reframe.core.runfolder import RunFolder, iso
+from reframe.report import sources
 
 TOOL = {"key": "reconciled", "name": "Reframe's reconciliation", "short": "Reframe", "generated": True,
         "generated_note": "Recommended by Reframe from both assessments: AWS Transform's and Claude's rules reconciled against the source code, "
@@ -131,7 +132,7 @@ def collect_reconciled(folder: RunFolder) -> dict[str, Any]:
     for q in sme_list:
         q["holds_up"] = [{"key": k, "tool": inputs[k]["tool"], "name": inputs[k].get("name", ""), "program": inputs[k].get("program", ""),
                           "link": (aws_links if inputs[k]["tool"] == "aws" else claude_links).get(k)} for k in q["rules"] or [] if k in inputs][:20]
-    return {
+    return sources.linked(folder, snapshot, {
         "generated_at": iso(), "run": folder.root.name, "project": state.get("project"), "tool": TOOL_ONE if alone else TOOL,
         "source": {"form": snapshot.get("form"), "commit": snapshot.get("commit"), "files": snapshot.get("files"), "sha256": snapshot.get("sha256"),
                    "name": Path(str(snapshot.get("source") or "")).name or snapshot.get("source")},
@@ -148,7 +149,7 @@ def collect_reconciled(folder: RunFolder) -> dict[str, Any]:
         "nav": [["Claude's review", "../claude/report/index.html"]] if alone else
                [["AWS Transform's review", "../report/index.html"], ["Claude's review", "../claude/report/index.html"],
                 ["AWS Transform and Claude compared", "../comparison/index.html"]],
-    }
+    })
 
 
 def _signoffs(read: list[dict[str, Any]], aws_data: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
@@ -189,11 +190,13 @@ def _how(rec: dict[str, Any], written: dict[str, Any], sme: dict[str, Any]) -> s
 
 def build_reconciled(folder: RunFolder) -> Path:
     from reframe.report.build import TEMPLATE
+    from reframe.report.build import _with_code
     data = collect_reconciled(folder)
+    _with_code(folder, data, "../code/", reconciled=True)
     target = folder.path(PAGE)
     target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    payload = json.dumps(data, default=str).replace("</", "<\\/")
-    target.write_text(TEMPLATE.replace("/*DATA*/", payload).replace("{{title}}", html.escape(f"Reconciled review: {data['project'] or 'run'}")))
+    payload = json.dumps(data, default=str).replace("<", "\\u003c")
+    target.write_text(TEMPLATE.replace("{{title}}", html.escape(f"Reconciled review: {data['project'] or 'run'}")).replace("/*DATA*/", payload))
     target.chmod(0o600)
     folder.event("reconcile_page_built", rules=len(data["rules"]), requirements=len(data["requirements"]), questions=len(data["sme"]))
     return target

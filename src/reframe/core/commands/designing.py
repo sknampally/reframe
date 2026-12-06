@@ -26,6 +26,8 @@ def design(args) -> int:
         return 0 if found["ready"] else 1
     try:
         folder = commands.find_run(args.run)
+        if getattr(args, "view", False):  # the latest design page, opened as it is: no round, no Claude step
+            return _view(folder)
         if args.package:
             done = package.copy_out(folder, Path(args.package).expanduser().resolve(), args.form)
             if done["left"]:
@@ -73,7 +75,9 @@ def design_work(folder) -> int:
     try:
         folder.event("worker_started", pid=os.getpid(), task="design")
         claude = claude_code(folder, request.get("auth") or "subscription")
-        value = pipeline.run(folder, claude, Path(request["context"]) if request.get("context") else None, request.get("stack"))
+        from reframe.claude.limits import until_reset
+        value = until_reset(lambda: pipeline.run(folder, claude, Path(request["context"]) if request.get("context") else None, request.get("stack")),
+                            lambda stop: _waiting(folder, stop), folder, "the design round")  # P2-19: a stopped round finishes when run again
         folder.event("design_done", round=value["round"], version=value["package"]["version"], problems=len(value.get("problems") or []))
         _summary(folder, value, open_page=bool(request.get("open")))
         return 0
@@ -91,6 +95,26 @@ def design_work(folder) -> int:
         folder.unlock("design")
 
 
+def _view(folder) -> int:
+    """`reframe design --view`: open the latest design page. A round's pages link the legacy and modern screens, the flow,
+    the journeys and the prototype; `reframe publish --open` opens them together with the reviews."""
+    from reframe.report.store import open_in_browser
+    page = folder.path("outputs/design/index.html")
+    if not page.is_file():
+        raise Stop(Outcome.REFUSED, f"run {folder.root.name} has no design yet; reframe design makes one")
+    running = folder.worker_pid("design")
+    commands.say(f"The design: {page}\n" + (f"A design round is running (process {running}); this page is the last one finished.\n" if running else ""))
+    open_in_browser(page)
+    return 0
+
+
+def _waiting(folder, stop: Stop) -> None:
+    """A round waiting for Claude's usage limit to reset (P2-19): still running, with the wait as its message, so status
+    does not call it failed while the worker sleeps and tries again by itself."""
+    state = folder.state.get("design") or {}
+    folder.update(design={**state, "outcome": stop.outcome.value, "message": stop.message, "waiting_since": iso()})
+
+
 def _failed(folder, stop: Stop) -> None:
     state = folder.state.get("design") or {}
     folder.update(design={**state, "status": "failed" if state.get("status") == "running" else state.get("status"),
@@ -101,7 +125,8 @@ def _failed(folder, stop: Stop) -> None:
 def _summary(folder, value, plan: bool = False, open_page: bool = False) -> None:
     from reframe.core import ui
     ui.section(f"Run {folder.root.name} · the design" + (" · plan" if plan else f" · round {value['round']}"))
-    ui.table(["Stage", "Redone", "Kept"], [[k, ", ".join(x["name"] or "No domain" for x in v["redone"]) or "–", str(len(v["kept"]))]
+    ui.table(["Stage", "Redone", "Kept"], [[k, "all of it (nothing made yet)" if v.get("not_made") else
+                                             ", ".join(x["name"] or "No domain" for x in v["redone"]) or "–", str(len(v["kept"]))]
                                             for k, v in value["stages"].items()])
     if plan:
         ui.hint(value["note"])

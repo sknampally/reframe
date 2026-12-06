@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIPAUDTY.cpy · source</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1d1d1b;--muted:#5f5f5a;--line:#e1e0da;--accent:#2f5d8a;--accent-soft:#e7eef6;--code:#f0efea;
+  --mark:#e3ecf6;--mark-edge:#2f5d8a;--hl:#fff1c2;--gap:#fbe9e6;--gap-edge:#c0584a;--agree:#2f7a4b}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--panel:#1e1e1c;--ink:#ecebe6;--muted:#a5a49e;--line:#33332f;--accent:#8db6df;--accent-soft:#223040;--code:#2a2a27;
+  --mark:#1f2b39;--mark-edge:#8db6df;--hl:#3d3517;--gap:#3a2220;--gap-edge:#e8897b;--agree:#7cc79a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}button{font:inherit;cursor:pointer}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1500px;margin:0 auto;padding:12px 20px}
+.crumbs{font-size:13px;color:var(--muted)}.crumbs a{text-decoration:none}.crumbs span{margin:0 6px}
+h1{font-size:20px;margin:2px 0 4px;word-break:break-all}
+.meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:12px}
+.tag.grey{background:var(--code);color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 10px;border-radius:8px;font-size:13px}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:1500px;margin:0 auto;padding:14px 20px 80px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr) 340px;gap:14px;align-items:start}
+.side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.side h2{font-size:14px;margin:4px 0 8px}
+.outline a{display:block;text-decoration:none;color:var(--ink);padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.outline a.l1{padding-left:10px}.outline a.l2{padding-left:20px;color:var(--muted)}.outline a:hover{color:var(--accent)}
+.src{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.l{display:flex;min-width:max-content;border-left:3px solid transparent}
+.l .n{flex:0 0 52px;text-align:right;padding-right:10px;color:var(--muted);text-decoration:none;user-select:none}
+.l .c{flex:0 0 92px;display:flex;gap:2px;align-items:center;overflow:hidden}
+.l .c button{border:0;background:var(--accent);color:#fff;border-radius:6px;font-size:10px;line-height:1.4;padding:0 4px}
+.l code{white-space:pre;padding-right:16px;font:inherit}
+.l.m{background:var(--mark);border-left-color:var(--mark-edge)}
+.gaps .l.g{background:var(--gap);border-left-color:var(--gap-edge)}.awsgaps .l.a{background:var(--gap);border-left-color:var(--gap-edge)}.awsbox{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:10px}.awsbox b{color:var(--ink)}.tag.warn{background:#fbf0e1;color:#a8620c}.t-task{stroke:#b5476b}.t-dataset,.t-fd{stroke:#1f7a7a}.t-source,.t-dynamic{stroke:#8a8a84}
+.l.hl{background:var(--hl)!important}
+.rule{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.rule.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.rule .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:3px}
+.rule b{font-size:13px}.rule p{margin:3px 0;color:var(--ink)}.rule .links{font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted)}.small{font-size:13px}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.meter{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-right:6px;overflow:hidden}.meter b{display:block;height:100%;background:var(--agree)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tools input,.tools select{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.tools input{flex:1;min-width:200px}
+details.mobile{display:none;position:static;max-height:none}
+.connbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}.connbox summary{cursor:pointer;font-weight:600}
+.conn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:8px}.conn svg{width:100%;height:auto;display:block}.conn svg a{cursor:pointer}
+.conn svg text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--ink)}.conn svg text.k{font-size:10px;fill:var(--muted)}
+.conn svg rect{fill:var(--panel);stroke-width:1.5}.conn svg path{fill:none;stroke:var(--line);stroke-width:1.5}.conn svg rect.me{fill:var(--accent-soft)}
+.groups{font-size:13px}.groups h3{font-size:13px;margin:8px 0 3px;color:var(--muted);font-weight:600}.groups ul{margin:0;padding:0;list-style:none}
+.groups li{padding:2px 0}.groups .cites{color:var(--muted);font-size:12px}.groups .ds{color:var(--muted);font-size:12px;word-break:break-all}
+.t-program{stroke:var(--accent)}.t-transaction{stroke:#7a3fa8}.t-job{stroke:#2f7a4b}.t-mapset{stroke:#a8620c}.t-file,.t-dd{stroke:#1f7a7a}.t-table{stroke:#8a5a2b}.t-copybook{stroke:#8a8a84}.t-page{stroke:#3d6fb5}
+@media (max-width:900px){.conn{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1150px){.layout{grid-template-columns:minmax(0,1fr) 300px}.layout>.outline{display:none}details.mobile{display:block;margin-bottom:10px}}
+@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}main,.bar{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body><nav class="rf-crumbs" aria-label="Where you are" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding:7px 16px;border-bottom:1px solid rgba(128,128,128,.35)"><span><a href="../../../../index.html">Overview</a> › <a href="../../../../code/index.html">Source code</a> › <b aria-current="page">CIPAUDTY.cpy · source</b></span><span><a href="../../../../aws/index.html">AWS Transform&#x27;s review</a> · <a href="../../../../aws/transform/catalog/index.html">AWS Transform&#x27;s catalog</a> · <a href="../../../../aws/transform/spec/coverage-summary/coverage-report.html">AWS Transform&#x27;s coverage report</a> · <a href="../../../../claude/index.html">Claude&#x27;s review</a> · <a href="../../../../claude/plugin/REPORT.html">The plugin&#x27;s report</a> · <a href="../../../../comparison/index.html">Compared</a> · <a href="../../../../reconciled/index.html">Reconciled review</a> · <a href="../../../../design/index.html">The design</a> · <a href="../../../../design/prototype/index.html">Prototype</a> · <b>Source code</b></span></nav>
+<header><div class="bar" id="head"></div></header>
+<main id="main"></main>
+<script>
+const D = {"path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy", "kind": "Copybook", "cobol": false, "lines": ["      *****************************************************************         ", "      *   IMS SEGMENT - PENDING AUTHORIZATION DETAILS                           ", "      *****************************************************************         ", "      * Copyright Amazon.com, Inc. or its affiliates.", "      * All Rights Reserved.", "      *", "      * Licensed under the Apache License, Version 2.0 (the \"License\").", "      * You may not use this file except in compliance with the License.", "      * You may obtain a copy of the License at", "      *", "      *    http://www.apache.org/licenses/LICENSE-2.0", "      *", "      * Unless required by applicable law or agreed to in writing,", "      * software distributed under the License is distributed on an", "      * \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,", "      * either express or implied. See the License for the specific", "      * language governing permissions and limitations under the License", "      ******************************************************************", "           05  PA-AUTHORIZATION-KEY.", "               10 PA-AUTH-DATE-9C           PIC S9(05) COMP-3.                  ", "               10 PA-AUTH-TIME-9C           PIC S9(09) COMP-3.                  ", "           05  PA-AUTH-ORIG-DATE            PIC  X(06).                         ", "           05  PA-AUTH-ORIG-TIME            PIC  X(06).                         ", "           05  PA-CARD-NUM                  PIC  X(16).                         ", "           05  PA-AUTH-TYPE                 PIC  X(04).                         ", "           05  PA-CARD-EXPIRY-DATE          PIC  X(04).                         ", "           05  PA-MESSAGE-TYPE              PIC  X(06).                         ", "           05  PA-MESSAGE-SOURCE            PIC  X(06).                         ", "           05  PA-AUTH-ID-CODE              PIC  X(06).                         ", "           05  PA-AUTH-RESP-CODE            PIC  X(02).                         ", "               88 PA-AUTH-APPROVED          VALUE '00'.                         ", "           05  PA-AUTH-RESP-REASON          PIC  X(04).                         ", "           05  PA-PROCESSING-CODE           PIC  9(06).                         ", "           05  PA-TRANSACTION-AMT           PIC S9(10)V99 COMP-3.               ", "           05  PA-APPROVED-AMT              PIC S9(10)V99 COMP-3.               ", "           05  PA-MERCHANT-CATAGORY-CODE    PIC  X(04).                         ", "           05  PA-ACQR-COUNTRY-CODE         PIC  X(03).                         ", "           05  PA-POS-ENTRY-MODE            PIC  9(02).                         ", "           05  PA-MERCHANT-ID               PIC  X(15).                         ", "           05  PA-MERCHANT-NAME             PIC  X(22).                         ", "           05  PA-MERCHANT-CITY             PIC  X(13).                         ", "           05  PA-MERCHANT-STATE            PIC  X(02).                         ", "           05  PA-MERCHANT-ZIP              PIC  X(09).                         ", "           05  PA-TRANSACTION-ID            PIC  X(15).                         ", "           05  PA-MATCH-STATUS              PIC  X(01).                         ", "               88 PA-MATCH-PENDING          VALUE 'P'.                          ", "               88 PA-MATCH-AUTH-DECLINED    VALUE 'D'.                          ", "               88 PA-MATCH-PENDING-EXPIRED  VALUE 'E'.                          ", "               88 PA-MATCHED-WITH-TRAN      VALUE 'M'.                          ", "           05  PA-AUTH-FRAUD                PIC  X(01).                         ", "               88 PA-FRAUD-CONFIRMED        VALUE 'F'.                          ", "               88 PA-FRAUD-REMOVED          VALUE 'R'.                          ", "           05  PA-FRAUD-RPT-DATE            PIC  X(08).                         ", "           05  FILLER                       PIC  X(17).                         "], "outline": [], "copies": [], "rules": [{"key": "rec/group:claude/RULE-140/3", "id": "group:claude/RULE-140 #3", "name": "Delete expired authorization detail", "text": "WHEN an authorization detail is expired, THE Pending Authorization Purge SHALL delete it from the pending-authorization database (segment PAUTDTL1) and add one to the details-deleted count.", "program": "CBPAUP0C", "requirements": ["REQ-F-018"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-140/3", "decision": "Merged from both tools", "confidence": "high", "ranges": [[20, 20]]}, {"key": "rec/group:claude/RULE-140/4", "id": "group:claude/RULE-140 #4", "name": "Delete expired authorization detail", "text": "WHEN deleting an expired detail fails, THE Pending Authorization Purge SHALL show 'AUTH DETAIL DELETE FAILED :' with the IMS status and the account ID, show 'CBPAUP0C ABENDING ...', and stop the run with return code 16.", "program": "CBPAUP0C", "requirements": ["REQ-F-019"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-140/4", "decision": "Merged from both tools", "confidence": "high", "ranges": [[20, 20]]}, {"key": "rec/group:claude/RULE-140/2", "id": "group:claude/RULE-140 #2", "name": "Determine authorization expiry", "text": "WHEN an authorization detail is checked, THE Pending Authorization Purge SHALL take its date as 99999 minus the stored inverted date key (PA-AUTH-DATE-9C), subtract it from today's date in YYDDD form, and treat the detail as expired when the difference is at least the expiry days, otherwise keep it.", "program": "CBPAUP0C", "requirements": ["REQ-F-017"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-140/2", "decision": "Merged from both tools", "confidence": "high", "ranges": [[20, 20]]}, {"key": "rec/group:claude/RULE-140/1", "id": "group:claude/RULE-140 #1", "name": "Drive purge across summaries and details", "text": "WHILE no error has occurred and pending-authorization summaries remain, THE Pending Authorization Purge SHALL read each summary in turn, check every authorization detail under it for expiry, delete the expired ones, then decide whether to delete the summary and whether to take a checkpoint before moving to the next summary.", "program": "CBPAUP0C", "requirements": ["REQ-F-016"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-140/1", "decision": "Merged from both tools", "confidence": "high", "ranges": [[20, 20]]}, {"key": "rec/group:claude/RULE-140/5", "id": "group:claude/RULE-140 #5", "name": "Drive purge across summaries and details", "text": "WHEN reading the next summary or detail returns any IMS status other than found, end of database ('GB') or, for details, not found ('GE'), THE Pending Authorization Purge SHALL show 'AUTH SUMMARY READ FAILED  :' or 'AUTH DETAIL READ FAILED  :' with the status and stop the run with return code 16.", "program": "CBPAUP0C", "requirements": ["REQ-F-025"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-140/5", "decision": "Merged from both tools", "confidence": "high", "ranges": [[20, 20]]}, {"key": "rec/group:claude/RULE-140/6", "id": "group:claude/RULE-140 #6", "name": "Drive purge across summaries and details", "text": "WHEN all details of a summary have been checked and the summary's approved-authorization count, after reductions for expired details, is 0 or less, THE Pending Authorization Purge SHALL delete the summary (segment PAUTSUM0), add one to the summaries-deleted count, and stop with return code 16 showing 'AUTH SUMMARY DELETE FAILED :' if the delete fails.", "program": "CBPAUP0C", "requirements": ["REQ-F-023", "REQ-F-024"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-140/6", "decision": "Merged from both tools", "confidence": "high", "ranges": [[20, 20]]}, {"key": "rec/group:claude/RULE-140/7", "id": "group:claude/RULE-140 #7", "name": "Drive purge across summaries and details", "text": "WHEN the run ends normally, THE Pending Authorization Purge SHALL print '# TOTAL SUMMARY READ  :', '# SUMMARY REC DELETED :', '# TOTAL DETAILS READ  :' and '# DETAILS REC DELETED :' with their counts.", "program": "CBPAUP0C", "requirements": ["REQ-F-026"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-140/7", "decision": "Merged from both tools", "confidence": "high", "ranges": [[20, 20]]}, {"key": "rec/group:claude/RULE-034/3", "id": "group:claude/RULE-034 #3", "name": "Authorization detail presentation (amount, date, time, expiry)", "text": "THE authorization detail screen SHALL show the card expiry (stored as MMYY) as MM/YY.", "program": "COPAUS1C", "requirements": ["REQ-F-120"], "review": "reconciled", "hash": "#/c/75/rec/group:claude/RULE-034/3", "decision": "Merged from both tools", "confidence": "high", "ranges": [[22, 26], [35, 35]]}, {"key": "rec/group:claude/RULE-034/4", "id": "group:claude/RULE-034 #4", "name": "Authorization detail presentation (amount, date, time, expiry)", "text": "WHEN the authorization response code is '00', THE authorization detail screen SHALL show the response as 'A' in green; otherwise it SHALL show 'D' in red.", "program": "COPAUS1C", "requirements": ["REQ-F-121"], "review": "reconciled", "hash": "#/c/75/rec/group:claude/RULE-034/4", "decision": "Merged from both tools", "confidence": "high", "ranges": [[22, 26], [35, 35]]}, {"key": "rec/group:claude/RULE-034/5", "id": "group:claude/RULE-034 #5", "name": "Authorization detail presentation (amount, date, time, expiry)", "text": "WHEN the authorization's fraud status is 'F' (confirmed) or 'R' (removed), THE authorization detail screen SHALL show the status, '-' and the fraud report date; otherwise it SHALL show '-'.", "program": "COPAUS1C", "requirements": ["REQ-F-124"], "review": "reconciled", "hash": "#/c/75/rec/group:claude/RULE-034/5", "decision": "Merged from both tools", "confidence": "high", "ranges": [[22, 26], [35, 35]]}, {"key": "rec/group:claude/RULE-034/1", "id": "group:claude/RULE-034 #1", "name": "Format authorization date, time and amount", "text": "WHEN no error occurred while loading the authorization, THE authorization detail screen SHALL show the card number, the authorization date (stored as YYMMDD) as MM/DD/YY and the authorization time (stored as HHMMSS) as HH:MM:SS.", "program": "COPAUS1C", "requirements": ["REQ-F-118"], "review": "reconciled", "hash": "#/c/75/rec/group:claude/RULE-034/1", "decision": "Merged from both tools", "confidence": "high", "ranges": [[22, 26], [35, 35]]}, {"key": "rec/group:claude/RULE-034/2", "id": "group:claude/RULE-034 #2", "name": "Format authorization date, time and amount", "text": "THE authorization detail screen SHALL show the approved amount with two decimals, leading zeros suppressed, and a '-' in the first position for a negative amount (blank for a positive one).", "program": "COPAUS1C", "requirements": ["REQ-F-119"], "review": "reconciled", "hash": "#/c/75/rec/group:claude/RULE-034/2", "decision": "Merged from both tools", "confidence": "high", "ranges": [[22, 26], [35, 35]]}, {"key": "rec/aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3/1", "id": "aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3 #1", "name": "Format authorization row values", "text": "WHEN a pending authorization is shown as a row of the pending authorization list, THE Authorization Summary screen SHALL show its approved amount with a leading minus sign for negatives and two decimals, its original time as HH:MM:SS and its original date (stored as YYMMDD) as MM/DD/YY.", "program": "COPAUS0C", "requirements": ["REQ-F-088"], "review": "reconciled", "hash": "#/c/72/rec/aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3/1", "decision": "Kept: the code supports it", "confidence": "medium", "ranges": [[22, 35]]}, {"key": "rec/aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3/2", "id": "aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3 #2", "name": "Format authorization row values", "text": "WHEN a pending authorization's response code is '00', THE Authorization Summary screen SHALL show its approval status as 'A'; for any other response code it SHALL show 'D'.", "program": "COPAUS0C", "requirements": ["REQ-F-089"], "review": "reconciled", "hash": "#/c/72/rec/aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3/2", "decision": "Kept: the code supports it", "confidence": "medium", "ranges": [[22, 35]]}, {"key": "rec/aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3/3", "id": "aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3 #3", "name": "Format authorization row values", "text": "WHEN a pending authorization fills one of the five rows of the list, THE Authorization Summary screen SHALL show its transaction id, date, time, authorization type, approval status, match status and amount, remember its key for that row, and open that row's selection field for input.", "program": "COPAUS0C", "requirements": ["REQ-F-087"], "review": "reconciled", "hash": "#/c/72/rec/aws:TransactionProcessing/CardAuthorizationandPendingAuthorizationManagement/572354f0_d474_49f4_acc8_e7003322bbf3/3", "decision": "Kept: the code supports it", "confidence": "medium", "ranges": [[22, 35]]}, {"key": "rec/group:claude/RULE-008/3", "id": "group:claude/RULE-008 #3", "name": "Account summary totals reduced when an authorization expires", "text": "THE Pending Authorization Purge SHALL use the reduced totals only to decide whether to delete the summary, and SHALL NOT write the reduced counts and amounts back to a summary it keeps, so a kept summary still shows the totals of the deleted details.", "program": "CBPAUP0C", "requirements": ["REQ-F-022"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-008/3", "decision": "Rewritten from the code", "confidence": "high", "ranges": [[30, 35]]}, {"key": "rec/group:claude/RULE-008/1", "id": "group:claude/RULE-008 #1", "name": "Reduce approved totals for expired approval", "text": "WHEN an expired authorization detail has response code '00', THE Pending Authorization Purge SHALL subtract 1 from the summary's approved count and the detail's approved amount from the summary's approved amount, in the copy of the summary held during the run.", "program": "CBPAUP0C", "requirements": ["REQ-F-020"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-008/1", "decision": "Rewritten from the code", "confidence": "high", "ranges": [[30, 35]]}, {"key": "rec/group:claude/RULE-008/2", "id": "group:claude/RULE-008 #2", "name": "Reduce declined totals for expired decline", "text": "WHEN an expired authorization detail has any response code other than '00', THE Pending Authorization Purge SHALL subtract 1 from the summary's declined count and the detail's transaction amount from the summary's declined amount, in the copy of the summary held during the run.", "program": "CBPAUP0C", "requirements": ["REQ-F-021"], "review": "reconciled", "hash": "#/c/64/rec/group:claude/RULE-008/2", "decision": "Rewritten from the code", "confidence": "high", "ranges": [[30, 35]]}, {"key": "rec/group:claude/RULE-149/1", "id": "group:claude/RULE-149 #1", "name": "Record pending-authorization detail", "text": "WHEN a card authorization request has been decided for a card found in the card cross-reference, THE authorization processor SHALL record an authorization detail under that account's pending-authorization summary, copying every request field (dates, card number, type, expiry, message type and source, processing code, amount, merchant details, transaction id) and the reply's authorization id, response code, reason and approved amount.", "program": "COPAUA0C", "requirements": ["REQ-F-065"], "review": "reconciled", "hash": "#/c/69/rec/group:claude/RULE-149/1", "decision": "Merged from both tools", "confidence": "high", "ranges": [[45, 53]]}, {"key": "rec/group:claude/RULE-149/2", "id": "group:claude/RULE-149 #2", "name": "Record pending-authorization detail", "text": "WHEN the authorization is approved, THE authorization processor SHALL store the detail with match status 'P' (pending); otherwise it SHALL store match status 'D' (declined); in both cases the fraud flag and fraud report date SHALL be blank.", "program": "COPAUA0C", "requirements": ["REQ-F-066"], "review": "reconciled", "hash": "#/c/69/rec/group:claude/RULE-149/2", "decision": "Merged from both tools", "confidence": "high", "ranges": [[45, 53]]}, {"key": "rec/group:claude/RULE-149/3", "id": "group:claude/RULE-149 #3", "name": "Record pending-authorization detail", "text": "WHEN storing the authorization detail fails, THE authorization processor SHALL log critical error at location 'I004' with message 'IMS INSERT DETL FAILED' and the card number, and end the run.", "program": "COPAUA0C", "requirements": ["REQ-F-067"], "review": "reconciled", "hash": "#/c/69/rec/group:claude/RULE-149/3", "decision": "Merged from both tools", "confidence": "high", "ranges": [[45, 53]]}, {"key": "rec/group:claude/RULE-141/2", "id": "group:claude/RULE-141 #2", "name": "Decide fraud mark toggle direction", "text": "WHEN the fraud mark is toggled and the authorization's fraud flag (PA-AUTH-FRAUD) is 'F' (fraud confirmed), THE Authorization Detail screen SHALL set the flag to 'R' (fraud removed) and request the remove-fraud action 'R'.", "program": "COPAUS1C", "requirements": ["REQ-F-128"], "review": "reconciled", "hash": "#/c/76/rec/group:claude/RULE-141/2", "decision": "Merged from both tools", "confidence": "high", "ranges": [[50, 53]]}, {"key": "rec/group:claude/RULE-141/3", "id": "group:claude/RULE-141 #3", "name": "Decide fraud mark toggle direction", "text": "WHEN the fraud mark is toggled and the authorization's fraud flag is anything other than 'F' (blank or 'R'), THE Authorization Detail screen SHALL set the flag to 'F' (fraud confirmed) and request the report-fraud action 'F'.", "program": "COPAUS1C", "requirements": ["REQ-F-129"], "review": "reconciled", "hash": "#/c/76/rec/group:claude/RULE-141/3", "decision": "Merged from both tools", "confidence": "high", "ranges": [[50, 53]]}, {"key": "rec/group:claude/RULE-141/1", "id": "group:claude/RULE-141 #1", "name": "Toggle fraud mark on PF5", "text": "WHEN the operator presses PF5 on the Authorization Detail screen, THE Authorization Detail screen SHALL re-read the selected authorization, toggle its fraud mark and redisplay the screen.", "program": "COPAUS1C", "requirements": ["REQ-F-127"], "review": "reconciled", "hash": "#/c/76/rec/group:claude/RULE-141/1", "decision": "Merged from both tools", "confidence": "high", "ranges": [[50, 53]]}], "named": [], "which": "reconciled", "coverage": {"code": 54, "cited": 24}, "context": {"out": [], "in": [{"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:121"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "CBPAUP0C", "path": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl"}, {"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:197"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "COPAUA0C", "path": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl"}, {"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:165"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "COPAUS0C", "path": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl"}, {"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:146"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "COPAUS1C", "path": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl"}, {"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:78"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "COPAUS2C", "path": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"}, {"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:147"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "DBUNLDGS", "path": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL"}, {"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:153"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "PAUDBLOD", "path": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL"}, {"cls": "copy", "verbs": ["copies"], "cites": ["app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:143"], "by": ["reframe", "aws"], "details": [], "type": "program", "name": "PAUDBUNL", "path": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL"}], "sources": ["aws", "reframe"]}, "skipped": [], "linkable": ["app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl", "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl", "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl", "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl", "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl", "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL", "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL", "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL"], "aws": {"metrics": {"type": "CPY", "complexity": 0, "total": 55, "effective": 36, "comment": 18, "empty": 1}}, "up": "../../../", "reviews": {"reconciled": "../reconciled/index.html", "claude": "../claude/index.html", "aws": "../aws/index.html"}, "project": "aws-carddemo", "commit": "59cc6c2fd7eb"};
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const pageOf = path => D.up + path.split('/').map(encodeURIComponent).join('/') + '.html';
+const REVIEW = {reconciled: 'the reconciled review', claude: "Claude's review", aws: "AWS Transform's review"};
+const reviewLink = r => r.hash && D.reviews[r.review] ? D.up + D.reviews[r.review] + r.hash : '';
+function crumbs(here){
+  return '<div class="crumbs">' + (D.reviews[D.which] ? '<a href="' + esc(D.up + D.reviews[D.which]) + '">' + esc(REVIEW[D.which].replace(/^the /, '').replace(/^./, c => c.toUpperCase())) + '</a><span>›</span>' : '') +
+    (here ? '<a href="' + esc(D.up + 'index.html') + '">Source code</a><span>›</span><b>' + esc(here) + '</b>' : '<b>Source code</b>') + '</div>';
+}
+function pct(cited, code){ return code ? Math.round(100 * cited / code) : 0; }
+
+if (D.index) {
+  // ---- the list of files ----------------------------------------------------------------------------
+  $('head').innerHTML = crumbs('') + '<h1>Source code' + (D.source ? ': ' + esc(D.source) : '') + '</h1><div class="meta">' +
+    (D.commit ? '<span>Commit ' + esc(D.commit) + '</span>' : '') + '<span>' + D.files.length + ' files</span>' +
+    (D.which ? '<span>Rules from ' + esc(REVIEW[D.which]) + '</span>' : '') + '</div>';
+  const kinds = [...new Set(D.files.map(f => f.kind))].sort();
+  // RV-03: what the code names but the snapshot does not hold, as AWS Transform lists it
+  function missingHtml(){
+    const xs = (D.missing || []).filter(m => !/PDS/.test(m.type));
+    if (!xs.length) return '';
+    return '<details style="margin-top:16px"><summary><b>' + xs.length + ' things the code names that the snapshot does not hold</b> <span class="muted small">(AWS Transform\'s list)</span></summary>' +
+      '<table style="margin-top:8px"><thead><tr><th>Name</th><th>What</th><th>Named by</th><th>How</th></tr></thead><tbody>' +
+      xs.map(m => '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.type.replace(/^Missing /, '')) + '</td><td class="small">' + m.parents.map(esc).join(', ') + '</td><td class="small muted">' + esc(m.links) + '</td></tr>').join('') +
+      '</tbody></table></details>';
+  }
+  $('main').innerHTML = '<p class="muted small">Every source file, in full, with the rules that cite it marked on the lines they cite. For a COBOL program, ' +
+    '<b>Cited</b> is how many of its PROCEDURE DIVISION\'s lines of code a rule cites: the rest is logic no rule describes yet.</p>' +
+    '<div class="tools"><input id="q" type="search" placeholder="Filter by path"><select id="k"><option value="">Every kind</option>' +
+    kinds.map(k => '<option>' + esc(k) + '</option>').join('') + '</select><select id="s"><option value="path">By path</option><option value="rules">Most rules first</option>' +
+    '<option value="gap">Least cited first</option><option value="lines">Longest first</option>' + (D.aws ? '<option value="complex">Most complex first</option>' : '') +
+    '</select></div><div id="list"></div>' + missingHtml();
+  const draw = () => {
+    const q = $('q').value.toLowerCase(), k = $('k').value, s = $('s').value;
+    const rows = D.files.filter(f => (!q || f.path.toLowerCase().includes(q)) && (!k || f.kind === k)).sort((a, b) =>
+      s === 'rules' ? b.rules - a.rules || a.path.localeCompare(b.path) : s === 'lines' ? b.lines - a.lines : s === 'complex' ? (b.complexity || 0) - (a.complexity || 0) :
+      s === 'gap' ? (a.cobol ? pct(a.cited, a.code) : 101) - (b.cobol ? pct(b.cited, b.code) : 101) || b.code - a.code : a.path.localeCompare(b.path));
+    $('list').innerHTML = '<table><thead><tr><th>File</th><th>Kind</th><th class="num">Lines</th><th class="num">Rules</th><th class="num">Cited</th>' +
+      (D.aws ? '<th class="num" title="Cyclomatic complexity, as AWS Transform measured it">Complexity</th><th class="num" title="How much of the program AWS Transform\'s rules cover">AWS covered</th>' : '') + '</tr></thead><tbody>' +
+      rows.map(f => '<tr><td><a href="' + esc(pageOf(f.path)) + '">' + esc(f.path) + '</a></td><td>' + esc(f.kind) + '</td><td class="num">' + f.lines +
+        '</td><td class="num">' + (f.rules || '<span class="muted">0</span>') + '</td><td class="num">' + (f.cobol && f.code ? '<span class="meter"><b style="width:' +
+        pct(f.cited, f.code) + '%"></b></span>' + pct(f.cited, f.code) + '%' : f.cited ? f.cited + ' lines' : '<span class="muted">–</span>') + '</td>' +
+        (D.aws ? '<td class="num">' + (f.complexity != null ? f.complexity : '<span class="muted">–</span>') + '</td><td class="num">' + (f.aws_pct != null ? f.aws_pct + '%' : '<span class="muted">–</span>') + '</td>' : '') +
+        '</tr>').join('') + '</tbody></table>';
+  };
+  ['q', 'k', 's'].forEach(id => $(id).addEventListener('input', draw));
+  draw();
+} else {
+  // ---- one file -------------------------------------------------------------------------------------
+  const at = {};  // line -> rule numbers that cite it
+  D.rules.forEach((r, i) => r.ranges.forEach(([s, e]) => { for (let n = s; n <= e; n++) (at[n] = at[n] || []).push(i); }));
+  const starts = {};
+  D.rules.forEach((r, i) => r.ranges.forEach(([s]) => (starts[s] = starts[s] || []).push(i)));
+  const copyAt = {};
+  D.copies.forEach(c => (copyAt[c.line] = copyAt[c.line] || []).push(c));
+  const cov = D.coverage;
+  $('head').innerHTML = crumbs(D.path) + '<h1>' + esc(D.path) + '</h1><div class="meta"><span class="tag grey">' + esc(D.kind) + '</span><span>' + D.lines.length + ' lines</span>' +
+    '<span>' + (D.rules.length ? D.rules.length + (D.rules.length > 1 ? ' rules cite' : ' rule cites') + ' this file' : 'No rule cites a line of this file') + '</span>' +
+    (D.cobol && cov.code ? '<span title="Lines of code in the PROCEDURE DIVISION, without comments or blank lines">' + pct(cov.cited, cov.code) + '% of the PROCEDURE DIVISION\'s ' +
+      cov.code + ' lines of code cited</span><button class="btn" id="gaps" title="Tint the lines of code no rule cites">Show lines no rule cites</button>' : '') +
+    (D.commit ? '<span>Commit ' + esc(D.commit) + '</span>' : '') + '</div>';
+  const lineHtml = (text, n) => {
+    let t = esc(text);
+    for (const c of copyAt[n] || []) t = t.replace(new RegExp('\\b' + c.name.replace(/[$#@-]/g, '\\$&') + '\\b', 'i'), m => '<a href="' + esc(pageOf(c.path)) + '" title="' + esc(c.path) + '">' + m + '</a>');
+    return t;
+  };
+  const gapLines = new Set();
+  if (D.cobol) {  // the PROCEDURE DIVISION's lines of code, as the coverage counts them
+    let proc = false;
+    D.lines.forEach((l, i) => { const t = l.slice(7, 72), c = '*/'.includes(l.charAt(6)) && l.charAt(6) !== '';
+      if (c || !t.trim()) return; const m = /^\s*([A-Za-z][A-Za-z0-9-]*)\s+DIVISION\b/i.exec(t);
+      if (m) { proc = m[1].toUpperCase() === 'PROCEDURE'; return; } if (proc && !at[i + 1]) gapLines.add(i + 1); });
+  }
+  // at most three marks on a line, then one that opens the next rule and says how many more start there
+  const chips = ks => ks.slice(0, 3).map(k => '<button data-r="' + k + '" title="' + esc(D.rules[k].name) + '">R' + (k + 1) + '</button>').join('') +
+    (ks.length > 3 ? '<button data-r="' + ks[3] + '" title="' + (ks.length - 3) + ' more rules start on this line">+' + (ks.length - 3) + '</button>' : '');
+  const src = D.lines.map((text, i) => { const n = i + 1;
+    return '<div class="l' + (at[n] ? ' m' : '') + (gapLines.has(n) ? ' g' : '') + '" id="L' + n + '"><a class="n" href="#L' + n + '">' + n + '</a><span class="c">' +
+      chips(starts[n] || []) + '</span><code>' + lineHtml(text, n) + '</code></div>'; }).join('');
+  const outlineHtml = D.outline.length ? '<h2>Outline</h2>' + D.outline.map(o => '<a class="l' + o.level + '" href="#L' + o.line + '" title="Line ' + o.line + '">' + esc(o.name) + '</a>').join('') :
+    '<h2>Outline</h2><p class="muted">Nothing to outline in this file.</p>';
+  const ruleHtml = (r, i) => '<div class="rule"' + (i >= 0 ? ' id="R' + (i + 1) + '"' : '') + '><div class="h">' + (i >= 0 ? '<b style="color:var(--accent)">R' + (i + 1) + '</b>' : '') +
+    (r.ranges ? r.ranges.map(([s, e]) => '<a href="#L' + s + (e > s ? '-L' + e : '') + '">' + (e > s ? 'lines ' + s + '–' + e : 'line ' + s) + '</a>').join(', ') : '') +
+    (r.decision ? '<span class="tag">' + esc(r.decision) + '</span>' : '') + (r.id ? '<code>' + esc(r.id) + '</code>' : '') + '</div><b>' + esc(r.name) + '</b><p>' + esc(r.text) + '</p>' +
+    '<div class="links">' + (r.requirements.length ? '<span class="muted">Backs ' + r.requirements.map(esc).join(', ') + '</span>' : '') +
+    (reviewLink(r) ? '<a href="' + esc(reviewLink(r)) + '" target="_blank" rel="noopener">Open in ' + esc(REVIEW[r.review]) + ' ↗</a>' : '') + '</div></div>';
+  const rulesHtml = '<h2>' + (D.rules.length ? 'Rules that cite this file, in source order' : 'Rules') + '</h2>' +
+    (D.rules.length ? D.rules.map(ruleHtml).join('') : '<p class="muted">No rule cites a line of this file.</p>') +
+    (D.named.length ? '<h2 style="margin-top:14px">' + D.named.length + ' more ' + (D.named.length > 1 ? 'rules name' : 'rule names') + ' this program</h2><p class="muted">' +
+      esc(REVIEW[D.named[0].review].replace(/^./, c => c.toUpperCase())) + ' gives no lines for these.</p>' + D.named.map(r => ruleHtml(r, -1)).join('') : '');
+  // ---- RV-02 and RV-03: what the file connects to, one step out each way, each link with its lines and who found it --
+  const TYPE = {program: 'program', transaction: 'transaction', job: 'job', mapset: 'mapset', file: 'CICS file', dd: 'DD', fd: 'file', dataset: 'dataset',
+    table: 'Db2 table', copybook: 'copybook', page: 'web page', task: 'scheduled task', source: 'file', dynamic: 'dynamic name'};
+  const OUT = {transfer: 'Calls and transfers', start: 'Runs or starts', screen: 'Screens', file: 'Files and datasets', table: 'Db2 tables', copy: 'Copybooks',
+    control: 'Control cards and IMS', schedule: 'Schedule', define: 'Defines', other: 'Other'};
+  const IN = {start: 'Started by', transfer: 'Comes from', screen: 'Sent by', file: 'Read or written by', table: 'Used by', copy: 'Copied by',
+    control: 'Used by', schedule: 'Scheduled by', define: 'Defined in', other: 'Other'};
+  const cx = D.context || {out: [], in: [], sources: []};
+  const both = (cx.sources || []).length > 1;  // Reframe's readers and AWS Transform's dependencies both ran
+  const BY = {aws: 'AWS Transform only', reframe: 'Reframe only'};
+  const byTag = e => !both ? '' : e.by.length > 1 ? '<span class="tag grey" title="Found by Reframe\'s readers and by AWS Transform">both</span>' :
+    '<span class="tag' + (e.by[0] === 'aws' ? '' : ' grey') + '" title="Only ' + (e.by[0] === 'aws' ? 'AWS Transform' : 'Reframe\'s readers') + ' found this link">' + BY[e.by[0]] + '</span>';
+  const label = e => e.type === 'job' ? e.name.split('/').pop() : e.name;
+  const cut = cite => { const m = /^(.*):(\d+)$/.exec(cite || ''); return m ? [m[1], +m[2]] : [cite, 0]; };
+  const hrefOf = e => { if (!e.path) return ''; const d = e.defined && e.defined[0] ? cut(e.defined[0]) : null;
+    return pageOf(e.path) + (d && d[0] === e.path && d[1] ? '#L' + d[1] : ''); };
+  const LINKABLE = new Set(D.linkable || []);  // the other files these links cite that have a page of their own
+  const citeHref = c => { const [p, n] = cut(c); if (p !== D.path && !LINKABLE.has(p)) return ''; return (p === D.path ? '' : pageOf(p)) + (n ? '#L' + n : ''); };
+  const citeText = c => { const [p, n] = cut(c); return (p === D.path ? 'line ' : p.split('/').pop() + ':') + n; };
+  const notHere = e => !!e.missing || (e.outside || []).includes('the snapshot');
+  const where = e => notHere(e) ? ' <span class="tag warn">not in the snapshot</span>' : (e.outside || []).length ? ' <span class="muted small">outside ' + esc(e.outside.join(', ')) + '</span>' : '';
+  const groupsHtml = (titles, list) => Object.keys(titles).map(cls => { const xs = list.filter(e => e.cls === cls); if (!xs.length) return '';
+    return '<h3>' + esc(titles[cls]) + '</h3><ul>' + xs.map(e => '<li>' + e.verbs.map(v => '<span class="tag grey">' + esc(v) + '</span>').join(' ') + ' ' +
+      (hrefOf(e) ? '<a href="' + esc(hrefOf(e)) + '">' + esc(label(e)) + '</a>' : '<b>' + esc(label(e)) + '</b>') + ' <span class="muted small">' + esc(TYPE[e.type] || e.type) + '</span>' +
+      where(e) + ' ' + byTag(e) + (e.details.length ? '<div class="ds">' + e.details.map(esc).join('; ') + '</div>' : '') +
+      (e.dataset ? '<div class="ds">' + e.dataset.map(esc).join(', ') + '</div>' : '') +
+      '<div class="cites">' + (e.cites.length ? e.cites.slice(0, 4).map(c => citeHref(c) ? '<a href="' + esc(citeHref(c)) + '">' + esc(citeText(c)) + '</a>' : esc(citeText(c))).join(', ') +
+        (e.cites.length > 4 ? ' and ' + (e.cites.length - 4) + ' more' : '') : 'no line given') + '</div></li>').join('') + '</ul>'; }).join('');
+  function graph(){
+    const drawn = ['start', 'transfer', 'screen', 'file', 'table', 'schedule', 'control'].concat(D.kind === 'Copybook' ? ['copy'] : []);
+    const uniq = xs => { const seen = new Map(); xs.filter(e => drawn.includes(e.cls)).forEach(e => { const k = e.type + ':' + e.name;
+      if (!seen.has(k)) seen.set(k, {...e, verbs: e.verbs.slice()}); else e.verbs.forEach(v => { if (!seen.get(k).verbs.includes(v)) seen.get(k).verbs.push(v); }); }); return [...seen.values()]; };
+    const order = ['task', 'transaction', 'job', 'page', 'program', 'mapset', 'file', 'dd', 'fd', 'dataset', 'table', 'copybook', 'source'];
+    const sort = xs => xs.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || a.name.localeCompare(b.name));
+    const cap = xs => xs.length > 12 ? xs.slice(0, 11).concat([{more: xs.length - 11}]) : xs;
+    const left = cap(sort(uniq(cx.in))), right = cap(sort(uniq(cx.out)));
+    if (!left.length && !right.length) return '';
+    const W = 760, bw = 200, bh = 34, gap = 8, rows = Math.max(left.length, right.length, 1), H = rows * (bh + gap) + 16, mid = H / 2;
+    const y = (i, n) => mid - (n * (bh + gap) - gap) / 2 + i * (bh + gap);
+    const box = (e, x, yy) => e.more ? '<text x="' + (x + 8) + '" y="' + (yy + 21) + '" class="k">and ' + e.more + ' more, listed beside</text>' :
+      (hrefOf(e) ? '<a href="' + esc(hrefOf(e)) + '">' : '<g>') + '<title>' + esc(e.verbs.join(', ') + ' · ' + (TYPE[e.type] || e.type) + ' ' + label(e)) + '</title>' +
+      '<rect class="t-' + esc(e.type) + '" x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + bh + '" rx="7"' + (notHere(e) ? ' stroke-dasharray="4 3"' : '') + '/>' +
+      '<text x="' + (x + 9) + '" y="' + (yy + 14) + '">' + esc(label(e).length > 26 ? label(e).slice(0, 25) + '…' : label(e)) + '</text>' +
+      '<text class="k" x="' + (x + 9) + '" y="' + (yy + 27) + '">' + esc((e.verbs.join(', ') + ' · ' + (TYPE[e.type] || e.type)).slice(0, 40)) + '</text>' + (hrefOf(e) ? '</a>' : '</g>');
+    const cxm = W / 2 - 80, me = '<rect class="me t-program" x="' + cxm + '" y="' + (mid - 20) + '" width="160" height="40" rx="9"/><text x="' + (W / 2) + '" y="' + (mid + 5) +
+      '" text-anchor="middle" style="font-weight:600">' + esc(D.path.split('/').pop()) + '</text>';
+    const edge = (x1, y1, x2, y2) => '<path d="M' + x1 + ',' + y1 + ' C' + (x1 + x2) / 2 + ',' + y1 + ' ' + (x1 + x2) / 2 + ',' + y2 + ' ' + x2 + ',' + y2 + '"/>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="What ' + esc(D.path) + ' connects to">' +
+      left.map((e, i) => e.more ? '' : edge(bw, y(i, left.length) + bh / 2, cxm, mid)).join('') + right.map((e, i) => e.more ? '' : edge(cxm + 160, mid, W - bw, y(i, right.length) + bh / 2)).join('') +
+      left.map((e, i) => box(e, 0, y(i, left.length))).join('') + right.map((e, i) => box(e, W - bw, y(i, right.length))).join('') + me + '</svg>';
+  }
+  const lists = groupsHtml(IN, cx.in) + groupsHtml(OUT, cx.out);
+  const connHtml = lists ? '<details class="connbox" open><summary>What this file connects to</summary><div class="conn"><div>' + graph() +
+    '<p class="muted small">' + (both ? 'From Reframe\'s own readers and AWS Transform\'s dependency analysis, each link marked by who found it. ' : 'Read from the source with no model. ') +
+    'Each link names the lines that show it; who comes in is on the left, what this file uses on the right. A dashed box is not in the snapshot.' +
+    ((D.skipped || []).length ? ' Some readers did not run on this codebase: ' + D.skipped.map(esc).join('; ') + '.' : '') + '</p></div><div class="groups">' + lists + '</div></div></details>' : '';
+  // ---- RV-03: AWS Transform's own figures for this file --------------------------------------------------------------
+  const A = D.aws || {};
+  const awsHtml = (A.metrics || A.coverage || A.catalog) ? '<div class="awsbox"><b>AWS Transform</b>' +
+    (A.metrics ? '<span>' + A.metrics.effective + ' lines of code, ' + A.metrics.comment + ' of comments, ' + A.metrics.empty + ' blank</span>' +
+      (A.metrics.complexity ? '<span title="Cyclomatic complexity, as AWS Transform measured it">complexity ' + A.metrics.complexity + '</span>' : '') : '') +
+    (A.coverage ? '<span title="How much of the program AWS Transform\'s business-logic extraction covered">its rules cover ' + A.coverage.pct + '%</span>' +
+      (A.coverage.uncovered.length ? '<button class="btn" id="awsgaps" title="Tint the lines AWS Transform\'s rules do not cover">Show lines AWS\'s rules do not cover</button>' : '') : '') +
+    (A.catalog && A.catalog.functions.length ? '<span>in its business function' + (A.catalog.functions.length > 1 ? 's ' : ' ') + A.catalog.functions.map(f => '<i>' + esc(f) + '</i>').join(', ') + '</span>' : '') +
+    (A.catalog && A.catalog.paths.length ? '<span>data path' + (A.catalog.paths.length > 1 ? 's ' : ' ') + A.catalog.paths.map(x => esc(x.name) + (x.position ? ' (' + esc(x.position) + ')' : '')).join(', ') + '</span>' : '') +
+    '</div>' : '';
+  $('main').innerHTML = awsHtml + connHtml + '<details class="mobile side"><summary>Outline</summary><div class="outline">' + outlineHtml + '</div></details>' +
+    '<div class="layout"><nav class="side outline">' + outlineHtml + '</nav><div class="src" id="src">' + src + '</div><aside class="side" id="rules">' + rulesHtml + '</aside></div>';
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-r]'); if (!b) return;
+    const card = $('R' + (+b.dataset.r + 1));
+    document.querySelectorAll('.rule.on').forEach(x => x.classList.remove('on'));
+    card.classList.add('on'); card.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+  if ($('gaps')) $('gaps').addEventListener('click', () => { $('gaps').classList.toggle('on'); $('src').classList.toggle('gaps'); });
+  if (A.coverage && A.coverage.uncovered.length && $('awsgaps')) {
+    A.coverage.uncovered.forEach(n => { const el = $('L' + n); if (el) el.classList.add('a'); });
+    $('awsgaps').addEventListener('click', () => { $('awsgaps').classList.toggle('on'); $('src').classList.toggle('awsgaps'); });
+  }
+  const jump = () => {
+    document.querySelectorAll('.l.hl').forEach(x => x.classList.remove('hl'));
+    const m = /^#L(\d+)(?:-L?(\d+))?$/.exec(location.hash); if (!m) return;
+    const s = +m[1], e = Math.max(s, +(m[2] || m[1]));
+    for (let n = s; n <= e; n++) { const el = $('L' + n); if (el) el.classList.add('hl'); }
+    const first = $('L' + s); if (first) first.scrollIntoView({block: 'center'});
+  };
+  window.addEventListener('hashchange', jump);
+  jump();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1558 @@
+{
+ "dataset": "OTEI-C02-GD",
+ "capability": "OTEI-C02",
+ "title": "Browse and search the transaction list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "OTEI-C02-GD-01",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-009",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Tran ID search",
+     "value": "12AB",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen redisplayed with 'Tran ID must be Numeric ...'; the rows shown before stay as they were.",
+    "literals": [
+     "Tran ID must be Numeric ..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-02",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-009",
+   "rule_class": "business rule",
+   "from": "worked example 2 of OTEI-BR-009",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Tran ID search",
+     "value": "500 (fewer than 16 digits, rest of field blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Rejected with 'Tran ID must be Numeric ...', because the blank positions are not digits.",
+    "literals": [
+     "Tran ID must be Numeric ..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-03",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-010",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-010",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Tran ID search",
+     "value": "(blank)",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The list shows the first 10 transactions in transaction ID order, starting with the lowest ID.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-04",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-011",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-011",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Tran ID search",
+     "value": "0000000000000500",
+     "kind": "id"
+    },
+    {
+     "field": "Transactions on file",
+     "value": "0000000000000498, 0000000000000502, 0000000000000510",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The list starts at 0000000000000502.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-05",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-012",
+   "rule_class": "formatting",
+   "from": "worked example 1 of OTEI-BR-012",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Current page",
+     "value": "4",
+     "kind": "text"
+    },
+    {
+     "field": "Tran ID search",
+     "value": "0000000000000500",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The list is rebuilt from 0000000000000500 onward, page number shows 1, and the search field is blank.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-06",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-017",
+   "rule_class": "formatting",
+   "from": "worked example 1 of OTEI-BR-017",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Last Tran ID on current page",
+     "value": "0000000000000020",
+     "kind": "id"
+    },
+    {
+     "field": "Transactions in file",
+     "value": "25 (IDs ...001 to ...025)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Rows 1 to 5 show ...021 to ...025 and rows 6 to 10 are blank.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-07",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-018",
+   "rule_class": "formatting",
+   "from": "worked example 1 of OTEI-BR-018",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "First Tran ID on current page",
+     "value": "0000000000000021",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Row 10 shows ...020, row 9 shows ...019, down to row 1 showing ...011.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-08"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-08",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-019",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-019",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "2",
+     "kind": "id"
+    },
+    {
+     "field": "Transactions after the page",
+     "value": "15",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 3 shows 10 rows and a next page is marked as existing.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-09"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-09",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-019",
+   "rule_class": "business rule",
+   "from": "worked example 2 of OTEI-BR-019",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "2",
+     "kind": "id"
+    },
+    {
+     "field": "Transactions after the page",
+     "value": "exactly 10",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 3 shows 10 rows, no next page is marked, and 'You have reached the bottom of the page...' is shown.",
+    "literals": [
+     "You have reached the bottom of the page..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-10"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-10",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-020",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-020",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "2",
+     "kind": "id"
+    },
+    {
+     "field": "Transactions after the page",
+     "value": "5",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 3 shows 5 rows and no next page is marked.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-11"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-11",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-020",
+   "rule_class": "business rule",
+   "from": "worked example 2 of OTEI-BR-020",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "0 (new search)",
+     "kind": "id"
+    },
+    {
+     "field": "Transactions at or after the entered ID",
+     "value": "0",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No rows are shown and the page number stays 0.",
+    "literals": [],
+    "values": [
+     {
+      "field": "shown and the page number",
+      "value": "0",
+      "kind": "id"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-12"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-12",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-021",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-021",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "3",
+     "kind": "id"
+    },
+    {
+     "field": "First Tran ID on current page",
+     "value": "0000000000000021",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Rows show ...011 to ...020, record ...010 exists, and the page number becomes 2.",
+    "literals": [],
+    "values": [
+     {
+      "field": "page number",
+      "value": "2",
+      "kind": "id"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-13"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-13",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-021",
+   "rule_class": "business rule",
+   "from": "worked example 2 of OTEI-BR-021",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "2",
+     "kind": "id"
+    },
+    {
+     "field": "First Tran ID on current page",
+     "value": "0000000000000011",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Rows show ...001 to ...010, no earlier record exists, the page number becomes 1 and 'You have reached the top of the page...' is shown.",
+    "literals": [
+     "You have reached the top of the page..."
+    ],
+    "values": [
+     {
+      "field": "page number",
+      "value": "1",
+      "kind": "id"
+     }
+    ]
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-14"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-14",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-022",
+   "rule_class": "business rule",
+   "from": "worked example 1 of OTEI-BR-022",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Page number",
+     "value": "3",
+     "kind": "id"
+    },
+    {
+     "field": "Records before the current page's first ID",
+     "value": "4",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "Rows 7 to 10 show those 4 records, rows 1 to 6 are blank, and the page number stays 3.",
+    "literals": [],
+    "values": [
+     {
+      "field": "page number",
+      "value": "3",
+      "kind": "id"
+     }
+    ]
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "OTEI-C02-AC-15"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-15",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-015",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 1",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Page number",
+     "value": "greater than 1",
+     "kind": "id"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Build previous page reading backwards from the current page's first ID; mark that a next page exists",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-16",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-016",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 2",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Page number",
+     "value": "1 or less",
+     "kind": "id"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Keep current list; show 'You are already at the top of the page...'",
+    "literals": [
+     "You are already at the top of the page..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-17",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-013",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 3",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Page number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Next page exists",
+     "value": "Yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Build next page starting after the current page's last ID",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-18",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-014",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 4",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:305-320"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Page number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Next page exists",
+     "value": "No",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Keep current list; show 'You are already at the bottom of the page...'",
+    "literals": [
+     "You are already at the bottom of the page..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-19",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-006",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:95-141",
+    "app/cbl/COTRN00C.cbl:510-521",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/cbl/COTRN00C.cbl:36-37"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF3",
+     "kind": "status"
+    },
+    {
+     "field": "Page number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Return to main menu (COMEN01C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-20",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-007",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 6",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:95-141",
+    "app/cbl/COTRN00C.cbl:510-521",
+    "app/cpy/CSMSG01Y.cpy:20-21",
+    "app/cbl/COTRN00C.cbl:36-37"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "Other than Enter, PF3, PF7, PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Page number",
+     "value": "any",
+     "kind": "id"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Redisplay unchanged; show 'Invalid key pressed. Please see below...'",
+    "literals": [
+     "Invalid key pressed. Please see below..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-21",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-010",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 1",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Tran ID search field",
+     "value": "blank",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Start from the lowest transaction ID on file",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-22",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-011",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 2",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Tran ID search field",
+     "value": "numeric ID",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Start at the first transaction ID equal to or greater than the entered ID",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-23",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-009",
+   "rule_class": "business rule",
+   "from": "decision table 2, row 3",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:206-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:591-620",
+    "app/bms/COTRN00.bms:95-98",
+    "app/cpy/CVTRA05Y.cpy:5"
+   ],
+   "input": [
+    {
+     "field": "Tran ID search field",
+     "value": "not numeric in all 16 positions",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Show 'Tran ID must be Numeric ...'; list not rebuilt",
+    "literals": [
+     "Tran ID must be Numeric ..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-24",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-019",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 1",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Forward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number + 1; next page exists",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-25",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-019",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 2",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Forward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number + 1; no next page",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-26",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-020",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 3",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Forward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "No (end of file)",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "at least one row filled",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No next page; page number + 1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-27",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-020",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 4",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:257-274",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:390-396",
+    "app/cbl/COTRN00C.cbl:437-442",
+    "app/cbl/COTRN00C.cbl:624-654"
+   ],
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Forward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "No (end of file)",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "no row filled",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No next page; page number unchanged",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-28",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-021",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 5",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Backward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "page number above 1",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number - 1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-29",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-021",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 6",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Backward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "Yes or No",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "otherwise",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number set to 1",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "OTEI-C02-GD-30",
+   "capability": "OTEI-C02",
+   "rule": "OTEI-BR-022",
+   "rule_class": "business rule",
+   "from": "decision table 3, row 7",
+   "program": "COTRN00C",
+   "source": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:658-688"
+   ],
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Backward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "No (start of file)",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "any",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number unchanged; show 'You have reached the top of the page...'",
+    "literals": [
+     "You have reached the top of the page..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-TRANSACTION-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 3,
+   "input": [
+    {
+     "field": "Direction",
+     "value": "Forward",
+     "kind": "text"
+    },
+    {
+     "field": "All 10 rows filled",
+     "value": "No (end of file)",
+     "kind": "text"
+    },
+    {
+     "field": "Record beyond the page found",
+     "value": "-",
+     "kind": "text"
+    },
+    {
+     "field": "Page number before / rows filled",
+     "value": "no row filled",
+     "kind": "id"
+    }
+   ],
+   "note": "No rule says what the screen shows or which last ID is kept when a forward page finds no transactions at all; confirm the intended message."
+  }
+ ],
+ "counts": {
+  "cases": 30,
+  "edge": 7,
+  "from_examples": 14,
+  "from_tables": 16,
+  "uncovered": 1
+ }
+}

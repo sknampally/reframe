@@ -1,0 +1,60 @@
+{
+ "dataset": "SOAA-C05-GD",
+ "capability": "SOAA-C05",
+ "title": "Batch file transfer and job submission",
+ "status": "draft",
+ "runs_as": "scheduled job",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "SOAA-C05-GD-01",
+   "capability": "SOAA-C05",
+   "rule": "SOAA-BR-059",
+   "rule_class": "business rule",
+   "from": "worked example 1 of SOAA-BR-059",
+   "program": "FTPJCL",
+   "source": [
+    "app/jcl/FTPJCL.JCL:30-41",
+    "app/jcl/FTPJCL.JCL:22-28",
+    "app/jcl/INTRDRJ1.JCL:8"
+   ],
+   "input": [
+    {
+     "field": "Job input lines 2 and 3",
+     "value": "carddemousr / its password",
+     "kind": "count"
+    }
+   ],
+   "expected": {
+    "outcome": "Anyone who can read the job's source or its listing can see the FTP credentials",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "job",
+    "names": [
+     "FTPJCL"
+    ],
+    "runs_as": "scheduled job"
+   },
+   "criteria": [
+    "SOAA-C05-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 1,
+  "edge": 0,
+  "from_examples": 1,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

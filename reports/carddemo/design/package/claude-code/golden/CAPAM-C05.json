@@ -1,0 +1,507 @@
+{
+ "dataset": "CAPAM-C05-GD",
+ "capability": "CAPAM-C05",
+ "title": "Answer account inquiries over the message queue",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CAPAM-C05-GD-01",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-039",
+   "rule_class": "historical artifact",
+   "from": "worked example 1 of CAPAM-BR-039",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:214-218",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:325-331",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:334-388",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:54"
+   ],
+   "input": [
+    {
+     "field": "requests answered",
+     "value": "3",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The count is increased 3 times and never reported or used.",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C05-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-02",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-043",
+   "rule_class": "error handling",
+   "from": "worked example 1 of CAPAM-BR-043",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:437-445",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:501-536",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:538-550",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:58-67",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:200"
+   ],
+   "input": [
+    {
+     "field": "function",
+     "value": "INQA",
+     "kind": "text"
+    },
+    {
+     "field": "account number",
+     "value": "00000000001",
+     "kind": "id"
+    },
+    {
+     "field": "account file response",
+     "value": "DISABLED",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "An error message 'ERROR WHILE READING ACCTFILE' with the response codes and the input queue name goes to CARD.DEMO.ERROR.",
+    "literals": [
+     "ERROR WHILE READING ACCTFILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C05-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-03",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-044",
+   "rule_class": "error handling",
+   "from": "worked example 1 of CAPAM-BR-044",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:437-445",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:501-536",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:538-550",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:58-67",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:200"
+   ],
+   "input": [
+    {
+     "field": "account file response",
+     "value": "IOERR",
+     "kind": "status"
+    },
+    {
+     "field": "further requests waiting",
+     "value": "2",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "The requester gets no reply, the task ends, and the 2 other requests stay on the input queue.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C05-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-04",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-045",
+   "rule_class": "error handling",
+   "from": "worked example 1 of CAPAM-BR-045",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:538-550",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:240-245",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:274-279",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:309-314",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:18-28"
+   ],
+   "input": [
+    {
+     "field": "error queue",
+     "value": "opened",
+     "kind": "text"
+    },
+    {
+     "field": "input queue",
+     "value": "opened",
+     "kind": "text"
+    },
+    {
+     "field": "reply queue CARD.DEMO.REPLY.ACCT",
+     "value": "open failed",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "The input and error queues are closed, the reply queue is not, and the task returns.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C05-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-05",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-045",
+   "rule_class": "error handling",
+   "from": "worked example 2 of CAPAM-BR-045",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:538-550",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:240-245",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:274-279",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:309-314",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:18-28"
+   ],
+   "input": [
+    {
+     "field": "error queue CARD.DEMO.ERROR",
+     "value": "open failed",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "No queue is closed and the task returns.",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CAPAM-C05-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-06",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-040",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:448-457",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:390-457"
+   ],
+   "input": [
+    {
+     "field": "Function code",
+     "value": "Not 'INQA'",
+     "kind": "status"
+    },
+    {
+     "field": "Request key",
+     "value": "Any",
+     "kind": "status"
+    },
+    {
+     "field": "Account read result",
+     "value": "Not read",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Invalid-parameters reply echoing account key and function code",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-07",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-040",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 2",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:448-457",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:390-457"
+   ],
+   "input": [
+    {
+     "field": "Function code",
+     "value": "'INQA'",
+     "kind": "status"
+    },
+    {
+     "field": "Request key",
+     "value": "Not greater than zero",
+     "kind": "status"
+    },
+    {
+     "field": "Account read result",
+     "value": "Not read",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Invalid-parameters reply echoing account key and function code",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-08",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-041",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 3",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:390-391,393-394,396-404,406-427",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:393-427"
+   ],
+   "input": [
+    {
+     "field": "Function code",
+     "value": "'INQA'",
+     "kind": "status"
+    },
+    {
+     "field": "Request key",
+     "value": "Greater than zero",
+     "kind": "status"
+    },
+    {
+     "field": "Account read result",
+     "value": "Found",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reply with labelled account details",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-09",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-042",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 4",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:428-435",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:428-435"
+   ],
+   "input": [
+    {
+     "field": "Function code",
+     "value": "'INQA'",
+     "kind": "status"
+    },
+    {
+     "field": "Request key",
+     "value": "Greater than zero",
+     "kind": "status"
+    },
+    {
+     "field": "Account read result",
+     "value": "Not found",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Reply 'INVALID REQUEST PARAMETERS ACCT ID : ' with the requested key",
+    "literals": [
+     "INVALID REQUEST PARAMETERS ACCT ID : "
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CAPAM-C05-GD-10",
+   "capability": "CAPAM-C05",
+   "rule": "CAPAM-BR-043",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 5",
+   "program": "COACCT01",
+   "source": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:437-445",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:501-536",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:538-550",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:58-67",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:200"
+   ],
+   "input": [
+    {
+     "field": "Function code",
+     "value": "'INQA'",
+     "kind": "status"
+    },
+    {
+     "field": "Request key",
+     "value": "Greater than zero",
+     "kind": "status"
+    },
+    {
+     "field": "Account read result",
+     "value": "Other error",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "No reply; 'ERROR WHILE READING ACCTFILE' to CARD.DEMO.ERROR and the service ends",
+    "literals": [
+     "ERROR WHILE READING ACCTFILE"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "service",
+    "names": [
+     "CAPAM-C05"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 10,
+  "edge": 8,
+  "from_examples": 5,
+  "from_tables": 5,
+  "uncovered": 0
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "dataset": "CCRM-C10-GD",
+ "capability": "CCRM-C10",
+ "title": "Fetch a card for editing",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CCRM-C10-GD-01",
+   "capability": "CCRM-C10",
+   "rule": "CCRM-BR-121",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-121",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
+   ],
+   "input": [
+    {
+     "field": "Account number",
+     "value": "00000000011",
+     "kind": "id"
+    },
+    {
+     "field": "Card number",
+     "value": "4111111111111111",
+     "kind": "id"
+    },
+    {
+     "field": "Card on file",
+     "value": "yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Card details are shown with 'Details of selected card shown above'",
+    "literals": [
+     "Details of selected card shown above"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C10-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C10-GD-02",
+   "capability": "CCRM-C10",
+   "rule": "CCRM-BR-121",
+   "rule_class": "business rule",
+   "from": "worked example 2 of CCRM-BR-121",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
+   ],
+   "input": [
+    {
+     "field": "Screen state",
+     "value": "details shown with unsaved edits",
+     "kind": "status"
+    },
+    {
+     "field": "Key",
+     "value": "PF12",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The card is read again and the stored values replace the edits",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C10-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C10-GD-03",
+   "capability": "CCRM-C10",
+   "rule": "CCRM-BR-122",
+   "rule_class": "error handling",
+   "from": "worked example 1 of CCRM-BR-122",
+   "program": "COCRDUPC",
+   "source": [
+    "app/cbl/COCRDUPC.cbl:948-1027",
+    "app/cbl/COCRDUPC.cbl:641-714",
+    "app/cbl/COCRDUPC.cbl:413-424",
+    "app/cbl/COCRDUPC.cbl:429-476",
+    "app/cbl/COCRDUPC.cbl:517-528",
+    "app/cbl/COCRDUPC.cbl:1138-1162",
+    "app/cbl/COCRDUPC.cbl:1420-1494",
+    "app/cbl/COCRDUPC.cbl:1498-1516",
+    "app/cbl/COCRDUPC.cbl:157-171",
+    "app/cbl/COCRDUPC.cbl:186-210",
+    "app/cbl/COCRDUPC.cbl:276-290"
+   ],
+   "input": [
+    {
+     "field": "Update state",
+     "value": "unrecognised value",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "Abend '0001' 'UNEXPECTED DATA SCENARIO'",
+    "literals": [
+     "0001",
+     "UNEXPECTED DATA SCENARIO"
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C10-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 3,
+  "edge": 1,
+  "from_examples": 3,
+  "from_tables": 0,
+  "uncovered": 0
+ }
+}

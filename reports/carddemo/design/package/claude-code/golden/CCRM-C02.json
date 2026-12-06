@@ -1,0 +1,589 @@
+{
+ "dataset": "CCRM-C02-GD",
+ "capability": "CCRM-C02",
+ "title": "Page through the credit card list",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "CCRM-C02-GD-01",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-020",
+   "rule_class": "business rule",
+   "from": "worked example 1 of CCRM-BR-020",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1411",
+    "app/cbl/COCRDLIC.cbl:121-122",
+    "app/cbl/COCRDLIC.cbl:177-178"
+   ],
+   "input": [
+    {
+     "field": "Cards on file",
+     "value": "10",
+     "kind": "text"
+    },
+    {
+     "field": "Filters",
+     "value": "blank",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 1 shows cards 1-7, a next page exists, and the next page will start at card 8",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C02-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-02",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-021",
+   "rule_class": "formatting",
+   "from": "worked example 1 of CCRM-BR-021",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1411",
+    "app/cbl/COCRDLIC.cbl:121-122",
+    "app/cbl/COCRDLIC.cbl:177-178"
+   ],
+   "input": [
+    {
+     "field": "Cards on file",
+     "value": "10",
+     "kind": "text"
+    },
+    {
+     "field": "Page",
+     "value": "2",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Cards 8-10 are shown, no next page, message 'NO MORE RECORDS TO SHOW'",
+    "literals": [
+     "NO MORE RECORDS TO SHOW"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C02-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-03",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-021",
+   "rule_class": "formatting",
+   "from": "worked example 2 of CCRM-BR-021",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1411",
+    "app/cbl/COCRDLIC.cbl:121-122",
+    "app/cbl/COCRDLIC.cbl:177-178"
+   ],
+   "input": [
+    {
+     "field": "Cards on file",
+     "value": "7",
+     "kind": "text"
+    },
+    {
+     "field": "Page",
+     "value": "1",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Cards 1-7 are shown, no next page, message 'NO MORE RECORDS TO SHOW'",
+    "literals": [
+     "NO MORE RECORDS TO SHOW"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "CCRM-C02-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-04",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-019",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 1",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-513",
+    "app/cbl/COCRDLIC.cbl:237-244",
+    "app/cbl/COCRDLIC.cbl:1191-1214",
+    "app/cbl/COCRDLIC.cbl:898-904",
+    "app/cbl/COCRDLIC.cbl:667"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "yes",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "any",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number plus one; next page read forward from the card found just after the current page",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-05",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-030",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 2",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:669-670",
+    "app/cbl/COCRDLIC.cbl:112-122",
+    "app/cbl/COCRDLIC.cbl:1238-1245",
+    "app/cbl/COCRDLIC.cbl:487-497",
+    "app/cbl/COCRDLIC.cbl:572-583"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "no",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "no",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Hint 'TYPE S FOR DETAIL, U TO UPDATE ANY RECORD' shown; last page marked as shown",
+    "literals": [
+     "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-06",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-031",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 3",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:669-670",
+    "app/cbl/COCRDLIC.cbl:112-122",
+    "app/cbl/COCRDLIC.cbl:1238-1245",
+    "app/cbl/COCRDLIC.cbl:487-497",
+    "app/cbl/COCRDLIC.cbl:572-583"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF8",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "no",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "yes",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page redisplayed with 'NO MORE PAGES TO DISPLAY'",
+    "literals": [
+     "NO MORE PAGES TO DISPLAY"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-07",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-022",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 4",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-513",
+    "app/cbl/COCRDLIC.cbl:237-244",
+    "app/cbl/COCRDLIC.cbl:1191-1214",
+    "app/cbl/COCRDLIC.cbl:898-904",
+    "app/cbl/COCRDLIC.cbl:667"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "other than page 1",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "any (reset to not shown)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page number minus one; previous page read backward from the current page's first card",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-08",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-028",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 5",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-513",
+    "app/cbl/COCRDLIC.cbl:237-244",
+    "app/cbl/COCRDLIC.cbl:1191-1214",
+    "app/cbl/COCRDLIC.cbl:898-904",
+    "app/cbl/COCRDLIC.cbl:667"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "page 2",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "any (reset to not shown)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 1 shown with 'NO PREVIOUS PAGES TO DISPLAY'",
+    "literals": [
+     "NO PREVIOUS PAGES TO DISPLAY"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-09",
+   "capability": "CCRM-C02",
+   "rule": "CCRM-BR-026",
+   "rule_class": "legacy interaction",
+   "from": "decision table 1, row 6",
+   "program": "COCRDLIC",
+   "source": [
+    "app/cbl/COCRDLIC.cbl:410-513",
+    "app/cbl/COCRDLIC.cbl:237-244",
+    "app/cbl/COCRDLIC.cbl:1191-1214",
+    "app/cbl/COCRDLIC.cbl:898-904",
+    "app/cbl/COCRDLIC.cbl:667"
+   ],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "page 1",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "any (reset to not shown)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Page 1 re-read forward from its first card and redisplayed with 'NO PREVIOUS PAGES TO DISPLAY' and no action hint",
+    "literals": [
+     "NO PREVIOUS PAGES TO DISPLAY"
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "CCRM-C02-GD-10",
+   "capability": "CCRM-C02",
+   "rule": "rec/aws:TransactionProcessing/CreditCardRecordManagement/id-2f0c274935/1",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 7",
+   "program": "",
+   "source": [],
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "other than PF3, PF7, PF8 or a row selection",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "any (reset to not shown)",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Current page re-read forward from its first card, filtered and displayed",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-CARD-LIST"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [
+  {
+   "table": 1,
+   "input": [
+    {
+     "field": "Key pressed",
+     "value": "PF7",
+     "kind": "status"
+    },
+    {
+     "field": "Current page",
+     "value": "other than page 1",
+     "kind": "text"
+    },
+    {
+     "field": "Next page exists",
+     "value": "any",
+     "kind": "text"
+    },
+    {
+     "field": "Last page marked as shown",
+     "value": "any",
+     "kind": "text"
+    }
+   ],
+   "note": "The rules do not say what happens when the backward read reaches the start of the card file before seven matching cards are found (for example after the filters were changed)."
+  }
+ ],
+ "counts": {
+  "cases": 10,
+  "edge": 0,
+  "from_examples": 3,
+  "from_tables": 7,
+  "uncovered": 1
+ }
+}

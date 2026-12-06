@@ -1,0 +1,658 @@
+{
+ "dataset": "USPM-C06-GD",
+ "capability": "USPM-C06",
+ "title": "Look up a user for update",
+ "status": "draft",
+ "runs_as": "online",
+ "expected_from": "the rules",
+ "note": "The expected outputs come from the reconciled rules and their worked examples, not from running the legacy programs: equivalence is asserted from the rules, not proven against the legacy system (P4-13 may capture real outputs).",
+ "cases": [
+  {
+   "id": "USPM-C06-GD-01",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-061",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-061",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:90-105",
+    "app/cbl/COUSR02C.cbl:320-339",
+    "app/cbl/COUSR00C.cbl:187-198",
+    "app/cbl/COUSR02C.cbl:48-56",
+    "app/cbl/COUSR00C.cbl:67-75"
+   ],
+   "input": [
+    {
+     "field": "Entry",
+     "value": "transaction CU02 typed directly, no session data",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Sign-on screen is shown",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-APP-SHELL"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C06-AC-01"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-02",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-063",
+   "rule_class": "formatting",
+   "from": "worked example 1 of USPM-BR-063",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:90-105",
+    "app/cbl/COUSR02C.cbl:320-339",
+    "app/cbl/COUSR00C.cbl:187-198",
+    "app/cbl/COUSR02C.cbl:48-56",
+    "app/cbl/COUSR00C.cbl:67-75"
+   ],
+   "input": [
+    {
+     "field": "Entry",
+     "value": "Admin menu option 3 'User Update (Security)'",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "Empty Update User screen, cursor on User ID",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C06-AC-02"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-03",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-064",
+   "rule_class": "formatting",
+   "from": "worked example 1 of USPM-BR-064",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:143-172",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/bms/COUSR02.bms:130-132"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "USER0001",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "First name, last name, user type and the (hidden) password of USER0001 are shown, ready to edit",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C06-AC-03"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-04",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-065",
+   "rule_class": "formatting",
+   "from": "worked example 1 of USPM-BR-065",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:90-105",
+    "app/cbl/COUSR02C.cbl:320-339",
+    "app/cbl/COUSR00C.cbl:187-198",
+    "app/cbl/COUSR02C.cbl:48-56",
+    "app/cbl/COUSR00C.cbl:67-75"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "USER0001",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'Press PF5 key to save your updates ...' shown in neutral colour",
+    "literals": [
+     "Press PF5 key to save your updates ..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C06-AC-04"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-05",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-066",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-066",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:143-172",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/bms/COUSR02.bms:130-132"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "USER9999",
+     "kind": "id"
+    },
+    {
+     "field": "Key",
+     "value": "Enter",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "'User ID NOT found...' is shown, cursor on User ID, edit fields blank",
+    "literals": [
+     "User ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C06-AC-05"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-06",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-067",
+   "rule_class": "error handling",
+   "from": "worked example 1 of USPM-BR-067",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:143-172",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/bms/COUSR02.bms:130-132"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "USER0001",
+     "kind": "id"
+    },
+    {
+     "field": "USRSEC file",
+     "value": "closed / unavailable",
+     "kind": "text"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to lookup User...' is shown",
+    "literals": [
+     "Unable to lookup User..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C06-AC-06"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-07",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-068",
+   "rule_class": "business rule",
+   "from": "worked example 1 of USPM-BR-068",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:166-171",
+    "app/cbl/COUSR02C.cbl:227-230",
+    "app/bms/COUSR02.bms:130-133",
+    "app/cpy/CSUSR01Y.cpy:21"
+   ],
+   "input": [
+    {
+     "field": "User ID",
+     "value": "USER0001",
+     "kind": "id"
+    },
+    {
+     "field": "Stored password",
+     "value": "PASSWORD",
+     "kind": "text"
+    },
+    {
+     "field": "Key",
+     "value": "ENTER",
+     "kind": "status"
+    }
+   ],
+   "expected": {
+    "outcome": "The password field holds 'PASSWORD' in clear text (not shown on screen); message 'Press PF5 key to save your updates ...'",
+    "literals": [
+     "PASSWORD",
+     "Press PF5 key to save your updates ..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [
+    "USPM-C06-AC-07"
+   ],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-08",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-061",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 1",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:90-105",
+    "app/cbl/COUSR02C.cbl:320-339",
+    "app/cbl/COUSR00C.cbl:187-198",
+    "app/cbl/COUSR02C.cbl:48-56",
+    "app/cbl/COUSR00C.cbl:67-75"
+   ],
+   "input": [
+    {
+     "field": "Session data from a calling screen",
+     "value": "No",
+     "kind": "text"
+    },
+    {
+     "field": "User selected on User List",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "User ID found in user security file",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Transfer to sign-on program (COSGN00C)",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-APP-SHELL"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-09",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-063",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 2",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:90-105",
+    "app/cbl/COUSR02C.cbl:320-339",
+    "app/cbl/COUSR00C.cbl:187-198",
+    "app/cbl/COUSR02C.cbl:48-56",
+    "app/cbl/COUSR00C.cbl:67-75"
+   ],
+   "input": [
+    {
+     "field": "Session data from a calling screen",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User selected on User List",
+     "value": "No",
+     "kind": "id"
+    },
+    {
+     "field": "User ID found in user security file",
+     "value": "-",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "Screen shown empty with cursor on User ID",
+    "literals": [],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-10",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-062",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 3",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:90-105",
+    "app/cbl/COUSR02C.cbl:320-339",
+    "app/cbl/COUSR00C.cbl:187-198",
+    "app/cbl/COUSR02C.cbl:48-56",
+    "app/cbl/COUSR00C.cbl:67-75"
+   ],
+   "input": [
+    {
+     "field": "Session data from a calling screen",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User selected on User List",
+     "value": "Yes",
+     "kind": "id"
+    },
+    {
+     "field": "User ID found in user security file",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "User ID pre-filled, user looked up and details displayed",
+    "literals": [],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-11",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-064",
+   "rule_class": "formatting",
+   "from": "decision table 1, row 4",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:143-172",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/bms/COUSR02.bms:130-132"
+   ],
+   "input": [
+    {
+     "field": "Session data from a calling screen",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User selected on User List",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "User ID found in user security file",
+     "value": "Yes",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "First name, last name, hidden password and user type shown; 'Press PF5 key to save your updates ...'",
+    "literals": [
+     "Press PF5 key to save your updates ..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-12",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-066",
+   "rule_class": "business rule",
+   "from": "decision table 1, row 5",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:143-172",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/bms/COUSR02.bms:130-132"
+   ],
+   "input": [
+    {
+     "field": "Session data from a calling screen",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User selected on User List",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "User ID found in user security file",
+     "value": "No",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'User ID NOT found...', cursor on User ID, fields blank",
+    "literals": [
+     "User ID NOT found..."
+    ],
+    "values": []
+   },
+   "edge": true,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  },
+  {
+   "id": "USPM-C06-GD-13",
+   "capability": "USPM-C06",
+   "rule": "USPM-BR-067",
+   "rule_class": "error handling",
+   "from": "decision table 1, row 6",
+   "program": "COUSR02C",
+   "source": [
+    "app/cbl/COUSR02C.cbl:143-172",
+    "app/cbl/COUSR02C.cbl:320-353",
+    "app/bms/COUSR02.bms:130-132"
+   ],
+   "input": [
+    {
+     "field": "Session data from a calling screen",
+     "value": "Yes",
+     "kind": "text"
+    },
+    {
+     "field": "User selected on User List",
+     "value": "-",
+     "kind": "id"
+    },
+    {
+     "field": "User ID found in user security file",
+     "value": "Read fails for another reason",
+     "kind": "id"
+    }
+   ],
+   "expected": {
+    "outcome": "'Unable to lookup User...', cursor on First Name, response codes to job log",
+    "literals": [
+     "Unable to lookup User..."
+    ],
+    "values": []
+   },
+   "edge": false,
+   "target": {
+    "kind": "screen",
+    "names": [
+     "S-USER-EDIT"
+    ],
+    "runs_as": "online"
+   },
+   "criteria": [],
+   "compare": {
+    "literals": "word for word; case or spacing alone is formatting",
+    "values": "exact by value for money, dates, status codes, IDs and counts; layout alone is formatting",
+    "tolerance": "none"
+   }
+  }
+ ],
+ "uncovered": [],
+ "counts": {
+  "cases": 13,
+  "edge": 5,
+  "from_examples": 7,
+  "from_tables": 6,
+  "uncovered": 0
+ }
+}
