@@ -2,6 +2,10 @@
 
 What changed in each release. Releases are tagged on `main`; the stories behind each are in [docs/plan.md](docs/plan.md).
 
+## Unreleased
+
+- The macOS tests run in their own workflow (`CI (macOS)`), after each merge into `develop` or `main`, so pull requests no longer list them as skipped. Branch protection never required them.
+
 ## 1.2.0 (6 December 2026)
 
 Proven end to end on CardDemo: run 974f62 went from `reframe run` through both assessments, the reconciliation and the design to a published copy with no code change; it stopped only once, for an expired sign-in, and `reframe resume` carried on. AWS Transform's chat is now answered by the job's structure rather than by its wordings, Claude's usage limit is waited out by itself, and every source file has a page with the rules marked on it. The example site is republished from that run.
